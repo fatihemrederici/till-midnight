@@ -10,6 +10,8 @@ export const UI = {
     pl: "Widzisz, jak umierasz. Przesuwaj karty, żeby dotrwać do północy. Jeden drobny wybór może zabić kilka godzin później.",
   },
   chapters: { en: "Chapters", tr: "Bölümler", pl: "Rozdziały" },
+  untilMidnight: { en: "left until midnight", tr: "gece yarısına kaldı", pl: "do północy" },
+  caseFile: { en: "Case", tr: "Dosya", pl: "Sprawa" },
   continue: { en: "Open your eyes", tr: "Gözlerini aç", pl: "Otwórz oczy" },
   skip: { en: "Skip", tr: "Geç", pl: "Pomiń" },
   deaths: { en: "Your deaths", tr: "Ölümlerin", pl: "Twoje śmierci" },

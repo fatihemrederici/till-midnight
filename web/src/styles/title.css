@@ -1,0 +1,270 @@
+/* Title screen: the real countdown to midnight over the chapters' vision photos, and the chapters as case files. */
+
+/* ---------- Background: the vision photos fade into each other, slowly zooming in. ---------- */
+.title-app {
+  --amber: #ffb547;
+  --amber-glow: rgb(255 170 60 / 0.5);
+}
+.reel {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--night);
+}
+.reel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation-name: reel;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/* Each photo shows for one slot of the cycle: fade in, hold, fade out. */
+@keyframes reel {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  8%,
+  30% {
+    opacity: 0.32;
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+/* Dark at the edges and the bottom, so the text always reads. */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 40%, transparent 0 30%, rgb(10 7 6 / 0.85) 85%),
+    linear-gradient(transparent 40%, var(--night) 100%);
+  animation: flicker 7s steps(1) infinite;
+}
+/* An old projector: now and then the light dips. */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.86;
+  }
+  42% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 0.9;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Head: name, countdown, tagline. ---------- */
+.title-screen {
+  gap: 28px;
+  justify-content: flex-start;
+  padding-top: 52px;
+}
+.title-head {
+  display: grid;
+  gap: 14px;
+}
+.countdown .time {
+  color: var(--amber);
+  font-family: var(--display);
+  font-size: clamp(54px, 17vw, 78px);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 14px var(--amber-glow);
+}
+.countdown .digit {
+  background: rgb(0 0 0 / 0.55);
+}
+.countdown-label {
+  margin: 6px 0 0;
+  color: var(--dust);
+  font-size: 16px;
+}
+
+/* ---------- Case files: one paper file per chapter, slightly askew, stamped with your deaths. ---------- */
+.files {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+}
+.file {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px 16px;
+  background: var(--paper);
+  border: 0;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  color: var(--paper-ink);
+  text-align: left;
+  transform: rotate(-0.6deg);
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+.files li:nth-child(even) .file {
+  transform: rotate(0.5deg);
+}
+.file:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+.file:active {
+  background: var(--paper-2);
+}
+.file-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.file-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.file-case {
+  font-family: var(--type);
+  font-size: 13px;
+  opacity: 0.7;
+}
+.file-title {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.file-blurb {
+  font-size: 15px;
+  line-height: 1.35;
+}
+/* Rubber stamp in the corner: faint until you find your first death. */
+.file-stamp {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  justify-items: center;
+  padding: 2px 8px 4px;
+  border: 2px solid currentcolor;
+  color: rgb(125 20 12 / 0.35);
+  font-family: var(--display);
+  line-height: 1;
+  transform: rotate(-9deg);
+}
+.file-stamp[data-found="true"] {
+  color: var(--blood);
+}
+.file-stamp-count {
+  font-size: 22px;
+  font-weight: 900;
+}
+.file-stamp-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+/* The title must not run under the stamp. */
+.file-title,
+.file-case {
+  padding-right: 64px;
+}
+
+/* ---------- Wide screens: countdown on the left, the files on the right. ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .title-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(420px, 1fr);
+    align-items: center;
+    column-gap: clamp(40px, 6vw, 110px);
+    padding: 0 16px;
+  }
+  .title-head {
+    gap: 22px;
+  }
+  /* The countdown is the hero, so the name stays on one line above it. */
+  .title-screen .big {
+    font-size: clamp(64px, 6.4vw, 116px);
+    white-space: nowrap;
+  }
+  .countdown .time {
+    font-size: clamp(96px, 11vw, 168px);
+  }
+  .countdown-label {
+    font-size: 20px;
+  }
+  .title-screen .lede {
+    max-width: 30ch;
+  }
+  .files {
+    gap: 22px;
+  }
+  .file {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px 22px 20px;
+  }
+  .file:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+  }
+  .files li:nth-child(even) .file:hover {
+    transform: translateY(-4px) rotate(0deg);
+  }
+  .file-title {
+    font-size: 38px;
+  }
+  .file-blurb {
+    font-size: 17px;
+  }
+  .file-stamp-count {
+    font-size: 28px;
+  }
+  .file-stamp-label {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Less motion: one still photo, no flicker, no flipping digits. ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reel img,
+  .reel::after,
+  .countdown .digit {
+    animation: none;
+  }
+  .reel img:first-child {
+    opacity: 0.32;
+  }
+  .file {
+    transition: none;
+  }
+}
+html[data-effects="low"] .reel img,
+html[data-effects="low"] .reel::after,
+html[data-effects="low"] .countdown .digit {
+  animation: none;
+}
+html[data-effects="low"] .reel img:first-child {
+  opacity: 0.32;
+}
