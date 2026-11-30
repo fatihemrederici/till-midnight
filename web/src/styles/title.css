@@ -93,7 +93,8 @@
   display: grid;
   gap: 16px;
   margin: 0;
-  padding: 0 0 8px;
+  /* Room for the tilted corners, so nothing sticks out of the screen. */
+  padding: 0 6px 8px;
   list-style: none;
 }
 .file {
@@ -143,7 +144,7 @@
 }
 .file-title {
   font-family: var(--display);
-  font-size: 30px;
+  font-size: clamp(24px, 8vw, 30px);
   font-weight: 800;
   line-height: 1;
 }
@@ -177,10 +178,13 @@
   font-weight: 700;
   letter-spacing: 0.04em;
 }
-/* The title must not run under the stamp. */
-.file-title,
+/* The stamp sits beside the case number, so the title below it gets the full width. */
 .file-case {
+  min-height: 30px;
   padding-right: 64px;
+}
+.file-title {
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Wide screens: countdown on the left, the files on the right. ---------- */

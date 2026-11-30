@@ -8,6 +8,10 @@
   justify-content: safe center;
   min-height: 0;
   overflow-y: auto;
+  /* Phones: these screens only scroll up and down, never sideways, and the scroll doesn't drag the page. */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 .big {
   margin: 0;
