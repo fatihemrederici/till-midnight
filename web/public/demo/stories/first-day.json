@@ -1,0 +1,3408 @@
+{
+  "formatVersion": 2,
+  "id": "first-day",
+  "version": "e5c7f9448ce7",
+  "title": {
+    "en": "The First Day",
+    "tr": "İlk Gün",
+    "pl": "Pierwszy dzień"
+  },
+  "theme": null,
+  "vision": [
+    {
+      "en": "The bus turns onto the bridge.",
+      "tr": "Otobüs köprüye giriyor.",
+      "pl": "Autobus wjeżdża na most."
+    },
+    {
+      "en": "A cable snaps.",
+      "tr": "Bir halat kopuyor.",
+      "pl": "Pęka lina."
+    },
+    {
+      "en": "Glass. Water. Screaming.",
+      "tr": "Cam. Su. Çığlık.",
+      "pl": "Szkło. Woda. Krzyk."
+    },
+    {
+      "en": "Nobody gets out.",
+      "tr": "Kimse çıkamıyor.",
+      "pl": "Nikt nie wychodzi."
+    },
+    {
+      "en": "Not even you.",
+      "tr": "Sen de.",
+      "pl": "Ty też."
+    }
+  ],
+  "wake": {
+    "en": "You open your eyes. You’re at the bus stop. It’s the first day of your new job, and the bus is just arriving.",
+    "tr": "Gözlerini açıyorsun. Duraktasın. Bugün yeni işinin ilk günü ve otobüs daha yeni geliyor.",
+    "pl": "Otwierasz oczy. Stoisz na przystanku. To pierwszy dzień w nowej pracy, a autobus właśnie podjeżdża."
+  },
+  "start": {
+    "mind": 3,
+    "body": 3
+  },
+  "maxMeter": 5,
+  "meters": [
+    {
+      "id": "mind",
+      "emoji": "🧠",
+      "label": {
+        "en": "Mind",
+        "tr": "Akıl",
+        "pl": "Rozum"
+      },
+      "endings": {
+        "street": "panic-street",
+        "home": "panic-home",
+        "work": "panic-work"
+      }
+    },
+    {
+      "id": "body",
+      "emoji": "❤️",
+      "label": {
+        "en": "Body",
+        "tr": "Sağlık",
+        "pl": "Zdrowie"
+      },
+      "endings": {
+        "street": "collapse-street",
+        "home": "collapse-home",
+        "work": "collapse-work"
+      }
+    }
+  ],
+  "traps": [
+    "ear",
+    "wet",
+    "late",
+    "noKeys",
+    "lanyard",
+    "boxes",
+    "fused",
+    "pill",
+    "rail",
+    "pill2",
+    "pan",
+    "panFire",
+    "sealed",
+    "rain",
+    "heater",
+    "candle",
+    "wine",
+    "outside",
+    "police"
+  ],
+  "cards": [
+    {
+      "id": "bus",
+      "time": "08:14",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "🚌",
+      "image": "bus.jpg",
+      "who": {
+        "en": "The driver",
+        "tr": "Şoför",
+        "pl": "Kierowca"
+      },
+      "text": {
+        "en": "“Are you getting on?” You just saw this bus fall off the bridge. It hasn’t fallen yet.",
+        "tr": "“Binmiyor musun?” Bu otobüsün köprüden düştüğünü az önce gördün. Henüz düşmedi.",
+        "pl": "„Wsiadasz?” Przed chwilą widziałeś, jak ten autobus spada z mostu. Jeszcze nie spadł."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Warn everyone",
+          "tr": "Herkesi uyar",
+          "pl": "Ostrzeż wszystkich"
+        },
+        "effects": null,
+        "set": {
+          "emily": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "Most of them laugh at you. A girl in a yellow coat gets off and walks over: Emily.",
+          "tr": "Çoğu sana gülüyor. Sarı montlu bir kız inip yanına geliyor: Emily.",
+          "pl": "Większość się z ciebie śmieje. Dziewczyna w żółtej kurtce wysiada i podchodzi: Emily."
+        },
+        "variants": null,
+        "past": {
+          "en": "You warned everyone and Emily got off with you",
+          "tr": "Herkesi uyardın, Emily seninle indi",
+          "pl": "Ostrzegłeś wszystkich i Emily wysiadła z tobą"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Walk away quietly",
+          "tr": "Sessizce uzaklaş",
+          "pl": "Odejdź po cichu"
+        },
+        "effects": null,
+        "set": {
+          "fled": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The doors close. A camera at the bus stop sees you walk away.",
+          "tr": "Kapılar kapanıyor. Durağın kamerası arkandan seni izliyor.",
+          "pl": "Drzwi się zamykają. Kamera na przystanku patrzy, jak odchodzisz."
+        },
+        "variants": null,
+        "past": {
+          "en": "You walked away without warning anyone",
+          "tr": "Kimseyi uyarmadan uzaklaştın",
+          "pl": "Odszedłeś, nikogo nie ostrzegając"
+        }
+      }
+    },
+    {
+      "id": "sirens",
+      "time": "08:31",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "🚨",
+      "image": "sirens.jpg",
+      "who": {
+        "en": "The bridge",
+        "tr": "Köprü",
+        "pl": "Most"
+      },
+      "text": {
+        "en": "You hear sirens from the bridge. Your hands are shaking.",
+        "tr": "Köprü tarafından siren sesleri geliyor. Ellerin titriyor.",
+        "pl": "Od strony mostu wyją syreny. Trzęsą ci się ręce."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Put your earbuds in",
+          "tr": "Kulaklığı tak",
+          "pl": "Załóż słuchawki"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "ear": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The noise is gone. You turn the music all the way up.",
+          "tr": "Sesler kesiliyor. Müziği sonuna kadar açıyorsun.",
+          "pl": "Hałas znika. Podkręcasz muzykę na maksimum."
+        },
+        "variants": null,
+        "past": {
+          "en": "You put your earbuds in and turned the music up loud",
+          "tr": "Kulaklığı taktın, sesi sonuna kadar açtın",
+          "pl": "Założyłeś słuchawki i podkręciłeś na maksimum"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Check the news",
+          "tr": "Haberlere bak",
+          "pl": "Sprawdź wiadomości"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "The bridge is on the screen. The bus is in the water.",
+          "tr": "Ekranda köprü var. Otobüs suda.",
+          "pl": "Na ekranie jest most. Autobus jest w wodzie."
+        },
+        "variants": null,
+        "past": {
+          "en": "You watched the news",
+          "tr": "Haberleri izledin",
+          "pl": "Oglądałeś wiadomości"
+        }
+      }
+    },
+    {
+      "id": "red-light",
+      "time": "08:40",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "🚦",
+      "image": "red-light.jpg",
+      "who": {
+        "en": "Red light",
+        "tr": "Kırmızı ışık",
+        "pl": "Czerwone światło"
+      },
+      "text": {
+        "en": "The café is across the road. The light is red, the road is empty. Someone is running toward you from behind.",
+        "tr": "Kafeye karşıdan geçeceksin. Işık kırmızı, yol boş. Arkandan biri sana doğru koşuyor.",
+        "pl": "Kawiarnia jest po drugiej stronie. Światło jest czerwone, droga pusta. Ktoś biegnie w twoją stronę."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Wait and look",
+          "tr": "Bekle, bak",
+          "pl": "Zaczekaj i patrz"
+        },
+        "effects": null,
+        "set": {
+          "waitedLight": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The man hands you the keys you dropped. You’re too scared to laugh.",
+          "tr": "Adam düşürdüğün anahtarlığı uzatıyor. Korkudan gülemiyorsun.",
+          "pl": "Mężczyzna podaje ci klucze, które upuściłeś. Jesteś zbyt przerażony, żeby się zaśmiać."
+        },
+        "variants": null,
+        "past": {
+          "en": "You waited at the red light",
+          "tr": "Kırmızıda bekledin",
+          "pl": "Zaczekałeś na czerwonym"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Run across",
+          "tr": "Koşarak geç",
+          "pl": "Przebiegnij"
+        },
+        "effects": null,
+        "set": {
+          "noKeys": true
+        },
+        "deaths": [
+          {
+            "when": {
+              "ear": true,
+              "emily": false
+            },
+            "ending": "horn"
+          }
+        ],
+        "after": {
+          "en": "A truck hits its horn and only just misses you. The man behind you shouts something, but you don’t look back.",
+          "tr": "Bir kamyon kornaya basarak kıl payı geçiyor. Arkandaki adam bir şey bağırıyor ama dönüp bakmıyorsun.",
+          "pl": "Ciężarówka trąbi i mija cię o włos. Mężczyzna za tobą coś krzyczy, ale się nie odwracasz."
+        },
+        "variants": [
+          {
+            "when": {
+              "ear": true
+            },
+            "text": {
+              "en": "Emily grabs your arm and pulls you back. Your earbud falls out. A truck goes past right in front of you. You never heard its horn.",
+              "tr": "Emily kolundan asılıp seni geri çekiyor. Kulaklığın yere düşüyor, kamyon burnunun dibinden geçiyor. Kornayı hiç duymamıştın.",
+              "pl": "Emily łapie cię za ramię i szarpie do tyłu. Słuchawka wypada ci z ucha, a ciężarówka przejeżdża tuż przed twoim nosem. W ogóle nie słyszałeś klaksonu."
+            }
+          },
+          {
+            "when": {
+              "emily": true
+            },
+            "text": {
+              "en": "Emily pulls you back by the arm. A truck goes past, very close, horn on. “Are you crazy?” The man behind you shouts something.",
+              "tr": "Emily kolundan çekiyor, kamyon kornaya basarak kıl payı geçiyor. “Delirdin mi?” Arkandaki adam bir şey bağırıyor.",
+              "pl": "Emily odciąga cię za ramię, a ciężarówka trąbiąc mija cię o włos. „Zwariowałeś?” Mężczyzna za tobą coś krzyczy."
+            }
+          }
+        ],
+        "past": {
+          "en": "You ran the red light",
+          "tr": "Kırmızıda koşarak geçtin",
+          "pl": "Przebiegłeś na czerwonym"
+        }
+      }
+    },
+    {
+      "id": "cafe",
+      "time": "08:50",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "☕",
+      "image": "cafe.jpg",
+      "who": {
+        "en": "The café",
+        "tr": "Kafe",
+        "pl": "Kawiarnia"
+      },
+      "text": {
+        "en": "Your hands shake and the coffee spills into your shoe. The waiter gives you a cloth.",
+        "tr": "Ellerin titriyor, kahve ayakkabına dökülüyor. Garson bir bez uzatıyor.",
+        "pl": "Ręce ci drżą i kawa wylewa się do buta. Kelner podaje ścierkę."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Sit until it dries",
+          "tr": "Otur, kurusun",
+          "pl": "Posiedź, aż wyschnie"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "late": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You sit for half an hour and calm down. It’s already after nine.",
+          "tr": "Yarım saat oturuyorsun. Nefesin yerine geliyor. Saat çoktan dokuzu geçti.",
+          "pl": "Siedzisz pół godziny. Oddech wraca. Dawno minęła dziewiąta."
+        },
+        "variants": null,
+        "past": {
+          "en": "You stayed too long in the café and were late for your first day",
+          "tr": "Kafede oyalandın, ilk gününe geç kaldın",
+          "pl": "Zasiedziałeś się w kawiarni i spóźniłeś się pierwszego dnia"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Leave right away",
+          "tr": "Hemen çık",
+          "pl": "Wyjdź od razu"
+        },
+        "effects": null,
+        "set": {
+          "wet": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "Nowhere feels safe. You leave with a wet sock.",
+          "tr": "Burası da güvenli değil. Islak çorabınla çıkıyorsun.",
+          "pl": "Tu też nie jest bezpiecznie. Wychodzisz w mokrej skarpecie."
+        },
+        "variants": null,
+        "past": {
+          "en": "Coffee soaked your shoe and you didn’t wait for it to dry",
+          "tr": "Kahve ayakkabına işledi, kurumasını beklemedin",
+          "pl": "Kawa przemoczyła ci but, a ty nie czekałeś, aż wyschnie"
+        }
+      }
+    },
+    {
+      "id": "work-call",
+      "time": "09:15",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "📱",
+      "image": "work-call.jpg",
+      "who": {
+        "en": "Your new boss",
+        "tr": "Yeni patronun",
+        "pl": "Twój nowy szef"
+      },
+      "text": {
+        "en": "“It’s your first day. Where are you?”",
+        "tr": "“Bugün ilk günün. Neredesin?”",
+        "pl": "„To twój pierwszy dzień. Gdzie jesteś?”"
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Go to work",
+          "tr": "İşe git",
+          "pl": "Idź do pracy"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "work": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "“Fourth floor. We’re waiting.” A normal day. Maybe it will help.",
+          "tr": "“Dördüncü kat. Seni bekliyoruz.” Normal bir gün. Belki iyi gelir.",
+          "pl": "„Czwarte piętro. Czekamy.” Zwykły dzień. Może pomoże."
+        },
+        "variants": null,
+        "past": {
+          "en": "You went to work",
+          "tr": "İşe gittin",
+          "pl": "Poszedłeś do pracy"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "“I’m sick”",
+          "tr": "“Hastayım”",
+          "pl": "„Jestem chory”"
+        },
+        "effects": null,
+        "set": {
+          "sick": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "Silence. “Fine. We’ll talk tomorrow.” His voice is cold.",
+          "tr": "Sessizlik. “Peki. Yarın konuşuruz.” Sesi soğuk.",
+          "pl": "Cisza. „Dobrze. Porozmawiamy jutro.” Jego głos jest zimny."
+        },
+        "variants": null,
+        "past": {
+          "en": "You skipped work",
+          "tr": "İşe gitmedin",
+          "pl": "Nie poszedłeś do pracy"
+        }
+      }
+    },
+    {
+      "id": "emily-asks",
+      "time": "09:40",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "🧥",
+      "image": "emily-asks.jpg",
+      "who": {
+        "en": "Emily",
+        "tr": "Emily",
+        "pl": "Emily"
+      },
+      "text": {
+        "en": "“How did you know? Is something else going to happen today?”",
+        "tr": "“Bunu nereden bildin? Bugün başka bir şey olacak mı?”",
+        "pl": "„Skąd wiedziałeś? Czy dziś stanie się coś jeszcze?”"
+      },
+      "variants": null,
+      "when": {
+        "emily": true
+      },
+      "left": {
+        "label": {
+          "en": "Tell her what you saw",
+          "tr": "Gördüğünü anlat",
+          "pl": "Powiedz, co widziałeś"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "She doesn’t laugh. She asks for your number. Saying it out loud makes it feel real.",
+          "tr": "Gülmüyor. Numaranı istiyor. Söyleyince her şey daha gerçek.",
+          "pl": "Nie śmieje się. Prosi o twój numer. Gdy to mówisz, staje się prawdziwe."
+        },
+        "variants": null,
+        "past": {
+          "en": "You told Emily about the vision",
+          "tr": "Emily’ye kehaneti anlattın",
+          "pl": "Opowiedziałeś Emily o wizji"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "“Just a feeling”",
+          "tr": "“İçime doğdu”",
+          "pl": "„Tylko przeczucie”"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "doubted": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "She doesn’t believe you. She takes your number anyway.",
+          "tr": "İnanmıyor. Yine de numaranı alıyor.",
+          "pl": "Nie wierzy ci. Mimo to bierze twój numer."
+        },
+        "variants": null,
+        "past": {
+          "en": "You told Emily it was just a feeling, she didn’t believe you and never called",
+          "tr": "Emily’ye “içime doğdu” dedin, sana inanmadı ve bir daha aramadı",
+          "pl": "Powiedziałeś Emily, że to przeczucie, nie uwierzyła ci i nie zadzwoniła"
+        }
+      }
+    },
+    {
+      "id": "office",
+      "time": "10:00",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "🏢",
+      "image": "office.jpg",
+      "who": {
+        "en": "The man in the grey suit",
+        "tr": "Gri takımlı adam",
+        "pl": "Mężczyzna w szarym garniturze"
+      },
+      "text": {
+        "en": "It’s the other man who got off the bus. He works at the desk next to yours. “Fourth floor, let’s take the lift.” There’s a torn “out of order” note on the lift door. The stairs are marble.",
+        "tr": "Otobüsten inen öbür adam. Yeni masa arkadaşın çıkıyor. “Dördüncü kat, asansöre binelim.” Kapıda yırtık bir “bakımda” kâğıdı var, merdivenler mermer.",
+        "pl": "Drugi mężczyzna, który wysiadł z autobusu. Okazuje się twoim nowym kolegą z biurka. „Czwarte piętro, jedźmy windą.” Na drzwiach wisi podarta kartka „awaria”. Schody są marmurowe."
+      },
+      "variants": null,
+      "when": {
+        "work": true
+      },
+      "left": {
+        "label": {
+          "en": "Take the lift with him",
+          "tr": "Onunla asansöre bin",
+          "pl": "Jedź z nim windą"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "rode": true
+        },
+        "deaths": [
+          {
+            "when": {
+              "late": true
+            },
+            "ending": "fourth-floor"
+          }
+        ],
+        "after": {
+          "en": "The doors close. A loud creak. Then the fourth floor. He laughs: “See?”",
+          "tr": "Kapılar kapanıyor. Gıcırtı. Sonra dördüncü kat. Gülüyor: “Gördün mü?”",
+          "pl": "Drzwi się zamykają. Zgrzyt. Potem czwarte piętro. Śmieje się: „Widzisz?”"
+        },
+        "variants": null,
+        "past": {
+          "en": "You took the broken lift",
+          "tr": "Bakımdaki asansöre bindin",
+          "pl": "Wsiadłeś do zepsutej windy"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Take the stairs",
+          "tr": "Merdivenden çık",
+          "pl": "Idź schodami"
+        },
+        "effects": null,
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "wet": true,
+              "noKeys": true
+            },
+            "ending": "office-stairs"
+          }
+        ],
+        "after": {
+          "en": "Four floors. He’s waiting at the top with a smile.",
+          "tr": "Dört kat. Seni yukarıda gülerek bekliyor.",
+          "pl": "Cztery piętra. Czeka na górze z uśmiechem."
+        },
+        "variants": null,
+        "past": {
+          "en": "You took the office’s marble stairs",
+          "tr": "Ofisin mermer merdiveninden çıktın",
+          "pl": "Wszedłeś po marmurowych schodach biura"
+        }
+      }
+    },
+    {
+      "id": "badge",
+      "time": "10:40",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "🪪",
+      "image": "badge.jpg",
+      "who": {
+        "en": "Your new boss",
+        "tr": "Yeni patronun",
+        "pl": "Twój nowy szef"
+      },
+      "text": {
+        "en": "“Welcome. This is your ID card. You need it for every door.” It hangs on a long strap.",
+        "tr": "“Hoş geldin. Bu giriş kartın, her kapıda lazım.” Kartın uzun bir ipi var.",
+        "pl": "„Witaj. To twoja karta wejściowa, potrzebna przy każdych drzwiach.” Wisi na długiej smyczy."
+      },
+      "variants": null,
+      "when": {
+        "work": true
+      },
+      "left": {
+        "label": {
+          "en": "Wear it round your neck",
+          "tr": "Boynuna as",
+          "pl": "Załóż na szyję"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "lanyard": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The card hangs on your chest. For the first time, you feel like you belong here.",
+          "tr": "Kart göğsünde sallanıyor. İlk kez buraya ait hissediyorsun.",
+          "pl": "Karta wisi ci na piersi. Pierwszy raz czujesz, że tu pasujesz."
+        },
+        "variants": null,
+        "past": {
+          "en": "You wore your ID card round your neck",
+          "tr": "Giriş kartını boynuna astın",
+          "pl": "Założyłeś kartę na szyję"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Put it in your pocket",
+          "tr": "Cebine koy",
+          "pl": "Włóż do kieszeni"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Later you can’t find it. You wait at the door for twenty minutes and your boss frowns.",
+          "tr": "Sonra kartı bulamıyorsun. Kapıda yirmi dakika bekliyorsun, patron kaşlarını çatıyor.",
+          "pl": "Później nie możesz jej znaleźć. Czekasz pod drzwiami dwadzieścia minut, a szef marszczy brwi."
+        },
+        "variants": null,
+        "past": {
+          "en": "You put the card in your pocket",
+          "tr": "Kartı cebine koydun",
+          "pl": "Schowałeś kartę do kieszeni"
+        }
+      }
+    },
+    {
+      "id": "pharmacy",
+      "time": "11:30",
+      "shownTime": null,
+      "place": "street",
+      "emoji": "💊",
+      "image": "pharmacy.jpg",
+      "who": {
+        "en": "The pharmacist",
+        "tr": "Eczacı",
+        "pl": "Farmaceutka"
+      },
+      "text": {
+        "en": "Your hands are still shaking. “This will calm you down. Don’t drink alcohol with it, it makes you dizzy.”",
+        "tr": "Ellerin hâlâ titriyor. “Hafif bir sakinleştirici. Alkolle almayın, başınız döner.”",
+        "pl": "Ręce wciąż ci drżą. „Łagodny środek uspokajający. Nie z alkoholem, kręci się po nim w głowie.”"
+      },
+      "variants": null,
+      "when": {
+        "sick": true
+      },
+      "left": {
+        "label": {
+          "en": "Take it",
+          "tr": "Al",
+          "pl": "Weź"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "pill": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "Half an hour later your hands stop shaking. Everything feels a bit slow.",
+          "tr": "Yarım saat sonra ellerin duruyor. Her şey biraz yavaş.",
+          "pl": "Pół godziny później ręce przestają drżeć. Wszystko jest trochę wolniejsze."
+        },
+        "variants": null,
+        "past": {
+          "en": "You took the calming pills",
+          "tr": "Sakinleştiriciyi aldın",
+          "pl": "Wziąłeś środek uspokajający"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Leave it",
+          "tr": "Alma",
+          "pl": "Nie bierz"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "You walk home with shaking hands.",
+          "tr": "Titreyen ellerle eve yürüyorsun.",
+          "pl": "Idziesz do domu z drżącymi rękami."
+        },
+        "variants": null,
+        "past": {
+          "en": "You didn’t take the pills",
+          "tr": "Sakinleştiriciyi almadın",
+          "pl": "Nie wziąłeś środka uspokajającego"
+        }
+      }
+    },
+    {
+      "id": "lunch",
+      "time": "12:00",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "🥪",
+      "image": "lunch.jpg",
+      "who": {
+        "en": "The man in the grey suit",
+        "tr": "Gri takımlı adam",
+        "pl": "Mężczyzna w szarym garniturze"
+      },
+      "text": {
+        "en": "“After lunch, can you help me take some boxes down to the archive? It’s in the basement.”",
+        "tr": "“Yemekten sonra arşive birkaç koli indirmeme yardım eder misin? Bodrum katta.”",
+        "pl": "„Po obiedzie pomożesz mi znieść kilka pudeł do archiwum? Jest w piwnicy.”"
+      },
+      "variants": null,
+      "when": {
+        "work": true,
+        "rode": true
+      },
+      "left": {
+        "label": {
+          "en": "“Sure”",
+          "tr": "“Tabii”",
+          "pl": "„Jasne”"
+        },
+        "effects": {
+          "mind": 1,
+          "body": 1
+        },
+        "set": {
+          "boxes": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "“Great. They fixed the lift, by the way.”",
+          "tr": "“Harika. Bu arada asansörü tamir etmişler.”",
+          "pl": "„Super. Swoją drogą, windę już naprawili.”"
+        },
+        "variants": null,
+        "past": {
+          "en": "You promised to help the man in the grey suit with the boxes",
+          "tr": "Gri takımlı adama koli taşımayı söz verdin",
+          "pl": "Obiecałeś pomóc mężczyźnie w szarym garniturze z pudłami"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "“Sorry, I’m busy”",
+          "tr": "“Kusura bakma, işim var”",
+          "pl": "„Sorry, jestem zajęty”"
+        },
+        "effects": {
+          "mind": -1,
+          "body": 1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "His face falls. He goes back to his desk alone.",
+          "tr": "Yüzü düşüyor. Masasına tek başına dönüyor.",
+          "pl": "Mina mu rzednie. Wraca sam do biurka."
+        },
+        "variants": null,
+        "past": {
+          "en": "You didn’t help the man in the grey suit",
+          "tr": "Gri takımlı adama yardım etmedin",
+          "pl": "Nie pomogłeś mężczyźnie w szarym garniturze"
+        }
+      }
+    },
+    {
+      "id": "stairs",
+      "time": "12:30",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🛗",
+      "image": "stairs.jpg",
+      "who": {
+        "en": "Your building",
+        "tr": "Apartman",
+        "pl": "Twój blok"
+      },
+      "text": {
+        "en": "You live on the twelfth floor. The lift is making a strange noise. The stairs were just washed and they’re shiny.",
+        "tr": "On iki kat. Asansör gıcırdıyor. Merdivenler yeni yıkanmış, mermer parlıyor.",
+        "pl": "Dwanaście pięter. Winda skrzypi. Schody właśnie umyto, marmur błyszczy."
+      },
+      "variants": null,
+      "when": {
+        "work": false
+      },
+      "left": {
+        "label": {
+          "en": "Stairs",
+          "tr": "Merdiven",
+          "pl": "Schody"
+        },
+        "effects": null,
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "pill": true
+            },
+            "ending": "stairs"
+          }
+        ],
+        "after": {
+          "en": "Twelve floors. Your legs are shaking, but you made it.",
+          "tr": "On iki kat. Bacakların titriyor ama çıktın.",
+          "pl": "Dwanaście pięter. Nogi ci drżą, ale dałeś radę."
+        },
+        "variants": null,
+        "past": {
+          "en": "You walked up the freshly washed stairs",
+          "tr": "Yıkanmış merdivenden çıktın",
+          "pl": "Wszedłeś po świeżo umytych schodach"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Lift",
+          "tr": "Asansör",
+          "pl": "Winda"
+        },
+        "effects": null,
+        "set": {
+          "homeLift": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The doors close and the light goes on and off. Nothing happens.",
+          "tr": "Kapılar kapanıyor, ışık bir gidip geliyor. Bir şey olmuyor.",
+          "pl": "Drzwi się zamykają, światło migocze. Nic się nie dzieje."
+        },
+        "variants": null,
+        "past": {
+          "en": "You took the lift",
+          "tr": "Asansöre bindin",
+          "pl": "Wsiadłeś do windy"
+        }
+      }
+    },
+    {
+      "id": "locked",
+      "time": "12:45",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🔑",
+      "image": "locked.jpg",
+      "who": {
+        "en": "The neighbour",
+        "tr": "Komşu",
+        "pl": "Sąsiadka"
+      },
+      "text": {
+        "en": "Your pocket is empty. No keys. The neighbour opens her door: “The balconies are next to each other, you can climb over.”",
+        "tr": "Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
+        "pl": "Kieszeń jest pusta. Nie masz kluczy. Sąsiadka otwiera drzwi: „Balkony są obok siebie, możesz przejść.”"
+      },
+      "variants": [
+        {
+          "when": {
+            "homeLift": true
+          },
+          "text": {
+            "en": "The lift lets you out on the twelfth floor. Your pocket is empty. No keys. The neighbour opens her door: “The balconies are next to each other, you can climb over.”",
+            "tr": "Asansör seni on ikinci katta bırakıyor. Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
+            "pl": "Winda wypuszcza cię na dwunastym piętrze. Kieszeń jest pusta. Nie masz kluczy. Sąsiadka otwiera drzwi: „Balkony są obok siebie, możesz przejść.”"
+          }
+        }
+      ],
+      "when": {
+        "noKeys": true,
+        "work": false
+      },
+      "left": {
+        "label": {
+          "en": "Climb across",
+          "tr": "Balkondan geç",
+          "pl": "Przejdź przez balkon"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "pill": true
+            },
+            "ending": "balcony"
+          }
+        ],
+        "after": {
+          "en": "One step over the gap to the other balcony. You feel dizzy, but you make it.",
+          "tr": "Bir adım, boşluk, öbür balkon. Başın dönüyor ama geçtin.",
+          "pl": "Jeden krok, przepaść, drugi balkon. Kręci ci się w głowie, ale jesteś po drugiej stronie."
+        },
+        "variants": null,
+        "past": {
+          "en": "You climbed between balconies on the twelfth floor",
+          "tr": "On ikinci katta balkondan balkona geçtin",
+          "pl": "Przeszedłeś między balkonami na dwunastym piętrze"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Wait for a locksmith",
+          "tr": "Çilingiri bekle",
+          "pl": "Czekaj na ślusarza"
+        },
+        "effects": null,
+        "set": {
+          "newLock": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You sit on the stairs for two hours. Then the locksmith comes, opens the door and puts in a new lock.",
+          "tr": "İki saat merdivende oturuyorsun. Sonunda çilingir geliyor, kapıyı açıp kilidi değiştiriyor.",
+          "pl": "Siedzisz na schodach dwie godziny. W końcu przychodzi ślusarz, otwiera drzwi i wymienia zamek."
+        },
+        "variants": null,
+        "past": {
+          "en": "You waited for the locksmith",
+          "tr": "Çilingiri bekledin",
+          "pl": "Czekałeś na ślusarza"
+        }
+      }
+    },
+    {
+      "id": "railing-first",
+      "time": "13:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🪴",
+      "image": "railing-first.jpg",
+      "who": {
+        "en": "The balcony",
+        "tr": "Balkon",
+        "pl": "Balkon"
+      },
+      "text": {
+        "en": "You go out on the balcony for some air. The railing moves under your hand.",
+        "tr": "Nefes almak için balkona çıkıyorsun. Korkuluk elinin altında sallanıyor.",
+        "pl": "Wychodzisz na balkon, żeby odetchnąć. Barierka chwieje się pod twoją dłonią."
+      },
+      "variants": null,
+      "when": {
+        "work": false
+      },
+      "left": {
+        "label": {
+          "en": "Fix it later",
+          "tr": "Sonra bakarım",
+          "pl": "Zajmę się tym później"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "rail": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You have bigger problems today.",
+          "tr": "Bugün bundan büyük dertlerin var.",
+          "pl": "Masz dziś większe problemy."
+        },
+        "variants": null,
+        "past": {
+          "en": "You left the loose railing as it was",
+          "tr": "Sallanan korkuluğu öylece bıraktın",
+          "pl": "Zostawiłeś chwiejną barierkę"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Tape it up",
+          "tr": "Bantla, sağlamlaştır",
+          "pl": "Oklej taśmą"
+        },
+        "effects": null,
+        "set": {
+          "rail": true,
+          "taped": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You wrap it in tape three times. Now it feels strong. At least it looks strong.",
+          "tr": "Koli bandı, üç tur. Artık sağlam. Öyle görünüyor.",
+          "pl": "Trzy warstwy taśmy. Teraz jest solidna. Wygląda na solidną."
+        },
+        "variants": null,
+        "past": {
+          "en": "You taped the railing and thought it was fixed",
+          "tr": "Korkuluğu bantladın ve sağlam sandın",
+          "pl": "Okleiłeś barierkę i uznałeś, że jest naprawiona"
+        }
+      }
+    },
+    {
+      "id": "archive",
+      "time": "13:50",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "📦",
+      "image": "archive.jpg",
+      "who": {
+        "en": "The man in the grey suit",
+        "tr": "Gri takımlı adam",
+        "pl": "Mężczyzna w szarym garniturze"
+      },
+      "text": {
+        "en": "He has put the boxes in front of the lift. The “out of order” note is gone. “Come on, there’s room for both of us.”",
+        "tr": "Kolileri asansörün önüne dizmiş. Kapıdaki “bakımda” kâğıdı yok. “Gel, ikimiz de sığarız.”",
+        "pl": "Ustawił pudła przed windą. Kartki „awaria” już nie ma. „Chodź, zmieścimy się obaj.”"
+      },
+      "variants": null,
+      "when": {
+        "boxes": true
+      },
+      "left": {
+        "label": {
+          "en": "Get in the lift",
+          "tr": "Asansöre bin",
+          "pl": "Wsiądź do windy"
+        },
+        "effects": null,
+        "set": null,
+        "deaths": [
+          {
+            "when": null,
+            "ending": "archive"
+          }
+        ],
+        "after": null,
+        "variants": null,
+        "past": {
+          "en": "You got in the lift with the boxes",
+          "tr": "Kolilerle birlikte asansöre bindin",
+          "pl": "Wsiadłeś z pudłami do windy"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Carry the boxes down the stairs",
+          "tr": "Kolileri merdivenden taşı",
+          "pl": "Znieś pudła schodami"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "“Your choice.” The doors close. You’re on the second floor when something above you snaps.",
+          "tr": "“Sen bilirsin.” Kapılar kapanıyor. İkinci kattayken yukarıda bir şey kopuyor.",
+          "pl": "„Jak chcesz.” Drzwi się zamykają. Jesteś na drugim piętrze, gdy coś nad tobą pęka."
+        },
+        "variants": null,
+        "past": {
+          "en": "You carried the boxes down the stairs",
+          "tr": "Kolileri merdivenden taşıdın",
+          "pl": "Zniosłeś pudła schodami"
+        }
+      }
+    },
+    {
+      "id": "food",
+      "time": "14:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🍳",
+      "image": "food.jpg",
+      "who": {
+        "en": "The kitchen",
+        "tr": "Mutfak",
+        "pl": "Kuchnia"
+      },
+      "text": {
+        "en": "You haven’t eaten since morning. The kitchen clock is five minutes fast again. Your mum always set it that way.",
+        "tr": "Sabahtan beri bir şey yemedin. Mutfak saati yine beş dakika ileri. Annen hep öyle kurardı.",
+        "pl": "Od rana nic nie jadłeś. Zegar w kuchni znów spieszy się pięć minut. Mama zawsze tak go ustawiała."
+      },
+      "variants": null,
+      "when": {
+        "work": false
+      },
+      "left": {
+        "label": {
+          "en": "Fry an egg",
+          "tr": "Yağı ısıt, yumurta kır",
+          "pl": "Rozgrzej olej na jajko"
+        },
+        "effects": {
+          "body": 1
+        },
+        "set": {
+          "pan": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You turn on the stove. The oil starts to get hot.",
+          "tr": "Ocağı yakıyorsun. Yağ ısınmaya başlıyor.",
+          "pl": "Zapalasz kuchenkę. Olej zaczyna się grzać."
+        },
+        "variants": null,
+        "past": {
+          "en": "You heated oil for an egg",
+          "tr": "Yumurta için yağı ısıttın",
+          "pl": "Rozgrzałeś olej na jajko"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Just drink water",
+          "tr": "Su iç, geç",
+          "pl": "Napij się wody"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Your stomach hurts, but the stove stays off.",
+          "tr": "Midene kramp giriyor ama ocak kapalı.",
+          "pl": "Żołądek cię skręca, ale kuchenka jest wyłączona."
+        },
+        "variants": null,
+        "past": {
+          "en": "You didn’t eat all day",
+          "tr": "Bütün gün bir şey yemedin",
+          "pl": "Cały dzień nic nie jadłeś"
+        }
+      }
+    },
+    {
+      "id": "crash",
+      "time": "14:00",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "💥",
+      "image": "crash.jpg",
+      "who": {
+        "en": "The lift shaft",
+        "tr": "Asansör boşluğu",
+        "pl": "Szyb windy"
+      },
+      "text": {
+        "en": "A scream of metal, then a loud crash. The lift fell to the bottom. The man in the grey suit was inside.",
+        "tr": "Metal bir çığlık, sonra büyük bir gürültü. Asansör dibe düştü. Gri takımlı adam içindeydi.",
+        "pl": "Zgrzyt metalu, potem huk. Winda spadła na dół. Mężczyzna w szarym garniturze był w środku."
+      },
+      "variants": [
+        {
+          "when": {
+            "boxes": true
+          },
+          "text": {
+            "en": "The boxes fall out of your hands onto the stairs. The lift fell to the bottom. The man in the grey suit was inside.",
+            "tr": "Elindeki koliler merdivene saçılıyor. Asansör dibe düştü. Gri takımlı adam içindeydi.",
+            "pl": "Pudła wypadają ci z rąk na schody. Winda spadła na dół. Mężczyzna w szarym garniturze był w środku."
+          }
+        }
+      ],
+      "when": {
+        "work": true
+      },
+      "left": {
+        "label": {
+          "en": "Run down and help",
+          "tr": "Aşağı koş, yardım et",
+          "pl": "Zbiegnij i pomóż"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "It’s too late. You will never forget what you see.",
+          "tr": "Çok geç. Gördüğünü hiç unutmayacaksın.",
+          "pl": "Jest za późno. Nigdy nie zapomnisz tego widoku."
+        },
+        "variants": null,
+        "past": {
+          "en": "You ran down to the fallen lift",
+          "tr": "Düşen asansöre koştun",
+          "pl": "Zbiegłeś do rozbitej windy"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Step back and call 112",
+          "tr": "Geri çekil, 112’yi ara",
+          "pl": "Cofnij się i dzwoń na 112"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Your voice shakes. Your hands are ice cold and you feel sick.",
+          "tr": "Sesin titriyor. Ellerin buz gibi, miden bulanıyor.",
+          "pl": "Głos ci drży. Ręce masz lodowate i robi ci się niedobrze."
+        },
+        "variants": null,
+        "past": {
+          "en": "You called 112 from a distance",
+          "tr": "Uzaktan 112’yi aradın",
+          "pl": "Zadzwoniłeś na 112 z daleka"
+        }
+      }
+    },
+    {
+      "id": "mom",
+      "time": "14:06",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "📞",
+      "image": "mom.jpg",
+      "who": {
+        "en": "Your mum",
+        "tr": "Annen",
+        "pl": "Mama"
+      },
+      "text": {
+        "en": "She saw the news. “Are you all right? Please pick up!”",
+        "tr": "Haberleri görmüş. “İyi misin? Ne olur aç şu telefonu!”",
+        "pl": "Widziała wiadomości. „Wszystko w porządku? Proszę, odbierz!”"
+      },
+      "variants": null,
+      "when": {
+        "pan": true
+      },
+      "left": {
+        "label": {
+          "en": "Answer and calm her down",
+          "tr": "Aç, sakinleştir",
+          "pl": "Odbierz i uspokój ją"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "panFire": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You talk for twenty minutes. You both cry.",
+          "tr": "Yirmi dakika konuşuyorsunuz. İkiniz de ağlıyorsunuz.",
+          "pl": "Rozmawiacie dwadzieścia minut. Oboje płaczecie."
+        },
+        "variants": null,
+        "past": {
+          "en": "You forgot the stove while talking to your mum",
+          "tr": "Annenle konuşurken ocağı unuttun",
+          "pl": "Rozmawiając z mamą, zapomniałeś o kuchence"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Turn off the stove first",
+          "tr": "Önce ocağı kapat",
+          "pl": "Najpierw wyłącz kuchenkę"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "You turn off the stove. When you call back, her voice is shaking.",
+          "tr": "Ocağı kapatıyorsun. Geri aradığında sesi titriyor.",
+          "pl": "Wyłączasz kuchenkę. Gdy oddzwaniasz, jej głos drży."
+        },
+        "variants": null,
+        "past": {
+          "en": "You didn’t answer your mum’s call",
+          "tr": "Annenin telefonunu beklettin",
+          "pl": "Nie odebrałeś telefonu od mamy"
+        }
+      }
+    },
+    {
+      "id": "pan-fire",
+      "time": "14:28",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🔥",
+      "image": "pan-fire.jpg",
+      "who": {
+        "en": "The kitchen",
+        "tr": "Mutfak",
+        "pl": "Kuchnia"
+      },
+      "text": {
+        "en": "Something is burning. The pan is on fire and the flames are reaching the cooker hood.",
+        "tr": "Yanık kokusu. Tava alev almış, alev aspiratöre uzanıyor.",
+        "pl": "Zapach spalenizny. Patelnia się pali, płomienie sięgają okapu."
+      },
+      "variants": null,
+      "when": {
+        "panFire": true
+      },
+      "left": {
+        "label": {
+          "en": "Throw water on it",
+          "tr": "Üstüne su dök",
+          "pl": "Wylej na to wodę"
+        },
+        "effects": null,
+        "set": null,
+        "deaths": [
+          {
+            "when": null,
+            "ending": "kitchen"
+          }
+        ],
+        "after": null,
+        "variants": null,
+        "past": {
+          "en": "You threw water on burning oil",
+          "tr": "Yanan yağa su döktün",
+          "pl": "Wylałeś wodę na płonący olej"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Cover it and turn it off",
+          "tr": "Kapağı kapat, ocağı söndür",
+          "pl": "Przykryj i wyłącz"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "The fire goes out. You burned your hand, but the flat is OK.",
+          "tr": "Alev boğuluyor. Elin yandı ama ev duruyor.",
+          "pl": "Płomienie gasną. Masz poparzoną rękę, ale mieszkanie stoi."
+        },
+        "variants": null,
+        "past": {
+          "en": "You put a lid on the burning pan",
+          "tr": "Tavayı kapakla söndürdün",
+          "pl": "Zdusiłeś ogień pokrywką"
+        }
+      }
+    },
+    {
+      "id": "shredder",
+      "time": "14:30",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "🗂️",
+      "image": "shredder.jpg",
+      "who": {
+        "en": "Your new boss",
+        "tr": "Yeni patronun",
+        "pl": "Twój nowy szef"
+      },
+      "text": {
+        "en": "“We’re closing the office. Everyone go home. Before you leave, put these papers through the shredder.”",
+        "tr": "“Ofisi kapatıyoruz, herkes eve. Çıkmadan şu dosyaları kâğıt öğütücüye at.”",
+        "pl": "„Zamykamy biuro, wszyscy do domu. Zanim wyjdziesz, wrzuć te papiery do niszczarki.”"
+      },
+      "variants": null,
+      "when": {
+        "work": true,
+        "boxes": false
+      },
+      "left": {
+        "label": {
+          "en": "Do it fast, all at once",
+          "tr": "Hepsini hızlıca at",
+          "pl": "Szybko, wszystko naraz"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "lanyard": true
+            },
+            "ending": "shredder"
+          }
+        ],
+        "after": {
+          "en": "The machine eats the papers with a loud noise. Done. You go home.",
+          "tr": "Makine homurdanarak kâğıtları yutuyor. Bitti, eve gidiyorsun.",
+          "pl": "Maszyna z hukiem połyka papiery. Gotowe. Idziesz do domu."
+        },
+        "variants": null,
+        "past": {
+          "en": "You leaned over the shredder and pushed the papers in fast",
+          "tr": "Öğütücünün üstüne eğilip kâğıtları hızla ittin",
+          "pl": "Pochyliłeś się nad niszczarką i szybko wpychałeś papiery"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Leave them and go home now",
+          "tr": "Bırak, hemen eve git",
+          "pl": "Zostaw je i idź do domu"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Your boss says something behind you. You pretend not to hear.",
+          "tr": "Patron arkandan bir şey söylüyor. Duymazdan geliyorsun.",
+          "pl": "Szef coś mówi za tobą. Udajesz, że nie słyszysz."
+        },
+        "variants": null,
+        "past": {
+          "en": "You left without doing what your boss asked",
+          "tr": "Patronun istediğini yapmadan çıktın",
+          "pl": "Wyszedłeś, nie robiąc tego, o co prosił szef"
+        }
+      }
+    },
+    {
+      "id": "sleep",
+      "time": "15:10",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🛏️",
+      "image": "sleep.jpg",
+      "who": {
+        "en": "The bed",
+        "tr": "Yatak",
+        "pl": "Łóżko"
+      },
+      "text": {
+        "en": "You haven’t slept since yesterday. Your eyes are closing.",
+        "tr": "Dünden beri uyumadın. Gözlerin kapanıyor.",
+        "pl": "Nie spałeś od wczoraj. Oczy same ci się zamykają."
+      },
+      "variants": null,
+      "when": {
+        "work": false
+      },
+      "left": {
+        "label": {
+          "en": "Sleep a little",
+          "tr": "Biraz uyu",
+          "pl": "Prześpij się"
+        },
+        "effects": {
+          "body": 2,
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "You dream about the bridge again. You wake up covered in sweat, but your body feels rested.",
+          "tr": "Rüyanda yine köprü. Ter içinde uyanıyorsun ama bedenin dinlendi.",
+          "pl": "Znowu śni ci się most. Budzisz się zlany potem, ale ciało odpoczęło."
+        },
+        "variants": null,
+        "past": {
+          "en": "You slept and dreamed of the bridge",
+          "tr": "Uyudun, rüyanda yine köprüyü gördün",
+          "pl": "Spałeś i śnił ci się most"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Stay awake",
+          "tr": "Uyanık kal",
+          "pl": "Nie śpij"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "You make coffee and stare at the ceiling.",
+          "tr": "Kahve yapıyorsun. Tavana bakıp duruyorsun.",
+          "pl": "Robisz kawę i gapisz się w sufit."
+        },
+        "variants": null,
+        "past": {
+          "en": "You didn’t sleep all day",
+          "tr": "Bütün gün uyumadın",
+          "pl": "Cały dzień nie spałeś"
+        }
+      }
+    },
+    {
+      "id": "stairs-late",
+      "time": "15:30",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🛗",
+      "image": "stairs.jpg",
+      "who": {
+        "en": "Your building",
+        "tr": "Apartman",
+        "pl": "Twój blok"
+      },
+      "text": {
+        "en": "You’re home early. Twelve floors. Today you saw a lift fall.",
+        "tr": "Erken döndün. On iki kat. Bugün bir asansörün düştüğünü gördün.",
+        "pl": "Wracasz wcześniej. Dwanaście pięter. Dziś widziałeś, jak spada winda."
+      },
+      "variants": null,
+      "when": {
+        "work": true
+      },
+      "left": {
+        "label": {
+          "en": "Stairs",
+          "tr": "Merdiven",
+          "pl": "Schody"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Twelve floors. Your legs are shaking, but you made it.",
+          "tr": "On iki kat. Bacakların titriyor ama çıktın.",
+          "pl": "Dwanaście pięter. Nogi ci drżą, ale dałeś radę."
+        },
+        "variants": null,
+        "past": {
+          "en": "You climbed twelve floors on tired legs",
+          "tr": "Yorgun bacaklarla on iki kat çıktın",
+          "pl": "Wszedłeś na dwunaste piętro na zmęczonych nogach"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Lift",
+          "tr": "Asansör",
+          "pl": "Winda"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "You hold your breath as the doors close. You close your eyes at every creak.",
+          "tr": "Kapılar kapanırken nefesini tutuyorsun. Her gıcırtıda gözlerini kapatıyorsun.",
+          "pl": "Wstrzymujesz oddech, gdy drzwi się zamykają. Przy każdym skrzypnięciu zamykasz oczy."
+        },
+        "variants": null,
+        "past": {
+          "en": "You took a lift again after seeing one fall",
+          "tr": "Bir asansörün düştüğünü gördükten sonra yine asansöre bindin",
+          "pl": "Po tym, co widziałeś, znowu wsiadłeś do windy"
+        }
+      }
+    },
+    {
+      "id": "locked-late",
+      "time": "15:35",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🔑",
+      "image": "locked.jpg",
+      "who": {
+        "en": "The neighbour",
+        "tr": "Komşu",
+        "pl": "Sąsiadka"
+      },
+      "text": {
+        "en": "Your pocket is empty. No keys. The neighbour opens her door: “The balconies are next to each other. You can climb over.”",
+        "tr": "Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
+        "pl": "Kieszeń jest pusta. Nie masz kluczy. Sąsiadka otwiera drzwi: „Balkony są obok siebie, możesz przejść.”"
+      },
+      "variants": null,
+      "when": {
+        "noKeys": true,
+        "work": true
+      },
+      "left": {
+        "label": {
+          "en": "Climb across",
+          "tr": "Balkondan geç",
+          "pl": "Przejdź przez balkon"
+        },
+        "effects": {
+          "mind": 1,
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "One step over the gap to the other balcony. You scrape your knee, but you make it.",
+          "tr": "Bir adım, aradaki boşluk, öbür balkon. Dizin sıyrılıyor ama geçtin.",
+          "pl": "Jeden krok nad przepaścią na drugi balkon. Obcierasz kolano, ale dajesz radę."
+        },
+        "variants": null,
+        "past": {
+          "en": "You climbed between balconies on the twelfth floor",
+          "tr": "On ikinci katta balkondan balkona geçtin",
+          "pl": "Przeszedłeś między balkonami na dwunastym piętrze"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Wait for a locksmith",
+          "tr": "Çilingiri bekle",
+          "pl": "Czekaj na ślusarza"
+        },
+        "effects": null,
+        "set": {
+          "newLock": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You sit on the stairs for two hours. Then the locksmith comes, opens the door and puts in a new lock.",
+          "tr": "İki saat merdivende oturuyorsun. Sonunda çilingir geliyor, kapıyı açıp kilidi değiştiriyor.",
+          "pl": "Siedzisz na schodach dwie godziny. W końcu przychodzi ślusarz, otwiera drzwi i wymienia zamek."
+        },
+        "variants": null,
+        "past": {
+          "en": "You waited for the locksmith",
+          "tr": "Çilingiri bekledin",
+          "pl": "Czekałeś na ślusarza"
+        }
+      }
+    },
+    {
+      "id": "railing-late",
+      "time": "15:45",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🪴",
+      "image": "railing-first.jpg",
+      "who": {
+        "en": "The balcony",
+        "tr": "Balkon",
+        "pl": "Balkon"
+      },
+      "text": {
+        "en": "You go out on the balcony for some air. The railing moves under your hand.",
+        "tr": "Nefes almak için balkona çıkıyorsun. Korkuluk elinin altında sallanıyor.",
+        "pl": "Wychodzisz na balkon, żeby odetchnąć. Barierka chwieje się pod twoją dłonią."
+      },
+      "variants": null,
+      "when": {
+        "work": true
+      },
+      "left": {
+        "label": {
+          "en": "Fix it later",
+          "tr": "Sonra bakarım",
+          "pl": "Zajmę się tym później"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "rail": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You have bigger problems today.",
+          "tr": "Bugün bundan büyük dertlerin var.",
+          "pl": "Masz dziś większe problemy."
+        },
+        "variants": null,
+        "past": {
+          "en": "You left the loose railing as it was",
+          "tr": "Sallanan korkuluğu öylece bıraktın",
+          "pl": "Zostawiłeś chwiejną barierkę"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Tape it up",
+          "tr": "Bantla, sağlamlaştır",
+          "pl": "Oklej taśmą"
+        },
+        "effects": null,
+        "set": {
+          "rail": true,
+          "taped": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You wrap it in tape three times. Now it feels strong. At least it looks strong.",
+          "tr": "Koli bandı, üç tur. Artık sağlam. Öyle görünüyor.",
+          "pl": "Trzy warstwy taśmy. Teraz jest solidna. Wygląda na solidną."
+        },
+        "variants": null,
+        "past": {
+          "en": "You taped the railing and thought it was fixed",
+          "tr": "Korkuluğu bantladın ve sağlam sandın",
+          "pl": "Okleiłeś barierkę i uznałeś, że jest naprawiona"
+        }
+      }
+    },
+    {
+      "id": "lock-up",
+      "time": "16:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🔒",
+      "image": "lock-up.jpg",
+      "who": {
+        "en": "Home",
+        "tr": "Ev",
+        "pl": "Dom"
+      },
+      "text": {
+        "en": "Everything looks dangerous. You want to shut and lock every window and door.",
+        "tr": "Her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun.",
+        "pl": "Wszystko wydaje się niebezpieczne. Chcesz zamknąć i zaryglować każde okno i drzwi."
+      },
+      "variants": [
+        {
+          "when": {
+            "work": true
+          },
+          "text": {
+            "en": "The kitchen clock is five minutes fast again. Your mum always set it that way. Everything looks dangerous. You want to shut and lock every window and door.",
+            "tr": "Mutfak saati yine beş dakika ileri, annen hep öyle kurardı. Her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun.",
+            "pl": "Zegar w kuchni znów spieszy się pięć minut, mama zawsze tak go ustawiała. Wszystko wydaje się niebezpieczne. Chcesz zamknąć i zaryglować każde okno i drzwi."
+          }
+        },
+        {
+          "when": {
+            "newLock": true
+          },
+          "text": {
+            "en": "There’s a shiny new lock on your door. Still, everything looks dangerous. You want to shut and lock every window and door.",
+            "tr": "Kapında yeni, parlak bir kilit var. Yine de her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun.",
+            "pl": "W drzwiach jest nowy, błyszczący zamek. Mimo to wszystko wydaje się niebezpieczne. Chcesz zamknąć i zaryglować każde okno i drzwi."
+          }
+        }
+      ],
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Lock everything",
+          "tr": "Hepsini kilitle",
+          "pl": "Zamknij wszystko"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "sealed": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The last window is shut. For the first time, you feel safe.",
+          "tr": "Son pencere de kapandı. İlk kez güvende hissediyorsun.",
+          "pl": "Ostatnie okno zamknięte. Pierwszy raz czujesz się bezpiecznie."
+        },
+        "variants": null,
+        "past": {
+          "en": "You shut and locked every window",
+          "tr": "Bütün pencereleri kapatıp kilitledin",
+          "pl": "Zamknąłeś i zaryglowałeś wszystkie okna"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Leave them open",
+          "tr": "Açık bırak",
+          "pl": "Zostaw otwarte"
+        },
+        "effects": null,
+        "set": {
+          "rain": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The curtains move in the wind. You hear thunder far away.",
+          "tr": "Perdeler uçuşuyor. Uzaktan gök gürlüyor.",
+          "pl": "Firanki falują. W oddali grzmi."
+        },
+        "variants": null,
+        "past": {
+          "en": "You left the windows open with a storm coming",
+          "tr": "Fırtına gelirken pencereleri açık bıraktın",
+          "pl": "Zostawiłeś otwarte okna przed burzą"
+        }
+      }
+    },
+    {
+      "id": "shower",
+      "time": "16:40",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🚿",
+      "image": "shower.jpg",
+      "who": {
+        "en": "The bathroom",
+        "tr": "Banyo",
+        "pl": "Łazienka"
+      },
+      "text": {
+        "en": "You’re cold and shaking. The bathroom has an old gas water heater with a small blue flame.",
+        "tr": "Titriyorsun. Banyoda eski bir şofben var, mavi alevi tıslıyor.",
+        "pl": "Trzęsiesz się. W łazience stoi stary piecyk gazowy, jego niebieski płomień syczy."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "A long, hot shower",
+          "tr": "Uzun, sıcak bir duş",
+          "pl": "Długi, gorący prysznic"
+        },
+        "effects": {
+          "body": 1
+        },
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "sealed": true,
+              "pill": true
+            },
+            "ending": "heater-gas"
+          }
+        ],
+        "after": {
+          "en": "The hot water helps. Steam fills the room.",
+          "tr": "Sıcak su iyi geliyor. Buhar her yeri kaplıyor.",
+          "pl": "Gorąca woda pomaga. Para wypełnia łazienkę."
+        },
+        "variants": null,
+        "past": {
+          "en": "You took a long shower next to the gas heater",
+          "tr": "Şofbenin yanında uzun bir duş aldın",
+          "pl": "Wziąłeś długi prysznic przy piecyku gazowym"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "A quick, cold shower",
+          "tr": "Kısa, soğuk bir duş",
+          "pl": "Szybki, zimny prysznic"
+        },
+        "effects": null,
+        "set": {
+          "heater": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You’re freezing. You pull the electric heater close to the sofa.",
+          "tr": "Dişlerin takırdıyor. Elektrikli ısıtıcıyı kanepenin yanına çekiyorsun.",
+          "pl": "Szczękasz zębami. Przysuwasz grzejnik elektryczny do kanapy."
+        },
+        "variants": null,
+        "past": {
+          "en": "You put the heater right next to the sofa",
+          "tr": "Isıtıcıyı kanepenin yanına çektin",
+          "pl": "Postawiłeś grzejnik tuż przy kanapie"
+        }
+      }
+    },
+    {
+      "id": "emily-news",
+      "time": "17:40",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "📱",
+      "image": "emily-news.jpg",
+      "who": {
+        "en": "Emily",
+        "tr": "Emily",
+        "pl": "Emily"
+      },
+      "text": {
+        "en": "“The other man who got off the bus is dead. In a lift. I’m coming over.”",
+        "tr": "“Otobüsten inen öbür adam ölmüş. Asansörde. Yanına geliyorum.”",
+        "pl": "„Ten drugi, który wysiadł z autobusu, nie żyje. W windzie. Przyjeżdżam do ciebie.”"
+      },
+      "variants": [
+        {
+          "when": {
+            "work": true
+          },
+          "text": {
+            "en": "“Your office is on the news. The lift fell and the man in the grey suit is dead. Are you OK? I’m coming over.”",
+            "tr": "“Haberlerde senin ofisini gösteriyorlar. Asansör düşmüş, gri takımlı adam ölmüş. İyi misin? Yanına geliyorum.”",
+            "pl": "„W wiadomościach pokazują twoje biuro. Winda spadła, a mężczyzna w szarym garniturze nie żyje. Wszystko w porządku? Przyjeżdżam.”"
+          }
+        }
+      ],
+      "when": {
+        "emily": true,
+        "doubted": false
+      },
+      "left": {
+        "label": {
+          "en": "“Come”",
+          "tr": "“Gel”",
+          "pl": "„Przyjedź”"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "together": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "Half an hour later, she is at your door.",
+          "tr": "Yarım saat sonra kapında.",
+          "pl": "Pół godziny później stoi w twoich drzwiach."
+        },
+        "variants": null,
+        "past": {
+          "en": "You asked Emily to come over",
+          "tr": "Emily’yi yanına çağırdın",
+          "pl": "Poprosiłeś Emily, żeby przyjechała"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "“Don’t, it’s dangerous”",
+          "tr": "“Gelme, tehlikeli”",
+          "pl": "„Nie, to niebezpieczne”"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Seen. No reply.",
+          "tr": "Görüldü. Cevap yok.",
+          "pl": "Wyświetlono. Brak odpowiedzi."
+        },
+        "variants": null,
+        "past": {
+          "en": "You kept Emily away",
+          "tr": "Emily’yi uzak tuttun",
+          "pl": "Trzymałeś Emily z daleka"
+        }
+      }
+    },
+    {
+      "id": "police",
+      "time": "17:40",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "👮",
+      "image": "police.jpg",
+      "who": {
+        "en": "The police",
+        "tr": "Polis",
+        "pl": "Policja"
+      },
+      "text": {
+        "en": "“A camera saw you walk away from the bus stop. We need to ask you some questions.”",
+        "tr": "“Duraktan uzaklaşırken kameraya takıldınız. İfadenizi almamız lazım.”",
+        "pl": "„Kamera nagrała, jak odchodzi pan z przystanku. Potrzebujemy pana zeznań.”"
+      },
+      "variants": null,
+      "when": {
+        "fled": true
+      },
+      "left": {
+        "label": {
+          "en": "“I’ll come tomorrow”",
+          "tr": "“Yarın gelirim”",
+          "pl": "„Przyjdę jutro”"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "They write it down. Your hands are sweaty when you hang up.",
+          "tr": "Not alıyorlar. Kapattığında elin terlemiş.",
+          "pl": "Zapisują. Gdy się rozłączasz, dłoń masz mokrą."
+        },
+        "variants": null,
+        "past": {
+          "en": "You promised the police you’d come tomorrow",
+          "tr": "Polise yarın gideceğini söyledin",
+          "pl": "Obiecałeś policji, że przyjdziesz jutro"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Hang up",
+          "tr": "Telefonu kapat",
+          "pl": "Rozłącz się"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "police": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The phone goes quiet. The silence is worse.",
+          "tr": "Telefon susuyor. Sessizlik daha beter.",
+          "pl": "Telefon milknie. Cisza jest gorsza."
+        },
+        "variants": null,
+        "past": {
+          "en": "You hung up on the police",
+          "tr": "Polisin telefonunu yüzüne kapattın",
+          "pl": "Rozłączyłeś się z policją"
+        }
+      }
+    },
+    {
+      "id": "blackout",
+      "time": "19:30",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "💡",
+      "image": "blackout.jpg",
+      "who": {
+        "en": "The hallway",
+        "tr": "Koridor",
+        "pl": "Korytarz"
+      },
+      "text": {
+        "en": "The power is out. The fuse box is in the hallway and everything is dark.",
+        "tr": "Elektrikler gitti. Sigorta kutusu koridorda, her yer karanlık.",
+        "pl": "Nie ma prądu. Skrzynka z bezpiecznikami jest w korytarzu, wszędzie ciemno."
+      },
+      "variants": [
+        {
+          "when": {
+            "rain": true
+          },
+          "text": {
+            "en": "The power is out. The fuse box is in the hallway. Rain came in through the open window and the floor is all wet.",
+            "tr": "Elektrikler gitti. Sigorta kutusu koridorda. Yağmur açık pencereden girmiş, zemin sırılsıklam.",
+            "pl": "Nie ma prądu. Skrzynka jest w korytarzu. Deszcz wpadł przez otwarte okno i podłoga jest przemoczona."
+          }
+        }
+      ],
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Fix the fuse by hand",
+          "tr": "Sigortayı elinle kaldır",
+          "pl": "Podnieś bezpiecznik ręką"
+        },
+        "effects": null,
+        "set": {
+          "fused": true
+        },
+        "deaths": [
+          {
+            "when": {
+              "rain": true,
+              "together": false
+            },
+            "ending": "fuse"
+          }
+        ],
+        "after": {
+          "en": "A small spark and a burnt smell. Then the lights come on.",
+          "tr": "Bir kıvılcım, hafif bir yanık kokusu. Sonra ışıklar yanıyor.",
+          "pl": "Iskra i lekki zapach spalenizny. Potem zapala się światło."
+        },
+        "variants": null,
+        "past": {
+          "en": "You reached for the fuse box in the dark",
+          "tr": "Karanlıkta sigortaya uzandın",
+          "pl": "Sięgnąłeś po bezpiecznik w ciemności"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Light a candle and wait",
+          "tr": "Mum yak, bekle",
+          "pl": "Zapal świeczkę i czekaj"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "candle": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The candle light moves on the walls. It feels calming.",
+          "tr": "Mumun ışığı duvarlarda titriyor. Bunda sakinleştirici bir şey var.",
+          "pl": "Światło świecy drga na ścianach. Jest w tym coś kojącego."
+        },
+        "variants": null,
+        "past": {
+          "en": "You lit a candle",
+          "tr": "Mum yaktın",
+          "pl": "Zapaliłeś świeczkę"
+        }
+      }
+    },
+    {
+      "id": "news-list",
+      "time": "21:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "📺",
+      "image": "news-list.jpg",
+      "who": {
+        "en": "The news",
+        "tr": "Haberler",
+        "pl": "Wiadomości"
+      },
+      "text": {
+        "en": "They read the passenger list. Your name is on it. Not as a survivor, as missing.",
+        "tr": "Yolcu listesi okunuyor. Senin adın da var. “Kurtulan” değil, “kayıp” olarak.",
+        "pl": "Czytają listę pasażerów. Jest na niej twoje nazwisko. Nie jako ocalałego, jako zaginionego."
+      },
+      "variants": [
+        {
+          "when": {
+            "emily": true
+          },
+          "text": {
+            "en": "They read the passenger list. Your name is on it, and so is Emily’s. Not as survivors, as missing.",
+            "tr": "Yolcu listesi okunuyor. Senin adın da var, Emily’ninki de. “Kurtulan” değil, “kayıp” olarak.",
+            "pl": "Czytają listę pasażerów. Jest na niej twoje nazwisko i nazwisko Emily. Nie jako ocalałych, jako zaginionych."
+          }
+        }
+      ],
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Listen to the end",
+          "tr": "Sonuna kadar dinle",
+          "pl": "Słuchaj do końca"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Forty-two names. Then the ads.",
+          "tr": "Kırk iki isim. Sonra reklamlar.",
+          "pl": "Czterdzieści dwa nazwiska. Potem reklamy."
+        },
+        "variants": null,
+        "past": {
+          "en": "You listened to the whole passenger list",
+          "tr": "Yolcu listesini sonuna kadar dinledin",
+          "pl": "Wysłuchałeś całej listy pasażerów"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Turn it off, pour some wine",
+          "tr": "Kapat, bir kadeh koy",
+          "pl": "Wyłącz, nalej sobie"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "wine": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The wine burns your throat. It helps a little.",
+          "tr": "Şarap boğazını yakıyor. Biraz geçiyor.",
+          "pl": "Wino pali w gardle. Trochę pomaga."
+        },
+        "variants": null,
+        "past": {
+          "en": "You poured yourself a glass of wine",
+          "tr": "Kendine bir kadeh şarap koydun",
+          "pl": "Nalałeś sobie kieliszek wina"
+        }
+      }
+    },
+    {
+      "id": "emily-air",
+      "time": "22:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🌙",
+      "image": "emily-air.jpg",
+      "who": {
+        "en": "Emily",
+        "tr": "Emily",
+        "pl": "Emily"
+      },
+      "text": {
+        "en": "“I can’t breathe in here. Can we go out for some air?”",
+        "tr": "“Burada boğuluyorum. Biraz hava alalım mı?”",
+        "pl": "„Duszę się tutaj. Wyjdziemy zaczerpnąć powietrza?”"
+      },
+      "variants": null,
+      "when": {
+        "together": true
+      },
+      "left": {
+        "label": {
+          "en": "Go out on the balcony",
+          "tr": "Balkona çıkalım",
+          "pl": "Wyjdźmy na balkon"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "outside": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The night is cool. The city is still full of sirens.",
+          "tr": "Gece serin. Şehir hâlâ sirenlerle dolu.",
+          "pl": "Noc jest chłodna. Miasto wciąż pełne syren."
+        },
+        "variants": null,
+        "past": {
+          "en": "You went out on the balcony with Emily",
+          "tr": "Emily’yle balkona çıktınız",
+          "pl": "Wyszliście z Emily na balkon"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Stay in, open some wine",
+          "tr": "İçeride kalalım, şarap açalım",
+          "pl": "Zostańmy, otwórzmy wino"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "wine": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "Two glasses. Emily laughs for the first time today.",
+          "tr": "İki kadeh. Emily bugün ilk kez gülüyor.",
+          "pl": "Dwa kieliszki. Emily śmieje się pierwszy raz dziś."
+        },
+        "variants": null,
+        "past": {
+          "en": "You opened a bottle of wine with Emily",
+          "tr": "Emily’yle şarap açtınız",
+          "pl": "Otworzyliście z Emily wino"
+        }
+      }
+    },
+    {
+      "id": "mom-night",
+      "time": "22:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "📞",
+      "image": "mom-night.jpg",
+      "who": {
+        "en": "Your mum",
+        "tr": "Annen",
+        "pl": "Mama"
+      },
+      "text": {
+        "en": "“Should I come over? Don’t be alone tonight.”",
+        "tr": "“Yanına geleyim mi? Bu gece yalnız kalma.”",
+        "pl": "„Mam przyjechać? Nie bądź dziś sam.”"
+      },
+      "variants": null,
+      "when": {
+        "together": false
+      },
+      "left": {
+        "label": {
+          "en": "“Come”",
+          "tr": "“Gel”",
+          "pl": "„Przyjedź”"
+        },
+        "effects": null,
+        "set": {
+          "momComing": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "“I’ll be there in half an hour.” You hate that she’s driving this late.",
+          "tr": "“Yarım saate oradayım.” Gece yarısı yola çıkmasından korkuyorsun.",
+          "pl": "„Będę za pół godziny.” Boisz się, że jedzie tak późno."
+        },
+        "variants": null,
+        "past": {
+          "en": "You asked your mum to come",
+          "tr": "Anneni yanına çağırdın",
+          "pl": "Poprosiłeś mamę, żeby przyjechała"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "“Don’t, I’m fine”",
+          "tr": "“Gelme, iyiyim”",
+          "pl": "„Nie, wszystko dobrze”"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "She can hear you’re lying, but she says nothing.",
+          "tr": "Sesindeki yalanı duyuyor ama bir şey demiyor.",
+          "pl": "Słyszy kłamstwo w twoim głosie, ale nic nie mówi."
+        },
+        "variants": null,
+        "past": {
+          "en": "You told your mum you were fine",
+          "tr": "Annene iyi olduğunu söyledin",
+          "pl": "Powiedziałeś mamie, że wszystko dobrze"
+        }
+      }
+    },
+    {
+      "id": "night-pill",
+      "time": "22:30",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "💊",
+      "image": "night-pill.jpg",
+      "who": {
+        "en": "The pill box",
+        "tr": "İlaç kutusu",
+        "pl": "Opakowanie leków"
+      },
+      "text": {
+        "en": "You can’t sleep. There’s one more pill in the box from the pharmacy. “You can take one more in the evening if you need it.”",
+        "tr": "Uyuyamıyorsun. Eczacının verdiği kutuda bir hap daha var. “Gerekirse akşam bir tane daha.”",
+        "pl": "Nie możesz zasnąć. W pudełku z apteki jest jeszcze jedna tabletka. „W razie potrzeby jeszcze jedna wieczorem.”"
+      },
+      "variants": null,
+      "when": {
+        "pill": true
+      },
+      "left": {
+        "label": {
+          "en": "Take another one",
+          "tr": "Bir tane daha al",
+          "pl": "Weź jeszcze jedną"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "pill2": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "You take it. Soon you feel more relaxed.",
+          "tr": "Yutkunuyorsun. Birazdan omuzların gevşiyor.",
+          "pl": "Połykasz. Po chwili ramiona się rozluźniają."
+        },
+        "variants": null,
+        "past": {
+          "en": "You took a second pill in the evening",
+          "tr": "Akşam ikinci sakinleştiriciyi aldın",
+          "pl": "Wieczorem wziąłeś drugą tabletkę"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Leave it",
+          "tr": "Alma",
+          "pl": "Nie bierz"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "You put the box in a drawer. Your heart is still beating fast.",
+          "tr": "Kutuyu çekmeceye atıyorsun. Kalbin hâlâ hızlı.",
+          "pl": "Wrzucasz pudełko do szuflady. Serce wciąż ci wali."
+        },
+        "variants": null,
+        "past": {
+          "en": "You skipped the second pill",
+          "tr": "İkinci hapı almadın",
+          "pl": "Nie wziąłeś drugiej tabletki"
+        }
+      }
+    },
+    {
+      "id": "drowsy",
+      "time": "23:00",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "😴",
+      "image": "drowsy.jpg",
+      "who": {
+        "en": "The sofa",
+        "tr": "Kanepe",
+        "pl": "Kanapa"
+      },
+      "text": {
+        "en": "Your eyes are closing. The sofa has never looked this soft.",
+        "tr": "Gözlerin kapanıyor. Kanepe hiç bu kadar rahat görünmemişti.",
+        "pl": "Oczy ci się kleją. Kanapa nigdy nie wyglądała tak wygodnie."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Lie down on the sofa",
+          "tr": "Kanepeye uzan",
+          "pl": "Połóż się na kanapie"
+        },
+        "effects": {
+          "body": 1
+        },
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "wine": true,
+              "pill2": true
+            },
+            "ending": "last-glass"
+          },
+          {
+            "when": {
+              "heater": true,
+              "momComing": false,
+              "together": false
+            },
+            "ending": "fell-asleep"
+          },
+          {
+            "when": {
+              "candle": true,
+              "momComing": false,
+              "together": false
+            },
+            "ending": "fell-asleep"
+          }
+        ],
+        "after": {
+          "en": "When you open your eyes, it’s later. Your neck hurts.",
+          "tr": "Gözlerini açtığında saat ilerlemiş. Boynun tutulmuş.",
+          "pl": "Gdy otwierasz oczy, minął czas. Kark ci zesztywniał."
+        },
+        "variants": null,
+        "past": {
+          "en": "You lay down on the sofa",
+          "tr": "Kanepeye uzandın",
+          "pl": "Położyłeś się na kanapie"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Stay up, wash your face",
+          "tr": "Ayakta kal, yüzünü yıka",
+          "pl": "Nie kładź się, przemyj twarz"
+        },
+        "effects": {
+          "body": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Cold water. You don’t know the face in the mirror.",
+          "tr": "Soğuk su. Aynada tanımadığın biri.",
+          "pl": "Zimna woda. W lustrze ktoś obcy."
+        },
+        "variants": null,
+        "past": {
+          "en": "You washed your face to stay awake",
+          "tr": "Uyumamak için yüzünü yıkadın",
+          "pl": "Przemyłeś twarz, żeby nie zasnąć"
+        }
+      }
+    },
+    {
+      "id": "railing",
+      "time": "23:40",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "⚠️",
+      "image": "railing.jpg",
+      "who": {
+        "en": "Emily",
+        "tr": "Emily",
+        "pl": "Emily"
+      },
+      "text": {
+        "en": "Emily leans on the railing, looking down. “Is this safe?”",
+        "tr": "Emily korkuluğa yaslanmış, aşağı bakıyor. “Bu sağlam mı?”",
+        "pl": "Emily opiera się o barierkę i patrzy w dół. „To jest bezpieczne?”"
+      },
+      "variants": [
+        {
+          "when": {
+            "taped": true
+          },
+          "text": {
+            "en": "Emily leans on the railing and looks at the tape. “Did you do this? Is it safe?”",
+            "tr": "Emily korkuluğa yaslanmış. Bantlara bakıyor. “Bunu sen mi yaptın? Sağlam mı?”",
+            "pl": "Emily opiera się o barierkę i patrzy na taśmę. „To ty zrobiłeś? Jest bezpieczna?”"
+          }
+        }
+      ],
+      "when": {
+        "together": true,
+        "outside": true,
+        "rail": true
+      },
+      "left": {
+        "label": {
+          "en": "“Come inside, now!”",
+          "tr": "“İçeri gel, hemen!”",
+          "pl": "„Wejdź do środka, już!”"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "She’s angry, but she comes in. Just then the railing falls into the dark.",
+          "tr": "Kızıyor ama giriyor. O anda korkuluk boşluğa düşüyor.",
+          "pl": "Jest zła, ale wchodzi. W tej chwili barierka spada w ciemność."
+        },
+        "variants": null,
+        "past": {
+          "en": "You called Emily inside",
+          "tr": "Emily’yi içeri çağırdın",
+          "pl": "Zawołałeś Emily do środka"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Go to her, hug her",
+          "tr": "Yanına git, sarıl",
+          "pl": "Podejdź, przytul ją"
+        },
+        "effects": null,
+        "set": null,
+        "deaths": [
+          {
+            "when": null,
+            "ending": "railing"
+          }
+        ],
+        "after": null,
+        "variants": null,
+        "past": {
+          "en": "You leaned on the railing to hug Emily",
+          "tr": "Emily’ye sarılmak için korkuluğa yaslandın",
+          "pl": "Oparłeś się o barierkę, żeby przytulić Emily"
+        }
+      }
+    },
+    {
+      "id": "door",
+      "time": "23:40",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🚪",
+      "image": "door.jpg",
+      "who": {
+        "en": "The door",
+        "tr": "Kapı",
+        "pl": "Drzwi"
+      },
+      "text": {
+        "en": "Someone knocks. You look through the peephole: nobody. The heavy wardrobe stands next to the door.",
+        "tr": "Kapı çalınıyor. Gözetleme deliğinde kimse yok. Yanında ağır gardırop duruyor.",
+        "pl": "Ktoś puka. W wizjerze nikogo nie ma. Obok drzwi stoi ciężka szafa."
+      },
+      "variants": null,
+      "when": {
+        "together": false
+      },
+      "left": {
+        "label": {
+          "en": "Open and look",
+          "tr": "Aç, bak",
+          "pl": "Otwórz i zobacz"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "Nobody. There’s a ticket for this morning’s bus on the doormat.",
+          "tr": "Kimse yok. Paspasın üstünde sabahki otobüsün bileti.",
+          "pl": "Nikogo. Na wycieraczce leży bilet na poranny autobus."
+        },
+        "variants": null,
+        "past": {
+          "en": "You opened the door",
+          "tr": "Kapıyı açtın",
+          "pl": "Otworzyłeś drzwi"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Push the wardrobe against it",
+          "tr": "Gardırobu kapıya daya",
+          "pl": "Zastaw drzwi szafą"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "police": true
+            },
+            "ending": "wardrobe"
+          }
+        ],
+        "after": {
+          "en": "The wardrobe blocks the door. Nobody knocks again.",
+          "tr": "Gardırop yerinde. Kapı bir daha çalınmıyor.",
+          "pl": "Szafa stoi na miejscu. Nikt już nie puka."
+        },
+        "variants": null,
+        "past": {
+          "en": "You pushed the wardrobe against the door",
+          "tr": "Gardırobu kapıya dayadın",
+          "pl": "Zastawiłeś drzwi szafą"
+        }
+      }
+    },
+    {
+      "id": "midnight",
+      "time": "23:55",
+      "shownTime": "00:00",
+      "place": "home",
+      "emoji": "🕛",
+      "image": "midnight.jpg",
+      "who": {
+        "en": "The kitchen clock",
+        "tr": "Mutfak saati",
+        "pl": "Zegar w kuchni"
+      },
+      "text": {
+        "en": "00:00. Is it over?",
+        "tr": "00:00. Bitti mi?",
+        "pl": "00:00. Czy to koniec?"
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "“It’s over!” Open the windows, celebrate",
+          "tr": "“Bitti!” Pencereleri aç, kutla",
+          "pl": "„Koniec!” Otwórz okna, świętuj"
+        },
+        "effects": null,
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "wine": true,
+              "pill2": true
+            },
+            "ending": "last-glass"
+          },
+          {
+            "when": {
+              "candle": true
+            },
+            "ending": "curtain"
+          },
+          {
+            "when": {
+              "fused": true
+            },
+            "ending": "short-circuit"
+          }
+        ],
+        "after": {
+          "en": "Cool air hits your face. You start to laugh.",
+          "tr": "Serin hava yüzüne çarpıyor. Gülmeye başlıyorsun.",
+          "pl": "Chłodne powietrze uderza cię w twarz. Zaczynasz się śmiać."
+        },
+        "variants": null,
+        "past": {
+          "en": "You thought it was midnight and started celebrating",
+          "tr": "Gece yarısı sanıp kutlamaya başladın",
+          "pl": "Myśląc, że jest północ, zacząłeś świętować"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Check your phone",
+          "tr": "Telefona bak",
+          "pl": "Sprawdź telefon"
+        },
+        "effects": null,
+        "set": {
+          "counted": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "23:55. Five more minutes. You count every second.",
+          "tr": "23:55. Beş dakika daha. Her saniyesini sayıyorsun.",
+          "pl": "23:55. Jeszcze pięć minut. Liczysz każdą sekundę."
+        },
+        "variants": null,
+        "past": {
+          "en": "You counted the last five minutes second by second",
+          "tr": "Son beş dakikayı saniye saniye saydın",
+          "pl": "Liczyłeś ostatnie pięć minut sekunda po sekundzie"
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "fourth-floor",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Fourth Floor",
+        "tr": "Dördüncü Kat",
+        "pl": "Czwarte piętro"
+      },
+      "text": {
+        "en": "The cable broke at the third floor. The cleaner shouted “Don’t get in!”, but you were late and didn’t stop.",
+        "tr": "Kablo üçüncü katta koptu. Görevli “Binmeyin!” diye bağırmıştı. Geç kalmıştın, durmadın.",
+        "pl": "Lina pękła na trzecim piętrze. Woźny krzyczał „Nie wsiadać!”. Byłeś spóźniony, więc się nie zatrzymałeś."
+      },
+      "hint": {
+        "en": "Your first day went down fast.",
+        "tr": "İlk günden hızlı bir iniş.",
+        "pl": "Szybki zjazd pierwszego dnia."
+      },
+      "omen": {
+        "en": "The lift is making a noise.",
+        "tr": "Asansör gıcırdıyor.",
+        "pl": "Winda skrzypi."
+      }
+    },
+    {
+      "id": "archive",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Archive",
+        "tr": "Arşiv",
+        "pl": "Archiwum"
+      },
+      "text": {
+        "en": "He said they fixed it. They hadn’t. You saw the note this morning, but you wanted to be nice.",
+        "tr": "“Tamir ettiler” demişti. Etmemişlerdi. Sabah o kâğıdı görmüştün ama kibar olmak istedin.",
+        "pl": "Mówił, że ją naprawili. Nie naprawili. Rano widziałeś tę kartkę, ale chciałeś być miły."
+      },
+      "hint": {
+        "en": "Helping is nice. Stairs are nicer.",
+        "tr": "Yardım etmek güzeldir. Merdiven daha güzel.",
+        "pl": "Pomaganie jest miłe. Schody są milsze."
+      },
+      "omen": {
+        "en": "Something above the lift is breaking.",
+        "tr": "Asansörün üstünde bir şey kopuyor.",
+        "pl": "Coś nad windą pęka."
+      }
+    },
+    {
+      "id": "shredder",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Shredder",
+        "tr": "Kâğıt Öğütücü",
+        "pl": "Niszczarka"
+      },
+      "text": {
+        "en": "When you leaned over, the strap of your ID card got caught in the machine. It didn’t stop. You had worn that card round your neck since the morning.",
+        "tr": "Eğildiğin an kartın ipi makineye takıldı. Makine durmadı. O kartı sabahtan beri boynunda taşıyordun.",
+        "pl": "Kiedy się pochyliłeś, smycz karty wkręciła się w maszynę. Nie zatrzymała się. Nosiłeś tę kartę na szyi od rana."
+      },
+      "hint": {
+        "en": "The card worked in your pocket too.",
+        "tr": "Kart cebinde de çalışıyordu.",
+        "pl": "W kieszeni karta też by działała."
+      },
+      "omen": {
+        "en": "Something is pulling you.",
+        "tr": "Bir şey seni çekiyor.",
+        "pl": "Coś cię wciąga."
+      }
+    },
+    {
+      "id": "horn",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Horn",
+        "tr": "Korna",
+        "pl": "Klakson"
+      },
+      "text": {
+        "en": "You never even heard the truck. The music was all the way up and nobody was there to pull you back.",
+        "tr": "Kamyonu duymadın bile. Müzik sonuna kadar açıktı ve seni kolundan çekecek kimse yoktu.",
+        "pl": "Nawet nie usłyszałeś ciężarówki. Muzyka grała na maksimum, a nikt nie mógł cię odciągnąć."
+      },
+      "hint": {
+        "en": "At least the music was good.",
+        "tr": "Müzik güzeldi en azından.",
+        "pl": "Przynajmniej muzyka była dobra."
+      },
+      "omen": {
+        "en": "A horn. Very close.",
+        "tr": "Bir korna. Çok yakın.",
+        "pl": "Klakson. Bardzo blisko."
+      }
+    },
+    {
+      "id": "office-stairs",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Wet Shoe",
+        "tr": "Islak Taban",
+        "pl": "Mokra podeszwa"
+      },
+      "text": {
+        "en": "Your legs were still shaking from the run, and the coffee was still in your shoe. Your foot slipped on the office’s marble step.",
+        "tr": "Kırmızıda koşmaktan bacakların hâlâ titriyordu, kahve hâlâ ayakkabındaydı. Ofisin mermer basamağında ayağın kaydı.",
+        "pl": "Nogi wciąż drżały ci po biegu, a kawa wciąż była w bucie. Noga ześlizgnęła ci się na marmurowym stopniu biura."
+      },
+      "hint": {
+        "en": "Sitting down for five minutes wasn’t that hard.",
+        "tr": "Beş dakika oturmak bu kadar zor değildi.",
+        "pl": "Pięć minut siedzenia to nie było tak wiele."
+      },
+      "omen": {
+        "en": "Your shoe is still wet.",
+        "tr": "Ayakkabın vıcık vıcık.",
+        "pl": "But ci chlupie."
+      }
+    },
+    {
+      "id": "stairs",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Wet Stairs",
+        "tr": "Yıkanmış Merdiven",
+        "pl": "Umyte schody"
+      },
+      "text": {
+        "en": "You slipped on the seventh floor. The pills made your legs heavy, and the stairs were still wet.",
+        "tr": "Yedinci katta ayağın kaydı. Sakinleştirici bacaklarını ağırlaştırmıştı, mermer yeni yıkanmıştı.",
+        "pl": "Na siódmym piętrze noga ci się omsknęła. Po tabletce nogi miałeś ciężkie, a marmur był świeżo umyty."
+      },
+      "hint": {
+        "en": "Stairs are good for you, they say.",
+        "tr": "Merdiven sağlığa iyidir, derler.",
+        "pl": "Mówią, że schody są zdrowe."
+      },
+      "omen": {
+        "en": "The steps are wet.",
+        "tr": "Basamaklar ıslak.",
+        "pl": "Stopnie są mokre."
+      }
+    },
+    {
+      "id": "balcony",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Next Balcony",
+        "tr": "Bitişik Balkon",
+        "pl": "Sąsiedni balkon"
+      },
+      "text": {
+        "en": "The gap was bigger than it looked. Halfway over, the pills made you dizzy.",
+        "tr": "Aradaki boşluk göründüğünden genişti. Sakinleştirici başını tam ortada döndürdü.",
+        "pl": "Przerwa była szersza, niż się wydawało. W połowie drogi środek uspokajający zakręcił ci w głowie."
+      },
+      "hint": {
+        "en": "The neighbour wanted to help. It didn’t help.",
+        "tr": "Komşu iyi niyetliydi. Bu bir şey değiştirmiyor.",
+        "pl": "Sąsiadka chciała dobrze. To niczego nie zmienia."
+      },
+      "omen": {
+        "en": "It’s a long way down.",
+        "tr": "Aşağısı çok uzak.",
+        "pl": "Daleko w dół."
+      }
+    },
+    {
+      "id": "kitchen",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "A Glass of Water",
+        "tr": "Bir Bardak Su",
+        "pl": "Szklanka wody"
+      },
+      "text": {
+        "en": "The moment the water hit the oil, the flames hit the ceiling.",
+        "tr": "Su yağa değdiği an alev tavana vurdu.",
+        "pl": "W chwili, gdy woda dotknęła oleju, płomień uderzył w sufit."
+      },
+      "hint": {
+        "en": "Your mum was right: never leave the stove on.",
+        "tr": "Annen haklıydı: Ocağı açık bırakma.",
+        "pl": "Mama miała rację: nigdy nie zostawiaj włączonej kuchenki."
+      },
+      "omen": {
+        "en": "The oil is getting very hot.",
+        "tr": "Yağ cızırdıyor.",
+        "pl": "Olej skwierczy."
+      }
+    },
+    {
+      "id": "heater-gas",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Gas Heater",
+        "tr": "Şofben",
+        "pl": "Piecyk gazowy"
+      },
+      "text": {
+        "en": "All the windows were closed. The pills made you sleepy, and the gas had no smell.",
+        "tr": "Pencereler kapalıydı. Sakinleştirici başını ağırlaştırdı, kokusuz gazı fark etmedin.",
+        "pl": "Wszystkie okna były zamknięte. Po środku uspokajającym głowa ci ciążyła i nie zauważyłeś bezwonnego gazu."
+      },
+      "hint": {
+        "en": "You locked every door. Death was already inside.",
+        "tr": "Her yeri kilitledin. Ölümü de içeri.",
+        "pl": "Zamknąłeś wszystko. Śmierć też, w środku."
+      },
+      "omen": {
+        "en": "Your head feels heavy.",
+        "tr": "Başın ağırlaşıyor.",
+        "pl": "Głowa ci ciąży."
+      }
+    },
+    {
+      "id": "fuse",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Electric Shock",
+        "tr": "Çıplak Kablo",
+        "pl": "Goły przewód"
+      },
+      "text": {
+        "en": "Rain had covered the hallway floor. In the dark you stood in the water and touched the fuse box.",
+        "tr": "Yağmur koridoru doldurmuştu. Karanlıkta ıslak zemine bastın ve sigortaya uzandın.",
+        "pl": "Deszcz zalał korytarz. W ciemności stanąłeś w wodzie i sięgnąłeś po bezpiecznik."
+      },
+      "hint": {
+        "en": "Calling an electrician wasn’t that hard.",
+        "tr": "Elektrikçi çağırmak bu kadar zor değildi.",
+        "pl": "Wezwanie elektryka nie było takie trudne."
+      },
+      "omen": {
+        "en": "A wire is sparking.",
+        "tr": "Kablo çıplak.",
+        "pl": "Przewód jest goły."
+      }
+    },
+    {
+      "id": "last-glass",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Last Glass",
+        "tr": "Son Kadeh",
+        "pl": "Ostatni kieliszek"
+      },
+      "text": {
+        "en": "The pharmacist had warned you: no alcohol. The evening pill and the wine. Your breathing slowed, then stopped.",
+        "tr": "Eczacı söylemişti: Alkolle almayın. Akşamki hap ve şarap. Nefesin yavaşladı, sonra durdu.",
+        "pl": "Farmaceutka ostrzegała: nie z alkoholem. Wieczorna tabletka i wino. Oddech zwolnił, potem ustał."
+      },
+      "hint": {
+        "en": "Reading the label takes three seconds.",
+        "tr": "Etiketi okumak üç saniye sürer.",
+        "pl": "Przeczytanie ulotki zajmuje trzy sekundy."
+      },
+      "omen": {
+        "en": "Don’t drink with it.",
+        "tr": "Alkolle almayın.",
+        "pl": "Nie z alkoholem."
+      }
+    },
+    {
+      "id": "fell-asleep",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Fast Asleep",
+        "tr": "Uyuyakaldın",
+        "pl": "Zasnąłeś"
+      },
+      "text": {
+        "en": "Your eyes closed on the sofa. The blanket touched the heater, or the candle. Nobody was there to wake you.",
+        "tr": "Kanepede gözlerin kapandı. Battaniye ısıtıcıya ya da muma değdi. Seni uyandıracak kimse yoktu.",
+        "pl": "Zasnąłeś na kanapie. Koc dotknął grzejnika albo świeczki. Nikt cię nie obudził."
+      },
+      "hint": {
+        "en": "You stayed awake all day and slept at the wrong moment.",
+        "tr": "Bütün gün uyanık kaldın. Yanlış anda uyudun.",
+        "pl": "Cały dzień nie spałeś i zasnąłeś w złym momencie."
+      },
+      "omen": {
+        "en": "A smell of burning.",
+        "tr": "Bir yanık kokusu.",
+        "pl": "Zapach spalenizny."
+      }
+    },
+    {
+      "id": "railing",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Railing",
+        "tr": "Korkuluk",
+        "pl": "Barierka"
+      },
+      "text": {
+        "en": "You held her. The railing couldn’t hold you both.",
+        "tr": "Sarıldın. Korkuluk ikinizi birden taşımadı.",
+        "pl": "Przytuliłeś ją. Barierka nie utrzymała was obojga."
+      },
+      "hint": {
+        "en": "You said you’d fix it later.",
+        "tr": "“Sonra bakarım” demiştin.",
+        "pl": "Mówiłeś, że zajmiesz się tym później."
+      },
+      "omen": {
+        "en": "The railing creaks.",
+        "tr": "Korkuluk gıcırdıyor.",
+        "pl": "Barierka skrzypi."
+      }
+    },
+    {
+      "id": "wardrobe",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Wardrobe",
+        "tr": "Gardırop",
+        "pl": "Szafa"
+      },
+      "text": {
+        "en": "It was the police. They came because you hung up on them. They broke the door open and the wardrobe fell on you.",
+        "tr": "Kapıdaki polisti. Telefonu kapattığın için gelmişlerdi. Kapıyı zorladılar, gardırop üstüne devrildi.",
+        "pl": "To była policja. Przyszli, bo się rozłączyłeś. Wyważyli drzwi i szafa runęła na ciebie."
+      },
+      "hint": {
+        "en": "Talking to them would have taken ten minutes.",
+        "tr": "İfade vermek on dakika sürecekti.",
+        "pl": "Złożenie zeznań zajęłoby dziesięć minut."
+      },
+      "omen": {
+        "en": "Someone is knocking.",
+        "tr": "Kapı çalınıyor.",
+        "pl": "Ktoś puka."
+      }
+    },
+    {
+      "id": "curtain",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Curtain",
+        "tr": "Perde",
+        "pl": "Firanka"
+      },
+      "text": {
+        "en": "The kitchen clock was five minutes fast. You threw the windows wide open to celebrate, and the wind blew the candle onto the curtain.",
+        "tr": "Mutfak saati beş dakika ileriydi. Kutlamak için pencereleri sonuna kadar açtın, içeri dolan rüzgâr mumu perdeye savurdu.",
+        "pl": "Zegar w kuchni spieszył się pięć minut. Żeby świętować, otworzyłeś okna na oścież, a wiatr rzucił płomień świecy na firankę."
+      },
+      "hint": {
+        "en": "Your mum always set the clocks fast. Always.",
+        "tr": "Annen saatleri hep ileri kurardı. Hep.",
+        "pl": "Mama zawsze przestawiała zegary do przodu. Zawsze."
+      },
+      "omen": {
+        "en": "The clock is wrong.",
+        "tr": "Saat yanlış.",
+        "pl": "Zegar kłamie."
+      }
+    },
+    {
+      "id": "short-circuit",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Short Circuit",
+        "tr": "Kısa Devre",
+        "pl": "Zwarcie"
+      },
+      "text": {
+        "en": "The kitchen clock was five minutes fast. You fixed the fuse by hand in the dark, and the wire got burned. When you opened the windows to celebrate, the rain blew onto the socket. A bang, then fire.",
+        "tr": "Mutfak saati beş dakika ileriydi. Sigortayı karanlıkta elle kaldırmıştın, kablo o an yanmıştı. Kutlamak için pencereleri açınca yağmur prizin üstüne savruldu. Bir patlama, sonra alevler.",
+        "pl": "Zegar w kuchni spieszył się pięć minut. Naprawiłeś bezpiecznik ręką po ciemku i kabel się nadpalił. Gdy otworzyłeś okna, żeby świętować, deszcz wpadł na gniazdko. Huk, a potem ogień."
+      },
+      "hint": {
+        "en": "You saw the spark. You should have remembered it.",
+        "tr": "O kıvılcımı görmüştün. Unutmamalıydın.",
+        "pl": "Widziałeś tę iskrę. Trzeba było o niej pamiętać."
+      },
+      "omen": {
+        "en": "The socket is buzzing.",
+        "tr": "Prizden bir cızırtı geliyor.",
+        "pl": "Gniazdko brzęczy."
+      }
+    },
+    {
+      "id": "panic-street",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Frozen",
+        "tr": "Donakaldın",
+        "pl": "Sparaliżowany"
+      },
+      "text": {
+        "en": "You froze in the middle of the road. You never saw the cyclist.",
+        "tr": "Karşıdan karşıya geçerken donup kaldın. Bisikletliyi görmedin.",
+        "pl": "Zamarłeś na środku jezdni. Nie zauważyłeś rowerzysty."
+      },
+      "hint": {
+        "en": "Your fear was bigger than everything. Even the cyclist.",
+        "tr": "Korkun her şeyden büyüktü. Bisikletliden bile.",
+        "pl": "Twój strach był większy niż wszystko. Nawet niż rowerzysta."
+      },
+      "omen": {
+        "en": "You can’t catch your breath.",
+        "tr": "Nefesin daralıyor.",
+        "pl": "Brakuje ci tchu."
+      }
+    },
+    {
+      "id": "panic-home",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "Panic",
+        "tr": "Panik",
+        "pl": "Panika"
+      },
+      "text": {
+        "en": "You couldn’t breathe and ran for the door. You tripped at the top of the stairs.",
+        "tr": "Nefesin daraldı, kapıya koştun. Merdivenin başında ayağın takıldı.",
+        "pl": "Nie mogłeś oddychać i rzuciłeś się do drzwi. Potknąłeś się na szczycie schodów."
+      },
+      "hint": {
+        "en": "You ran from death, but not from yourself.",
+        "tr": "Ölümden kaçtın. Kendinden kaçamadın.",
+        "pl": "Uciekłeś śmierci. Sobie nie."
+      },
+      "omen": {
+        "en": "Your heart is pounding.",
+        "tr": "Kalbin göğsünü yumrukluyor.",
+        "pl": "Serce wali ci w piersi."
+      }
+    },
+    {
+      "id": "panic-work",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Glass Door",
+        "tr": "Cam Kapı",
+        "pl": "Szklane drzwi"
+      },
+      "text": {
+        "en": "You couldn’t breathe. You ran at the office’s glass door without seeing it.",
+        "tr": "Nefesin daraldı. Ofisin cam kapısını görmeden koştun.",
+        "pl": "Nie mogłeś oddychać. Wbiegłeś w szklane drzwi biura, nie widząc ich."
+      },
+      "hint": {
+        "en": "First day, first impression.",
+        "tr": "İlk gün, ilk izlenim.",
+        "pl": "Pierwszy dzień, pierwsze wrażenie."
+      },
+      "omen": {
+        "en": "The walls are closing in.",
+        "tr": "Duvarlar yaklaşıyor.",
+        "pl": "Ściany się zbliżają."
+      }
+    },
+    {
+      "id": "collapse-street",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Pavement",
+        "tr": "Kaldırım",
+        "pl": "Chodnik"
+      },
+      "text": {
+        "en": "You collapsed on the pavement. People thought you were drunk. Nobody stopped.",
+        "tr": "Kaldırımda yığıldın. İnsanlar sarhoş sandı, kimse durmadı.",
+        "pl": "Upadłeś na chodnik. Ludzie myśleli, że jesteś pijany. Nikt się nie zatrzymał."
+      },
+      "hint": {
+        "en": "You should have looked after yourself.",
+        "tr": "Kendine biraz iyi bakmalıydın.",
+        "pl": "Trzeba było o siebie zadbać."
+      },
+      "omen": {
+        "en": "Your knees are shaking.",
+        "tr": "Dizlerin titriyor.",
+        "pl": "Kolana ci drżą."
+      }
+    },
+    {
+      "id": "collapse-home",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Kitchen Counter",
+        "tr": "Tezgâhın Köşesi",
+        "pl": "Kant blatu"
+      },
+      "text": {
+        "en": "You felt dizzy in the kitchen and hit your head on the counter.",
+        "tr": "Mutfakta başın döndü. Tezgâhın köşesi çok yakındı.",
+        "pl": "W kuchni zakręciło ci się w głowie. Kant blatu był za blisko."
+      },
+      "hint": {
+        "en": "No food, no sleep, no rest.",
+        "tr": "Yemedin, uyumadın, dinlenmedin.",
+        "pl": "Bez jedzenia, bez snu, bez odpoczynku."
+      },
+      "omen": {
+        "en": "Your head is spinning.",
+        "tr": "Başın dönüyor.",
+        "pl": "Kręci ci się w głowie."
+      }
+    },
+    {
+      "id": "collapse-work",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The Office Stairs",
+        "tr": "Ofis Merdiveni",
+        "pl": "Schody w biurze"
+      },
+      "text": {
+        "en": "Your legs gave up on the office stairs.",
+        "tr": "Ofis merdiveninde dizlerin bıraktı.",
+        "pl": "Na schodach w biurze nogi się pod tobą ugięły."
+      },
+      "hint": {
+        "en": "First day, last day.",
+        "tr": "İlk gün, son gün.",
+        "pl": "Pierwszy dzień, ostatni dzień."
+      },
+      "omen": {
+        "en": "Your legs won’t carry you.",
+        "tr": "Bacakların seni taşımıyor.",
+        "pl": "Nogi cię nie niosą."
+      }
+    },
+    {
+      "id": "together",
+      "won": true,
+      "when": {
+        "together": true
+      },
+      "title": {
+        "en": "You Both Made It",
+        "tr": "İkiniz de Hayattasınız",
+        "pl": "Oboje żyjecie"
+      },
+      "text": {
+        "en": "00:00. Emily says nothing, and neither do you. Today death missed two people.",
+        "tr": "00:00. Emily konuşmuyor, sen de. Ölüm bugün iki kişiyi kaçırdı.",
+        "pl": "00:00. Emily milczy, ty też. Dziś śmierć chybiła dwa razy."
+      },
+      "hint": {
+        "en": "Tomorrow you’ll both wake up. That’s all.",
+        "tr": "Yarın yine uyanacaksınız. Bu kadar.",
+        "pl": "Jutro oboje się obudzicie. To wszystko."
+      },
+      "omen": null
+    },
+    {
+      "id": "alone",
+      "won": true,
+      "when": null,
+      "title": {
+        "en": "Midnight, Alone",
+        "tr": "Gece Yarısı, Tek Başına",
+        "pl": "Północ, w samotności"
+      },
+      "text": {
+        "en": "00:00. You’re alive. You saved no one, but you’re here. Death was wrong.",
+        "tr": "00:00. Hayattasın. Kimseyi kurtaramadın ama buradasın. Ölüm yanıldı.",
+        "pl": "00:00. Żyjesz. Nikogo nie uratowałeś, ale jesteś tutaj. Śmierć się pomyliła."
+      },
+      "hint": {
+        "en": "This time.",
+        "tr": "Bu sefer.",
+        "pl": "Tym razem."
+      },
+      "omen": null
+    }
+  ],
+  "deaths": [
+    "fourth-floor",
+    "archive",
+    "shredder",
+    "horn",
+    "office-stairs",
+    "stairs",
+    "balcony",
+    "kitchen",
+    "heater-gas",
+    "fuse",
+    "last-glass",
+    "fell-asleep",
+    "railing",
+    "wardrobe",
+    "curtain",
+    "short-circuit",
+    "panic-street",
+    "panic-home",
+    "panic-work",
+    "collapse-home"
+  ]
+}

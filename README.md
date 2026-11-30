@@ -147,6 +147,22 @@ cd api && ./mvnw spring-boot:run      # server on port 8080
 cd web && npm install && npm run dev  # game on port 5173
 ```
 
+### Demo build (no server)
+
+The same game also runs as a static site, with no server and no database. This is the build that is published online.
+
+```bash
+cd web && npm run build:demo   # static site in web/dist
+```
+
+In this build, the chapters come from `web/public/demo/` instead of the API, and finished runs stay in the browser. After changing a chapter, start the server and refresh the exported files:
+
+```bash
+cd web && npm run export:demo
+```
+
+A test fails if the exported chapters are out of date, so the demo can't fall behind the real game. CI builds the demo on every push.
+
 ### API
 
 | Request | Purpose |
@@ -202,6 +218,7 @@ This is a portfolio project, not a production service:
 - `GET /stories/{id}` sends a chapter's rules to the browser, so a curious player can read every ending. Results are still calculated on the server.
 - There are no accounts. Player ids are generated in the browser, so statistics can be inflated.
 - `POST /internal/validate` is open and would need protection before going live.
+- The online demo runs without the server, so it shows no shared statistics.
 
 ---
 

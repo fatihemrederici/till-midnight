@@ -3,6 +3,9 @@ import type { RunStats, Side, Story, StorySummary } from "../game/types";
 // Tarayıcı deposu.
 import { readValue, writeValue } from "./storage";
 
+// Demo build (npm run build:demo) has no server: chapters are static files and results stay in the browser.
+export const DEMO = import.meta.env.MODE === "demo";
+
 // Rastgele kimlik üretir. Telefondan http ile açınca crypto.randomUUID olmayabilir, bu yüzden yedeği var.
 export function newId(): string {
   // Varsa hazır fonksiyonu kullan.
@@ -42,17 +45,19 @@ async function getJson<T>(path: string): Promise<T> {
 // Bölüm listesini sunucudan alır.
 export function fetchChapters(): Promise<StorySummary[]> {
   // Listeyi oku.
-  return getJson("/stories");
+  return getJson(DEMO ? "/demo/stories.json" : "/stories");
 }
 
 // Bir bölümün tamamını sunucudan alır.
 export function fetchStory(id: string): Promise<Story> {
   // Bölümü oku.
-  return getJson(`/stories/${id}`);
+  return getJson(DEMO ? `/demo/stories/${id}.json` : `/stories/${id}`);
 }
 
 // Biten koşuyu gönderir. Sunucu seçimleri baştan oynatıp sonucu kendisi hesaplar.
-export async function submitRun(story: Story, choices: Side[]): Promise<RunStats> {
+// In the demo there is no server to replay the run, so there are no shared statistics.
+export async function submitRun(story: Story, choices: Side[]): Promise<RunStats | null> {
+  if (DEMO) return null;
   // POST isteği gönder.
   const response = await fetch("/runs", {
     method: "POST",

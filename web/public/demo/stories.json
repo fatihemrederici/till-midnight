@@ -1,0 +1,88 @@
+[
+  {
+    "id": "first-day",
+    "title": {
+      "en": "The First Day",
+      "tr": "İlk Gün",
+      "pl": "Pierwszy dzień"
+    },
+    "deaths": [
+      "fourth-floor",
+      "archive",
+      "shredder",
+      "horn",
+      "office-stairs",
+      "stairs",
+      "balcony",
+      "kitchen",
+      "heater-gas",
+      "fuse",
+      "last-glass",
+      "fell-asleep",
+      "railing",
+      "wardrobe",
+      "curtain",
+      "short-circuit",
+      "panic-street",
+      "panic-home",
+      "panic-work",
+      "collapse-home"
+    ]
+  },
+  {
+    "id": "last-flight",
+    "title": {
+      "en": "The Last Flight",
+      "tr": "Son Uçuş",
+      "pl": "Ostatni lot"
+    },
+    "deaths": [
+      "escalator",
+      "windscreen",
+      "rooftop",
+      "roofAlone",
+      "bath",
+      "ringing",
+      "drown",
+      "chargerfire",
+      "smoke",
+      "draft",
+      "boiler",
+      "stairsFall",
+      "kitchenFire",
+      "backIn",
+      "panic-work",
+      "panic-street",
+      "panic-home",
+      "collapse-home"
+    ]
+  },
+  {
+    "id": "new-years-eve",
+    "title": {
+      "en": "The Countdown",
+      "tr": "Geri Sayım",
+      "pl": "Odliczanie"
+    },
+    "deaths": [
+      "tower",
+      "closing",
+      "steps",
+      "tacos",
+      "lantern",
+      "frozen",
+      "grapes",
+      "courtyard",
+      "biscuit",
+      "square",
+      "bench",
+      "draught",
+      "crush",
+      "panic-work",
+      "panic-street",
+      "panic-home",
+      "collapse-street",
+      "collapse-home"
+    ]
+  }
+]
