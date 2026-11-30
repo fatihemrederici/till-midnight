@@ -1,0 +1,958 @@
+{
+  "formatVersion": 2,
+  "id": "new-years-eve",
+  "theme": "countdown",
+  "start": {
+    "mind": 3,
+    "body": 3
+  },
+  "maxMeter": 5,
+  "meters": [
+    {
+      "id": "mind",
+      "emoji": "🧠",
+      "endings": {
+        "street": "panic-street",
+        "home": "panic-home",
+        "work": "panic-work"
+      }
+    },
+    {
+      "id": "body",
+      "emoji": "❤️",
+      "endings": {
+        "street": "collapse-street",
+        "home": "collapse-home",
+        "work": "collapse-work"
+      }
+    }
+  ],
+  "traps": [
+    "oldCord",
+    "trainers",
+    "noSalt",
+    "doorShut",
+    "ninaGone",
+    "highStack",
+    "bigGrapes",
+    "vanRockets",
+    "dog",
+    "balconyRockets",
+    "noAlarm",
+    "freezer",
+    "front",
+    "candles"
+  ],
+  "cards": [
+    {
+      "id": "wake",
+      "time": "07:55",
+      "place": "home",
+      "emoji": "📱",
+      "left": {
+        "set": {
+          "texted": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "dream": true
+        }
+      },
+      "image": "wake.jpg"
+    },
+    {
+      "id": "lights",
+      "time": "08:05",
+      "place": "home",
+      "emoji": "💡",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "oldCord": true
+        }
+      },
+      "right": {
+        "set": {
+          "tvCord": true
+        }
+      },
+      "image": "lights.jpg"
+    },
+    {
+      "id": "boots",
+      "time": "08:15",
+      "place": "home",
+      "emoji": "👟",
+      "left": {
+        "effects": {
+          "body": -1
+        }
+      },
+      "right": {
+        "effects": {
+          "body": 1
+        },
+        "set": {
+          "trainers": true
+        }
+      },
+      "image": "boots.jpg"
+    },
+    {
+      "id": "salt",
+      "time": "08:40",
+      "place": "work",
+      "emoji": "🧂",
+      "left": {
+        "effects": {
+          "body": -1
+        }
+      },
+      "right": {
+        "set": {
+          "noSalt": true
+        }
+      },
+      "image": "salt.jpg"
+    },
+    {
+      "id": "freezer-door",
+      "time": "09:10",
+      "place": "work",
+      "emoji": "🚪",
+      "left": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "doorShut": true
+        }
+      },
+      "image": "freezer-door.jpg"
+    },
+    {
+      "id": "stack",
+      "time": "10:00",
+      "place": "work",
+      "emoji": "🍾",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "highStack": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "stack.jpg"
+    },
+    {
+      "id": "break",
+      "time": "11:00",
+      "place": "work",
+      "emoji": "☕",
+      "left": {
+        "effects": {
+          "body": 1
+        },
+        "set": {
+          "rested": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "called": true
+        }
+      },
+      "image": "break.jpg"
+    },
+    {
+      "id": "nina",
+      "time": "11:40",
+      "place": "work",
+      "emoji": "👩",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "ninaGone": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "nina.jpg"
+    },
+    {
+      "id": "aisle",
+      "time": "12:15",
+      "place": "work",
+      "emoji": "🧒",
+      "left": {
+        "deaths": [
+          {
+            "ending": "tower",
+            "when": {
+              "highStack": true,
+              "ninaGone": true
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "highStack": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "set": {
+          "shouted": true
+        },
+        "variants": [
+          {
+            "when": {
+              "highStack": true
+            }
+          }
+        ]
+      },
+      "image": "aisle.jpg"
+    },
+    {
+      "id": "ice-bags",
+      "time": "13:30",
+      "place": "work",
+      "emoji": "❄️",
+      "left": {
+        "deaths": [
+          {
+            "ending": "closing",
+            "when": {
+              "doorShut": true,
+              "ninaGone": true
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "doorShut": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "set": {
+          "leftIce": true
+        }
+      },
+      "image": "ice-bags.jpg"
+    },
+    {
+      "id": "gift",
+      "time": "13:55",
+      "place": "work",
+      "emoji": "🎁",
+      "left": {
+        "deaths": [
+          {
+            "ending": "steps",
+            "when": {
+              "noSalt": true,
+              "trainers": true
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "noSalt": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "set": {
+          "twoBottles": true
+        }
+      },
+      "image": "gift.jpg"
+    },
+    {
+      "id": "tram",
+      "time": "14:20",
+      "place": "street",
+      "emoji": "🚋",
+      "left": {
+        "effects": {
+          "body": -1
+        }
+      },
+      "right": {
+        "set": {
+          "tram": true
+        }
+      },
+      "image": "tram.jpg"
+    },
+    {
+      "id": "grapes",
+      "time": "14:50",
+      "place": "street",
+      "emoji": "🍇",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "bigGrapes": true
+        }
+      },
+      "right": {
+        "set": {
+          "smallGrapes": true
+        }
+      },
+      "image": "grapes.jpg"
+    },
+    {
+      "id": "van",
+      "time": "15:20",
+      "place": "street",
+      "emoji": "🚐",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "vanRockets": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "van.jpg"
+    },
+    {
+      "id": "square-day",
+      "time": "15:50",
+      "place": "street",
+      "emoji": "🎆",
+      "left": {
+        "effects": {
+          "mind": -1
+        },
+        "set": {
+          "warnedCrew": true
+        }
+      },
+      "right": {
+        "set": {
+          "photo": true
+        }
+      },
+      "image": "square-day.jpg"
+    },
+    {
+      "id": "rest",
+      "time": "16:10",
+      "place": "home",
+      "emoji": "🛋️",
+      "left": {
+        "effects": {
+          "body": 1
+        },
+        "set": {
+          "slept": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "showered": true
+        }
+      },
+      "image": "rest.jpg"
+    },
+    {
+      "id": "neighbor",
+      "time": "16:30",
+      "place": "home",
+      "emoji": "🐕",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "dog": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "neighbor.jpg"
+    },
+    {
+      "id": "maya",
+      "time": "17:15",
+      "place": "home",
+      "emoji": "📞",
+      "left": {
+        "effects": {
+          "mind": -1
+        },
+        "variants": [
+          {
+            "when": {
+              "texted": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "mayaHome": true
+        }
+      },
+      "image": "maya.jpg"
+    },
+    {
+      "id": "rockets",
+      "time": "17:45",
+      "place": "home",
+      "emoji": "🧨",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "balconyRockets": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "rockets.jpg"
+    },
+    {
+      "id": "dinner",
+      "time": "18:30",
+      "place": "home",
+      "emoji": "🌭",
+      "left": {
+        "effects": {
+          "body": 1
+        },
+        "set": {
+          "ate": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "cleaned": true
+        }
+      },
+      "image": "dinner.jpg"
+    },
+    {
+      "id": "alarm",
+      "time": "19:00",
+      "place": "home",
+      "emoji": "🔔",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "noAlarm": true
+        }
+      },
+      "right": {
+        "set": {
+          "battery": true
+        }
+      },
+      "image": "alarm.jpg"
+    },
+    {
+      "id": "chill",
+      "time": "19:30",
+      "place": "home",
+      "emoji": "🍾",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "freezer": true
+        }
+      },
+      "right": {
+        "effects": {
+          "body": -1
+        }
+      },
+      "image": "chill.jpg"
+    },
+    {
+      "id": "tacos",
+      "time": "20:30",
+      "place": "home",
+      "emoji": "🌮",
+      "when": {
+        "mayaHome": true
+      },
+      "variants": [
+        {
+          "when": {
+            "oldCord": false
+          }
+        }
+      ],
+      "left": {
+        "deaths": [
+          {
+            "ending": "tacos",
+            "when": {
+              "oldCord": true,
+              "noAlarm": true
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "oldCord": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "set": {
+          "unplugged": true
+        }
+      },
+      "image": "tacos.jpg"
+    },
+    {
+      "id": "lanterns",
+      "time": "22:00",
+      "place": "home",
+      "emoji": "🏮",
+      "when": {
+        "mayaHome": true
+      },
+      "left": {
+        "deaths": [
+          {
+            "ending": "lantern",
+            "when": {
+              "balconyRockets": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "set": {
+          "street": true
+        }
+      },
+      "image": "lanterns.jpg"
+    },
+    {
+      "id": "candles",
+      "time": "22:15",
+      "place": "home",
+      "emoji": "🕯️",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "candles": true
+        }
+      },
+      "right": {
+        "set": {
+          "movedCandles": true
+        }
+      },
+      "image": "candles.jpg"
+    },
+    {
+      "id": "square-call",
+      "time": "22:30",
+      "place": "home",
+      "emoji": "📸",
+      "variants": [
+        {
+          "when": {
+            "mayaHome": true
+          }
+        }
+      ],
+      "left": {
+        "set": {
+          "out": true
+        }
+      },
+      "right": {
+        "set": {
+          "stayed": true
+        }
+      },
+      "image": "square-call.jpg"
+    },
+    {
+      "id": "square-night",
+      "time": "23:00",
+      "place": "street",
+      "emoji": "👥",
+      "when": {
+        "out": true
+      },
+      "variants": [
+        {
+          "when": {
+            "warnedCrew": true
+          }
+        }
+      ],
+      "left": {
+        "effects": {
+          "body": -1
+        },
+        "set": {
+          "mayaSaved": true
+        }
+      },
+      "right": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "front": true
+        }
+      },
+      "image": "square-night.jpg"
+    },
+    {
+      "id": "biscuit",
+      "time": "23:30",
+      "place": "street",
+      "emoji": "🐶",
+      "when": {
+        "dog": true,
+        "out": false
+      },
+      "left": {
+        "deaths": [
+          {
+            "ending": "biscuit",
+            "when": {
+              "trainers": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "biscuit.jpg"
+    },
+    {
+      "id": "ice-drinks",
+      "time": "23:40",
+      "place": "home",
+      "emoji": "🧊",
+      "when": {
+        "out": false
+      },
+      "variants": [
+        {
+          "when": {
+            "freezer": false
+          }
+        }
+      ],
+      "left": {
+        "deaths": [
+          {
+            "ending": "frozen",
+            "when": {
+              "freezer": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "set": {
+          "snow": true
+        },
+        "deaths": [
+          {
+            "ending": "draught",
+            "when": {
+              "candles": true
+            }
+          }
+        ]
+      },
+      "image": "ice-drinks.jpg"
+    },
+    {
+      "id": "midnight-home",
+      "time": "23:59",
+      "place": "home",
+      "emoji": "🕛",
+      "when": {
+        "out": false
+      },
+      "variants": [
+        {
+          "when": {
+            "mayaHome": true
+          }
+        }
+      ],
+      "left": {
+        "deaths": [
+          {
+            "ending": "grapes",
+            "when": {
+              "bigGrapes": true,
+              "mayaHome": false
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "bigGrapes": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "deaths": [
+          {
+            "ending": "courtyard",
+            "when": {
+              "vanRockets": true
+            }
+          }
+        ]
+      },
+      "image": "midnight-home.jpg"
+    },
+    {
+      "id": "midnight-square",
+      "time": "23:59",
+      "place": "street",
+      "emoji": "🎇",
+      "when": {
+        "out": true
+      },
+      "variants": [
+        {
+          "when": {
+            "mayaSaved": true,
+            "vanRockets": true
+          }
+        }
+      ],
+      "left": {
+        "deaths": [
+          {
+            "ending": "square",
+            "when": {
+              "front": true,
+              "warnedCrew": false
+            }
+          },
+          {
+            "ending": "bench",
+            "when": {
+              "vanRockets": true,
+              "mayaSaved": true
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "front": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        },
+        "set": {
+          "mayaSaved": true
+        },
+        "deaths": [
+          {
+            "ending": "crush",
+            "when": {
+              "trainers": true
+            }
+          }
+        ]
+      },
+      "image": "midnight-square.jpg"
+    }
+  ],
+  "endings": [
+    {
+      "id": "tower",
+      "won": false
+    },
+    {
+      "id": "closing",
+      "won": false
+    },
+    {
+      "id": "steps",
+      "won": false
+    },
+    {
+      "id": "tacos",
+      "won": false
+    },
+    {
+      "id": "lantern",
+      "won": false
+    },
+    {
+      "id": "frozen",
+      "won": false
+    },
+    {
+      "id": "grapes",
+      "won": false
+    },
+    {
+      "id": "courtyard",
+      "won": false
+    },
+    {
+      "id": "biscuit",
+      "won": false
+    },
+    {
+      "id": "square",
+      "won": false
+    },
+    {
+      "id": "bench",
+      "won": false
+    },
+    {
+      "id": "draught",
+      "won": false
+    },
+    {
+      "id": "crush",
+      "won": false
+    },
+    {
+      "id": "panic-work",
+      "won": false
+    },
+    {
+      "id": "panic-street",
+      "won": false
+    },
+    {
+      "id": "panic-home",
+      "won": false
+    },
+    {
+      "id": "collapse-work",
+      "won": false
+    },
+    {
+      "id": "collapse-street",
+      "won": false
+    },
+    {
+      "id": "collapse-home",
+      "won": false
+    },
+    {
+      "id": "sandbag",
+      "won": true,
+      "when": {
+        "warnedCrew": true,
+        "out": true
+      }
+    },
+    {
+      "id": "edge",
+      "won": true,
+      "when": {
+        "mayaSaved": true
+      }
+    },
+    {
+      "id": "together",
+      "won": true,
+      "when": {
+        "mayaHome": true
+      }
+    },
+    {
+      "id": "video",
+      "won": true,
+      "when": {
+        "warnedCrew": true
+      }
+    },
+    {
+      "id": "alone",
+      "won": true
+    }
+  ]
+}

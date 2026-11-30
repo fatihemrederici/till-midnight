@@ -1,0 +1,634 @@
+{
+  "title": "Odliczanie",
+  "vision": [
+    "Północ. Stary rynek jest pełny.",
+    "Leo nagrywa telefonem. Maya trzyma cię za rękę.",
+    "„Trzy! Dwa! Jeden!”",
+    "Pod rampą pęka lód. Rampa się przewraca.",
+    "Rakiety lecą w tłum. Dłoń Mai wysuwa się z twojej."
+  ],
+  "wake": "Otwierasz oczy. 31 grudnia, 7:55. Dzwoni budzik, a w kuchni śpiewa Leo. Wiesz jedno: o północy Mai nie może być na tym rynku.",
+  "meters": {
+    "mind": "Rozum",
+    "body": "Zdrowie"
+  },
+  "cards": {
+    "wake": {
+      "who": "Twój telefon",
+      "text": "31 grudnia. Plan na dziś jest taki jak co roku: północ na rynku, ty, Leo i Maya. W głowie wciąż widzisz rakiety lecące w tłum. Do pracy masz na 8:30.",
+      "left": {
+        "label": "Napisz od razu do Mai",
+        "past": "Rano napisałeś Mai o wizji",
+        "after": "„Haha, już po winie?” Potem: „W szpitalu do 18:00. Widzimy się wieczorem na rynku!”"
+      },
+      "right": {
+        "label": "To był sen. Wstawaj",
+        "past": "Powiedziałeś sobie, że to był sen",
+        "after": "Odkładasz telefon. Ręce wciąż ci drżą."
+      }
+    },
+    "lights": {
+      "who": "Leo",
+      "text": "Leo stoi na krześle i wiesza lampki nad drzwiami balkonu. „Znalazłem w piwnicy stary przedłużacz. Działa!”",
+      "left": {
+        "label": "Bierz, jest za darmo",
+        "past": "Pozwoliłeś Leo użyć starego przedłużacza z piwnicy",
+        "after": "Lampki się zapalają. Niebieski, czerwony, niebieski. Leo jest z siebie dumny."
+      },
+      "right": {
+        "label": "Weź ten od telewizora",
+        "past": "Dałeś Leo przedłużacz od telewizora",
+        "after": "„Czyli do wieczora bez telewizora? Ale jesteś nudny.” Ale lampki świecą."
+      }
+    },
+    "boots": {
+      "who": "Przedpokój",
+      "text": "Zimowe buty wciąż są mokre od wczoraj. Adidasy stoją przy kaloryferze, suche i ciepłe.",
+      "left": {
+        "label": "Mokre buty",
+        "past": "Wyszedłeś w mokrych butach",
+        "after": "Po minucie skarpetki są lodowate."
+      },
+      "right": {
+        "label": "Suche adidasy",
+        "past": "Wyszedłeś na śnieg w adidasach",
+        "after": "Ciepło i sucho. Do pracy jest tylko pięć minut."
+      }
+    },
+    "salt": {
+      "who": "Kierownik, pan Grant",
+      "text": "„Całą noc padało. Posyp schody przed otwarciem. Worki z solą są w piwnicy.” Piwnica jest trzy piętra niżej. Miotła stoi tuż obok.",
+      "left": {
+        "label": "Przynieś sól",
+        "past": "Przyniosłeś sól z piwnicy na schody",
+        "after": "Trzy piętra w dół, trzy w górę z workiem 20 kg. Schody są białe od soli."
+      },
+      "right": {
+        "label": "Zamieć i wystarczy",
+        "past": "Tylko zamiotłeś schody, bez soli",
+        "after": "Śnieg znika. Schody wyglądają czysto i czarno."
+      }
+    },
+    "freezer-door": {
+      "who": "Nina",
+      "text": "Nina z sąsiedniej kasy: „Klamka w chłodni znowu zepsuta, od środka się nie otworzy. Wstawiłam skrzynkę w drzwi.” Kierownik nie znosi otwartych drzwi. Ucieka zimno.",
+      "left": {
+        "label": "Zostaw skrzynkę",
+        "past": "Zostawiłeś drzwi chłodni podparte skrzynką",
+        "after": "Pan Grant przez pięć minut mówi o rachunku za prąd."
+      },
+      "right": {
+        "label": "Wyjmij skrzynkę",
+        "past": "Wyjąłeś skrzynkę z drzwi chłodni",
+        "after": "Drzwi zamykają się z ciężkim kliknięciem. Pan Grant kiwa ci głową."
+      }
+    },
+    "stack": {
+      "who": "Alejka z szampanem",
+      "text": "Dziś wszyscy chcą szampana. Paleta musi trafić na najwyższą półkę. Wysoka wieża to dziesięć minut. Rzędy z drabiny to godzina.",
+      "left": {
+        "label": "Ułóż wysoko",
+        "past": "Ułożyłeś szampana w wysoką wieżę na górnej półce",
+        "after": "Dwieście butelek w dziesięć minut. Złota wieża. Pan Grant robi jej zdjęcie."
+      },
+      "right": {
+        "label": "Drabina, rząd po rzędzie",
+        "past": "Układałeś szampana rząd po rzędzie",
+        "after": "Zajmuje to godzinę. Pan Grant dwa razy przychodzi zapytać: „Jeszcze nie?”"
+      }
+    },
+    "break": {
+      "who": "Pokój socjalny",
+      "text": "Piętnaście minut przerwy. Na stole czekoladki od kierownika. Nogi wciąż masz zimne.",
+      "left": {
+        "label": "Usiądź z gorącą kawą",
+        "past": "Na przerwie usiadłeś z kawą",
+        "after": "Kawa i trzy czekoladki. Krew wraca do palców."
+      },
+      "right": {
+        "label": "Zadzwoń do mamy",
+        "past": "Na przerwie zadzwoniłeś do mamy",
+        "after": "Mama pyta o plany na sylwestra. Dobrze jest usłyszeć jej głos."
+      }
+    },
+    "nina": {
+      "who": "Nina",
+      "text": "„Dzieci są same w domu. Mogę wyjść wcześniej? Z chłodnią poradzisz sobie sam, prawda?”",
+      "left": {
+        "label": "„Idź, zrobię to”",
+        "past": "Puściłeś Ninę wcześniej do domu",
+        "after": "Przytula cię. „Wiszę ci przysługę.” Minutę później jej kurtki już nie ma."
+      },
+      "right": {
+        "label": "„Sorry, potrzebuję cię”",
+        "past": "Zatrzymałeś Ninę w pracy",
+        "after": "Zostaje. Przez godzinę się do ciebie nie odzywa."
+      }
+    },
+    "aisle": {
+      "who": "Alejka z szampanem",
+      "text": "Mały chłopiec biegnie alejką z szampanem. Wózek jego mamy mocno uderza w regał.",
+      "left": {
+        "label": "Biegnij, złap chłopca",
+        "past": "Wbiegłeś w alejkę z szampanem po chłopca",
+        "after": "Odciągasz go. Nic nie spada. Mama zabiera go bez słowa.",
+        "variants": [
+          "Nina łapie cię za kurtkę i ciągnie do tyłu. Butelka z samej góry spada dokładnie tam, gdzie stałeś. „Kto to zbudował?”"
+        ]
+      },
+      "right": {
+        "label": "Krzyknij „Stój!”",
+        "past": "Krzyknąłeś na chłopca w alejce",
+        "after": "Chłopiec staje. Cały sklep na ciebie patrzy.",
+        "variants": [
+          "Chłopiec staje. Wózek staje. Na samej górze jedna butelka się chwieje i zostaje."
+        ]
+      }
+    },
+    "ice-bags": {
+      "who": "Kierownik, pan Grant",
+      "text": "„Ostatnia rzecz: te worki z lodem do chłodni. Potem zamykamy do 2 stycznia.”",
+      "left": {
+        "label": "Wnieś je",
+        "past": "Wniosłeś lód do chłodni",
+        "after": "Skrzynka trzyma drzwi. Po minucie jesteś na zewnątrz.",
+        "variants": [
+          "Drzwi zamykają się za tobą. Nina słyszy walenie i otwiera. „Sam wyjąłeś skrzynkę, geniuszu.”"
+        ]
+      },
+      "right": {
+        "label": "Zostaw je pod drzwiami",
+        "past": "Zostawiłeś lód pod drzwiami chłodni",
+        "after": "Pan Grant sam je wnosi, wściekły."
+      }
+    },
+    "gift": {
+      "who": "Kierownik, pan Grant",
+      "text": "Każdy pracownik dostaje karton sześciu butelek szampana. „Szczęśliwego Nowego Roku. Wyjście frontem, tył zamknąłem.”",
+      "left": {
+        "label": "Weź cały karton",
+        "past": "Zniosłeś karton szampana po schodach",
+        "after": "Ostrożnie schodzisz po schodach. Sześć butelek, do domu.",
+        "variants": [
+          "Noga ślizga się na pierwszym stopniu. Buty łapią przyczepność w ostatniej chwili."
+        ]
+      },
+      "right": {
+        "label": "Dwie butelki do torby",
+        "past": "Wziąłeś tylko dwie butelki",
+        "after": "Lekko. Leo powie, że jesteś głupi."
+      }
+    },
+    "tram": {
+      "who": "Przystanek tramwajowy",
+      "text": "Tramwaj się spóźnia i jest pełny. Pieszo to trzydzieści minut, a drogi są oblodzone.",
+      "left": {
+        "label": "Idź pieszo",
+        "past": "Szedłeś pieszo po oblodzonych drogach",
+        "after": "Wiatr wieje ci w twarz. Nie czujesz nosa."
+      },
+      "right": {
+        "label": "Poczekaj na tramwaj",
+        "past": "Czekałeś na zatłoczony tramwaj",
+        "after": "Po dwudziestu minutach pełny tramwaj. Ktoś krzyczy do telefonu tuż przy twoim uchu."
+      }
+    },
+    "grapes": {
+      "who": "Targ",
+      "text": "SMS od Mai: „Kup winogrona na północ!! Po 12 dla każdego, rodzinna tradycja.” Duże zielone są za pół ceny. Małe bez pestek kosztują dwa razy tyle.",
+      "left": {
+        "label": "Duże, za pół ceny",
+        "past": "Kupiłeś duże winogrona na północ",
+        "after": "Wielka torba. Leo i tak zje połowę przed północą."
+      },
+      "right": {
+        "label": "Małe bez pestek",
+        "past": "Kupiłeś małe, drogie winogrona",
+        "after": "Dwanaście maleńkich winogron na osobę. Sprzedawca patrzy na ciebie jak na wariata."
+      }
+    },
+    "van": {
+      "who": "Bus dostawczy",
+      "text": "Facet sprzedaje rakiety z busa, za pół ceny ze sklepu. Na pudełkach nie ma etykiet ani instrukcji. Leo przez telefon: „Bierz duże, na rynek!”",
+      "left": {
+        "label": "Kup z busa",
+        "past": "Kupiłeś rakiety bez etykiet z busa",
+        "after": "Ciężkie pudło. Facet dwa razy liczy pieniądze i szybko odjeżdża."
+      },
+      "right": {
+        "label": "Sklep z długą kolejką",
+        "past": "Stałeś w kolejce na mrozie po rakiety ze sklepu",
+        "after": "Czterdzieści minut w kolejce. Facet przed tobą kupuje pół sklepu. Ale to prawdziwe rakiety, z prawdziwymi etykietami."
+      }
+    },
+    "square-day": {
+      "who": "Rynek",
+      "text": "Wracając do domu, przechodzisz przez rynek. Robotnicy stawiają rampę do fajerwerków na starych kamieniach. Kamienie pokrywa lód.",
+      "left": {
+        "label": "Powiedz im o lodzie",
+        "past": "Ostrzegłeś robotników przed lodem pod rampą",
+        "after": "Śmieją się z ciebie. Ale jeden z nich i tak podkłada worek piasku pod nogę rampy."
+      },
+      "right": {
+        "label": "Zrób zdjęcie, idź dalej",
+        "past": "Zrobiłeś zdjęcie rampy i poszedłeś dalej",
+        "after": "Ładne zdjęcie. Rampa, śnieg i szare niebo."
+      }
+    },
+    "rest": {
+      "who": "Dom",
+      "text": "Jesteś w domu. Leo poszedł po piwo na wieczór. Masz godzinę, zanim wszystko się zacznie.",
+      "left": {
+        "label": "Prześpij się godzinę",
+        "past": "Po południu przespałeś godzinę",
+        "after": "Zasypiasz na kanapie w kurtce. Żadnych snów."
+      },
+      "right": {
+        "label": "Gorący prysznic",
+        "past": "Po południu wziąłeś gorący prysznic",
+        "after": "Gorąca woda spływa ci po plecach. Pierwszy raz dziś w głowie jest cicho."
+      }
+    },
+    "neighbor": {
+      "who": "Pani Moss",
+      "text": "Na schodach sąsiadka z dołu i jej pies Biszkopt. „Dziś jestem u córki. Wyprowadzisz Biszkopta o wpół do dwunastej? Boi się fajerwerków.”",
+      "left": {
+        "label": "„Jasne”",
+        "past": "Obiecałeś wyprowadzić psa sąsiadki przed północą",
+        "after": "„Jesteś aniołem.” Daje ci klucz i paczkę przysmaków dla psa."
+      },
+      "right": {
+        "label": "„Przepraszam, mamy plany”",
+        "past": "Odmówiłeś sąsiadce wyprowadzenia psa",
+        "after": "Patrzy na psa. Pies patrzy na ciebie."
+      }
+    },
+    "maya": {
+      "who": "Maya",
+      "text": "Maya dzwoni ze szpitala. „Rynek aktualny? Idę z pielęgniarkami o dziesiątej. Spotkamy się tam!”",
+      "left": {
+        "label": "Opowiedz jej o wizji",
+        "past": "Opowiedziałeś Mai o wizji, ale ci nie uwierzyła",
+        "after": "Cisza. Potem: „Musisz się wyspać. I tak idę.”",
+        "variants": [
+          "„Znowu ten sen? Rozmawialiśmy o tym. Idę.”"
+        ]
+      },
+      "right": {
+        "label": "„Zmiana planu: tacos u nas”",
+        "past": "Zaprosiłeś Maję na tacos zamiast na rynek",
+        "after": "„Tacos? ...Dobra, wchodzę. Przyniosę swój duży grill. I lampiony!”"
+      }
+    },
+    "rockets": {
+      "who": "Leo",
+      "text": "Leo wraca z piwem i patrzy na pudło z rakietami. „Nie mogą stać przy kaloryferze. Na balkon?”",
+      "left": {
+        "label": "Na balkon, pod koc",
+        "past": "Wystawiłeś rakiety na balkon pod kocem",
+        "after": "Leo przykrywa pudło starym kocem. „Jak dziecko.”"
+      },
+      "right": {
+        "label": "Do wanny",
+        "past": "Schowałeś rakiety do wanny",
+        "after": "Leo śmieje się przez całą minutę. Potem wkłada pudło do wanny. Dziś bez prysznica."
+      }
+    },
+    "dinner": {
+      "who": "Leo",
+      "text": "Cały dzień nic nie jadłeś. Leo smaży kiełbaski. A mieszkanie nie wygląda na gotowe na gości.",
+      "left": {
+        "label": "Zjedz z Leo",
+        "past": "Zjadłeś kiełbaski z Leo",
+        "after": "Kiełbaski są świetne. Leo przez godzinę opowiada o swojej byłej, a ty tylko kiwasz głową."
+      },
+      "right": {
+        "label": "Posprzątaj mieszkanie",
+        "past": "Sprzątałeś mieszkanie, nic nie jedząc",
+        "after": "Godzina sprzątania. Mieszkanie lśni, a w głowie spokój."
+      }
+    },
+    "alarm": {
+      "who": "Czujnik dymu",
+      "text": "Czujnik dymu w przedpokoju piszczy co minutę: słaba bateria. Leo stoi na krześle z widelcem.",
+      "left": {
+        "label": "Niech wyjmie baterię",
+        "past": "Pozwoliłeś Leo wyjąć baterię z czujnika dymu",
+        "after": "Cisza. Leo wkłada baterię do pilota."
+      },
+      "right": {
+        "label": "Idź kupić baterię",
+        "past": "Kupiłeś nową baterię do czujnika dymu",
+        "after": "Nocny sklep jest dziesięć minut przez śnieg. Piszczenie ustaje."
+      }
+    },
+    "chill": {
+      "who": "Leo",
+      "text": "Szampan z pracy jest ciepły. Leo: „Godzina w zamrażarce i będzie idealny.”",
+      "left": {
+        "label": "Zamrażarka, nastaw minutnik",
+        "past": "Włożyłeś szampana do zamrażarki",
+        "after": "Leo wkłada butelki. Nastawiasz minutnik w telefonie. Leo podgłaśnia muzykę."
+      },
+      "right": {
+        "label": "Wiadro śniegu na balkonie",
+        "past": "Schłodziłeś szampana w wiadrze ze śniegiem",
+        "after": "Palce pieką od śniegu. Butelki stoją w białym wiadrze."
+      }
+    },
+    "tacos": {
+      "who": "Maya",
+      "text": "Maya przyszła z dużym elektrycznym grillem do tortilli. Jedyne wolne gniazdko jest za kanapą, na starym, cienkim przedłużaczu Leo z piwnicy.",
+      "left": {
+        "label": "Podłącz tam",
+        "past": "Podłączyłeś grill Mai do starego przedłużacza za kanapą",
+        "after": "Tortille się nadymają. Wszyscy są szczęśliwi.",
+        "variants": [
+          "Za kanapą stary kabel zaczyna dymić. Czujnik dymu wyje, Leo wyciąga wtyczkę. Tacos ocalały."
+        ]
+      },
+      "right": {
+        "label": "Odłącz lampki, użyj tego gniazdka",
+        "past": "Odłączyłeś lampki dla grilla",
+        "after": "Balkon gaśnie. Leo mówi, że mieszkanie wygląda teraz jak szpital."
+      },
+      "variants": [
+        "Maya przyszła z dużym elektrycznym grillem do tortilli. Jedyne wolne gniazdko jest na porządnym przedłużaczu od telewizora."
+      ]
+    },
+    "lanterns": {
+      "who": "Maya",
+      "text": "Maya otwiera torbę: papierowe lampiony. „Jeden na każde życzenie! Z balkonu?”",
+      "left": {
+        "label": "Puść z balkonu",
+        "past": "Puściłeś lampion z balkonu",
+        "after": "Lampion unosi się nad dachami. Maya pomyślała życzenie i nie chce zdradzić jakie."
+      },
+      "right": {
+        "label": "Na dole, na ulicy",
+        "past": "Puściłeś lampion na ulicy, w kapciach",
+        "after": "Schodzicie wszyscy w kapciach. Lampion wznosi się między budynkami."
+      }
+    },
+    "candles": {
+      "who": "Leo",
+      "text": "Leo ustawił na parapecie rząd świeczek. Z firankami wygląda to pięknie. „Romantycznie, co?”",
+      "left": {
+        "label": "Zostaw, pięknie wyglądają",
+        "past": "Zostawiłeś świeczki na parapecie przy firankach",
+        "after": "Pokój jest ciepły i złoty. Leo robi sobie selfie."
+      },
+      "right": {
+        "label": "Przenieś je na stół",
+        "past": "Przeniosłeś świeczki z okna na stół",
+        "after": "„Jesteś jak stary dziadek” – mówi Leo. Na stole świeczki też ładnie wyglądają."
+      }
+    },
+    "square-call": {
+      "who": "Maya",
+      "text": "Maya wysyła zdjęcie z rynku, tuż przy rampie z fajerwerkami: „Chodź!!!”",
+      "left": {
+        "label": "Idź na rynek",
+        "past": "Poszedłeś na rynek przed północą",
+        "after": "Bierzesz kurtkę. Leo łapie pudło z rakietami i biegnie za tobą."
+      },
+      "right": {
+        "label": "Zostań w domu",
+        "past": "Zostałeś w domu",
+        "after": "Zamykasz drzwi na klucz. Na ekranie telefonu Maya się śmieje."
+      },
+      "variants": [
+        "Leo wkłada kurtkę. „Chodźmy wszyscy na rynek! Maya, dawaj!” Maya już wiąże buty."
+      ]
+    },
+    "square-night": {
+      "who": "Rynek",
+      "text": "Rynek jest pełny. Maya stoi z przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie tak, jak to widziałeś.",
+      "left": {
+        "label": "Odciągnij Maję na bok",
+        "past": "Odciągnąłeś Maję na skraj tłumu",
+        "after": "Przepychasz się łokciami przez tłum. Maya marudzi, ale idzie."
+      },
+      "right": {
+        "label": "Zostań z nią z przodu",
+        "past": "Zostałeś z przodu, tuż przy rampie",
+        "after": "Widok jest idealny. Maya podaje ci grzane wino."
+      },
+      "variants": [
+        "Rynek jest pełny. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą rampy wciąż leży worek piasku."
+      ]
+    },
+    "biscuit": {
+      "who": "Biszkopt",
+      "text": "Wyszedłeś z Biszkoptem. Ktoś odpala rakietę za wcześnie. Biszkopt szarpie smycz jak szalony.",
+      "left": {
+        "label": "Trzymaj mocno",
+        "past": "Mocno trzymałeś przestraszonego psa",
+        "after": "Biszkopt ciągnie cię po lodzie, potem chowa się pod samochodem. Obaj się trzęsiecie."
+      },
+      "right": {
+        "label": "Puść smycz",
+        "past": "Puściłeś psa sąsiadki",
+        "after": "Biszkopt ucieka w ciemność, szczekając na niebo. Co powiesz pani Moss?"
+      }
+    },
+    "ice-drinks": {
+      "who": "Leo",
+      "text": "Leo: „Potrzebujemy lodu do drinków! Jest w zamrażarce.” Minutnik w twoim telefonie dzwoni pod poduszką od trzech godzin.",
+      "left": {
+        "label": "Otwórz zamrażarkę",
+        "past": "Otworzyłeś zamrażarkę przed północą",
+        "after": "Kostki lodu i mrożony groszek. Nic więcej."
+      },
+      "right": {
+        "label": "Wystarczy śnieg z balkonu",
+        "past": "Wziąłeś śnieg z balkonu do drinków",
+        "after": "Śnieg smakuje trochę miastem. Ale drinki są zimne."
+      },
+      "variants": [
+        "Leo: „Potrzebujemy lodu do drinków! Jest w zamrażarce.” Leo przez cały wieczór jest bardzo spragniony."
+      ]
+    },
+    "midnight-home": {
+      "who": "Odliczanie",
+      "text": "W telewizji zaczyna się odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Torba winogron jest w twojej ręce.",
+      "left": {
+        "label": "Winogrono na każdą sekundę",
+        "past": "O północy szybko jadłeś winogrona",
+        "after": "Dwanaście winogron, dwanaście życzeń. Pierwsza rakieta Leo leci w górę.",
+        "variants": [
+          "Jedno winogrono wpada nie tam, gdzie trzeba. Maya mocno uderza cię między łopatki. Winogrono leci przez cały pokój. „Szczęśliwego Nowego Roku” – mówi."
+        ]
+      },
+      "right": {
+        "label": "Patrz na Leo z okna",
+        "past": "O północy patrzyłeś z okna na rakiety Leo",
+        "after": "Zielony, złoty, czerwony. Na dole Leo krzyczy z radości."
+      },
+      "variants": [
+        "W telewizji zaczyna się odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Maya rozdaje winogrona: jedno na każdą sekundę."
+      ]
+    },
+    "midnight-square": {
+      "who": "Odliczanie",
+      "text": "„Dziesięć! Dziewięć!” Wszyscy unoszą kieliszki. Rampa lekko się chwieje na lodzie.",
+      "left": {
+        "label": "Odliczaj z tłumem",
+        "past": "O północy odliczałeś z tłumem na rynku",
+        "after": "„Trzy! Dwa! Jeden!” Niebo robi się złote.",
+        "variants": [
+          "Rampa drży na worku z piaskiem. I wytrzymuje. Nad twoją głową niebo robi się złote."
+        ]
+      },
+      "right": {
+        "label": "Złap Maję, biegnij w boczną ulicę",
+        "past": "O północy wyciągnąłeś Maję z rynku",
+        "after": "Maya na ciebie krzyczy. Buty trzymają się lodu. Za wami tłum krzyczy „Jeden!”"
+      },
+      "variants": [
+        "„Dziesięć! Dziewięć!” Na skraju ludzie odpalają własne rakiety. Leo postawił pudło z busa na ławce i wyjmuje zapalniczkę."
+      ]
+    }
+  },
+  "endings": {
+    "tower": {
+      "title": "Wieża z szampana",
+      "text": "Wózek uderzył w regał i dwieście butelek spadło z góry. Byłeś dokładnie pod nimi. Nina, która mogła cię odciągnąć, była już w domu.",
+      "hint": "Ułożyłeś szybko. Spadło szybciej.",
+      "omen": "Górna półka się chwieje."
+    },
+    "closing": {
+      "title": "Zamknięte",
+      "text": "Drzwi chłodni zatrzasnęły się za tobą. Nina była już w domu z dziećmi. Sklep otwierają drugiego stycznia.",
+      "hint": "Przynajmniej lód trafił na swoje miejsce.",
+      "omen": "Drzwi chłodni są ciężkie."
+    },
+    "steps": {
+      "title": "Schody frontowe",
+      "text": "Twoje adidasy pojechały na schodach, które tylko zamiotłeś. Sześć butelek i ty spadliście razem.",
+      "hint": "Sól cały czas była w piwnicy.",
+      "omen": "Schody wyglądają na mokre."
+    },
+    "tacos": {
+      "title": "Wieczór tacos",
+      "text": "Stary przedłużacz z piwnicy nie wytrzymał dużego grilla Mai. Za kanapą rozgrzał się, stopił i podpalił kanapę. Czujnik dymu nie miał baterii. Kiedy to zauważyliście, pokój był pełen dymu.",
+      "hint": "Tacos były idealne.",
+      "omen": "Czuć gorący plastik."
+    },
+    "lantern": {
+      "title": "Lampion",
+      "text": "Wiatr się odwrócił i lampion opadł z powrotem na balkon. Prosto na koc nad rakietami.",
+      "hint": "Każde życzenie leci w górę. To wróciło.",
+      "omen": "Wiatr wieje w stronę budynku."
+    },
+    "frozen": {
+      "title": "Schłodzony",
+      "text": "Cztery godziny w zamrażarce. Butelka była już lodem i szkłem. Kiedy otworzyłeś drzwi, spadła na ciebie i wybuchła.",
+      "hint": "„Godzinka” – mówił Leo.",
+      "omen": "Coś trzeszczy w kuchni."
+    },
+    "grapes": {
+      "title": "Dwanaście winogron",
+      "text": "Czwarte winogrono wpadło nie tam, gdzie trzeba. Leo był na podwórku, a telewizor grał bardzo głośno.",
+      "hint": "Osiem życzeń, niewykorzystanych.",
+      "omen": "Winogrona są ogromne."
+    },
+    "courtyard": {
+      "title": "Podwórko",
+      "text": "Rakiety z busa nie miały instrukcji. Mała rampa Leo się przewróciła, tak jak w twojej wizji. Jedna rakieta wpadła przez okno.",
+      "hint": "Śmierć też była za pół ceny.",
+      "omen": "Rakiety nie mają etykiet."
+    },
+    "biscuit": {
+      "title": "Biszkopt",
+      "text": "Biszkopt rzucił się do ucieczki. Twoje adidasy nie trzymały się lodu, a ulica nie była pusta.",
+      "hint": "Biszkopt ma się dobrze, dzięki, że pytasz.",
+      "omen": "Pies się trzęsie."
+    },
+    "square": {
+      "title": "Rynek",
+      "text": "Rampa stała na lodzie, dokładnie tak, jak to widziałeś. Przewróciła się przy pierwszej rakiecie.",
+      "hint": "Ten film już widziałeś.",
+      "omen": "Rampa stoi na lodzie."
+    },
+    "bench": {
+      "title": "Ławka",
+      "text": "Uciekłeś od rampy, ale na skraju wszyscy odpalali własne rakiety. Rakieta z busa nie miała instrukcji i przewróciła się z ławki na bok.",
+      "hint": "Uciekłeś przed tłumem. Nie przed Leo.",
+      "omen": "Zapalniczka Leo się pali."
+    },
+    "draught": {
+      "title": "Przeciąg",
+      "text": "Otworzyłeś drzwi balkonu. Wiatr rzucił firankę prosto na świeczki. W kilka sekund całe okno stało w ogniu.",
+      "hint": "Było romantycznie. Krótko.",
+      "omen": "Firanka się porusza."
+    },
+    "crush": {
+      "title": "Boczna uliczka",
+      "text": "Zacząłeś biec po lodzie. Adidasy się poślizgnęły, a tłum przebiegł po tobie, krzycząc „Jeden!”",
+      "hint": "Ucieczka była dobrym pomysłem. Buty nie.",
+      "omen": "Stopy ślizgają ci się na lodzie."
+    },
+    "panic-work": {
+      "title": "Kolejka",
+      "text": "Tłum się na ciebie napierał i zabrakło ci tchu. Uderzyłeś w kasę i upadłeś.",
+      "hint": "W sylwestra wszyscy się spieszą. Ty najbardziej.",
+      "omen": "Serce bije bardzo szybko."
+    },
+    "panic-street": {
+      "title": "Czerwone światło",
+      "text": "Zabrakło ci tchu i wybiegłeś na jezdnię. Nie usłyszałeś dzwonka tramwaju.",
+      "hint": "Czasem największe niebezpieczeństwo jest w twojej głowie.",
+      "omen": "Serce bije bardzo szybko."
+    },
+    "panic-home": {
+      "title": "Klatka schodowa",
+      "text": "Zabrakło ci tchu i wybiegłeś na klatkę po powietrze. Nie trafiłeś w stopień.",
+      "hint": "Do nowego roku został ci jeden stopień.",
+      "omen": "Serce bije bardzo szybko."
+    },
+    "collapse-work": {
+      "title": "Magazyn",
+      "text": "Zakręciło ci się w głowie i upadłeś między paletami. Kiedy cię znaleźli, sklep był już zamknięty.",
+      "hint": "Ciało też w końcu się poddaje.",
+      "omen": "Nogi ci drżą."
+    },
+    "collapse-street": {
+      "title": "Śnieg",
+      "text": "Nogi odmówiły posłuszeństwa. Usiadłeś przy ławce i już nie wstałeś.",
+      "hint": "Śnieg był miękki. Mróz nie.",
+      "omen": "Nie czujesz palców."
+    },
+    "collapse-home": {
+      "title": "Podłoga w łazience",
+      "text": "Zakręciło ci się w głowie i upadłeś na kafelki w łazience.",
+      "hint": "Ciało też w końcu się poddaje.",
+      "omen": "Nogi ci drżą."
+    },
+    "sandbag": {
+      "title": "Worek piasku",
+      "text": "00:00. Rampa drży na worku z piaskiem i wytrzymuje. Maya całuje cię w policzek: „Szczęśliwego Nowego Roku, wariacie.” Nikt nie wie, co zrobiłeś.",
+      "hint": "W tym roku śmierć potknęła się o worek piasku."
+    },
+    "edge": {
+      "title": "Skraj tłumu",
+      "text": "00:00. Za wami rampa się przewraca, a rynek krzyczy. Maya trzyma cię za ramię. Ona też to widziała.",
+      "hint": "Tym razem oboje."
+    },
+    "together": {
+      "title": "Dwanaście życzeń",
+      "text": "00:00. Maya siedzi obok i śmieje się z ustami pełnymi winogron. W telewizji rynek tonie w dymie i syrenach. Miała tam być.",
+      "hint": "Tacos uratowały życie."
+    },
+    "video": {
+      "title": "Filmik",
+      "text": "00:00. Maya wysyła filmik z rynku: rampa zadrżała na worku z piaskiem i wytrzymała. To twoja zasługa. Ona nigdy się nie dowie.",
+      "hint": "Bohaterowie zwykle siedzą w domu."
+    },
+    "alone": {
+      "title": "Sam",
+      "text": "00:00. Żyjesz. W telewizji rynek tonie w dymie. Dzwonisz do Mai, raz po raz.",
+      "hint": "Tej nocy śmierć wybrała kogoś innego."
+    }
+  }
+}

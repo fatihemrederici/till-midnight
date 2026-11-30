@@ -15,18 +15,22 @@
   --sky-top: #4b5761;
   --sky-bottom: #111518;
 }
+
 .app[data-look="flight"][data-phase="noon"] {
   --sky-top: #55595c;
   --sky-bottom: #141516;
 }
+
 .app[data-look="flight"][data-phase="afternoon"] {
   --sky-top: #5d4a33;
   --sky-bottom: #17110b;
 }
+
 .app[data-look="flight"][data-phase="night"] {
   --sky-top: #4a3818;
   --sky-bottom: #100b04;
 }
+
 .app[data-look="flight"][data-phase="late"] {
   --sky-top: #6b1f0c;
   --sky-bottom: #140603;
@@ -38,6 +42,7 @@
   color: var(--board);
   text-shadow: 0 0 8px var(--board-glow);
 }
+
 /* Rakamın üstüne ince bir ızgara: Işıklı noktalardan oluşmuş gibi. */
 .app[data-look="flight"] .digit::after {
   inset: 0;
@@ -46,10 +51,12 @@
     repeating-linear-gradient(0deg, rgb(0 0 0 / 0.6) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(90deg, rgb(0 0 0 / 0.6) 0 1px, transparent 1px 4px);
 }
+
 .app[data-look="flight"] .colon {
   color: var(--board);
   text-shadow: 0 0 8px var(--board-glow);
 }
+
 .app[data-look="flight"] .time[data-lie="true"] .digit {
   color: #ff6a4d;
 }
@@ -58,10 +65,12 @@
 .app[data-look="flight"] .pip {
   background: var(--board-off);
 }
+
 .app[data-look="flight"] .pip[data-on="true"] {
   background: var(--board);
   box-shadow: 0 0 6px var(--board-glow);
 }
+
 .app[data-look="flight"] .meter[data-low="true"] .pip[data-on="true"] {
   background: var(--blood);
   box-shadow: 0 0 6px rgb(194 42 29 / 0.6);
@@ -71,11 +80,13 @@
 .app[data-look="flight"] .card.live {
   clip-path: none;
 }
+
 /* Arkadaki kart da düz evrak. */
 .app[data-look="flight"] .card.back {
   border-radius: 14px;
   clip-path: none;
 }
+
 /* Fotoğraf evrakın üstüne basılmış: Bant yok, eğiklik yok. */
 .app[data-look="flight"] .card.live .photo {
   padding: 6px;
@@ -83,6 +94,7 @@
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
   transform: none;
 }
+
 .app[data-look="flight"] .card.live .photo::before {
   display: none;
 }
@@ -95,16 +107,13 @@
   border-radius: 14px;
   background: #f6f4ee;
   -webkit-mask:
-    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100%
-      51% no-repeat,
-    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom /
-      100% 51% no-repeat;
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom / 100% 51% no-repeat;
   mask:
-    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100%
-      51% no-repeat,
-    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom /
-      100% 51% no-repeat;
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom / 100% 51% no-repeat;
 }
+
 /* Başlık bandı: Gölgeyle kartın kenarlarına kadar uzar, kart maskesi taşanı keser. */
 .app[data-look="flight"] .card.live[data-place="work"] .who {
   position: relative;
@@ -120,6 +129,7 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
+
 /* Bandın altındaki küçük alanlar. */
 .app[data-look="flight"] .card.live[data-place="work"] .who::after {
   content: "BOARDING PASS · GATE B7 · 14C";
@@ -131,6 +141,7 @@
   letter-spacing: 0.12em;
   opacity: 0.75;
 }
+
 /* Kupon: Delikli çizgi ve dikey barkod. */
 .app[data-look="flight"] .card.live[data-place="work"]::after {
   content: "";
@@ -141,16 +152,13 @@
   width: var(--stub);
   border-left: 2px dashed rgb(29 53 87 / 0.35);
   background:
-    repeating-linear-gradient(
-        0deg,
-        #2a2622 0 2px,
-        transparent 2px 4px,
-        #2a2622 4px 5px,
-        transparent 5px 8px,
-        #2a2622 8px 11px,
-        transparent 11px 13px
-      )
-      center 40% / 26px 55% no-repeat,
+    repeating-linear-gradient(0deg,
+      #2a2622 0 2px,
+      transparent 2px 4px,
+      #2a2622 4px 5px,
+      transparent 5px 8px,
+      #2a2622 8px 11px,
+      transparent 11px 13px) center 40% / 26px 55% no-repeat,
     #efece4;
   pointer-events: none;
 }
@@ -162,14 +170,13 @@
   background: #eeece6;
   color: #3e3a34;
   -webkit-mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51%
-      repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x,
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x;
   mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51%
-      repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x,
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x;
 }
+
 .app[data-look="flight"] .card.live[data-place="street"] .who {
   padding: 8px 0 10px;
   border-bottom: 2px dashed rgb(62 58 52 / 0.35);
@@ -179,13 +186,16 @@
   text-align: center;
   text-transform: uppercase;
 }
+
 .app[data-look="flight"] .card.live[data-place="street"] .who::before,
 .app[data-look="flight"] .card.live[data-place="street"] .who::after {
   content: " * ";
 }
+
 .app[data-look="flight"] .card.live[data-place="street"] .text {
   font-family: var(--type);
 }
+
 /* Makbuz fotoğrafı: Termal baskı gibi soluk. */
 .app[data-look="flight"] .card.live[data-place="street"] .photo img {
   filter: contrast(0.85) brightness(1.08);
@@ -200,6 +210,7 @@
   background-image: none;
   box-shadow: inset 0 0 0 1px rgb(138 109 59 / 0.25);
 }
+
 .app[data-look="flight"] .card.live[data-place="home"]::before {
   content: "✦  HOTEL TERMINUS  ✦";
   top: 16px;
@@ -215,6 +226,7 @@
   white-space: nowrap;
   transform: translateX(-50%);
 }
+
 .app[data-look="flight"] .card.live[data-place="home"] .who {
   padding-bottom: 10px;
   border-bottom: 3px double rgb(138 109 59 / 0.55);
@@ -222,6 +234,7 @@
   font-style: italic;
   font-weight: 600;
 }
+
 .app[data-look="flight"] .card.live[data-place="home"] .photo {
   box-shadow: 0 0 0 1px rgb(138 109 59 / 0.5);
 }
@@ -232,20 +245,272 @@
     --stub: 92px;
     padding-right: calc(40px + var(--stub));
   }
+
   .app[data-look="flight"] .card.live[data-place="work"] .who::after {
     font-size: 14px;
   }
+
   .app[data-look="flight"] .card.live[data-place="work"]::after {
     background-size:
       40px 55%,
       auto;
   }
+
   .app[data-look="flight"] .card.live[data-place="home"] {
     padding-top: 58px;
     padding-left: 40px;
   }
+
   .app[data-look="flight"] .card.live[data-place="home"]::before {
     top: 22px;
     font-size: 15px;
+  }
+}
+
+
+/* ========== Geri Sayım: Yılbaşı gecesi ========== */
+.app[data-look="countdown"] {
+  /* Şampanya altını, kış mavisi ve süpermarket etiketinin kırmızısı. */
+  --gold: #e2bd62;
+  --gold-glow: rgb(226 189 98 / 0.55);
+  --night: #0f1a2e;
+  --frost: #eef3f7;
+  --tag: #ffe14d;
+  --tag-red: #c8102e;
+}
+
+/* ---------- Gökyüzü: Karlı sabah, gri öğle, mor akşamüstü, lacivert gece, altın gece yarısı. ---------- */
+.app[data-look="countdown"][data-phase="morning"] {
+  --sky-top: #45596c;
+  --sky-bottom: #0e141b;
+}
+
+.app[data-look="countdown"][data-phase="noon"] {
+  --sky-top: #69737c;
+  --sky-bottom: #15191d;
+}
+
+.app[data-look="countdown"][data-phase="afternoon"] {
+  --sky-top: #574569;
+  --sky-bottom: #120e19;
+}
+
+.app[data-look="countdown"][data-phase="night"] {
+  --sky-top: #1b2a4a;
+  --sky-bottom: #05070d;
+}
+
+.app[data-look="countdown"][data-phase="late"] {
+  --sky-top: #3d2c0c;
+  --sky-bottom: #07060a;
+}
+
+/* ---------- Saat: Meydandaki geri sayım ekranı gibi altın rakamlar. ---------- */
+.app[data-look="countdown"] .digit {
+  background: var(--night);
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.app[data-look="countdown"] .digit::after {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.app[data-look="countdown"] .colon {
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.app[data-look="countdown"] .time[data-lie="true"] .digit {
+  color: #ff6a4d;
+}
+
+.app[data-look="countdown"] .pip[data-on="true"] {
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold-glow);
+}
+
+.app[data-look="countdown"] .meter[data-low="true"] .pip[data-on="true"] {
+  background: var(--blood);
+  box-shadow: 0 0 6px rgb(194 42 29 / 0.6);
+}
+
+/* ---------- Bütün kartlar: Kıvrık köşe yok, fotoğraf düz basılı. ---------- */
+.app[data-look="countdown"] .card.live,
+.app[data-look="countdown"] .card.back {
+  border-radius: 12px;
+  clip-path: none;
+}
+
+.app[data-look="countdown"] .card.live .photo {
+  padding: 6px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+  transform: none;
+}
+
+.app[data-look="countdown"] .card.live .photo::before {
+  display: none;
+}
+
+/* ---------- Süpermarket: Sarı indirim etiketi. ---------- */
+/* Kırmızı başlık bandı, köşede barkod, askı deliği. */
+.app[data-look="countdown"] .card.live[data-place="work"] {
+  overflow: hidden;
+  /* Alttaki barkod yazının üstüne binmesin. */
+  padding-bottom: 50px;
+  background: var(--tag);
+  color: #231714;
+}
+
+.app[data-look="countdown"] .card.live[data-place="work"] .who {
+  position: relative;
+  z-index: 1;
+  padding: 4px 0 8px;
+  border: 0;
+  background: var(--tag-red);
+  box-shadow: 0 0 0 100vmax var(--tag-red);
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.app[data-look="countdown"] .card.live[data-place="work"] .who::after {
+  content: "STAFF · TILL 3 · CLOSES 14:00";
+  display: block;
+  margin-top: 6px;
+  font-family: var(--type);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+
+/* Askı deliği: Etiket rafa böyle asılır. */
+.app[data-look="countdown"] .card.live[data-place="work"]::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sky-bottom);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+/* Köşede küçük barkod. */
+.app[data-look="countdown"] .card.live[data-place="work"]::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 64px;
+  height: 26px;
+  background: repeating-linear-gradient(90deg,
+      #231714 0 2px,
+      transparent 2px 4px,
+      #231714 4px 5px,
+      transparent 5px 8px,
+      #231714 8px 11px,
+      transparent 11px 13px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* ---------- Şehir: Buzlu cam. ---------- */
+/* Köşelerde kırağı, üstünde kar taneleri, ince mavi çerçeve. */
+.app[data-look="countdown"] .card.live[data-place="street"] {
+  -webkit-mask: none;
+  mask: none;
+  background-color: var(--frost);
+  background-image:
+    radial-gradient(circle at 0 0, rgb(255 255 255 / 0.95), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgb(255 255 255 / 0.9), transparent 30%),
+    radial-gradient(circle, rgb(120 150 180 / 0.22) 1.5px, transparent 2px);
+  background-size:
+    auto,
+    auto,
+    26px 26px;
+  box-shadow: inset 0 0 0 2px rgb(120 150 180 / 0.35);
+  color: #1d2a3a;
+}
+
+.app[data-look="countdown"] .card.live[data-place="street"] .who {
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgb(120 150 180 / 0.45);
+  color: var(--night);
+  letter-spacing: 0.02em;
+}
+
+.app[data-look="countdown"] .card.live[data-place="street"] .who::before {
+  content: "❄ ";
+  color: #7896b4;
+}
+
+/* ---------- Ev: Yılbaşı kartı. ---------- */
+/* Krem kalın kâğıt, altın çift çerçeve, üstte renkli yılbaşı ışıkları. */
+.app[data-look="countdown"] .card.live[data-place="home"] {
+  padding-top: 40px;
+  padding-left: 18px;
+  background-color: #fbf6ea;
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 6px #fbf6ea,
+    inset 0 0 0 8px rgb(184 142 56 / 0.7),
+    inset 0 0 0 11px #fbf6ea,
+    inset 0 0 0 12px rgb(184 142 56 / 0.45);
+}
+
+/* Işık dizisi: Teli ve beş renkli ampuller. */
+.app[data-look="countdown"] .card.live[data-place="home"]::before {
+  top: 14px;
+  left: 24px;
+  right: 24px;
+  width: auto;
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 9px, #e8463c 4px, transparent 4.5px) 0 0 / 100px 14px repeat-x,
+    radial-gradient(circle at 30px 9px, #f2c230 4px, transparent 4.5px) 0 0 / 100px 14px repeat-x,
+    radial-gradient(circle at 50px 9px, #3fae5a 4px, transparent 4.5px) 0 0 / 100px 14px repeat-x,
+    radial-gradient(circle at 70px 9px, #3a86d8 4px, transparent 4.5px) 0 0 / 100px 14px repeat-x,
+    radial-gradient(circle at 90px 9px, #c05ad8 4px, transparent 4.5px) 0 0 / 100px 14px repeat-x,
+    linear-gradient(rgb(60 50 40 / 0.5), rgb(60 50 40 / 0.5)) 0 4px / 100% 1px no-repeat;
+  box-shadow: none;
+  transform: none;
+}
+
+.app[data-look="countdown"] .card.live[data-place="home"] .who {
+  padding-bottom: 10px;
+  border-bottom: 3px double rgb(184 142 56 / 0.6);
+  color: #6b4a16;
+  font-family: var(--body);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.app[data-look="countdown"] .card.live[data-place="home"] .photo {
+  box-shadow: 0 0 0 1px rgb(184 142 56 / 0.5);
+}
+
+/* ---------- Geniş ekran ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .app[data-look="countdown"] .card.live[data-place="work"] .who::after {
+    font-size: 14px;
+  }
+
+  .app[data-look="countdown"] .card.live[data-place="home"] {
+    padding-top: 52px;
+    padding-left: 40px;
+  }
+
+  .app[data-look="countdown"] .card.live[data-place="home"]::before {
+    top: 20px;
+    left: 40px;
+    right: 40px;
   }
 }
