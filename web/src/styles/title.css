@@ -1,46 +1,38 @@
-/* Title screen: the real countdown to midnight over the chapters' vision photos, and the chapters as case files. */
+/* Title screen: the real countdown to midnight over a street at night, and the chapters as case files. */
 
-/* ---------- Background: the vision photos fade into each other, slowly zooming in. ---------- */
+/* ---------- Background: a foggy street at night, slowly drifting closer. ---------- */
 .title-app {
   --amber: #ffb547;
   --amber-glow: rgb(255 170 60 / 0.5);
 }
-.reel {
+.backdrop {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
   background: var(--night);
 }
-.reel img {
+.backdrop img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  animation-name: reel;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  /* The clock tower stays in view on narrow phones too. */
+  object-position: 62% 40%;
+  opacity: 0.42;
+  animation: drift 40s ease-in-out infinite alternate;
 }
-/* Each photo shows for one slot of the cycle: fade in, hold, fade out. */
-@keyframes reel {
-  0% {
-    opacity: 0;
+@keyframes drift {
+  from {
     transform: scale(1);
   }
-  8%,
-  30% {
-    opacity: 0.32;
-  }
-  38%,
-  100% {
-    opacity: 0;
-    transform: scale(1.08);
+  to {
+    transform: scale(1.08) translateX(-1.5%);
   }
 }
 /* Dark at the edges and the bottom, so the text always reads. */
-.reel::after {
+.backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -248,23 +240,17 @@
 
 /* ---------- Less motion: one still photo, no flicker, no flipping digits. ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .reel img,
-  .reel::after,
+  .backdrop img,
+  .backdrop::after,
   .countdown .digit {
     animation: none;
-  }
-  .reel img:first-child {
-    opacity: 0.32;
   }
   .file {
     transition: none;
   }
 }
-html[data-effects="low"] .reel img,
-html[data-effects="low"] .reel::after,
+html[data-effects="low"] .backdrop img,
+html[data-effects="low"] .backdrop::after,
 html[data-effects="low"] .countdown .digit {
   animation: none;
-}
-html[data-effects="low"] .reel img:first-child {
-  opacity: 0.32;
 }

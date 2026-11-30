@@ -17,7 +17,7 @@ import { say } from "../i18n/languages";
 // Yazılar.
 import { UI } from "../i18n/ui";
 
-// Title screen: a live countdown to the player's own midnight, over the chapters' vision photos,
+// Title screen: a live countdown to the player's own midnight over a foggy street at night,
 // and every chapter as a case file stamped with the deaths found so far.
 export function TitleScreen({
   chapters,
@@ -31,20 +31,12 @@ export function TitleScreen({
   onPick: (id: string) => void;
 }) {
   const left = useTimeToMidnight();
-  // Chapters that have a cover photo, for the slow slideshow behind everything.
-  const reel = chapters.filter((chapter) => CHAPTER_COVERS[chapter.id]);
 
   return (
     <div className="app title-app">
-      <div className="reel" aria-hidden="true">
-        {reel.map((chapter, i) => (
-          <img
-            key={chapter.id}
-            src={coverUrl(chapter.id, CHAPTER_COVERS[chapter.id].image)}
-            alt=""
-            style={{ animationDelay: `${i * 8}s`, animationDuration: `${reel.length * 8}s` }}
-          />
-        ))}
+      {/* An empty street at night, a clock tower in the fog. */}
+      <div className="backdrop" aria-hidden="true">
+        <img src="/title/street.jpg" alt="" />
       </div>
       <Controls language={language} onLanguage={onLanguage} />
       <div className="screen title-screen">
