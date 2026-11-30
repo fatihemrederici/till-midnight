@@ -33,7 +33,7 @@ STORIES = HERE.parent / "stories"
 
 # Gemini'ye oyunun kuralları.
 INSTRUCTIONS = """
-You write chapters for Till Midnight, a swipe survival game in the spirit of Final Destination.
+You write chapters for Till Midnight, a swipe survival game where death comes back through small everyday choices.
 The player had a vision of a disaster, escaped it, and must survive until midnight.
 Death comes back through small everyday choices that seem harmless when made.
 

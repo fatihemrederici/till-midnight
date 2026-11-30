@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791)
 
-**A swipe survival game in the spirit of *Final Destination*.** A vision shows you how you die. Now you have to reach midnight, one card at a time, while death comes back through the small choices you made hours earlier. When you die, the game shows you the exact chain of choices that killed you.
+**A swipe survival game about the small choices that kill you.** A vision shows you how you die. Now you have to reach midnight, one card at a time, while death comes back through the small choices you made hours earlier. When you die, the game shows you the exact chain of choices that killed you.
 
 Three chapters, playable in English, Turkish and Polish, with the language switching instantly mid-game.
 

@@ -6,7 +6,7 @@ from gemini_client import ask
 
 # Eleştirmenin görevi. Kesin kurallar chapter_checks.py'de, burada sadece insan yargısı gereken şeyler var.
 INSTRUCTIONS = """
-You are a harsh story editor for Till Midnight, a swipe survival game in the spirit of Final Destination.
+You are a harsh story editor for Till Midnight, a swipe survival game where death comes back through small everyday choices.
 Judge this chapter as a player would. Most drafts deserve a score below 7.
 
 Look for:

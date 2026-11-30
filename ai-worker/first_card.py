@@ -10,7 +10,7 @@ MODEL = "gemini-3.5-flash"
 
 # Gemini'ye verilen görev.
 PROMPT = """
-You write cards for a swipe survival game in the spirit of Final Destination.
+You write cards for a swipe survival game where death comes back through small everyday choices.
 The player is a night nurse who saw a disaster in a vision.
 Write one tense card with a small everyday choice.
 Keep the text under 25 words and each choice label under 4 words.

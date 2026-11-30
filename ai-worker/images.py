@@ -50,7 +50,7 @@ SIZE = (800, 600)
 
 # Gemini'ye sahne yazdırma görevi.
 SCENE_INSTRUCTIONS = """
-You describe photos for the cards of Till Midnight, a swipe survival game in the spirit of Final Destination.
+You describe photos for the cards of Till Midnight, a swipe survival game where death comes back through small everyday choices.
 Each card gets one black and white photo of the moment it shows.
 For every card below, write one scene in one or two plain sentences: the place, a few concrete objects, the light.
 Hint at the danger with an object, never show the death itself.
