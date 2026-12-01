@@ -15,7 +15,7 @@ import { CHAPTER_COVERS, coverUrl } from "../i18n/chapters";
 // Dil yardımcısı.
 import { say } from "../i18n/languages";
 // Yazılar.
-import { UI } from "../i18n/ui";
+import { GAME_TITLE, UI } from "../i18n/ui";
 
 // Title screen: a live countdown to the player's own midnight over a foggy street at night,
 // and every chapter as a case file stamped with the deaths found so far.
@@ -41,7 +41,7 @@ export function TitleScreen({
       <Controls language={language} onLanguage={onLanguage} />
       <div className="screen title-screen">
         <header className="title-head">
-          <h1 className="big">{UI.gameTitle[language]}</h1>
+          <h1 className="big">{GAME_TITLE}</h1>
           <div className="countdown">
             <Clock value={left} lie={false} />
             <p className="countdown-label">{UI.untilMidnight[language]}</p>

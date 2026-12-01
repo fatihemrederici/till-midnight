@@ -48,10 +48,9 @@ export function App() {
   // Geri sarmanın başladığı saat.
   const rewindFrom = useRef("23:40");
 
-  // Sayfanın dilini ve sekme başlığını güncel tut.
+  // Sayfanın dilini güncel tut. The tab title stays "Till Midnight" from index.html.
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = UI.gameTitle[language];
   }, [language]);
 
   // Dili değiştirir: Tüm metinler bu değerden okunduğu için anında değişir.
