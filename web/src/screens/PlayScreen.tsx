@@ -4,6 +4,8 @@ import { Controls } from "../components/Controls";
 import { Meters } from "../components/Meters";
 // Kaydırılan kart.
 import { SwipeCard } from "../components/SwipeCard";
+// The photo of the place behind the cards.
+import { PlaceBackdrop } from "../components/PlaceBackdrop";
 // Motor.
 import { currentCard } from "../game/engine";
 // Biten göstergelerin ekran etkileri.
@@ -44,6 +46,8 @@ import { setScore, stopScore } from "../audio/score";
 
 // Bölümün fotoğraflarının adresi.
 const imagesOf = (storyId: string) => `/stories/${storyId}/images`;
+// The background photo of a place, like stories/new-years-eve/images/place-street.jpg.
+const placePhoto = (storyId: string, place: string) => `${imagesOf(storyId)}/place-${place}.jpg`;
 
 // Son saatin başladığı dakika: 23:00.
 const LAST_HOUR = 23 * 60;
@@ -90,6 +94,7 @@ export function PlayScreen({
     story.cards.forEach((item) => {
       if (item.image) new Image().src = `${imagesOf(story.id)}/${item.image}`;
     });
+    for (const place of ["street", "home", "work"]) new Image().src = placePhoto(story.id, place);
   }, [story]);
   // Arka plan müziği ve ortam sesi kartın saatine ve yerine göre değişir.
   useEffect(() => {
@@ -144,6 +149,7 @@ export function PlayScreen({
       data-phase={dayPhase(time)}
       data-look={story.theme ?? "classic"}
     >
+      <PlaceBackdrop src={placePhoto(story.id, card.place)} />
       <Eyelids level={effects.body} />
       <Blink count={effects.blink.count} deep={effects.blink.deep} />
       <HeartPulse active={effects.body > 0} />

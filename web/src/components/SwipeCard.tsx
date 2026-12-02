@@ -12,7 +12,10 @@ import { say } from "../i18n/languages";
 import type { useSwipe } from "../hooks/useSwipe";
 
 // Kartın ihtiyacı olan kaydırma bilgileri.
-type Swipe = Pick<ReturnType<typeof useSwipe>, "dx" | "moving" | "transform" | "handlers">;
+type Swipe = Pick<
+  ReturnType<typeof useSwipe>,
+  "dx" | "moving" | "leaving" | "pull" | "transform" | "handlers"
+>;
 
 // Parmakla kaydırılan kart ve arkasındaki kart.
 export function SwipeCard({
@@ -38,12 +41,14 @@ export function SwipeCard({
   // Kaydırma miktarı.
   const { dx } = swipe;
   return (
-    <div className="table">
+    // --pull lets the card behind rise as the top card is pulled away.
+    <div className="table" style={{ "--pull": swipe.pull } as React.CSSProperties}>
       <div className="card back" aria-hidden="true" />
       <div
         className="card live"
         key={card.id}
         data-moving={swipe.moving}
+        data-leaving={swipe.leaving !== null}
         data-place={card.place}
         style={{ transform: swipe.transform }}
         {...swipe.handlers}
