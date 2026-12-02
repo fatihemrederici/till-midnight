@@ -15,6 +15,9 @@ export const TUTORIAL = {
     tr: "Nasıl oynanır?",
     pl: "Jak grać?",
   } satisfies Line,
+  back: { en: "Back", tr: "Geri", pl: "Wstecz" } satisfies Line,
+  gotIt: { en: "Got it", tr: "Anladım", pl: "Jasne" } satisfies Line,
+  close: { en: "Close", tr: "Kapat", pl: "Zamknij" } satisfies Line,
   clock: {
     en: "Stay alive until midnight. Every card is one moment of the day.",
     tr: "Gece yarısına kadar hayatta kal. Her kart günün bir anı.",
@@ -57,3 +60,44 @@ export function lowMeterText(language: Language, meter: MeterName): string {
     pl: `${name}: prawie zero. Jeszcze jeden spadek i giniesz.`,
   }[language];
 }
+
+// The meter names on the title screen, where no chapter is loaded yet.
+export const DEFAULT_METERS: Record<Language, [MeterName, MeterName]> = {
+  en: [
+    { emoji: "🧠", label: "Mind" },
+    { emoji: "❤️", label: "Body" },
+  ],
+  tr: [
+    { emoji: "🧠", label: "Akıl" },
+    { emoji: "❤️", label: "Sağlık" },
+  ],
+  pl: [
+    { emoji: "🧠", label: "Rozum" },
+    { emoji: "❤️", label: "Zdrowie" },
+  ],
+};
+
+// A real death chain from The Countdown, to show how a trap works.
+export const EXAMPLE_CHAIN: Record<Language, { steps: [string, string][]; death: string }> = {
+  en: {
+    steps: [
+      ["08:05", "You let Leo use the old cord from the basement"],
+      ["19:00", "You let him take the battery out of the smoke alarm"],
+    ],
+    death: "20:30 · Taco Night",
+  },
+  tr: {
+    steps: [
+      ["08:05", "Leo’nun bodrumdan bulduğu eski kabloyu kullanmasına izin verdin"],
+      ["19:00", "Duman dedektörünün pilini çıkarmasına izin verdin"],
+    ],
+    death: "20:30 · Taco Gecesi",
+  },
+  pl: {
+    steps: [
+      ["08:05", "Pozwoliłeś Leo użyć starego przedłużacza z piwnicy"],
+      ["19:00", "Pozwoliłeś mu wyjąć baterię z czujnika dymu"],
+    ],
+    death: "20:30 · Wieczór tacos",
+  },
+};

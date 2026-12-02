@@ -145,3 +145,175 @@
     animation: none;
   }
 }
+
+/* "How to play" on the title screen: a paper panel over the dark street. */
+.howto {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(8 5 4 / 0.8);
+}
+.howto-panel {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 22px 22px 18px;
+  background: var(--paper);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.7);
+  color: var(--paper-ink);
+  animation: tour-in 0.3s ease-out;
+}
+.howto-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  color: var(--paper-ink);
+  font-size: 30px;
+  line-height: 1;
+}
+.howto-title {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1;
+}
+.howto-step {
+  animation: tour-in 0.25s ease-out;
+}
+/* The picture of each step sits on a dark strip, like a still from the game. */
+.howto-picture {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  margin-bottom: 14px;
+  padding: 16px;
+  background: var(--night);
+  color: var(--paper);
+}
+.howto-text {
+  min-height: 5.6em;
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.howto-clock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.howto-clock .time {
+  color: var(--amber, #ffb547);
+  font-family: var(--display);
+  font-size: 54px;
+  font-weight: 800;
+}
+.howto-goal {
+  font-family: var(--display);
+  font-size: 26px;
+  opacity: 0.7;
+}
+.howto-swipe {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--display);
+  font-size: 28px;
+}
+.howto-card {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  width: 120px;
+  height: 118px;
+  padding: 0 16px;
+  background: var(--paper);
+  animation: howto-tilt 1.8s ease-in-out infinite;
+}
+.howto-card i {
+  height: 8px;
+  background: rgb(0 0 0 / 0.18);
+}
+.howto-card i:last-of-type {
+  width: 60%;
+}
+.howto-card .tour-hand {
+  top: 60%;
+  font-size: 40px;
+}
+@keyframes howto-tilt {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateX(-10px) rotate(-6deg);
+  }
+  70% {
+    transform: translateX(10px) rotate(6deg);
+  }
+}
+.howto-meters {
+  display: grid;
+  gap: 14px;
+  width: min(260px, 100%);
+}
+.howto-meter {
+  display: grid;
+  gap: 6px;
+  font-size: 17px;
+}
+.howto-pips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.howto-pips i {
+  height: 10px;
+  background: rgb(255 255 255 / 0.15);
+}
+.howto-pips i[data-on="true"] {
+  background: var(--paper);
+}
+.howto-meter[data-low="true"] .howto-pips i[data-on="true"] {
+  background: var(--blood);
+}
+.howto-chain {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--type);
+  font-size: 14px;
+  line-height: 1.35;
+  list-style: none;
+}
+.howto-chain b {
+  color: var(--amber, #ffb547);
+}
+.howto-chain li + li::before {
+  content: "↓ ";
+  opacity: 0.6;
+}
+.howto-death {
+  color: #ff6a4d;
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  .howto-text {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .howto-panel,
+  .howto-step,
+  .howto-card {
+    animation: none;
+  }
+}
