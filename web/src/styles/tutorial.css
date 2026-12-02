@@ -1,0 +1,147 @@
+/* First-game tutorial: everything darkens except the part being explained. */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  /* Catches every touch, so the card can't be swiped by accident. */
+  touch-action: none;
+}
+.tour-hole {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 0 0 0 200vmax rgb(8 5 4 / 0.78);
+  outline: 2px solid var(--amber, #ffb547);
+  outline-offset: 2px;
+  transition:
+    top 0.35s ease,
+    left 0.35s ease,
+    width 0.35s ease,
+    height 0.35s ease;
+  pointer-events: none;
+}
+.tour-tip {
+  position: absolute;
+  width: min(460px, calc(100vw - 32px));
+  padding: 16px 18px 14px;
+  background: var(--paper);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.6);
+  color: var(--paper-ink);
+  transform: translateX(-50%);
+  animation: tour-in 0.3s ease-out;
+}
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+.tour-text {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+@media (min-width: 900px) {
+  .tour-text {
+    font-size: 20px;
+  }
+}
+.tour-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tour-dots {
+  display: flex;
+  gap: 6px;
+  margin-right: auto;
+}
+.tour-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.2);
+}
+.tour-dots i[data-on="true"] {
+  background: var(--blood);
+}
+.tour-skip,
+.tour-next {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.tour-skip {
+  background: none;
+  color: var(--paper-ink);
+  opacity: 0.7;
+}
+.tour-next {
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+.tour-next:focus-visible,
+.tour-skip:focus-visible {
+  outline: 3px solid var(--blood);
+  outline-offset: 2px;
+}
+/* A finger slides left and right over the card. */
+.tour-hand {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  font-size: 46px;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.6));
+  animation: tour-hand 1.8s ease-in-out infinite;
+}
+@keyframes tour-hand {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+  30% {
+    transform: translateX(-160%) rotate(-12deg);
+  }
+  70% {
+    transform: translateX(60%) rotate(12deg);
+  }
+}
+
+/* The low meter hint: a note at the bottom that disappears by itself. */
+.hint-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 15;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--blood);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 17px;
+  transform: translateX(-50%);
+  animation: tour-in 0.3s ease-out;
+}
+
+/* "How to play" on the title screen. */
+.how-to {
+  justify-self: start;
+  padding: 0;
+  color: var(--dust);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-hole,
+  .tour-tip,
+  .hint-toast {
+    transition: none;
+    animation: none;
+  }
+  .tour-hand {
+    animation: none;
+  }
+}

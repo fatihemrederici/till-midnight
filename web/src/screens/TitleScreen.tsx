@@ -16,6 +16,9 @@ import { CHAPTER_COVERS, coverUrl } from "../i18n/chapters";
 import { say } from "../i18n/languages";
 // Yazılar.
 import { GAME_TITLE, UI } from "../i18n/ui";
+// "How to play" shows the tutorial again.
+import { resetTutorial } from "../hooks/useTutorial";
+import { TUTORIAL } from "../i18n/tutorial";
 
 // Title screen: a live countdown to the player's own midnight over a foggy street at night,
 // and every chapter as a case file stamped with the deaths found so far.
@@ -47,6 +50,19 @@ export function TitleScreen({
             <p className="countdown-label">{UI.untilMidnight[language]}</p>
           </div>
           <p className="lede">{UI.tagline[language]}</p>
+          {chapters.length > 0 && (
+            <button
+              className="link how-to"
+              onClick={() => {
+                // Show the tutorial again, in the first chapter.
+                resetTutorial();
+                unlockAudio();
+                onPick(chapters[0].id);
+              }}
+            >
+              {TUTORIAL.howToPlay[language]}
+            </button>
+          )}
         </header>
         <ol className="files">
           {chapters.map((chapter, i) => {
@@ -63,7 +79,9 @@ export function TitleScreen({
                     onPick(chapter.id);
                   }}
                 >
-                  {cover && <img className="file-photo" src={coverUrl(chapter.id, cover.image)} alt="" />}
+                  {cover && (
+                    <img className="file-photo" src={coverUrl(chapter.id, cover.image)} alt="" />
+                  )}
                   <span className="file-body">
                     <span className="file-case">
                       {UI.caseFile[language]} {String(i + 1).padStart(2, "0")}

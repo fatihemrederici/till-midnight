@@ -16,7 +16,8 @@ const FLING_MS = 200;
 const prefersCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Kart kaydırma davranışı: Parmak, düğme ve ok tuşları hepsi buradan geçer.
-export function useSwipe(onChoose: (side: Side) => void) {
+// locked: While the tutorial is open, the card can't be chosen.
+export function useSwipe(onChoose: (side: Side) => void, locked = false) {
   // Kartın konumu: Parmak kadar kayar.
   const [dx, setDx] = useState(0);
   // Parmak kartta mı?
@@ -33,7 +34,7 @@ export function useSwipe(onChoose: (side: Side) => void) {
   // Kartı uçurur, sonra seçimi uygular.
   const fling = (side: Side) => {
     // Uçarken tekrar seçilemez.
-    if (leaving) return;
+    if (leaving || locked) return;
     // Ses motorunu garantiye al.
     unlockAudio();
     // Hışırtı ve küçük titreşim.
@@ -67,7 +68,7 @@ export function useSwipe(onChoose: (side: Side) => void) {
   const handlers = {
     onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
       // Uçarken dokunma yok.
-      if (leaving) return;
+      if (leaving || locked) return;
       setMoving(true);
       startX.current = event.clientX;
       unlockAudio();

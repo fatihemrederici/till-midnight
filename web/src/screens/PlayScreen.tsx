@@ -29,7 +29,16 @@ import { UI } from "../i18n/ui";
 // Ortak özellikler.
 import type { ScreenProps } from "./types";
 // Fotoğrafları önceden yüklemek için.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+// First-game tutorial and the low meter hint.
+import { Tutorial, type TutorialStep } from "../components/Tutorial";
+import {
+  lowMeterHintSeen,
+  markLowMeterHintSeen,
+  markTutorialSeen,
+  tutorialSeen,
+} from "../hooks/useTutorial";
+import { lowMeterText, metersText, TUTORIAL, type MeterName } from "../i18n/tutorial";
 // Arka plan müziği.
 import { setScore, stopScore } from "../audio/score";
 
@@ -38,6 +47,11 @@ const imagesOf = (storyId: string) => `/stories/${storyId}/images`;
 
 // Son saatin başladığı dakika: 23:00.
 const LAST_HOUR = 23 * 60;
+// How long the low meter hint stays on screen.
+const HINT_MS = 6000;
+
+// Devices with a mouse also get the arrow keys explained.
+const hasKeyboard = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // Oyun ekranı: Saat, göstergeler ve kaydırılan kart.
 export function PlayScreen({
@@ -47,14 +61,22 @@ export function PlayScreen({
   state,
   tries,
   onChoose,
-}: ScreenProps & { state: GameState; tries: number; onChoose: (side: Side) => void }) {
+}: ScreenProps & {
+  state: GameState;
+  tries: number;
+  onChoose: (side: Side) => void;
+}) {
   // Şu anki kart.
   const card = currentCard(story, state);
   // Kartın gerçek saati ve ekranda görünen saati. Mutfak saati gibi yalan söyleyebilir.
   const time = card.time;
   const shown = card.shownTime ?? time;
+  // The tutorial shows in the player's first game, until they finish or skip it.
+  const [touring, setTouring] = useState(() => !tutorialSeen());
+  // The low meter hint, shown once ever.
+  const [hint, setHint] = useState<string | null>(null);
   // Parmak, düğme ve klavye.
-  const swipe = useSwipe(onChoose);
+  const swipe = useSwipe(onChoose, touring);
   // Son saat: 23:00'ten sonra.
   const late = toMinutes(time) >= LAST_HOUR;
   // Kalp, uğultu ve darbe.
@@ -77,6 +99,40 @@ export function PlayScreen({
   useEffect(() => () => stopScore(), []);
   // Kaydırılan seçimin etkileyeceği göstergeler.
   const affected = swipe.side ? Object.keys(card[swipe.side].effects ?? {}) : [];
+
+  // A meter as the player sees it.
+  const meterName = (id: string): MeterName => {
+    const meter = story.meters.find((item) => item.id === id) ?? story.meters[0];
+    return { emoji: meter.emoji, label: say(meter.label, language) };
+  };
+
+  // The first time a meter drops to 1, say what that means.
+  const lowMeter = story.meters.find((meter) => state.meters[meter.id] === 1)?.id ?? null;
+  useEffect(() => {
+    if (!lowMeter || lowMeterHintSeen()) return;
+    markLowMeterHintSeen();
+    setHint(lowMeter);
+    const timer = window.setTimeout(() => setHint(null), HINT_MS);
+    return () => window.clearTimeout(timer);
+  }, [lowMeter]);
+
+  const steps: TutorialStep[] = [
+    { target: ".play .time", text: TUTORIAL.clock[language] },
+    {
+      target: ".card.live",
+      text: TUTORIAL.swipe[language] + (hasKeyboard() ? TUTORIAL.keys[language] : ""),
+      hand: true,
+    },
+    {
+      target: ".meters",
+      text: metersText(language, meterName("mind"), meterName("body")),
+    },
+    { target: ".card.live", text: TUTORIAL.traps[language] },
+  ];
+  const endTour = () => {
+    markTutorialSeen();
+    setTouring(false);
+  };
 
   return (
     <div
@@ -103,7 +159,9 @@ export function PlayScreen({
         <div className="day" aria-label={UI.goal[language]}>
           <div
             className="day-fill"
-            style={{ width: `${dayProgress(time, story.cards[0].time) * 100}%` }}
+            style={{
+              width: `${dayProgress(time, story.cards[0].time) * 100}%`,
+            }}
           />
           <span className="day-label">
             <span>{UI.goal[language]}</span>
@@ -150,6 +208,12 @@ export function PlayScreen({
           </button>
         </div>
       </div>
+      {hint && (
+        <p className="hint-toast" role="status" onClick={() => setHint(null)}>
+          {lowMeterText(language, meterName(hint))}
+        </p>
+      )}
+      {touring && <Tutorial steps={steps} language={language} onDone={endTour} />}
     </div>
   );
 }
