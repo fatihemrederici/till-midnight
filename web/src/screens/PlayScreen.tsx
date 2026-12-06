@@ -41,6 +41,9 @@ import {
   tutorialSeen,
 } from "../hooks/useTutorial";
 import { lowMeterText, metersText, TUTORIAL, type MeterName } from "../i18n/tutorial";
+// Phone notifications and the cracked screen of death.
+import { Pings } from "../components/Pings";
+import { DeathCrack } from "../components/DeathCrack";
 // Arka plan müziği.
 import { setScore, stopScore } from "../audio/score";
 
@@ -65,10 +68,13 @@ export function PlayScreen({
   state,
   tries,
   onChoose,
+  dying = false,
 }: ScreenProps & {
   state: GameState;
   tries: number;
   onChoose: (side: Side) => void;
+  // The last choice killed the player: the screen cracks before the death screen opens.
+  dying?: boolean;
 }) {
   // Şu anki kart.
   const card = currentCard(story, state);
@@ -80,7 +86,7 @@ export function PlayScreen({
   // The low meter hint, shown once ever.
   const [hint, setHint] = useState<string | null>(null);
   // Parmak, düğme ve klavye.
-  const swipe = useSwipe(onChoose, touring);
+  const swipe = useSwipe(onChoose, touring || dying);
   // Son saat: 23:00'ten sonra.
   const late = toMinutes(time) >= LAST_HOUR;
   // Kalp, uğultu ve darbe.
@@ -148,6 +154,7 @@ export function PlayScreen({
       data-late={late}
       data-phase={dayPhase(time)}
       data-look={story.theme ?? "classic"}
+      data-dying={dying}
     >
       <PlaceBackdrop src={placePhoto(story.id, card.place)} />
       <Eyelids level={effects.body} />
@@ -187,6 +194,7 @@ export function PlayScreen({
         <SwipeCard
           card={card}
           images={imagesOf(story.id)}
+          scene={placePhoto(story.id, card.place)}
           hallucination={hallucination}
           burst={effects.burst}
           flags={state.flags}
@@ -219,6 +227,14 @@ export function PlayScreen({
           {lowMeterText(language, meterName(hint))}
         </p>
       )}
+      <Pings
+        storyId={story.id}
+        cardId={card.id}
+        flags={state.flags}
+        language={language}
+        paused={touring || dying}
+      />
+      {dying && <DeathCrack time={shown} />}
       {touring && <Tutorial steps={steps} language={language} onDone={endTour} />}
     </div>
   );

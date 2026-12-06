@@ -21,6 +21,7 @@ type Swipe = Pick<
 export function SwipeCard({
   card,
   images,
+  scene,
   hallucination,
   burst,
   flags,
@@ -30,6 +31,8 @@ export function SwipeCard({
   card: Card;
   // Bölümün fotoğraf klasörünün adresi.
   images: string;
+  // The photo of the place, used on phones when the card has no photo of its own.
+  scene: string;
   // Akıl düşünce kart metninin yerine bir anlığına geçen cümle.
   hallucination: string | null;
   // Yazının üstündeki parazit.
@@ -53,6 +56,17 @@ export function SwipeCard({
         style={{ transform: swipe.transform }}
         {...swipe.handlers}
       >
+        {/* On phones the card is the whole screen: its photo fills it and the text sits on top.
+            The second copy is the double vision of a mind at its limit. */}
+        <div className="fill" aria-hidden="true">
+          <img src={card.image ? `${images}/${card.image}` : scene} alt="" draggable={false} />
+          <img
+            className="ghost"
+            src={card.image ? `${images}/${card.image}` : scene}
+            alt=""
+            draggable={false}
+          />
+        </div>
         <div className="who">{say(card.who, language)}</div>
         {/* Fotoğraf varsa bantla tutturulmuş bir baskı, yoksa emoji. */}
         <div className="face" aria-hidden="true" data-photo={Boolean(card.image)}>

@@ -67,6 +67,32 @@ export const sfx = {
     noise(1.1, 0.3, 1600, "bandpass", true);
     tone(200, 1600, 1.1, 0.1, "sawtooth");
   },
+  // A text message arrives: two short, bright notes.
+  message: () => {
+    tone(1318, 1318, 0.12, 0.09, "sine");
+    tone(1760, 1760, 0.18, 0.08, "sine", 0.11);
+  },
+  // A news alert: one soft chime.
+  news: () => {
+    tone(880, 880, 0.5, 0.07, "triangle");
+    tone(1320, 1320, 0.4, 0.03, "sine");
+  },
+  // One ring of an incoming call: a fast warble, twice.
+  ring: () => {
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j < 8; j++) {
+        tone(j % 2 ? 960 : 1200, j % 2 ? 960 : 1200, 0.05, 0.06, "sine", i * 0.6 + j * 0.05);
+      }
+    }
+  },
+  // The low battery warning: one low beep.
+  battery: () => tone(660, 520, 0.25, 0.08, "triangle"),
+  // The phone's glass cracks at the moment of death.
+  crack: () => {
+    noise(0.09, 0.6, 5200, "highpass");
+    noise(0.5, 0.25, 2600, "bandpass");
+    tone(2600, 1800, 0.08, 0.08, "square");
+  },
   // Kurtuluş: Yumuşak, geç gelen bir akor.
   win: () =>
     [196, 293.66, 392, 493.88].forEach((frequency, i) =>

@@ -21,6 +21,8 @@ import { RewindScreen } from "./screens/RewindScreen";
 import { TitleScreen } from "./screens/TitleScreen";
 import { VisionScreen } from "./screens/VisionScreen";
 import { WinScreen } from "./screens/WinScreen";
+// How long the screen cracks before the death screen.
+import { CRACK_MS } from "./components/DeathCrack";
 
 // Oyunun ekranları.
 type Screen = "loading" | "error" | "title" | "vision" | "play" | "end" | "rewind" | "deaths";
@@ -47,6 +49,8 @@ export function App() {
   const returnTo = useRef<Screen>("end");
   // Geri sarmanın başladığı saat.
   const rewindFrom = useRef("23:40");
+  // The screen is cracking: the death screen opens when it is done.
+  const [dying, setDying] = useState(false);
 
   // Sayfanın dilini güncel tut. The tab title stays "Till Midnight" from index.html.
   useEffect(() => {
@@ -93,11 +97,13 @@ export function App() {
   // Seçimi uygular.
   const onChoose = useCallback(
     (side: Side) => {
-      if (!story || !state) return;
+      if (!story || !state || dying) return;
       const next = choose(story, state, side);
-      setState(next);
       // Oyun sürüyorsa devam.
-      if (!next.endingId) return;
+      if (!next.endingId) {
+        setState(next);
+        return;
+      }
       // Bulunan sonlara ekle.
       addFound(next.endingId);
       // Sunucuya bildir. Hata olursa oyun yine sürer, sadece istatistik gelmez.
@@ -106,9 +112,22 @@ export function App() {
         .catch(() => setStats(null));
       // Geri sarmanın başlayacağı saat.
       rewindFrom.current = next.index >= 0 ? story.cards[next.index].time : "00:00";
-      setScreen("end");
+      const ending = story.endings.find((item) => item.id === next.endingId);
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (ending?.won || calm) {
+        setState(next);
+        setScreen("end");
+        return;
+      }
+      // A death: the last card stays on screen while the glass cracks, then the death screen.
+      setDying(true);
+      window.setTimeout(() => {
+        setDying(false);
+        setState(next);
+        setScreen("end");
+      }, CRACK_MS);
     },
-    [story, state, addFound],
+    [story, state, addFound, dying],
   );
 
   // Hikâye gelmeden gösterilen ekranlar.
@@ -142,7 +161,9 @@ export function App() {
     case "vision":
       return <VisionScreen story={story} language={language} onDone={startRun} />;
     case "play":
-      return <PlayScreen {...common} state={state!} tries={tries} onChoose={onChoose} />;
+      return (
+        <PlayScreen {...common} state={state!} tries={tries} onChoose={onChoose} dying={dying} />
+      );
     case "rewind":
       return <RewindScreen from={rewindFrom.current} to={story.cards[0].time} onDone={startRun} />;
     case "deaths":

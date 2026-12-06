@@ -44,3 +44,17 @@ export const UI = {
     pl: "{percent}% gier kończy się w ten sposób.",
   },
 } satisfies Record<string, Text>;
+
+// Words on the phone notifications.
+export const PHONE = {
+  now: { en: "now", tr: "şimdi", pl: "teraz" },
+  calling: { en: "Incoming call…", tr: "Gelen arama…", pl: "Połączenie przychodzące…" },
+  missed: { en: "Missed call", tr: "Cevapsız arama", pl: "Nieodebrane połączenie" },
+  ended: {
+    en: "Only static. Call ended.",
+    tr: "Sadece cızırtı. Arama bitti.",
+    pl: "Same trzaski. Rozmowa zakończona.",
+  },
+  accept: { en: "Answer", tr: "Cevapla", pl: "Odbierz" },
+  decline: { en: "Decline", tr: "Reddet", pl: "Odrzuć" },
+} satisfies Record<string, Text>;
