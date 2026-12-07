@@ -109,7 +109,9 @@ export type GameState = {
 };
 
 // Ölüm zincirinin bir adımı: Saat ve o seçimin geçmiş zaman cümlesi.
-export type ChainStep = { time: string; text: Text };
+// card and flags: the card the choice was made on and the flags at that moment, to show its photo
+// and the warning that came with it.
+export type ChainStep = { time: string; text: Text; card: Card; flags: Condition };
 
 // Sunucunun koşu cevabındaki istatistikler.
 export type RunStats = { runs: number; players: number; survived: number; sameEnding: number };

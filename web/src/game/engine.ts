@@ -85,6 +85,12 @@ export function choose(story: Story, state: GameState, side: Side): GameState {
   return { flags, meters, index, choices, endingId: null, after: afterText(choice, state.flags) };
 }
 
+// Plays the given choices from the start and returns the state they lead to.
+// Rewinding to an earlier card uses it, so the run continues exactly as it was at that moment.
+export function replay(story: Story, choices: Side[]): GameState {
+  return choices.reduce((state, side) => choose(story, state, side), newGame(story));
+}
+
 // Seçimin sonucu: Seçimden önceki işaretlere uyan ilk varyant, yoksa normal metin.
 export function afterText(choice: Choice, flags: Condition): Text | null {
   const variant = choice.variants?.find((item) => holds(item.when, flags));
@@ -120,7 +126,12 @@ export function deathChain(story: Story, choices: Side[]): ChainStep[] {
   const last = steps[steps.length - 1];
   if (!ending || ending.won || !last) return [];
   // Adımı zincir satırına çevirir.
-  const line = (step: Step): ChainStep => ({ time: step.card.time, text: step.choice.past });
+  const line = (step: Step): ChainStep => ({
+    time: step.card.time,
+    text: step.choice.past,
+    card: step.card,
+    flags: step.flags,
+  });
 
   // Gösterge ölümü mü?
   const meter = story.meters.find((item) => Object.values(item.endings).includes(ending.id));

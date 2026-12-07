@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 // Saat hesapları.
 import { dayProgress } from "./clock";
 // Test edilen motor.
-import { afterText, cardText, choose, deathChain, holds, newGame } from "./engine";
+import { afterText, cardText, choose, deathChain, holds, newGame, replay } from "./engine";
 // Tipler.
 import type { Card, Choice, Side, Story, Text } from "./types";
 
@@ -29,7 +29,11 @@ describe("engine", () => {
   // Yeni bölüm eklenince test otomatik onu da kapsar.
   it("finds every chapter", () => {
     // Üç bölüm var.
-    expect(chapters.map((story) => story.id).sort()).toEqual(["first-day", "last-flight", "new-years-eve"]);
+    expect(chapters.map((story) => story.id).sort()).toEqual([
+      "first-day",
+      "last-flight",
+      "new-years-eve",
+    ]);
   });
 
   // Java motoruyla birebir aynı sonuçlar çıkmalı.
@@ -184,4 +188,25 @@ describe("engine", () => {
     // Akşam başlayan bölümde 22:00 da yolun yarısı.
     expect(dayProgress("22:00", "20:00")).toBe(0.5);
   });
+});
+
+// Rewinding: a run replayed up to a card is the same run, choice by choice.
+describe("replay", () => {
+  it.each(chapters.map((story) => [story.id, story] as const))(
+    "rebuilds every moment of %s from its choices",
+    (id, story) => {
+      const path = Object.keys(allPaths).find((key) => key.endsWith(`/${id}.txt`))!;
+      for (const line of allPaths[path].trim().split("\n").slice(0, 200)) {
+        const sides = [...line.split(" ")[0]].map(
+          (letter) => (letter === "L" ? "left" : "right") as Side,
+        );
+        let state = newGame(story);
+        sides.forEach((side, i) => {
+          expect(replay(story, sides.slice(0, i)), line).toEqual(state);
+          state = choose(story, state, side);
+        });
+        expect(replay(story, sides).endingId, line).toBe(line.split(" ")[1]);
+      }
+    },
+  );
 });

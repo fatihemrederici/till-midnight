@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // Sunucu çağrıları.
 import { fetchChapters, fetchStory, submitRun } from "./data/api";
 // Motor.
-import { choose, newGame } from "./game/engine";
+import { choose, currentCard, newGame, replay } from "./game/engine";
 // Tipler.
 import type { GameState, Language, RunStats, Side, Story, StorySummary } from "./game/types";
 // Bulunan sonlar.
@@ -21,8 +21,8 @@ import { RewindScreen } from "./screens/RewindScreen";
 import { TitleScreen } from "./screens/TitleScreen";
 import { VisionScreen } from "./screens/VisionScreen";
 import { WinScreen } from "./screens/WinScreen";
-// How long the screen cracks before the death screen.
-import { CRACK_MS } from "./components/DeathCrack";
+// The broken glass of a death and how long it stays before the death screen.
+import { type Breakage, CRACK_MS, newBreakage } from "./components/DeathCrack";
 
 // Oyunun ekranları.
 type Screen = "loading" | "error" | "title" | "vision" | "play" | "end" | "rewind" | "deaths";
@@ -51,6 +51,12 @@ export function App() {
   const rewindFrom = useRef("23:40");
   // The screen is cracking: the death screen opens when it is done.
   const [dying, setDying] = useState(false);
+  // The crack of the last death, shown again on the death screen and on the shared picture.
+  const [breakage, setBreakage] = useState<Breakage | null>(null);
+  // Rewinding: how many choices of the dead run are kept. null: the day starts over.
+  const [keep, setKeep] = useState<number | null>(null);
+  // The last rewind kept this many choices. Dying right there again rewinds one card further.
+  const lastKept = useRef<number | null>(null);
 
   // Sayfanın dilini güncel tut. The tab title stays "Till Midnight" from index.html.
   useEffect(() => {
@@ -80,19 +86,23 @@ export function App() {
       .then((loaded) => {
         setStory(loaded);
         setTries(0);
+        setKeep(null);
+        lastKept.current = null;
         setScreen("vision");
       })
       .catch(() => setScreen("error"));
   }, []);
 
-  // Yeni koşu başlatır.
+  // Yeni koşu başlatır. After a rewind, the run goes on from the kept choices.
   const startRun = useCallback(() => {
     if (!story) return;
-    setState(newGame(story));
+    const kept = keep !== null && state ? state.choices.slice(0, keep) : null;
+    lastKept.current = kept ? kept.length : null;
+    setState(kept ? replay(story, kept) : newGame(story));
     setStats(null);
     setTries((count) => count + 1);
     setScreen("play");
-  }, [story]);
+  }, [story, keep, state]);
 
   // Seçimi uygular.
   const onChoose = useCallback(
@@ -112,6 +122,12 @@ export function App() {
         .catch(() => setStats(null));
       // Geri sarmanın başlayacağı saat.
       rewindFrom.current = next.index >= 0 ? story.cards[next.index].time : "00:00";
+      // Where a rewind goes: the card of the fatal choice. Dying there again goes one card further back.
+      let back = next.choices.length - 1;
+      if (lastKept.current !== null && back <= lastKept.current) back = lastKept.current - 1;
+      setKeep(Math.max(0, back));
+      const broken = newBreakage();
+      setBreakage(broken);
       const ending = story.endings.find((item) => item.id === next.endingId);
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (ending?.won || calm) {
@@ -155,6 +171,19 @@ export function App() {
   };
   // Bölüm listesine döner.
   const openChapters = () => setScreen("title");
+  // The time of the card a rewind goes back to. null when it would be the start of the day anyway.
+  const rewindTo =
+    keep !== null && keep > 0 && state
+      ? currentCard(story, replay(story, state.choices.slice(0, keep))).time
+      : null;
+  // Rewinds to that card.
+  const rewindToCard = () => setScreen("rewind");
+  // Starts the whole day over.
+  const startOver = () => {
+    setKeep(null);
+    lastKept.current = null;
+    setScreen("rewind");
+  };
 
   // Ekranı seç.
   switch (screen) {
@@ -162,10 +191,23 @@ export function App() {
       return <VisionScreen story={story} language={language} onDone={startRun} />;
     case "play":
       return (
-        <PlayScreen {...common} state={state!} tries={tries} onChoose={onChoose} dying={dying} />
+        <PlayScreen
+          {...common}
+          state={state!}
+          tries={tries}
+          onChoose={onChoose}
+          dying={dying}
+          breakage={breakage}
+        />
       );
     case "rewind":
-      return <RewindScreen from={rewindFrom.current} to={story.cards[0].time} onDone={startRun} />;
+      return (
+        <RewindScreen
+          from={rewindFrom.current}
+          to={rewindTo ?? story.cards[0].time}
+          onDone={startRun}
+        />
+      );
     case "deaths":
       return <DeathsScreen {...common} found={found} onBack={() => setScreen(returnTo.current)} />;
     case "end": {
@@ -178,7 +220,7 @@ export function App() {
           onLanguage={setLanguage}
           ending={ending}
           tries={tries}
-          onAgain={() => setScreen("rewind")}
+          onAgain={startOver}
           onChapters={openChapters}
         />
       ) : (
@@ -189,7 +231,10 @@ export function App() {
           stats={stats}
           found={foundDeaths}
           tries={tries}
-          onRewind={() => setScreen("rewind")}
+          breakage={breakage}
+          rewindTo={rewindTo}
+          onRewind={rewindToCard}
+          onStartOver={startOver}
           onDeaths={openDeaths}
           onChapters={openChapters}
         />

@@ -87,12 +87,7 @@ export const sfx = {
   },
   // The low battery warning: one low beep.
   battery: () => tone(660, 520, 0.25, 0.08, "triangle"),
-  // The phone's glass cracks at the moment of death.
-  crack: () => {
-    noise(0.09, 0.6, 5200, "highpass");
-    noise(0.5, 0.25, 2600, "bandpass");
-    tone(2600, 1800, 0.08, 0.08, "square");
-  },
+
   // Kurtuluş: Yumuşak, geç gelen bir akor.
   win: () =>
     [196, 293.66, 392, 493.88].forEach((frequency, i) =>

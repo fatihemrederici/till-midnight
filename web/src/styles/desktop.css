@@ -196,18 +196,12 @@
   }
 
   /* Kehanet: Ekranı dolduran dev yazı. */
-  .vision {
-    padding: 48px;
-  }
+  /* The vision's subtitles stay subtitles on a big screen. */
   .vision-line {
-    max-width: 1100px;
-    font-size: clamp(72px, 9vw, 150px);
+    font-size: clamp(28px, 2.6vw, 42px);
   }
-  .vision .screen {
-    max-width: 760px;
-  }
-  .wake {
-    font-size: 32px;
+  .vision-line[data-last="true"] {
+    font-size: clamp(32px, 3vw, 48px);
   }
   .skip {
     right: 48px;

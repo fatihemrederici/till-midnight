@@ -1,29 +1,28 @@
-// React araçları.
+// The death screen: the moment you died behind broken glass, the clock stopped in red, and the
+// chain of choices that led here, with the photos of the moments the traps were set and the
+// warnings you got on your phone.
 import { useEffect, useState } from "react";
-// Sesler.
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
-// Dil ve ses düğmeleri.
 import { Controls } from "../components/Controls";
-// Motor.
+import type { Breakage } from "../components/DeathCrack";
+import { BrokenGlass } from "../components/Glass";
+import { pingFor } from "../components/Pings";
+import { cardPhoto } from "../data/images";
+import { shareDeath } from "../data/share";
 import { deathChain } from "../game/engine";
-// Tipler.
 import type { Ending, GameState, RunStats } from "../game/types";
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Yazılar.
-import { UI } from "../i18n/ui";
-// Ortak özellikler.
+import { DEATH, UI } from "../i18n/ui";
 import type { ScreenProps } from "./types";
 
-// Zincirin ilk adımından önce beklenen süre ve adımlar arası süre.
-const CHAIN_DELAY_MS = 900;
-const CHAIN_STEP_MS = 520;
-// Veri azken yüzde yanıltıcı olur, bu kadar oyundan sonra gösteriyoruz.
+// The chain appears step by step, after the title has landed.
+const CHAIN_DELAY_MS = 1100;
+const CHAIN_STEP_MS = 650;
+// A percentage of few runs would mislead, so it only shows after this many.
 const MIN_RUNS_FOR_SHARE = 20;
 
-// Ölüm ekranı: Zinciri adım adım gösterir.
 export function DeathScreen({
   story,
   language,
@@ -33,7 +32,10 @@ export function DeathScreen({
   stats,
   found,
   tries,
+  breakage,
+  rewindTo,
   onRewind,
+  onStartOver,
   onDeaths,
   onChapters,
 }: ScreenProps & {
@@ -41,26 +43,29 @@ export function DeathScreen({
   state: GameState;
   stats: RunStats | null;
   found: number;
-  // Kaçıncı deneme: Tutanağın numarası.
+  // Which try this was: the number of the report.
   tries: number;
+  // The glass that broke at this death.
+  breakage: Breakage | null;
+  // The time of the card a rewind goes back to, or null when only the whole day can start over.
+  rewindTo: string | null;
   onRewind: () => void;
+  onStartOver: () => void;
   onDeaths: () => void;
   onChapters: () => void;
 }) {
-  // Bu koşuda geçerli zincir adımları.
   const steps = deathChain(story, state.choices);
-  // Kaç adım göründü.
+  // How many steps of the chain are showing.
   const [shown, setShown] = useState(0);
+  // A short note after sharing on a computer.
+  const [note, setNote] = useState<string | null>(null);
+  const [size] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
 
-  // Ekran açılınca: Ölüm sesi ve zincir.
   useEffect(() => {
-    // Darbe.
     sfx.death();
     vibrate([120, 60, 260]);
-    // Uğultu ve kalp durur: Ölüm.
     setHeartbeat(0);
-    setDrone(0.02);
-    // Adımları tek tek göster.
+    setDrone(0.03);
     const timers = steps.map((_, i) =>
       window.setTimeout(
         () => {
@@ -71,71 +76,123 @@ export function DeathScreen({
       ),
     );
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-    // Sadece ekran açılınca çalışsın.
+    // Only when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Toplam ölüm sayısı.
   const total = story.deaths.length;
-  // Aynı şekilde biten oyunların yüzdesi.
   const share =
     stats && stats.runs >= MIN_RUNS_FOR_SHARE
       ? Math.round((100 * stats.sameEnding) / stats.runs)
       : null;
+  // The card you died on: its photo is behind everything.
+  const card = story.cards[state.index] ?? story.cards[0];
+  const photo = cardPhoto(story.id, card);
+  const time = steps.at(-1)?.time ?? card.time;
+  const seconds = breakage?.seconds ?? "00";
 
-  // Ölüm saati: Zincirin son adımı, yoksa öldüğün kart.
-  const timeOfDeath = steps.at(-1)?.time ?? story.cards[state.index]?.time ?? "";
+  const onShare = async () => {
+    const result = await shareDeath({
+      photo,
+      seed: breakage?.seed ?? 1,
+      time: `${time}:${seconds}`,
+      title: say(ending.title, language),
+      text: say(ending.text, language),
+      language,
+    });
+    if (result === "saved") setNote(DEATH.shared[language]);
+  };
 
   return (
-    <div className="app dead-screen">
+    <div className="app death">
+      <div className="death-photo" aria-hidden="true">
+        <img src={photo} alt="" />
+      </div>
+      {breakage && (
+        <BrokenGlass seed={breakage.seed} width={size.width} height={size.height} still />
+      )}
       <Controls language={language} onLanguage={onLanguage} />
-      <div className="report-wrap">
-        {/* Olay tutanağı: Ne olduğu, ne zaman ve hangi seçimlerin buraya getirdiği. */}
-        <article className="report">
-          <header className="report-head">
-            <span>{UI.report[language]}</span>
-            <span>
-              {UI.attempt[language]} {tries}
-            </span>
-          </header>
-          <h1 className="report-title strike">{say(ending.title, language)}</h1>
-          <p className="report-time">
-            {UI.timeOfDeath[language]}: <b>{timeOfDeath}</b>
-          </p>
-          <p className="report-text">{say(ending.text, language)}</p>
-          <p className="chain-label">{UI.chain[language]}</p>
-          <ol className="chain">
-            {steps.map((step, i) => (
-              <li key={i} data-on={i < shown}>
-                <span className="chain-time">{step.time}</span> {say(step.text, language)}
+
+      <main className="death-report">
+        <p className="death-head">
+          {UI.report[language]} · {UI.attempt[language]} {tries}
+        </p>
+        <p className="death-clock" aria-label={`${UI.timeOfDeath[language]} ${time}`}>
+          {time}
+          <small>:{seconds}</small>
+        </p>
+        <p className="death-clock-label">{UI.timeOfDeath[language]}</p>
+        <h1 className="death-title">{say(ending.title, language)}</h1>
+        <p className="death-text">{say(ending.text, language)}</p>
+
+        <h2 className="death-chain-label">{UI.chain[language]}</h2>
+        <ol className="death-chain">
+          {steps.map((step, i) => {
+            const last = i === steps.length - 1;
+            // The warning that came on the phone at that card, if any.
+            const ping = pingFor(story.id, step.card.id, step.flags);
+            const warning = ping?.warns && ping.text ? ping : null;
+            return (
+              <li key={i} data-on={i < shown} data-last={last}>
+                <span className="death-step-time">{step.time}</span>
+                <div className="death-step-body">
+                  <p>{say(step.text, language)}</p>
+                  {warning && (
+                    <div className="death-warning" data-kind={warning.kind}>
+                      <span className="ping-icon" aria-hidden="true" />
+                      <span>
+                        <b>{say(warning.from, language)}</b> {say(warning.text!, language)}
+                      </span>
+                      <em>{DEATH.warned[language]}</em>
+                    </div>
+                  )}
+                </div>
+                {/* The photo of the moment the trap was set. The last one is the background. */}
+                {!last && step.card.image && (
+                  <img
+                    className="death-step-photo"
+                    src={cardPhoto(story.id, step.card)}
+                    alt=""
+                    style={{ rotate: `${i % 2 ? 3 : -3}deg` }}
+                  />
+                )}
               </li>
-            ))}
-          </ol>
-          {/* İpucu en sonda, kenara el yazısıyla düşülmüş bir not gibi gelir. */}
-          <p className="could" data-on={shown >= steps.length}>
-            {say(ending.hint, language)}
+            );
+          })}
+        </ol>
+        <p className="death-hint" data-on={shown >= steps.length}>
+          {say(ending.hint, language)}
+        </p>
+
+        <div className="death-actions">
+          {rewindTo && (
+            <button className="death-rewind" onClick={onRewind}>
+              <span aria-hidden="true">⟲</span>{" "}
+              {DEATH.rewindTo[language].replace("{time}", rewindTo)}
+            </button>
+          )}
+          <button className={rewindTo ? "death-again" : "death-rewind"} onClick={onStartOver}>
+            {rewindTo ? DEATH.startOver[language] : UI.rewind[language]}
+          </button>
+          <button className="death-share" onClick={onShare}>
+            {DEATH.share[language]}
+          </button>
+          {note && <p className="death-note">{note}</p>}
+          <p className="death-links">
+            <button className="link" onClick={onDeaths}>
+              {UI.deaths[language]} {found}/{total}
+            </button>
+            <button className="link" onClick={onChapters}>
+              {UI.chapters[language]}
+            </button>
           </p>
-          <span className="report-stamp" aria-hidden="true">
-            {UI.stamp[language]}
-          </span>
-        </article>
-        <div className="report-actions">
           {share !== null && (
-            <p className="small">
+            <p className="death-stats">
               {UI.shareOfPlayers[language].replace("{percent}", String(share))}
             </p>
           )}
-          <button className="go" onClick={onRewind}>
-            {UI.rewind[language]}
-          </button>
-          <button className="link" onClick={onDeaths}>
-            {UI.deaths[language]} {found}/{total}
-          </button>
-          <button className="link" onClick={onChapters}>
-            {UI.chapters[language]}
-          </button>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

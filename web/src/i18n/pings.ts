@@ -15,6 +15,8 @@ export type Ping = {
   from: Text;
   // The message. A call has none.
   text?: Text;
+  // It warned about a trap: the death screen shows it next to the choice that set the trap.
+  warns?: boolean;
 };
 
 // Notifications of each chapter, by chapter id.
@@ -32,6 +34,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "cafe",
+      warns: true,
       when: { noKeys: true },
       kind: "message",
       from: { en: "Unknown number", tr: "Bilinmeyen numara", pl: "Nieznany numer" },
@@ -54,6 +57,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "railing-first",
+      warns: true,
       kind: "message",
       from: { en: "Building manager", tr: "Apartman yönetimi", pl: "Administracja" },
       text: {
@@ -64,6 +68,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "railing-late",
+      warns: true,
       kind: "message",
       from: { en: "Building manager", tr: "Apartman yönetimi", pl: "Administracja" },
       text: {
@@ -79,6 +84,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "lock-up",
+      warns: true,
       kind: "news",
       from: { en: "Weather", tr: "Hava durumu", pl: "Pogoda" },
       text: {
@@ -89,6 +95,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "news-list",
+      warns: true,
       when: { pill: true },
       kind: "message",
       from: { en: "City Pharmacy", tr: "Şehir Eczanesi", pl: "Apteka Miejska" },
@@ -117,6 +124,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "escalator",
+      warns: true,
       kind: "news",
       from: { en: "Airport", tr: "Havalimanı", pl: "Lotnisko" },
       text: {
@@ -153,6 +161,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "spa",
+      warns: true,
       kind: "message",
       from: { en: "Airport Hotel", tr: "Havalimanı Oteli", pl: "Hotel Lotniskowy" },
       text: {
@@ -202,6 +211,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "salt",
+      warns: true,
       kind: "news",
       from: { en: "Weather", tr: "Hava durumu", pl: "Pogoda" },
       text: {
@@ -212,6 +222,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "ice-bags",
+      warns: true,
       when: { ninaGone: true },
       kind: "message",
       from: { en: "Nina", tr: "Nina", pl: "Nina" },
@@ -239,6 +250,7 @@ export const PINGS: Record<string, Ping[]> = {
     {
       card: "dinner",
       when: { dog: true },
+      warns: true,
       kind: "message",
       from: { en: "Mrs Moss", tr: "Bayan Moss", pl: "Pani Moss" },
       text: {
@@ -249,6 +261,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "candles",
+      warns: true,
       kind: "news",
       from: { en: "Fire service", tr: "İtfaiye", pl: "Straż pożarna" },
       text: {
@@ -259,6 +272,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "lanterns",
+      warns: true,
       when: { balconyRockets: true },
       kind: "message",
       from: { en: "Leo", tr: "Leo", pl: "Leo" },
@@ -270,6 +284,7 @@ export const PINGS: Record<string, Ping[]> = {
     },
     {
       card: "square-night",
+      warns: true,
       kind: "news",
       from: { en: "City police", tr: "Emniyet", pl: "Policja" },
       text: {

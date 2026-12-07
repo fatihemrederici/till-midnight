@@ -41,16 +41,13 @@ import {
   tutorialSeen,
 } from "../hooks/useTutorial";
 import { lowMeterText, metersText, TUTORIAL, type MeterName } from "../i18n/tutorial";
+// Photo addresses.
+import { imagesOf, placePhoto } from "../data/images";
 // Phone notifications and the cracked screen of death.
 import { Pings } from "../components/Pings";
-import { DeathCrack } from "../components/DeathCrack";
+import { type Breakage, DeathCrack } from "../components/DeathCrack";
 // Arka plan müziği.
 import { setScore, stopScore } from "../audio/score";
-
-// Bölümün fotoğraflarının adresi.
-const imagesOf = (storyId: string) => `/stories/${storyId}/images`;
-// The background photo of a place, like stories/new-years-eve/images/place-street.jpg.
-const placePhoto = (storyId: string, place: string) => `${imagesOf(storyId)}/place-${place}.jpg`;
 
 // Son saatin başladığı dakika: 23:00.
 const LAST_HOUR = 23 * 60;
@@ -69,12 +66,15 @@ export function PlayScreen({
   tries,
   onChoose,
   dying = false,
+  breakage = null,
 }: ScreenProps & {
   state: GameState;
   tries: number;
   onChoose: (side: Side) => void;
   // The last choice killed the player: the screen cracks before the death screen opens.
   dying?: boolean;
+  // The crack of this death.
+  breakage?: Breakage | null;
 }) {
   // Şu anki kart.
   const card = currentCard(story, state);
@@ -230,7 +230,7 @@ export function PlayScreen({
         language={language}
         paused={touring || dying}
       />
-      {dying && <DeathCrack time={shown} />}
+      {dying && breakage && <DeathCrack time={shown} breakage={breakage} />}
       {touring && <Tutorial steps={steps} language={language} onDone={endTour} />}
     </div>
   );

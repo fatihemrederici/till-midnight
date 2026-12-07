@@ -1,0 +1,381 @@
+/* The death screen: the last moment behind broken glass, burnt red, and the report over it. */
+#root .app.death {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  max-width: none;
+  padding: 0;
+  overflow-x: hidden;
+  background: #0b0605;
+  color: var(--paper);
+}
+.death .controls {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  z-index: 5;
+}
+.death .language[aria-pressed="false"],
+.death .sound {
+  color: var(--paper);
+}
+
+/* The moment you died, frozen. */
+.death-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.death-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.2) brightness(0.7);
+  animation: death-push 30s ease-out both;
+}
+@keyframes death-push {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* Burnt red, then dark where the report is. */
+.death-photo::before,
+.death-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.death-photo::before {
+  z-index: 1;
+  background: rgb(190 30 14 / 0.72);
+  mix-blend-mode: multiply;
+}
+.death-photo::after {
+  z-index: 2;
+  background: linear-gradient(
+    rgb(8 4 3 / 0.35),
+    rgb(8 4 3 / 0.2) 18%,
+    rgb(8 4 3 / 0.88) 42%,
+    rgb(8 4 3 / 0.96)
+  );
+}
+.death > .glass {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+/* The report. */
+.death-report {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: max(26vh, 150px) 22px max(40px, env(safe-area-inset-bottom, 0px));
+}
+.death-head {
+  margin: 0 0 6px;
+  color: rgb(236 223 198 / 0.62);
+  font-family: var(--type);
+  font-size: 13px;
+}
+/* The clock, stopped at the second of death. */
+.death-clock {
+  margin: 0;
+  color: #e3321f;
+  font-family: var(--display);
+  font-size: clamp(92px, 26vw, 170px);
+  font-weight: 900;
+  line-height: 0.88;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 34px rgb(227 50 31 / 0.6);
+  animation: death-clock 0.9s steps(1) both;
+}
+.death-clock small {
+  font-size: 0.5em;
+}
+/* It flickers once, like a display losing power. */
+@keyframes death-clock {
+  0%,
+  20%,
+  34% {
+    opacity: 1;
+  }
+  10%,
+  27% {
+    opacity: 0.15;
+  }
+}
+.death-clock-label {
+  margin: 6px 0 0 4px;
+  color: rgb(236 223 198 / 0.7);
+  font-family: var(--type);
+  font-size: 13px;
+}
+.death-title {
+  margin: 22px 0 12px;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(44px, 11vw, 76px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-wrap: balance;
+  animation: death-title 0.45s 0.25s ease-out both;
+}
+@keyframes death-title {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.death-text {
+  max-width: 58ch;
+  margin: 0;
+  color: rgb(236 223 198 / 0.92);
+  font-size: 18px;
+  line-height: 1.5;
+  animation: death-fade 0.6s 0.6s ease-out both;
+}
+@keyframes death-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* How death found you: a line of red through the day. */
+.death-chain-label {
+  margin: 38px 0 10px;
+  color: #ff7a66;
+  font-family: var(--type);
+  font-size: 14px;
+  font-weight: 700;
+}
+.death-chain {
+  margin: 0;
+  padding: 0 0 0 22px;
+  border-left: 2px solid rgb(227 50 31 / 0.45);
+  list-style: none;
+}
+.death-chain li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.death-chain li[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.death-chain li::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: -29px;
+  width: 12px;
+  height: 12px;
+  background: #0b0605;
+  border: 2px solid #e3321f;
+  border-radius: 50%;
+}
+.death-chain li[data-last="true"]::before {
+  background: #e3321f;
+  box-shadow: 0 0 14px #e3321f;
+}
+.death-step-time {
+  padding-top: 2px;
+  color: #ff6a55;
+  font-family: var(--type);
+  font-size: 15px;
+  font-weight: 700;
+}
+.death-step-body p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.death-chain li[data-last="true"] .death-step-body p {
+  font-weight: 600;
+}
+/* The photo of the moment the trap was set, like a print pinned to the report. */
+.death-step-photo {
+  width: 96px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 5px solid #efe6d6;
+  border-bottom-width: 14px;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.6);
+}
+/* The warning that came on the phone. */
+.death-warning {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgb(38 33 30 / 0.78);
+  border-radius: 14px;
+  color: #fff;
+  font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.3;
+  backdrop-filter: blur(12px);
+}
+.death-warning .ping-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.death-warning[data-kind="message"] .ping-icon {
+  background: linear-gradient(#63e06f, #2cb548);
+}
+.death-warning[data-kind="message"] .ping-icon::before {
+  content: "💬";
+}
+.death-warning[data-kind="news"] .ping-icon {
+  background: linear-gradient(#f5544a, #c62b24);
+}
+.death-warning[data-kind="news"] .ping-icon::before {
+  content: "📰";
+}
+.death-warning[data-kind="battery"] .ping-icon {
+  background: #1c1c1e;
+}
+.death-warning[data-kind="battery"] .ping-icon::before {
+  content: "🪫";
+}
+.death-warning em {
+  grid-column: 2;
+  color: #ff6a55;
+  font-family: var(--body);
+  font-size: 14px;
+}
+/* What could have saved you, scribbled in red at the end. */
+.death-hint {
+  margin: 18px 0 0;
+  color: #ff6a55;
+  font-family: "Caveat", cursive;
+  font-size: 30px;
+  line-height: 1.1;
+  rotate: -1.5deg;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.death-hint[data-on="true"] {
+  opacity: 1;
+}
+
+/* What next. */
+.death-actions {
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+  margin-top: 34px;
+}
+.death-actions button {
+  min-height: 54px;
+  border-radius: 14px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+}
+.death-rewind {
+  min-height: 66px !important;
+  background: var(--blood);
+  border: 0;
+  color: #fff;
+  font-family: var(--display) !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 12px 30px rgb(194 42 29 / 0.45);
+}
+.death-rewind span {
+  display: inline-block;
+  margin-right: 6px;
+}
+.death-rewind:hover span {
+  rotate: -40deg;
+  transition: rotate 0.3s;
+}
+.death-again {
+  background: transparent;
+  border: 1px solid rgb(236 223 198 / 0.4);
+  color: var(--paper);
+}
+.death-share {
+  background: rgb(236 223 198 / 0.12);
+  border: 0;
+  color: var(--paper);
+}
+.death-note,
+.death-stats {
+  margin: 0;
+  color: rgb(236 223 198 / 0.7);
+  font-size: 14px;
+}
+.death-links {
+  display: flex;
+  gap: 22px;
+  margin: 4px 0 0;
+}
+.death-links .link {
+  color: var(--paper);
+}
+
+/* Computers: the report on the left, the moment open on the right. */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .death .controls {
+    top: 24px;
+    right: 48px;
+  }
+  .death-photo::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(8 4 3 / 0.96),
+        rgb(8 4 3 / 0.9) 38%,
+        rgb(8 4 3 / 0.35) 70%,
+        rgb(8 4 3 / 0.15)
+      ),
+      linear-gradient(transparent 70%, rgb(8 4 3 / 0.6));
+  }
+  .death-report {
+    max-width: 720px;
+    padding: 72px 56px 64px;
+  }
+  .death-clock {
+    font-size: clamp(120px, 15vh, 180px);
+  }
+  .death-text {
+    font-size: 20px;
+  }
+  .death-step-body p {
+    font-size: 18px;
+  }
+  .death-step-photo {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death-photo img,
+  .death-clock,
+  .death-title,
+  .death-text {
+    animation: none;
+  }
+}

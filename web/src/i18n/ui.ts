@@ -58,3 +58,26 @@ export const PHONE = {
   accept: { en: "Answer", tr: "Cevapla", pl: "Odbierz" },
   decline: { en: "Decline", tr: "Reddet", pl: "Odrzuć" },
 } satisfies Record<string, Text>;
+
+// Words on the death screen and on the picture a player shares.
+export const DEATH = {
+  rewindTo: { en: "Rewind to {time}", tr: "Geri dön: {time}", pl: "Cofnij do {time}" },
+  startOver: { en: "Start the day over", tr: "Güne baştan başla", pl: "Zacznij dzień od nowa" },
+  share: { en: "Share your death", tr: "Ölümünü paylaş", pl: "Udostępnij swoją śmierć" },
+  shared: {
+    en: "Picture saved and link copied.",
+    tr: "Görsel kaydedildi, link kopyalandı.",
+    pl: "Obraz zapisany, link skopiowany.",
+  },
+  warned: { en: "You were warned.", tr: "Uyarılmıştın.", pl: "Ostrzegano cię." },
+  dare: {
+    en: "Can you make it to midnight?",
+    tr: "Sen gece yarısına çıkabilir misin?",
+    pl: "Dotrwasz do północy?",
+  },
+  shareText: {
+    en: "I died at {time}: {title}. Can you make it to midnight?",
+    tr: "Ölüm saatim {time}: {title}. Sen gece yarısına çıkabilir misin?",
+    pl: "Moja godzina zgonu: {time}. {title}. Dotrwasz do północy?",
+  },
+} satisfies Record<string, Text>;

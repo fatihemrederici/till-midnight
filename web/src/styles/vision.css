@@ -1,97 +1,215 @@
-/* Kehanet: Yazı ekrana darbeyle çarpar. Işık ve ses aynı anda: Satır ekrana geldiği an. */
+/* The vision: photos cut hard one after another, a flash with every hit, subtitles underneath. */
 .vision {
   position: fixed;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: #2a0705;
+  overflow: hidden;
+  background: #070403;
 }
-.vision[data-awake="true"] {
-  background: var(--night);
-  animation: fadein 1.2s;
+.vision-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* It lands with a jolt, then pushes in slowly for as long as its line is up. */
+  animation:
+    frame-in 0.5s ease-out both,
+    frame-push linear both;
 }
-.vision .screen {
-  max-width: 440px;
-}
-@keyframes fadein {
-  from {
-    background: #fff;
+@keyframes frame-in {
+  0% {
+    transform: scale(1.18) translate(-1.5%, 1%);
+    filter: brightness(2.2) contrast(1.4);
+  }
+  30% {
+    transform: scale(1.06) translate(0.8%, -0.6%);
+  }
+  100% {
+    transform: scale(1.04);
+    filter: none;
   }
 }
-/* Her satırda bir kez parlayan ışık. Sıfırıncı anda en parlak, böylece darbe sesiyle tam aynı anda görünür. */
+@keyframes frame-push {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.08;
+  }
+}
+/* Dark top and bottom, for the words and the button. */
+.vision::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(rgb(7 4 3 / 0.55), transparent 22%),
+    linear-gradient(transparent 52%, rgb(7 4 3 / 0.92));
+  pointer-events: none;
+}
+/* The last cut burns red. */
+.vision[data-last="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(200 32 12 / 0.55);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.vision .glass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
 .vision-flash {
   position: absolute;
   inset: 0;
-  background: var(--blood);
-  pointer-events: none;
-  animation: vision-flash 0.55s ease-out both;
-}
-/* Son satır: Beyaz bir patlama. */
-.vision-flash[data-last="true"] {
+  z-index: 3;
   background: #fff;
+  pointer-events: none;
+  animation: vision-flash 0.35s ease-out both;
+}
+.vision-flash[data-last="true"] {
   animation-duration: 0.9s;
 }
 @keyframes vision-flash {
-  0% {
-    opacity: 1;
+  from {
+    opacity: 0.85;
   }
-  100% {
+  to {
     opacity: 0;
   }
 }
+/* The words, like film subtitles. */
 .vision-line {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  bottom: max(13vh, 96px);
+  z-index: 4;
+  width: min(calc(100% - 40px), 860px);
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(54px, 16vw, 92px);
-  font-weight: 900;
-  line-height: 0.95;
+  color: #fff;
+  font-family: var(--body);
+  font-size: clamp(22px, 5.6vw, 34px);
+  line-height: 1.35;
   text-align: center;
   text-wrap: balance;
-  /* İki animasyon: Çarpma hemen, sönme satırın sonunda. Gecikmeler VisionScreen'den gelir. */
-  animation:
-    slam 0.42s ease-out both,
-    vision-out 0.26s ease-in forwards;
+  text-shadow:
+    0 2px 14px rgb(0 0 0 / 0.9),
+    0 0 2px #000;
+  translate: -50% 0;
+  animation: line-in 0.3s 0.08s ease-out both;
 }
 .vision-line[data-last="true"] {
-  color: #fff;
+  font-size: clamp(25px, 6.4vw, 40px);
 }
-/* Çarpma: İlk karede yazı zaten görünür, büyükten yerine oturur ve sarsılır. */
-@keyframes slam {
-  0% {
-    opacity: 1;
-    transform: scale(1.25);
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  22% {
+}
+
+/* Waking up: the eyelids open on the morning, which comes slowly into focus. */
+.vision[data-awake="true"] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.vision-morning {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: morning 3.2s ease-out both;
+}
+@keyframes morning {
+  from {
+    filter: blur(14px) brightness(0.3);
+    transform: scale(1.08);
+  }
+  to {
+    filter: blur(0) brightness(0.75);
     transform: scale(1);
   }
-  45% {
-    transform: translate(-5px, 3px);
+}
+.vision-lid {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  z-index: 2;
+  height: 52%;
+  background: #000;
+  animation: lid 2.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.vision-lid.top {
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 28% 28%;
+  --away: -105%;
+}
+.vision-lid.bottom {
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  --away: 105%;
+}
+/* Half open, a blink, then open. */
+@keyframes lid {
+  0% {
+    translate: 0 0;
   }
-  70% {
-    transform: translate(4px, -3px);
+  35% {
+    translate: 0 calc(var(--away) * 0.45);
+  }
+  48% {
+    translate: 0 calc(var(--away) * 0.1);
   }
   100% {
-    transform: none;
+    translate: 0 var(--away);
   }
 }
-@keyframes vision-out {
-  to {
-    opacity: 0.1;
-  }
+.vision-wake {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 18px;
+  width: min(calc(100% - 40px), 560px);
+  margin-bottom: max(10vh, 56px);
+  animation: line-in 0.8s 2s ease-out both;
 }
-.wake {
-  font-size: 24px;
+.vision-wake .wake {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(20px, 5vw, 26px);
+  line-height: 1.45;
+  text-shadow: 0 2px 14px #000;
+}
+.vision-wake .go {
+  justify-self: start;
 }
 .skip {
   position: fixed;
   right: max(16px, env(safe-area-inset-right, 0px));
   bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 5;
   min-width: 64px;
   min-height: 44px;
-  background: transparent;
+  background: rgb(0 0 0 / 0.3);
   border: 1px solid var(--paper);
   color: var(--paper);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vision-frame,
+  .vision-morning,
+  .vision-lid,
+  .vision-flash,
+  .vision-line,
+  .vision-wake {
+    animation: none;
+  }
+  .vision-lid {
+    display: none;
+  }
 }
