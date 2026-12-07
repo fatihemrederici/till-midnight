@@ -46,6 +46,12 @@ export function SwipeCard({
 }) {
   // Kaydırma miktarı.
   const { dx } = swipe;
+  // How strongly a choice is stamped on the card: by dragging, or by pointing at it on a computer.
+  const stamp = (side: "left" | "right") => {
+    const pulled = side === "left" ? -dx : dx;
+    if (pulled > 0) return Math.min(1, pulled / 60);
+    return !swipe.moving && swipe.side === side ? 0.9 : 0;
+  };
   return (
     // --pull lets the card behind rise as the top card is pulled away.
     <div className="table" style={{ "--pull": swipe.pull } as React.CSSProperties}>
@@ -55,7 +61,6 @@ export function SwipeCard({
         key={card.id}
         data-moving={swipe.moving}
         data-leaving={swipe.leaving !== null}
-        data-lifted={swipe.side !== null}
         data-place={card.place}
         style={{ transform: swipe.transform }}
         {...swipe.handlers}
@@ -94,10 +99,10 @@ export function SwipeCard({
           {burst && <TvStatic key={burst.id} sound={burst.sound} />}
         </div>
         {/* Sürüklerken seçimin yazısı. Kart sola kayarken sağ kenarı ekranda kalır, bu yüzden yazı ters kenarda. */}
-        <div className="tag left" style={{ opacity: dx < 0 ? Math.min(1, -dx / 60) : 0 }}>
+        <div className="tag left" style={{ opacity: stamp("left") }}>
           {say(card.left.label, language)}
         </div>
-        <div className="tag right" style={{ opacity: dx > 0 ? Math.min(1, dx / 60) : 0 }}>
+        <div className="tag right" style={{ opacity: stamp("right") }}>
           {say(card.right.label, language)}
         </div>
       </div>

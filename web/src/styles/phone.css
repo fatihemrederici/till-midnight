@@ -149,7 +149,8 @@
   gap: 0;
   padding: 0 22px var(--below);
   overflow: hidden;
-  background: #0d0907;
+  /* See-through: while a new photo is decoded, the place shows instead of a black frame. */
+  background: transparent;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -158,13 +159,21 @@
   -webkit-mask: none;
   mask: none;
   color: var(--paper);
+  /* Let go: glides back without bouncing. */
   transition:
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
     border-radius 0.2s;
+  /* A new card fades in over the last one instead of being dealt from a pile. */
+  animation: card-in 0.35s ease-out;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    scale: 1.03;
+  }
 }
 /* Picked up: the screen becomes a card in the hand. */
 #root .card.live[data-moving="true"],
-#root .card.live[data-lifted="true"],
 #root .card.live[data-leaving="true"] {
   border-radius: 26px;
   box-shadow: 0 30px 70px rgb(0 0 0 / 0.8);

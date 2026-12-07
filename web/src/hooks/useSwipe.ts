@@ -23,34 +23,30 @@ const prefersCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").
 export type CardPose = {
   dx: number;
   dy: number;
-  // Held by its top half: a card held at the top swings like paper, the other way round from the bottom.
-  top: boolean;
   // A finger is on the card.
   held: boolean;
-  // Flying off the table to this side.
+  // Flying off the screen to this side.
   leaving: Side | null;
 };
 
-// The CSS transform of the card: it follows the finger, turns in 3D like a sheet of paper and lifts a little while held.
-export function cardTransform(
-  { dx, dy, top, held, leaving }: CardPose,
-  screenWidth: number,
-): string {
+// Largest tilt while the card is dragged. The card fills the screen, so it only leans a little.
+const MAX_TILT = 4;
+
+// The CSS transform of the card. Held, it shrinks a little, as if lifted off the screen, and
+// follows the finger sideways with a small lean. Thrown, it slides off the screen in a straight line.
+export function cardTransform({ dx, dy, held, leaving }: CardPose, screenWidth: number): string {
   if (leaving) {
     const dir = leaving === "right" ? 1 : -1;
-    // Off the screen, falling a little, spinning the way it was thrown.
     return (
-      `translate3d(${dir * (screenWidth + 200)}px, ${dy + 140}px, 0) ` +
-      `rotate(${dir * (top ? 32 : -32)}deg) rotateY(${dir * 28}deg)`
+      `translate3d(${dir * Math.round(screenWidth * 1.15)}px, ${Math.round(dy * 0.2)}px, 0) ` +
+      `rotate(${dir * MAX_TILT}deg) scale(0.92)`
     );
   }
-  const swing = (dx / 16) * (top ? 1 : -1);
-  const turn = Math.max(-22, Math.min(22, dx / 9));
-  const lean = Math.max(-8, Math.min(8, -dy / 14));
-  const lift = held ? 1.03 : 1;
+  const tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, dx / 60));
+  const lift = held ? 0.95 : 1;
   return (
-    `translate3d(${dx}px, ${dy * 0.35}px, 0) rotate(${swing}deg) ` +
-    `rotateY(${turn}deg) rotateX(${lean}deg) scale(${lift})`
+    `translate3d(${dx}px, ${Math.round(dy * 0.15)}px, 0) ` +
+    `rotate(${Number(tilt.toFixed(2))}deg) scale(${lift})`
   );
 }
 
@@ -66,8 +62,6 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
   const [leaving, setLeaving] = useState<Side | null>(null);
   // Farenin üzerinde durduğu seçim. Tarayıcıda kaydırmadan önizleme sağlar.
   const [hover, setHover] = useState<Side | null>(null);
-  // Held by the top half of the card.
-  const [top, setTop] = useState(true);
   // Parmağın başladığı yer.
   const start = useRef({ x: 0, y: 0 });
   // The last two finger positions, to know how fast the card was thrown.
@@ -126,8 +120,6 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
     onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
       // Uçarken dokunma yok.
       if (leaving || locked) return;
-      const rect = event.currentTarget.getBoundingClientRect();
-      setTop(event.clientY < rect.top + rect.height / 2);
       held.current = true;
       setMoving(true);
       start.current = { x: event.clientX, y: event.clientY };
@@ -179,14 +171,11 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
     },
   };
 
-  // Kartın anlık dönüşümü. On a computer, pointing at a choice leans the card towards it.
-  const hoverShift = !moving && hover ? (hover === "right" ? 22 : -22) : 0;
-  const transform = cardTransform(
-    { dx: dx + hoverShift, dy, top, held: moving, leaving },
-    window.innerWidth,
-  );
-  // How far the card has been pulled, from 0 to 1. The card behind rises as it is uncovered.
-  const pull = leaving ? 1 : Math.min(1, Math.abs(dx + hoverShift) / 220);
+  // Kartın anlık dönüşümü. Pointing at a choice on a computer does not move the card:
+  // the choice is only stamped on it.
+  const transform = cardTransform({ dx, dy, held: moving, leaving }, window.innerWidth);
+  // How far the card has been pulled, from 0 to 1.
+  const pull = leaving ? 1 : Math.min(1, Math.abs(dx) / 220);
 
   // Sürüklenen yön. Küçük titremeler sayılmaz.
   const side: Side | null = Math.abs(dx) > 14 ? (dx > 0 ? "right" : "left") : hover;
