@@ -23,8 +23,6 @@ const prefersCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").
 export type CardPose = {
   dx: number;
   dy: number;
-  // A finger is on the card.
-  held: boolean;
   // Flying off the screen to this side.
   leaving: Side | null;
 };
@@ -32,9 +30,10 @@ export type CardPose = {
 // Largest tilt while the card is dragged. The card fills the screen, so it only leans a little.
 const MAX_TILT = 4;
 
-// The CSS transform of the card. Held, it shrinks a little, as if lifted off the screen, and
-// follows the finger sideways with a small lean. Thrown, it slides off the screen in a straight line.
-export function cardTransform({ dx, dy, held, leaving }: CardPose, screenWidth: number): string {
+// The CSS transform of the card: it follows the finger sideways with a small lean, and when thrown
+// it slides off the screen in a straight line. Being lifted while held is done in CSS (scale), so
+// that the lift can ease in while the card itself follows the finger with no delay at all.
+export function cardTransform({ dx, dy, leaving }: CardPose, screenWidth: number): string {
   if (leaving) {
     const dir = leaving === "right" ? 1 : -1;
     return (
@@ -43,11 +42,7 @@ export function cardTransform({ dx, dy, held, leaving }: CardPose, screenWidth: 
     );
   }
   const tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, dx / 60));
-  const lift = held ? 0.95 : 1;
-  return (
-    `translate3d(${dx}px, ${Math.round(dy * 0.15)}px, 0) ` +
-    `rotate(${Number(tilt.toFixed(2))}deg) scale(${lift})`
-  );
+  return `translate3d(${dx}px, ${Math.round(dy * 0.15)}px, 0) rotate(${Number(tilt.toFixed(2))}deg)`;
 }
 
 // Kart kaydırma davranışı: Parmak, düğme ve ok tuşları hepsi buradan geçer.
@@ -72,6 +67,10 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
   const lastDx = useRef(0);
   // A finger is on the card, known at once without waiting for React to draw.
   const held = useRef(false);
+  // The finger's latest position, drawn once per screen frame. Phones report touches faster than
+  // the screen refreshes; drawing every report made the card shake.
+  const pending = useRef<{ dx: number; dy: number } | null>(null);
+  const frame = useRef(0);
 
   // Kartı uçurur, sonra seçimi uygular.
   const fling = (side: Side) => {
@@ -131,9 +130,16 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
       // Parmak kartta değilse geç.
       if (!held.current) return;
       const moved = event.clientX - start.current.x;
-      setDx(moved);
       lastDx.current = moved;
-      setDy(event.clientY - start.current.y);
+      pending.current = { dx: moved, dy: event.clientY - start.current.y };
+      if (!frame.current) {
+        frame.current = requestAnimationFrame(() => {
+          frame.current = 0;
+          if (!held.current || !pending.current) return;
+          setDx(pending.current.dx);
+          setDy(pending.current.dy);
+        });
+      }
       // Keep only the last 100 ms of movement.
       const now = performance.now();
       trail.current = [...trail.current, { x: event.clientX, t: now }].filter(
@@ -173,7 +179,7 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
 
   // Kartın anlık dönüşümü. Pointing at a choice on a computer does not move the card:
   // the choice is only stamped on it.
-  const transform = cardTransform({ dx, dy, held: moving, leaving }, window.innerWidth);
+  const transform = cardTransform({ dx, dy, leaving }, window.innerWidth);
   // How far the card has been pulled, from 0 to 1.
   const pull = leaving ? 1 : Math.min(1, Math.abs(dx) / 220);
 

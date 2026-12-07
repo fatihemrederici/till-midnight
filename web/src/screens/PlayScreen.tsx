@@ -45,7 +45,7 @@ import { lowMeterText, metersText, TUTORIAL, type MeterName } from "../i18n/tuto
 import { imagesOf, placePhoto } from "../data/images";
 // Phone notifications and the cracked screen of death.
 import { Pings } from "../components/Pings";
-import { type Breakage, DeathCrack } from "../components/DeathCrack";
+import { type DeathMoment, DeathMomentOverlay } from "../components/DeathMoment";
 // Arka plan müziği.
 import { setScore, stopScore } from "../audio/score";
 
@@ -66,15 +66,15 @@ export function PlayScreen({
   tries,
   onChoose,
   dying = false,
-  breakage = null,
+  moment = null,
 }: ScreenProps & {
   state: GameState;
   tries: number;
   onChoose: (side: Side) => void;
   // The last choice killed the player: the screen cracks before the death screen opens.
   dying?: boolean;
-  // The crack of this death.
-  breakage?: Breakage | null;
+  // The second the clock stopped at.
+  moment?: DeathMoment | null;
 }) {
   // Şu anki kart.
   const card = currentCard(story, state);
@@ -230,7 +230,7 @@ export function PlayScreen({
         language={language}
         paused={touring || dying}
       />
-      {dying && breakage && <DeathCrack time={shown} breakage={breakage} />}
+      {dying && moment && <DeathMomentOverlay time={shown} moment={moment} />}
       {touring && <Tutorial steps={steps} language={language} onDone={endTour} />}
     </div>
   );

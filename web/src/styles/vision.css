@@ -58,11 +58,6 @@
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.vision .glass {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
 .vision-flash {
   position: absolute;
   inset: 0;

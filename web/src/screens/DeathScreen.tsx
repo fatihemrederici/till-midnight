@@ -1,4 +1,4 @@
-// The death screen: the moment you died behind broken glass, the clock stopped in red, and the
+// The death screen: the moment you died burnt red, the clock stopped in red, and the
 // chain of choices that led here, with the photos of the moments the traps were set and the
 // warnings you got on your phone.
 import { useEffect, useState } from "react";
@@ -6,8 +6,7 @@ import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
 import { Controls } from "../components/Controls";
-import type { Breakage } from "../components/DeathCrack";
-import { BrokenGlass } from "../components/Glass";
+import type { DeathMoment } from "../components/DeathMoment";
 import { pingFor } from "../components/Pings";
 import { cardPhoto } from "../data/images";
 import { shareDeath } from "../data/share";
@@ -32,7 +31,7 @@ export function DeathScreen({
   stats,
   found,
   tries,
-  breakage,
+  moment,
   rewindTo,
   onRewind,
   onStartOver,
@@ -45,8 +44,8 @@ export function DeathScreen({
   found: number;
   // Which try this was: the number of the report.
   tries: number;
-  // The glass that broke at this death.
-  breakage: Breakage | null;
+  // The second the clock stopped at.
+  moment: DeathMoment | null;
   // The time of the card a rewind goes back to, or null when only the whole day can start over.
   rewindTo: string | null;
   onRewind: () => void;
@@ -59,7 +58,6 @@ export function DeathScreen({
   const [shown, setShown] = useState(0);
   // A short note after sharing on a computer.
   const [note, setNote] = useState<string | null>(null);
-  const [size] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
 
   useEffect(() => {
     sfx.death();
@@ -89,12 +87,13 @@ export function DeathScreen({
   const card = story.cards[state.index] ?? story.cards[0];
   const photo = cardPhoto(story.id, card);
   const time = steps.at(-1)?.time ?? card.time;
-  const seconds = breakage?.seconds ?? "00";
+  const seconds = moment?.seconds ?? "00";
+  // A meter death has no trap, so no warning belongs to it.
+  const trapDeath = !story.meters.some((meter) => Object.values(meter.endings).includes(ending.id));
 
   const onShare = async () => {
     const result = await shareDeath({
       photo,
-      seed: breakage?.seed ?? 1,
       time: `${time}:${seconds}`,
       title: say(ending.title, language),
       text: say(ending.text, language),
@@ -108,9 +107,6 @@ export function DeathScreen({
       <div className="death-photo" aria-hidden="true">
         <img src={photo} alt="" />
       </div>
-      {breakage && (
-        <BrokenGlass seed={breakage.seed} width={size.width} height={size.height} still />
-      )}
       <Controls language={language} onLanguage={onLanguage} />
 
       <main className="death-report">
@@ -131,7 +127,7 @@ export function DeathScreen({
             const last = i === steps.length - 1;
             // The warning that came on the phone at that card, if any.
             const ping = pingFor(story.id, step.card.id, step.flags);
-            const warning = ping?.warns && ping.text ? ping : null;
+            const warning = trapDeath && ping?.warns && ping.text ? ping : null;
             return (
               <li key={i} data-on={i < shown} data-last={last}>
                 <span className="death-step-time">{step.time}</span>

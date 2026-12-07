@@ -67,6 +67,13 @@ export const sfx = {
     noise(1.1, 0.3, 1600, "bandpass", true);
     tone(200, 1600, 1.1, 0.1, "sawtooth");
   },
+  // The moment of death: a dull hit, then a thin ringing in the ears that slowly fades.
+  impact: () => {
+    tone(95, 32, 0.6, 0.7);
+    noise(0.3, 0.35, 320);
+    tone(4100, 4060, 2.4, 0.03);
+    tone(4130, 4100, 2.2, 0.015);
+  },
   // A text message arrives: two short, bright notes.
   message: () => {
     tone(1318, 1318, 0.12, 0.09, "sine");

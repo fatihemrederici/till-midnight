@@ -1,6 +1,5 @@
-// The picture of a death that a player can share: the moment behind broken glass, the stopped
+// The picture of a death that a player can share: the moment burnt red, the stopped
 // clock, the name of the death and a dare to the next player. It is drawn in the browser.
-import { crackGeometry } from "../components/Glass";
 import type { Language } from "../game/types";
 import { DEATH, GAME_TITLE, UI } from "../i18n/ui";
 
@@ -13,7 +12,6 @@ const PAPER = "#ecdfc6";
 
 export type DeathPicture = {
   photo: string;
-  seed: number;
   // "10:00:16"
   time: string;
   title: string;
@@ -97,32 +95,6 @@ export async function drawDeath(picture: DeathPicture): Promise<HTMLCanvasElemen
   shade.addColorStop(1, "rgba(8, 4, 3, 0.97)");
   context.fillStyle = shade;
   context.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // The broken glass, the same crack as on the screen, in the upper part.
-  const crack = crackGeometry(picture.seed, WIDTH, HEIGHT * 0.62);
-  for (const shard of crack.shards) {
-    context.fillStyle =
-      shard.light >= 0 ? `rgba(255,255,255,${shard.light})` : `rgba(0,0,0,${-shard.light})`;
-    context.beginPath();
-    shard.points.forEach(([x, y], i) => (i ? context.lineTo(x, y) : context.moveTo(x, y)));
-    context.closePath();
-    context.fill();
-  }
-  context.lineJoin = "round";
-  for (const [color, extra, dx, dy] of [
-    ["rgba(0,0,0,0.6)", 1.6, 1, 1.3],
-    ["rgba(255,255,255,0.9)", 0, 0, 0],
-  ] as const) {
-    context.strokeStyle = color;
-    for (const line of crack.lines) {
-      context.lineWidth = line.width * 1.5 + extra;
-      context.beginPath();
-      line.points.forEach(([x, y], i) =>
-        i ? context.lineTo(x + dx, y + dy) : context.moveTo(x + dx, y + dy),
-      );
-      context.stroke();
-    }
-  }
 
   // The words, from the bottom up.
   const { language } = picture;

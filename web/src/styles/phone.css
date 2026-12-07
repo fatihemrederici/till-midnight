@@ -162,6 +162,7 @@
   /* Let go: glides back without bouncing. */
   transition:
     transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.25s ease-out,
     border-radius 0.2s;
   /* A new card fades in over the last one instead of being dealt from a pile. */
   animation: card-in 0.35s ease-out;
@@ -178,9 +179,11 @@
   border-radius: 26px;
   box-shadow: 0 30px 70px rgb(0 0 0 / 0.8);
 }
+/* Held: lifted a little (scale eases in), while the card itself follows the finger at once. */
 #root .card.live[data-moving="true"] {
+  scale: 0.95;
   transition:
-    transform 0.06s linear,
+    scale 0.18s ease-out,
     border-radius 0.2s;
 }
 #root .card.live[data-leaving="true"] {
@@ -333,7 +336,7 @@
   }
 }
 
-/* ---------- A body at its limit: the world turns red and the card is heavy in the hand ---------- */
+/* ---------- A body at its limit: the world turns red ---------- */
 #root .app[data-body="1"] .fill::before {
   content: "";
   position: absolute;
@@ -347,11 +350,6 @@
   to {
     opacity: 0.4;
   }
-}
-#root .app[data-body="1"] .card.live[data-moving="true"] {
-  transition:
-    transform 0.24s ease-out,
-    border-radius 0.2s;
 }
 
 /* ---------- Phone notifications ---------- */
@@ -511,104 +509,63 @@
   content: "✆";
 }
 
-/* ---------- Death: everything goes quiet, then the glass breaks and the clock stops ---------- */
+/* ---------- Death: silence, a hard flash, the picture freezes grey and the clock stops ---------- */
 .app[data-dying="true"] .play {
-  filter: grayscale(1) brightness(0.5) contrast(1.2);
-  transition: filter 0.12s;
+  filter: grayscale(1) contrast(1.25) brightness(0.55);
+  transform: scale(1.03);
+  transition:
+    filter 0.1s,
+    transform 1.8s ease-out;
 }
-.crack {
+.moment {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
 }
-.crack[data-broken="true"] {
-  animation: crack-flash 0.3s ease-out;
+.moment[data-hit="true"] {
+  background: radial-gradient(ellipse at center, transparent 40%, rgb(90 6 3 / 0.55));
+  animation: moment-flash 0.45s ease-out;
 }
-@keyframes crack-flash {
+@keyframes moment-flash {
   from {
-    background: rgb(255 255 255 / 0.45);
+    background-color: rgb(255 255 255 / 0.9);
+  }
+  to {
+    background-color: transparent;
   }
 }
-.crack .glass {
+.moment-time {
   position: absolute;
-  inset: 0;
-}
-.crack-time {
-  position: absolute;
-  top: 30%;
+  top: 32%;
   left: 0;
   right: 0;
   margin: 0;
   color: #e3321f;
   font-family: var(--display);
-  font-size: clamp(76px, 20vw, 140px);
+  font-size: clamp(80px, 22vw, 150px);
   font-weight: 900;
   line-height: 1;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 30px rgb(227 50 31 / 0.7);
-  opacity: 0;
-  animation: crack-time 0.2s 0.45s steps(1) forwards;
+  text-shadow: 0 0 34px rgb(227 50 31 / 0.7);
+  animation: moment-time 0.35s 0.12s ease-out both;
 }
-.crack-time small {
+.moment-time small {
   font-size: 0.55em;
 }
-@keyframes crack-time {
-  to {
-    opacity: 1;
-  }
-}
-
-/* ---------- Broken glass ---------- */
-.glass {
-  display: block;
-  pointer-events: none;
-}
-.glass .shard {
-  animation: shard-in 0.12s ease-out both;
-}
-@keyframes shard-in {
+@keyframes moment-time {
   from {
     opacity: 0;
+    transform: scale(1.4);
   }
-}
-.glass path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: crack-draw 0.26s ease-out forwards;
-  animation-delay: inherit;
-}
-.glass .crack-dark {
-  stroke: rgb(0 0 0 / 0.55);
-}
-.glass .crack-light {
-  stroke: rgb(255 255 255 / 0.92);
-}
-@keyframes crack-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-/* Already broken: drawn at once. */
-.glass[data-still="true"] .shard,
-.glass[data-still="true"] path {
-  animation: none;
-  stroke-dashoffset: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .ping,
   .ping[data-leaving="true"],
-  .crack,
-  .glass .shard,
-  .glass path {
+  .moment,
+  .moment-time {
     animation: none;
-  }
-  .glass path {
-    stroke-dashoffset: 0;
   }
 }
 

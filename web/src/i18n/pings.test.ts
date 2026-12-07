@@ -2,7 +2,6 @@
 // and only shows when its flags hold.
 import { describe, expect, it } from "vitest";
 import { pingFor } from "../components/Pings";
-import { crackGeometry } from "../components/Glass";
 import { PINGS } from "./pings";
 
 const rules = import.meta.glob("../../../stories/*/story.json", { eager: true, import: "default" });
@@ -46,21 +45,5 @@ describe("phone notifications", () => {
     expect(pingFor("first-day", "cafe", {})).toBeNull();
     expect(pingFor("first-day", "sirens", {})?.kind).toBe("news");
     expect(pingFor("no-such-chapter", "sirens", {})).toBeNull();
-  });
-});
-
-describe("broken glass", () => {
-  it("is the same crack for the same seed and stays near the screen", () => {
-    const one = crackGeometry(42, 390, 844);
-    expect(crackGeometry(42, 390, 844)).toEqual(one);
-    expect(crackGeometry(43, 390, 844)).not.toEqual(one);
-    expect(one.lines.length).toBeGreaterThan(30);
-    for (const line of one.lines) {
-      for (const [x, y] of line.points) {
-        expect(Number.isFinite(x) && Number.isFinite(y)).toBe(true);
-        expect(x).toBeGreaterThan(-900);
-        expect(y).toBeLessThan(844 + 900);
-      }
-    }
   });
 });

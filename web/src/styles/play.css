@@ -187,8 +187,10 @@
   will-change: transform;
 }
 /* Parmak kartayken gecikmesiz takip eder. */
+/* While held it follows the finger with no transition: a transition restarted on every touch
+   report is what made the card shake. */
 .card.live[data-moving="true"] {
-  transition: transform 0.06s linear;
+  transition: none;
   cursor: grabbing;
 }
 /* Thrown: speeds up as it leaves, like a card flicked off a table. */

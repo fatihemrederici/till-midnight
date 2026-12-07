@@ -21,8 +21,8 @@ import { RewindScreen } from "./screens/RewindScreen";
 import { TitleScreen } from "./screens/TitleScreen";
 import { VisionScreen } from "./screens/VisionScreen";
 import { WinScreen } from "./screens/WinScreen";
-// The broken glass of a death and how long it stays before the death screen.
-import { type Breakage, CRACK_MS, newBreakage } from "./components/DeathCrack";
+// The frozen moment of a death and how long it stays before the death screen.
+import { type DeathMoment, MOMENT_MS, newMoment } from "./components/DeathMoment";
 
 // Oyunun ekranları.
 type Screen = "loading" | "error" | "title" | "vision" | "play" | "end" | "rewind" | "deaths";
@@ -51,8 +51,8 @@ export function App() {
   const rewindFrom = useRef("23:40");
   // The screen is cracking: the death screen opens when it is done.
   const [dying, setDying] = useState(false);
-  // The crack of the last death, shown again on the death screen and on the shared picture.
-  const [breakage, setBreakage] = useState<Breakage | null>(null);
+  // The last death's moment: the second its clock stopped at.
+  const [moment, setMoment] = useState<DeathMoment | null>(null);
   // Rewinding: how many choices of the dead run are kept. null: the day starts over.
   const [keep, setKeep] = useState<number | null>(null);
   // The last rewind kept this many choices. Dying right there again rewinds one card further.
@@ -126,8 +126,7 @@ export function App() {
       let back = next.choices.length - 1;
       if (lastKept.current !== null && back <= lastKept.current) back = lastKept.current - 1;
       setKeep(Math.max(0, back));
-      const broken = newBreakage();
-      setBreakage(broken);
+      setMoment(newMoment());
       const ending = story.endings.find((item) => item.id === next.endingId);
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (ending?.won || calm) {
@@ -135,13 +134,13 @@ export function App() {
         setScreen("end");
         return;
       }
-      // A death: the last card stays on screen while the glass cracks, then the death screen.
+      // A death: the last card freezes on screen for a moment, then the death screen.
       setDying(true);
       window.setTimeout(() => {
         setDying(false);
         setState(next);
         setScreen("end");
-      }, CRACK_MS);
+      }, MOMENT_MS);
     },
     [story, state, addFound, dying],
   );
@@ -197,7 +196,7 @@ export function App() {
           tries={tries}
           onChoose={onChoose}
           dying={dying}
-          breakage={breakage}
+          moment={moment}
         />
       );
     case "rewind":
@@ -231,7 +230,7 @@ export function App() {
           stats={stats}
           found={foundDeaths}
           tries={tries}
-          breakage={breakage}
+          moment={moment}
           rewindTo={rewindTo}
           onRewind={rewindToCard}
           onStartOver={startOver}
