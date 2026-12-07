@@ -1,11 +1,7 @@
-/* Phones: the card is the whole screen. Its photo fills it, the text sits on a dark gradient at the
-   bottom, and a slim bar of clock, hours and meters floats on top. Wide screens keep desktop.css.
-   #root raises these rules above the chapter looks in themes.css, which style the paper card. */
-
-/* The full-screen photo only exists on phones. */
-.fill {
-  display: none;
-}
+/* The play screen: the card is the whole screen. Its photo fills it, the text sits on a dark
+   gradient, and a slim bar of clock, hours and meters floats on top. On a computer the same card
+   becomes a film still with the text in a column on the left (the block at the end of this file).
+   #root raises these rules above desktop.css and the chapter looks in themes.css. */
 
 /* Accent colour of each chapter: the name above the text and the hours bar. */
 .app {
@@ -18,317 +14,335 @@
   --accent: #f2b440;
 }
 
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  /* Room under the text for the two choice buttons. */
-  #root .app {
-    --below: calc(84px + env(safe-area-inset-bottom, 0px));
-    gap: 0;
-  }
-  #root .play {
-    gap: 8px;
-  }
-  /* Everything but the card floats over it. */
-  #root .play > :not(.table) {
-    position: relative;
-    z-index: 2;
-  }
+/* Room under the text for the two choice buttons. */
+#root .app {
+  --below: calc(84px + env(safe-area-inset-bottom, 0px));
+  gap: 0;
+}
+#root .play {
+  gap: 8px;
+}
+/* Everything but the card floats over it. */
+#root .play > :not(.table) {
+  position: relative;
+  z-index: 2;
+}
 
-  /* ---------- Top bar ---------- */
-  #root .top {
-    align-items: center;
-  }
-  #root .time {
-    font-size: 38px;
-    filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.6));
-  }
-  #root .top .controls {
-    gap: 2px;
-  }
-  #root .top .language,
-  #root .top .sound {
-    min-width: 32px;
-    min-height: 32px;
-    padding: 0 6px;
-    background: rgb(0 0 0 / 0.25);
-    font-size: 12px;
-    backdrop-filter: blur(6px);
-  }
-  #root .top .language[aria-pressed="true"] {
-    background: rgb(236 223 198 / 0.9);
-  }
+/* ---------- Top bar ---------- */
+#root .top {
+  align-items: center;
+}
+#root .time {
+  font-size: 38px;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.6));
+}
+#root .top .controls {
+  gap: 2px;
+}
+#root .top .language,
+#root .top .sound {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  background: rgb(0 0 0 / 0.25);
+  font-size: 12px;
+  backdrop-filter: blur(6px);
+}
+#root .top .language[aria-pressed="true"] {
+  background: rgb(236 223 198 / 0.9);
+}
 
-  /* The day as thin bars, one for every hour until midnight. */
-  #root .day {
-    height: 3px;
-    background: rgb(236 223 198 / 0.28);
-    -webkit-mask: repeating-linear-gradient(
-      90deg,
-      #000 0 calc(100% / 17 - 3px),
-      transparent 0 calc(100% / 17)
-    );
-    mask: repeating-linear-gradient(
-      90deg,
-      #000 0 calc(100% / 17 - 3px),
-      transparent 0 calc(100% / 17)
-    );
-  }
-  #root .day-fill {
-    background: var(--paper);
-  }
-  #root .day-label {
-    display: none;
-  }
+/* The day as thin bars, one for every hour until midnight. */
+#root .day {
+  height: 3px;
+  background: rgb(236 223 198 / 0.28);
+  -webkit-mask: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(100% / 17 - 3px),
+    transparent 0 calc(100% / 17)
+  );
+  mask: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(100% / 17 - 3px),
+    transparent 0 calc(100% / 17)
+  );
+}
+#root .day-fill {
+  background: var(--paper);
+}
+#root .day-label {
+  display: none;
+}
 
-  /* Meters: one small row. */
-  #root .meters {
-    display: flex;
-    gap: 18px;
-  }
-  #root .meter {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  #root .meter-name {
-    color: var(--paper);
-    font-size: 12px;
-    text-shadow: 0 1px 6px #000;
-  }
-  #root .pips {
-    width: 74px;
-    gap: 2px;
-  }
-  #root .pip {
-    height: 5px;
-    background: rgb(236 223 198 / 0.25);
-    border-radius: 2px;
-  }
-  #root .pip[data-on="true"] {
-    background: var(--paper);
-  }
-  #root .meter[data-low="true"] .pip[data-on="true"] {
-    background: var(--blood);
-    box-shadow: 0 0 8px var(--blood);
-  }
+/* Meters: one small row. */
+#root .meters {
+  display: flex;
+  gap: 18px;
+}
+#root .meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#root .meter-name {
+  color: var(--paper);
+  font-size: 12px;
+  text-shadow: 0 1px 6px #000;
+}
+#root .pips {
+  width: 74px;
+  gap: 2px;
+}
+#root .pip {
+  height: 5px;
+  background: rgb(236 223 198 / 0.25);
+  border-radius: 2px;
+}
+#root .pip[data-on="true"] {
+  background: var(--paper);
+}
+#root .meter[data-low="true"] .pip[data-on="true"] {
+  background: var(--blood);
+  box-shadow: 0 0 8px var(--blood);
+}
 
-  /* What the last choice did. */
-  #root .after {
-    min-height: 0;
-    color: rgb(236 223 198 / 0.88);
-    font-size: 14px;
-    text-shadow: 0 1px 8px #000;
+/* What the last choice did: just above the card's text, where the eye already is. */
+#root .card.live .recap {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 16px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--accent);
+  color: rgb(236 223 198 / 0.94);
+  font-family: var(--body);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.4;
+  text-shadow: 0 1px 10px #000;
+  animation: recap-in 0.6s 0.15s ease-out both;
+}
+@keyframes recap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
+}
 
-  /* ---------- The card ---------- */
-  #root .table {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  /* Nothing behind the card but the place itself, seen while the card is pulled away. */
-  #root .card.back {
-    display: none;
-  }
-  #root .card.live {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0;
-    padding: 0 22px var(--below);
-    overflow: hidden;
-    background: #0d0907;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    clip-path: none;
-    color: var(--paper);
-    transition:
-      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-      border-radius 0.2s;
-  }
-  /* Picked up: the screen becomes a card in the hand. */
-  #root .card.live[data-moving="true"],
-  #root .card.live[data-leaving="true"] {
-    border-radius: 26px;
-    box-shadow: 0 30px 70px rgb(0 0 0 / 0.8);
-  }
-  #root .card.live[data-moving="true"] {
-    transition:
-      transform 0.06s linear,
-      border-radius 0.2s;
-  }
-  #root .card.live[data-leaving="true"] {
-    transition: transform 0.32s cubic-bezier(0.55, 0, 0.8, 0.4);
-  }
-  #root .card.live::before,
-  #root .card.live::after {
-    display: none;
-  }
+/* ---------- The card ---------- */
+#root .table {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* A card held to one side never makes the page scroll sideways. */
+  overflow: hidden;
+}
+/* Nothing behind the card but the place itself, seen while the card is pulled away. */
+#root .card.back {
+  display: none;
+}
+#root .card.live {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0;
+  padding: 0 22px var(--below);
+  overflow: hidden;
+  background: #0d0907;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+  /* The paper cards cut ticket notches into their edges; the photo card has none. */
+  -webkit-mask: none;
+  mask: none;
+  color: var(--paper);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.2s;
+}
+/* Picked up: the screen becomes a card in the hand. */
+#root .card.live[data-moving="true"],
+#root .card.live[data-lifted="true"],
+#root .card.live[data-leaving="true"] {
+  border-radius: 26px;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.8);
+}
+#root .card.live[data-moving="true"] {
+  transition:
+    transform 0.06s linear,
+    border-radius 0.2s;
+}
+#root .card.live[data-leaving="true"] {
+  transition: transform 0.32s cubic-bezier(0.55, 0, 0.8, 0.4);
+}
+#root .card.live::before,
+#root .card.live::after {
+  display: none;
+}
 
-  /* The photo, filling the screen, dark at the top for the clock and at the bottom for the text. */
-  #root .fill {
-    position: absolute;
-    inset: 0;
-    display: block;
-    pointer-events: none;
+/* The photo, filling the screen, dark at the top for the clock and at the bottom for the text. */
+#root .fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+#root .fill img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.2) contrast(1.05);
+  animation: fill-in 7s ease-out both;
+}
+@keyframes fill-in {
+  from {
+    transform: scale(1.06);
   }
-  #root .fill img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: sepia(0.2) contrast(1.05);
-    animation: fill-in 7s ease-out both;
-  }
-  @keyframes fill-in {
-    from {
-      transform: scale(1.06);
-    }
-  }
-  #root .fill .ghost {
-    display: none;
-  }
-  #root .fill::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(rgb(8 6 5 / 0.7), transparent 24%),
-      linear-gradient(transparent 38%, rgb(10 7 5 / 0.82) 62%, rgb(10 7 5 / 0.97));
-  }
-  #root .face {
-    display: none;
-  }
-  #root .card.live .who {
-    position: relative;
-    z-index: 2;
-    margin: 0 0 10px;
-    padding: 0;
-    background: none;
-    border: 0;
-    box-shadow: none;
-    clip-path: none;
-    color: var(--accent);
-    font-family: var(--type);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-shadow: 0 1px 8px #000;
-    transform: none;
-  }
-  #root .card.live .who::before,
-  #root .card.live .who::after {
-    display: none;
-  }
-  #root .card.live .text-box {
-    position: relative;
-    z-index: 2;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-  }
-  #root .card.live .text {
-    min-height: 0;
-    color: var(--paper);
-    font-family: var(--body);
-    font-size: 20px;
-    line-height: 1.42;
-    text-shadow: 0 1px 14px rgb(0 0 0 / 0.7);
-  }
-  #root .card.live .text.omen {
-    color: #ff6a55;
-  }
-  /* While dragging: the choice is stamped on the photo. */
-  #root .card.live .tag {
-    top: 30%;
-    max-width: 70%;
-    padding: 8px 14px;
-    background: rgb(194 42 29 / 0.88);
-    border: 3px solid var(--paper);
-    color: var(--paper);
-    font-family: var(--display);
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  #root .card.live .tag.left {
-    rotate: 10deg;
-  }
-  #root .card.live .tag.right {
-    rotate: -10deg;
-  }
+}
+#root .fill .ghost {
+  display: none;
+}
+#root .fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(8 6 5 / 0.7), transparent 24%),
+    linear-gradient(transparent 38%, rgb(10 7 5 / 0.82) 62%, rgb(10 7 5 / 0.97));
+}
+#root .face {
+  display: none;
+}
+#root .card.live .who {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  clip-path: none;
+  color: var(--accent);
+  font-family: var(--type);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px #000;
+  transform: none;
+}
+#root .card.live .who::before,
+#root .card.live .who::after {
+  display: none;
+}
+#root .card.live .text-box {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#root .card.live .text {
+  min-height: 0;
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.42;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.7);
+}
+#root .card.live .text.omen {
+  color: #ff6a55;
+}
+/* While dragging: the choice is stamped on the photo. */
+#root .card.live .tag {
+  top: 30%;
+  max-width: 70%;
+  padding: 8px 14px;
+  background: rgb(194 42 29 / 0.88);
+  border: 3px solid var(--paper);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+#root .card.live .tag.left {
+  rotate: 10deg;
+}
+#root .card.live .tag.right {
+  rotate: -10deg;
+}
 
-  /* ---------- The two choices ---------- */
-  #root .choices {
-    margin-top: auto;
-  }
-  #root .pick {
-    min-height: 50px;
-    padding: 10px 16px;
-    background: rgb(236 223 198 / 0.12);
-    border: 1px solid rgb(236 223 198 / 0.28);
-    border-radius: 26px;
-    color: var(--paper);
-    font-size: 14px;
-    backdrop-filter: blur(10px);
-  }
-  #root .pick:active {
-    background: var(--blood);
-  }
+/* ---------- The two choices ---------- */
+#root .choices {
+  margin-top: auto;
+}
+#root .pick {
+  min-height: 50px;
+  padding: 10px 16px;
+  background: rgb(236 223 198 / 0.12);
+  border: 1px solid rgb(236 223 198 / 0.28);
+  border-radius: 26px;
+  color: var(--paper);
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+}
+#root .pick:active {
+  background: var(--blood);
+}
 
-  /* ---------- A mind at its limit: double vision, the words will not keep still ---------- */
-  #root .app[data-mind="1"] .fill img {
-    filter: sepia(0.35) contrast(1.1) blur(1px);
+/* ---------- A mind at its limit: double vision, the words will not keep still ---------- */
+#root .app[data-mind="1"] .fill img {
+  filter: sepia(0.35) contrast(1.1) blur(1px);
+}
+#root .app[data-mind="1"] .fill .ghost {
+  display: block;
+  opacity: 0.45;
+  animation: ghost 3.2s ease-in-out infinite alternate;
+}
+@keyframes ghost {
+  from {
+    transform: translate(-22px, 4px) scale(1.04);
   }
-  #root .app[data-mind="1"] .fill .ghost {
-    display: block;
-    opacity: 0.45;
-    animation: ghost 3.2s ease-in-out infinite alternate;
+  to {
+    transform: translate(20px, -5px) scale(1.06);
   }
-  @keyframes ghost {
-    from {
-      transform: translate(-22px, 4px) scale(1.04);
-    }
-    to {
-      transform: translate(20px, -5px) scale(1.06);
-    }
+}
+#root .app[data-mind="1"] .card.live .text {
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  to {
+    transform: translate(1.5px, -1px) skewX(-1.5deg);
+    filter: blur(0.5px);
   }
-  #root .app[data-mind="1"] .card.live .text {
-    animation: sway 2.6s ease-in-out infinite alternate;
-  }
-  @keyframes sway {
-    to {
-      transform: translate(1.5px, -1px) skewX(-1.5deg);
-      filter: blur(0.5px);
-    }
-  }
+}
 
-  /* ---------- A body at its limit: the world turns red and the card is heavy in the hand ---------- */
-  #root .app[data-body="1"] .fill::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: radial-gradient(ellipse at 50% 40%, rgb(200 30 15 / 0.45), rgb(110 0 0 / 0.9));
-    mix-blend-mode: multiply;
-    animation: heavy 1.3s ease-in-out infinite alternate;
+/* ---------- A body at its limit: the world turns red and the card is heavy in the hand ---------- */
+#root .app[data-body="1"] .fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 40%, rgb(200 30 15 / 0.45), rgb(110 0 0 / 0.9));
+  mix-blend-mode: multiply;
+  animation: heavy 1.3s ease-in-out infinite alternate;
+}
+@keyframes heavy {
+  to {
+    opacity: 0.4;
   }
-  @keyframes heavy {
-    to {
-      opacity: 0.4;
-    }
-  }
-  #root .app[data-body="1"] .card.live[data-moving="true"] {
-    transition:
-      transform 0.24s ease-out,
-      border-radius 0.2s;
-  }
+}
+#root .app[data-body="1"] .card.live[data-moving="true"] {
+  transition:
+    transform 0.24s ease-out,
+    border-radius 0.2s;
 }
 
 /* ---------- Phone notifications ---------- */
@@ -560,6 +574,105 @@
   }
   .crack path {
     stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Computers: the card as a film still ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  #root .app {
+    --below: 168px;
+  }
+  #root .play {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #root .time {
+    font-size: 64px;
+  }
+  #root .meters {
+    gap: 28px;
+  }
+  #root .pips {
+    width: 130px;
+  }
+  #root .pip {
+    height: 7px;
+  }
+  #root .meter-name {
+    font-size: 15px;
+  }
+  #root .day {
+    height: 4px;
+    margin: 0;
+  }
+  #root .card,
+  #root .card.live {
+    max-height: none;
+    margin: 0;
+  }
+  #root .card.live {
+    align-items: flex-start;
+    padding: 0 56px var(--below);
+    cursor: grab;
+  }
+  #root .card.live[data-moving="true"] {
+    cursor: grabbing;
+  }
+  /* Dark on the left for the text, the photo open on the right. */
+  #root .fill::after {
+    background:
+      linear-gradient(90deg, rgb(10 7 5 / 0.94), rgb(10 7 5 / 0.78) 30%, transparent 62%),
+      linear-gradient(rgb(8 6 5 / 0.75), transparent 26%),
+      linear-gradient(transparent 70%, rgb(10 7 5 / 0.85));
+  }
+  #root .card.live .recap,
+  #root .card.live .who,
+  #root .card.live .text-box {
+    align-self: flex-start;
+    max-width: 640px;
+  }
+  /* Language and sound in the top right corner, away from the clock. */
+  #root .top .controls {
+    position: fixed;
+    top: 24px;
+    right: 48px;
+    z-index: 5;
+  }
+  #root .card.live .recap {
+    font-size: 20px;
+  }
+  #root .card.live .who {
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+  #root .card.live .text {
+    font-size: clamp(26px, 3.4vh, 34px);
+    line-height: 1.36;
+  }
+  #root .card.live .tag {
+    display: block;
+  }
+  #root .choices {
+    display: flex;
+    gap: 16px;
+    width: min(640px, 100%);
+    margin: auto 0 0 8px;
+    padding-bottom: 40px;
+  }
+  #root .pick {
+    flex: 1;
+    min-height: 60px;
+    font-family: var(--body);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  #root .pick:hover {
+    background: rgb(236 223 198 / 0.22);
+  }
+  #root .pick.r {
+    text-align: right;
   }
 }
 

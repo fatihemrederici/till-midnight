@@ -14,7 +14,7 @@ import type { useSwipe } from "../hooks/useSwipe";
 // Kartın ihtiyacı olan kaydırma bilgileri.
 type Swipe = Pick<
   ReturnType<typeof useSwipe>,
-  "dx" | "moving" | "leaving" | "pull" | "transform" | "handlers"
+  "dx" | "side" | "moving" | "leaving" | "pull" | "transform" | "handlers"
 >;
 
 // Parmakla kaydırılan kart ve arkasındaki kart.
@@ -22,6 +22,7 @@ export function SwipeCard({
   card,
   images,
   scene,
+  after,
   hallucination,
   burst,
   flags,
@@ -31,8 +32,10 @@ export function SwipeCard({
   card: Card;
   // Bölümün fotoğraf klasörünün adresi.
   images: string;
-  // The photo of the place, used on phones when the card has no photo of its own.
+  // The photo of the place, used when the card has no photo of its own.
   scene: string;
+  // What the last choice did.
+  after: string | null;
   // Akıl düşünce kart metninin yerine bir anlığına geçen cümle.
   hallucination: string | null;
   // Yazının üstündeki parazit.
@@ -52,6 +55,7 @@ export function SwipeCard({
         key={card.id}
         data-moving={swipe.moving}
         data-leaving={swipe.leaving !== null}
+        data-lifted={swipe.side !== null}
         data-place={card.place}
         style={{ transform: swipe.transform }}
         {...swipe.handlers}
@@ -67,6 +71,8 @@ export function SwipeCard({
             draggable={false}
           />
         </div>
+        {/* What the last choice did, just above the new card's text. */}
+        {after && <p className="recap">{after}</p>}
         <div className="who">{say(card.who, language)}</div>
         {/* Fotoğraf varsa bantla tutturulmuş bir baskı, yoksa emoji. */}
         <div className="face" aria-hidden="true" data-photo={Boolean(card.image)}>

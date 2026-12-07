@@ -186,15 +186,11 @@ export function PlayScreen({
 
         <Meters story={story} state={state} language={language} affected={affected} hit={hit.ids} />
 
-        {/* Önceki seçimin sonucu. */}
-        <p className="after" key={`after-${card.id}`} aria-live="polite">
-          {state.after ? say(state.after, language) : ""}
-        </p>
-
         <SwipeCard
           card={card}
           images={imagesOf(story.id)}
           scene={placePhoto(story.id, card.place)}
+          after={state.after ? say(state.after, language) : null}
           hallucination={hallucination}
           burst={effects.burst}
           flags={state.flags}

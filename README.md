@@ -12,7 +12,7 @@
 Three chapters, playable in English, Turkish and Polish, with the language switching instantly mid-game.
 
 <p align="center">
-  <img src="docs/screenshots/gameplay.gif" alt="Playing The Countdown: the vision, waking up and the first cards" width="720">
+  <img src="docs/screenshots/gameplay.webp" alt="Playing The Countdown: the title screen, the vision, waking up and the first cards" width="800">
 </p>
 
 ## Contents
@@ -44,14 +44,14 @@ The death screen then shows the case file: the time of death, what happened and 
 | **The Last Flight** | A plane that burns on the runway, a night in an airport hotel | 24 | 12.8% |
 | **The Countdown** | New Year's Eve, a supermarket shift and a fireworks rack on the ice | 24 | 14.8% |
 
-Every chapter has its own card design: classic paper cards, airline documents, and supermarket price tags and New Year cards.
+Every card is a full-screen photo of the moment, like a still from a film, on a computer and on a phone. What your last choice did appears right above the next card. The phone in the story rings too: messages, calls and news alerts slide in from the top, and some of them quietly warn you about a trap. Low meters change the screen (double vision, a red haze), and at the moment of death the glass cracks and the clock stops.
 
 <p align="center">
-  <img src="docs/screenshots/themes.png" alt="Cards from the three chapters: classic, boarding pass and supermarket price tag" width="900">
+  <img src="docs/screenshots/chapters.png" alt="One card from each chapter on a computer" width="900">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/mobile.png" alt="The game on a phone in all three chapter designs" width="720">
+  <img src="docs/screenshots/mobile.png" alt="On a phone: a message from a friend, an incoming call and the cracked screen at the moment of death" width="720">
 </p>
 
 ## Engineering highlights
@@ -90,6 +90,7 @@ Missing translations and unused text are errors too. `POST /internal/validate` r
 ### Details
 - Three languages, switching instantly without a reload. The server merges each chapter's rules and translations into one object.
 - Music by time of day and ambience by place, with crossfades between them (Web Audio API).
+- Phone notifications written for each chapter in all three languages, with their sounds made in the browser. A test checks that each one belongs to a real card and a real flag.
 - Database migrations with Flyway, and one-command local setup with `./dev.sh`.
 
 ## Architecture
