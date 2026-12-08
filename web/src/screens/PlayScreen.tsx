@@ -7,7 +7,7 @@ import { SwipeCard } from "../components/SwipeCard";
 // The photo of the place behind the cards.
 import { PlaceBackdrop } from "../components/PlaceBackdrop";
 // Motor.
-import { currentCard } from "../game/engine";
+import { choose, currentCard } from "../game/engine";
 // Biten göstergelerin ekran etkileri.
 import { Blink, Eyelids, HeartPulse } from "../components/MeterEffects";
 // Saat hesapları.
@@ -45,7 +45,7 @@ import { lowMeterText, metersText, TUTORIAL, type MeterName } from "../i18n/tuto
 import { imagesOf, placePhoto } from "../data/images";
 // Phone notifications and the cracked screen of death.
 import { Pings } from "../components/Pings";
-import { type DeathMoment, DeathMomentOverlay } from "../components/DeathMoment";
+import { type DeathMoment, DeathMomentOverlay, prepareDeath } from "../components/DeathMoment";
 // Arka plan müziği.
 import { setScore, stopScore } from "../audio/score";
 
@@ -95,13 +95,24 @@ export function PlayScreen({
   const effects = useMeterEffects(story, state);
   // Görünen ölüm cümlesi.
   const hallucination = effects.omen === null ? null : omenText(story, effects.omen, language);
-  // Bütün fotoğrafları baştan indir: Kart açılınca boş çerçeve görünmesin.
+  // The breaking glass is loaded in the background once the game is running.
   useEffect(() => {
-    story.cards.forEach((item) => {
-      if (item.image) new Image().src = `${imagesOf(story.id)}/${item.image}`;
-    });
+    const timer = window.setTimeout(prepareDeath, 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
+  // The places are loaded once; of the cards, only the two that can come next, so a phone on
+  // mobile data never downloads the whole chapter at once.
+  useEffect(() => {
     for (const place of ["street", "home", "work"]) new Image().src = placePhoto(story.id, place);
   }, [story]);
+  useEffect(() => {
+    for (const side of ["left", "right"] as const) {
+      const next = choose(story, state, side);
+      if (next.endingId) continue;
+      const upcoming = currentCard(story, next);
+      if (upcoming.image) new Image().src = `${imagesOf(story.id)}/${upcoming.image}`;
+    }
+  }, [story, state]);
   // Arka plan müziği ve ortam sesi kartın saatine ve yerine göre değişir.
   useEffect(() => {
     setScore(card.time, card.place);

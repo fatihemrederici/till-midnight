@@ -45,8 +45,8 @@ STYLE = (
 )
 # Bir kart için en fazla kaç taslak. Fatura şişmesin.
 MAX_TAKES = 4
-# Oyundaki fotoğrafın boyutu.
-SIZE = (800, 600)
+# Width of a photo in the game. Sharp on a large desktop screen too.
+SIDE = 1400
 
 # Gemini'ye sahne yazdırma görevi.
 SCENE_INSTRUCTIONS = """
@@ -146,22 +146,27 @@ def draw(chapter, cards, takes, post=httpx.post):
     return made
 
 
-# Ham kareyi oyundaki eski, sepya baskıya çevirir.
+# Turns a raw draft into the game's old sepia print.
 def develop(raw, crop=None):
-    # Gerekirse önce istenen bölümü kes. Sonra ortadan 4:3 kırp ve küçült.
-    image = raw.crop(crop) if crop else raw
-    image = ImageOps.fit(ImageOps.grayscale(image), SIZE, Image.LANCZOS)
-    # Biraz daha sert ışık.
+    # The whole square draft, or only the chosen box. Either way the photo is SIDE wide.
+    image = ImageOps.grayscale(raw.crop(crop) if crop else raw)
+    width, height = image.size
+    size = (SIDE, round(SIDE * height / width))
+    image = image.resize(size, Image.LANCZOS)
+    # Bring back the edges lost in the resize.
+    image = image.filter(ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=2))
+    # A little harder light.
     image = ImageEnhance.Contrast(image).enhance(1.15)
-    # Film greni.
-    image = Image.blend(image, Image.effect_noise(SIZE, 64), 0.08)
-    # Kenarları karartan oval gölge.
-    mask = Image.new("L", SIZE, 0)
-    width, height = SIZE
+    # Fine film grain at full size, so it stays sharp on a big screen.
+    grain = Image.effect_noise(size, 40).filter(ImageFilter.GaussianBlur(0.4))
+    image = Image.blend(image, grain, 0.035)
+    # An oval shadow that darkens the edges.
+    width, height = size
+    mask = Image.new("L", size, 0)
     ImageDraw.Draw(mask).ellipse((-width * 0.05, -height * 0.05, width * 1.05, height * 1.05), fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(90))
+    mask = mask.filter(ImageFilter.GaussianBlur(SIDE * 0.11))
     image = Image.composite(image, ImageEnhance.Brightness(image).enhance(0.6), mask)
-    # Siyahı kahveye, beyazı eski kâğıda boya.
+    # Paint black as dark brown and white as old paper.
     return ImageOps.colorize(image, black="#1a0f0c", white="#efe4cf", mid="#8a7560")
 
 
@@ -188,7 +193,7 @@ def pick(chapter, choices):
         draft = DRAFTS / chapter / f"{card}-{take}.jpg"
         if not draft.exists():
             raise SystemExit(f"Missing draft {draft.relative_to(HERE)}. Run: python images.py draw {chapter} {card}")
-        develop(Image.open(draft), crop).save(images / f"{card}.jpg", quality=76, progressive=True, optimize=True)
+        develop(Image.open(draft), crop).save(images / f"{card}.jpg", quality=74, progressive=True, optimize=True)
         cards[card]["image"] = f"{card}.jpg"
         print(f"picked {card}-{take}")
     # Hikâye dosyası Java'nın beklediği biçimde, sonda boş satır olmadan yazılır.

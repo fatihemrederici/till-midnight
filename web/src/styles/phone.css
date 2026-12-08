@@ -535,6 +535,20 @@
     background-color: transparent;
   }
 }
+/* The 3D glass: the real screen hides behind its broken copy. */
+.app[data-glass="true"] .play {
+  visibility: hidden;
+}
+.moment-stage canvas {
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.moment[data-glass="true"][data-hit="true"] {
+  background: radial-gradient(ellipse at center, transparent 40%, rgb(90 6 3 / 0.45));
+  animation: none;
+}
 .moment-time {
   position: absolute;
   top: 32%;

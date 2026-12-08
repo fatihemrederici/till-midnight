@@ -13,3 +13,13 @@ The game plays these files in a loop and fades between them. A missing file stay
 | `ambience/home-rain.mp3` | Cards at home after 19:00, when the storm starts |
 
 Use MP3 files without vocals. Before adding a track, level it and make its end blend into its start so the loop has no seam (the tracks here were made with ffmpeg `loudnorm` and a 3 second `acrossfade` from the end into the start).
+
+## Sound effects
+
+These play once, not in a loop.
+
+| File            | When it plays                                       | Source                                     |
+| --------------- | --------------------------------------------------- | ------------------------------------------ |
+| `sfx/glass.mp3` | The screen breaks at the moment of death (3D glass) | Pixabay, under the Pixabay Content License |
+
+`glass.mp3` was cut to its first 2.3 seconds, with a 110 Hz high-pass, a fade-out from 1.6 s and `loudnorm` to −16 LUFS. If it is missing, the death moment uses the built-in synthesized impact.

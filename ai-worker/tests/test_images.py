@@ -44,11 +44,17 @@ def test_every_first_day_card_has_a_scene():
     assert list(images.load_scenes("first-day")) == cards
 
 
-# Filtre, ne boyda gelirse gelsin oyunun boyunda renkli bir baskı vermeli.
-def test_develop_makes_a_photoof_the_game_size():
-    photo = images.develop(Image.new("RGB", (1024, 1024), "white"), crop=(0, 0, 800, 700))
-    assert photo.size == (800, 600)
+# A whole draft becomes a large square print in colour.
+def test_develop_keeps_the_whole_square():
+    photo = images.develop(Image.new("RGB", (1024, 1024), "white"))
+    assert photo.size == (images.SIDE, images.SIDE)
     assert photo.mode == "RGB"
+
+
+# A chosen box keeps its shape and is made as wide as the game's photos.
+def test_develop_keeps_the_shape_of_a_crop():
+    photo = images.develop(Image.new("RGB", (1024, 1024), "white"), crop=(120, 520, 792, 1024))
+    assert photo.size == (images.SIDE, 1050)
 
 
 # Seçimler kart, taslak ve kırpma kutusuna ayrılmalı.
@@ -123,7 +129,7 @@ def test_pick_puts_the_photo_on_the_card(world):
 
     bus = json.loads(story_file.read_text(encoding="utf-8"))["cards"][0]
     assert bus["image"] == "bus.jpg"
-    assert Image.open(world / "stories" / "first-day" / "images" / "bus.jpg").size == (800, 600)
+    assert Image.open(world / "stories" / "first-day" / "images" / "bus.jpg").size == (images.SIDE, images.SIDE)
 
 
 # Taslağı olmayan seçim durmalı.

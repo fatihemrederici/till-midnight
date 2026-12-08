@@ -22,7 +22,7 @@ import { TitleScreen } from "./screens/TitleScreen";
 import { VisionScreen } from "./screens/VisionScreen";
 import { WinScreen } from "./screens/WinScreen";
 // The frozen moment of a death and how long it stays before the death screen.
-import { type DeathMoment, MOMENT_MS, newMoment } from "./components/DeathMoment";
+import { type DeathMoment, momentLength, newMoment } from "./components/DeathMoment";
 
 // Oyunun ekranları.
 type Screen = "loading" | "error" | "title" | "vision" | "play" | "end" | "rewind" | "deaths";
@@ -140,7 +140,7 @@ export function App() {
         setDying(false);
         setState(next);
         setScreen("end");
-      }, MOMENT_MS);
+      }, momentLength());
     },
     [story, state, addFound, dying],
   );

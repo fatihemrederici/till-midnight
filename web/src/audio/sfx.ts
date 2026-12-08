@@ -74,6 +74,11 @@ export const sfx = {
     tone(4100, 4060, 2.4, 0.03);
     tone(4130, 4100, 2.2, 0.015);
   },
+  // The phone hitting the ground, under the sound of breaking glass.
+  phoneDrop: () => {
+    tone(90, 34, 0.45, 0.55);
+    noise(0.2, 0.25, 260);
+  },
   // A text message arrives: two short, bright notes.
   message: () => {
     tone(1318, 1318, 0.12, 0.09, "sine");
