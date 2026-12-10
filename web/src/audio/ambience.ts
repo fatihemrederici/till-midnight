@@ -45,8 +45,15 @@ export function setDrone(level: number): void {
   droneGain.gain.setTargetAtTime(level, audio.context.currentTime, 0.6);
 }
 
+// The heartbeat now, so a moment that changes it can put it back afterwards.
+let heartInterval = 0;
+export function heartbeatNow(): number {
+  return heartInterval;
+}
+
 // Sets the heartbeat: 0 stops it, any other number is milliseconds between beats.
 export function setHeartbeat(interval: number): void {
+  heartInterval = Math.max(0, interval);
   // Stop the old one.
   if (heartTimer !== null) window.clearInterval(heartTimer);
   heartTimer = null;

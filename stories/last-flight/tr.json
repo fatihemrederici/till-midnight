@@ -75,15 +75,15 @@
       "left": {
         "label": "Vizyonu anlat",
         "past": "Polise vizyonu anlattın",
-        "after": "Sana inanmıyor ama içini dökmek iyi geliyor. Seni üç saat penceresiz odada tutuyorlar, bir sandviç veriyorlar."
+        "after": "Sana inanmıyor ama söylemek iyi geliyor. Penceresiz odada üç saat. Bir sandviç."
       },
       "right": {
         "label": "“Panik atak geçirdim”",
         "past": "Polise yalan söyledin",
-        "after": "Novak bir süre gözlerinin içine bakıyor. Adını defterine yazıp seni bırakıyor."
+        "after": "Novak uzun uzun gözlerine bakıyor. Adını deftere yazıp seni bırakıyor."
       },
       "variants": [
-        "İki polis seni bir odaya alıyor. Masada telefon, ekranda senin videon. “Uçağın yanacağını nereden bildin?”",
+        "İki polis seni bir odaya alıyor. Masada senin videon dönüyor. “Uçağın yanacağını nereden bildin?”",
         "İki polis seni bir odaya alıyor. “Uçakta herkese yanacağını söylemişsin. Nereden bildin?”"
       ]
     },
@@ -107,7 +107,7 @@
       "left": {
         "label": "“Evet, bu akşam”",
         "past": "Görüşmeyi bu akşama online kabul ettin",
-        "after": "Kapatınca hatırlıyorsun: laptopun yanında ama şarj aleti bavulda. Bavul da uçaktaydı."
+        "after": "Sonra hatırlıyorsun: laptop yanında ama şarj aleti bavuldaydı. Uçakta."
       },
       "right": {
         "label": "“Bugün yapamam”",
@@ -115,12 +115,12 @@
         "after": "“Anlıyorum,” diyor. Sesinde bir şey değişiyor. Bu işi kaçırdın."
       },
       "variants": [
-        "Polis odasında telefonun çalıyor, memur açmana izin veriyor. Görüşmeye gideceğin şirket: “Uçağınız mı düştü? Görüşmeyi bu akşam 21:00’de online yapabilir miyiz?”"
+        "Polis odasında telefonun çalıyor. Görüşmeye gideceğin şirket: “O sizin uçağınız mıydı? Bu akşam 21:00’de online görüşelim mi?”"
       ]
     },
     "airline": {
       "who": "Havayolu masası",
-      "text": "“Bavulunuz uçaktaydı, çok üzgünüz. Havalimanı otelinde bir oda ve yarın 06:00 uçağında bir koltuk sizin.” Otelin servis aracı bir saat sonra kalkıyor. Kapının önünde bir adam fısıldıyor: “Taksi lazım mı?”",
+      "text": "“Bavulunuz uçakla yandı, üzgünüz. Havalimanı otelinde oda, yarın 06:00’da koltuk.” Servis bir saat sonra. Bir adam fısıldıyor: “Taksi?”",
       "left": {
         "label": "Servisi bekle",
         "past": "Otelin servisini bekledin",
@@ -132,16 +132,16 @@
         "after": "Arabanın üstünde taksi lambası yok. Arka koltukta emniyet kemerinin tokası kopmuş."
       },
       "variants": [
-        "“Bavulunuz uçaktaydı, çok üzgünüz. Havalimanı otelinde bir oda ve yarın 06:00 uçağında bir koltuk sizin.” Servis aracı az önce kalktı, sonraki bir saat sonra. Kapının önünde bir adam fısıldıyor: “Taksi lazım mı?”"
+        "“Bavulunuz uçakla yandı, üzgünüz. Havalimanı otelinde oda, yarın 06:00’da koltuk.” Servis az önce kalktı. Bir adam fısıldıyor: “Taksi?”"
       ]
     },
     "ride": {
       "who": "Taksi şoförü",
-      "text": "Şoför çok hızlı gidiyor ve aynadan sürekli sana bakıyor. “Seni bir yerden tanıyorum.” Karşıdan dar yolda bir itfaiye geliyor.",
+      "text": "Şoför çok hızlı gidiyor, aynadan gözünü ayırmıyor. “Seni bir yerden tanıyorum.” Karşıdan bir itfaiye geliyor.",
       "left": {
         "label": "“Yola bak!”",
         "past": "Şoföre bağırdın",
-        "after": "Sert fren. Öndeki koltuğa çarpıyorsun. Sinirlenip seni yağmurda otele bir kilometre kala indiriyor."
+        "after": "Sert fren, öndeki koltuğa çarpıyorsun. Sinirlenip seni yağmurda bir kilometre önce indiriyor."
       },
       "right": {
         "label": "Sohbet et",
@@ -151,7 +151,7 @@
     },
     "reception": {
       "who": "Resepsiyon",
-      "text": "“İki oda kaldı. Dokuzuncu katta balkonlu bir oda, ama yangın merdiveninin kapısı tam kapanmıyor. Ya da zemin katta, kazan dairesinin yanında. Orası biraz sıcak olur.”",
+      "text": "“İki oda kaldı. Dokuzuncu kat, balkonlu, ama yangın merdiveni kapısı kapanmıyor. Ya da zemin kat, kazan dairesinin yanı. Biraz sıcak olur.”",
       "left": {
         "label": "Dokuzuncu kat",
         "past": "Dokuzuncu kattaki odayı aldın",
@@ -163,12 +163,12 @@
         "after": "Oda sıcak. Duvarın arkasından derin bir uğultu geliyor."
       },
       "variants": [
-        "Daniel de geliyor, aynı kuponla. Resepsiyon: “İki oda kaldı. Dokuzuncu katta balkonlu bir oda, ama yangın merdiveninin kapısı tam kapanmıyor. Ya da zemin katta, kazan dairesinin yanında. Orası biraz sıcak olur.” Daniel öbürünü alacak."
+        "Son iki odadan birini Daniel alıyor. Seninki: dokuzuncu kat, balkonlu, yangın merdiveni kapısı kapanmıyor. Ya da zemin kat, kazan dairesinin yanı."
       ]
     },
     "charger": {
       "who": "Resepsiyon",
-      "text": "“Şarj aleti mi? Sadece bu var, beş euro.” Markasız, kablosu ince. En yakın elektronik mağazası yağmurda yirmi beş dakika yürüme mesafesinde.",
+      "text": "“Şarj aleti mi? Sadece bu var, beş euro.” Markasız, ince kablolu. Gerçek bir mağaza yağmurda yirmi beş dakika uzakta.",
       "left": {
         "label": "Beş euroluğu al",
         "past": "Resepsiyondan markasız ucuz bir şarj aleti aldın",
@@ -205,7 +205,7 @@
       "right": {
         "label": "Oteli dolaş",
         "past": "Oteli dolaşıp ikinci merdiveni buldun",
-        "after": "Koridorların sonunda ikinci bir merdiven buluyorsun. Kapısında “Personel” yazıyor ama kilitli değil."
+        "after": "Koridorun sonunda ikinci bir merdiven. “Personel”, ama kilitli değil."
       }
     },
     "window-high": {
@@ -259,7 +259,7 @@
       "left": {
         "label": "Oda servisi",
         "past": "Odada yemek yedin",
-        "after": "Garson tepsiyi bırakırken söyleniyor: “Kazan yine bozuk, su ılık.” Yemek güzel, ama odada yalnızsın ve televizyon yine haberlerde."
+        "after": "Garson söyleniyor: “Kazan yine bozuk, su ılık.” Yemek güzel. Haberler açık, yalnız yiyorsun."
       },
       "right": {
         "label": "Otelin restoranı",
@@ -273,7 +273,7 @@
       "left": {
         "label": "Resepsiyona haber ver",
         "past": "Gaz kokusunu resepsiyona bildirdin",
-        "after": "“Eski kazan, normal,” diyorlar. Ama biri telsizle bodrumu arıyor ve zemin kattaki odaları kontrol etmeye gidiyorlar."
+        "after": "“Eski kazan, normal.” Ama biri telsizle bodrumu arıyor, zemin katı kontrole gidiyorlar."
       },
       "right": {
         "label": "Eski otel, boş ver",
@@ -435,7 +435,7 @@
     },
     "exit-door": {
       "who": "Lobi",
-      "text": "Lobi duman dolu. Ana kapı ısıdan şişmiş, sıkışmış. Sağda mutfağın kapısı açık; arkasında bir çıkış daha olmalı.",
+      "text": "Lobi duman dolu. Ana kapı ısıdan sıkışmış. Sağda mutfak kapısı açık; arkasında bir çıkış olmalı.",
       "left": {
         "label": "Kapıyı omzunla it",
         "past": "Sıkışan kapıyı omzunla açtın",
@@ -447,7 +447,7 @@
         "after": "Mutfaktan geçip arka kapıdan bahçeye çıkıyorsun."
       },
       "variants": [
-        "Lobi duman dolu. Ana kapı ısıdan şişmiş, sıkışmış. Görevli koluna asılıyor: “Mutfaktan değil! Kazan orada!”"
+        "Lobi duman dolu. Ana kapı ısıdan sıkışmış. Görevli koluna yapışıyor: “Mutfaktan değil! Kazan orada!”"
       ]
     },
     "count": {
@@ -456,7 +456,7 @@
       "left": {
         "label": "İtfaiyecilerle geri gir",
         "past": "Kayıp biri için itfaiyecilerle yanan otele girdin",
-        "after": "İkinci merdiveni gösteriyorsun. Dumandan önce sesini, sonra elini buluyorsunuz. Dışarı çıktığınızda itfaiyeciler sırtına vuruyor."
+        "after": "Onlara ikinci merdiveni gösteriyorsun. Dumanda önce bir ses, sonra bir el. Dışarıda bir itfaiyeci sırtına vuruyor."
       },
       "right": {
         "label": "İtfaiyeye söyle, bekle",
@@ -465,7 +465,7 @@
       },
       "variants": [
         "Herkes yağmurda, battaniyelerin altında sayılıyor. Daniel yok. İtfaiyeciler içeri girmek için ikinci bir yol arıyor.",
-        "Herkes yağmurda, battaniyelerin altında sayılıyor. Merdivende bıraktığın görevli yok. İtfaiyeciler ikinci bir yol arıyor."
+        "Herkesi yağmurda sayıyorlar. Merdivende bıraktığın görevli yok. İtfaiyecilerin başka bir yola ihtiyacı var."
       ]
     },
     "boarding": {
@@ -486,7 +486,7 @@
   "endings": {
     "escalator": {
       "title": "Yürüyen Merdiven",
-      "text": "Gözün telefondaki videodaydı. Çözük bağcığın basamağın dişlerine takıldı ve seni aşağı çekti.",
+      "text": "Bağcığın çözük koştun. Kalabalık yürüyen merdivende bağcık basamağın dişlerine takıldı ve seni aşağı çekti.",
       "hint": "Ayakkabı bağlamak on saniye sürer.",
       "omen": "Bir şey ayağını çekiyor."
     },

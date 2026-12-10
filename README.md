@@ -43,8 +43,8 @@ The death screen then shows the case file: the time of death, what happened and 
 | Chapter | Setting | Endings | Random player survives |
 | --- | --- | ---: | ---: |
 | **The First Day** | A new job, a bridge, a broken lift | 24 | 8.5% |
-| **The Last Flight** | A plane that burns on the runway, a night in an airport hotel | 24 | 12.8% |
-| **The Countdown** | New Year's Eve, a supermarket shift and a fireworks rack on the ice | 24 | 14.8% |
+| **The Last Flight** | A plane that burns on the runway, a night in an airport hotel | 24 | 10.3% |
+| **The Countdown** | New Year's Eve, a supermarket shift and a fireworks rack on the ice | 25 | 13.3% |
 
 Every card is a full-screen photo of the moment, like a still from a film, on a computer and on a phone. What your last choice did appears right above the next card. The phone in the story rings too: messages, calls and news alerts slide in from the top, and some of them quietly warn you about a trap. Low meters change the screen (double vision, a red haze), and at the moment of death the glass cracks and the clock stops.
 
@@ -65,7 +65,7 @@ The browser runs the rules itself so that every swipe reacts instantly. But when
 The rules exist twice: in Java (`StoryEngine.java`, the source of truth) and in TypeScript (`engine.ts`, for instant response). To keep them identical, both engines are tested against the same fixed sample of **3,000 paths per chapter**, covering every reachable ending. If one engine changes alone, its test suite fails in CI.
 
 ### Exhaustive difficulty analysis
-`StoryAnalyzer` walks **every possible path** through a chapter with the real engine and reports how often a player who swipes at random reaches each ending. The newest chapter has **67 million paths**. A memoized depth-first search makes this fast: states that only differ in flags nobody reads anymore are treated as the same state, so each one is calculated only once. This key reduction fixed an out-of-memory error and is what makes chapter balancing possible. It is how each chapter is tuned to a target survival rate and a target share of meter deaths.
+`StoryAnalyzer` walks **every possible path** through a chapter with the real engine and reports how often a player who swipes at random reaches each ending. The newest chapter has **117 million paths**. A memoized depth-first search makes this fast: states that only differ in flags nobody reads anymore are treated as the same state, so each one is calculated only once. This key reduction fixed an out-of-memory error and is what makes chapter balancing possible. It is how each chapter is tuned to a target survival rate and a target share of meter deaths.
 
 ### Content as data, checked like code
 Chapters are JSON files with no code in them. The server validates every chapter on startup and **refuses to run with a broken one**:

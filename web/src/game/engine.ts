@@ -174,3 +174,30 @@ export function deathChain(story: Story, choices: Side[]): ChainStep[] {
     .map((i) => line(steps[i]))
     .concat(line(last));
 }
+
+// A death the player just escaped: the other side of the card would have killed them right now,
+// because of a trap they had already set. Deaths that kill without any trap do not count.
+export type Escape = { ending: string; time: string; card: Card; side: Side };
+
+// The death the other side of this card would have caused now, if a set trap made it possible.
+export function escapeOf(story: Story, state: GameState, side: Side): Escape | null {
+  const card = currentCard(story, state);
+  const other: Side = side === "left" ? "right" : "left";
+  const death = deathOf(card[other], state.flags);
+  const trapped = Object.values(death?.when ?? {}).some((value) => value === true);
+  if (!death || !trapped) return null;
+  return { ending: death.ending, time: card.time, card, side };
+}
+
+// Every death escaped on the way through a run, in order.
+export function escapesOf(story: Story, choices: Side[]): Escape[] {
+  const found: Escape[] = [];
+  let state = newGame(story);
+  for (const side of choices) {
+    if (state.endingId || state.index < 0) break;
+    const escape = escapeOf(story, state, side);
+    state = choose(story, state, side);
+    if (escape && !state.endingId) found.push(escape);
+  }
+  return found;
+}

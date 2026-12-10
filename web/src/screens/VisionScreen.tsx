@@ -8,6 +8,7 @@ import { sfx } from "../audio/sfx";
 import { cardPhoto, visionPhoto } from "../data/images";
 import type { Language, Story } from "../game/types";
 import { say } from "../i18n/languages";
+import { CLUES } from "../i18n/clues";
 import { UI } from "../i18n/ui";
 
 // How long a line stays: long enough to read, never long enough to feel safe.
@@ -28,6 +29,7 @@ export function VisionScreen({
   const awake = step >= story.vision.length;
   const last = step === story.vision.length - 1;
   const line = awake ? "" : say(story.vision[step], language);
+  const clues = CLUES[story.id] ?? [];
   const duration = lineDuration(line);
 
   // Loud drone and a racing heart; every frame of the vision is loaded before it is needed.
@@ -66,6 +68,18 @@ export function VisionScreen({
         <div className="vision-lid bottom" aria-hidden="true" />
         <div className="vision-wake">
           <p className="lede wake">{say(story.wake, language)}</p>
+          {clues.length > 0 && (
+            <div className="vision-clues">
+              <p className="vision-clues-title">{UI.clues[language]}</p>
+              <ul>
+                {clues.map((clue, i) => (
+                  <li key={i} style={{ animationDelay: `${2.8 + i * 0.7}s` }}>
+                    {say(clue, language)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <button className="go" onClick={onDone}>
             {UI.continue[language]}
           </button>

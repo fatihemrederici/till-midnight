@@ -32,7 +32,7 @@ Rules of the format:
   Each meter has one death ending for every place: street, home and work.
 - Every card has a place: street, home or work. A meter that runs out on this card uses this place's death.
 - Cards play in order. Card times never go backwards and end before midnight.
-- Use 25 to 35 cards. Keep each card text under 40 words and each choice label under 7 words.
+- Use 25 to 35 cards. Keep each card text under 25 words and each choice label under 7 words. Players skim: one or two short sentences, with the clue in plain sight.
 - A choice can set flags. A later card, choice or death can check them with "when".
 - A flag that sets up a later death is a trap. List every trap in "traps".
 - A choice's deaths check the flags from before that choice. The first death that matches ends the game.

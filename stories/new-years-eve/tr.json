@@ -15,7 +15,7 @@
   "cards": {
     "wake": {
       "who": "Telefonun",
-      "text": "31 Aralık. Bu gecenin planı belli: gece yarısı meydanda, sen, Leo ve Maya. Kafanda roketler hâlâ kalabalığa uçuyor. İşe 08:30’da girmen lazım.",
+      "text": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hâlâ kalabalığa uçuyor. İş 08:30’da.",
       "left": {
         "label": "Maya’ya hemen yaz",
         "past": "Sabah Maya’ya vizyonu yazdın",
@@ -57,7 +57,7 @@
     },
     "salt": {
       "who": "Müdür Bay Grant",
-      "text": "“Bütün gece kar yağdı. Açmadan önce ön merdivene tuz dök. Tuz çuvalları bodrumda.” Bodrum üç kat aşağıda. Süpürge ise hemen yanında.",
+      "text": "“Bütün gece kar yağdı. Açmadan ön merdivene tuz dök.” Tuz üç kat aşağıda, bodrumda. Süpürge hemen yanında.",
       "left": {
         "label": "Bodrumdan tuz getir",
         "past": "Bodrumdan tuz taşıyıp merdivene döktün",
@@ -69,9 +69,26 @@
         "after": "Kar gidiyor. Basamaklar temiz ve simsiyah görünüyor."
       }
     },
+    "first-customer": {
+      "who": "Ön kapı",
+      "text": "Kapılar açılıyor. Alışveriş arabalı yaşlı bir kadın ön merdivenin dibinde kalmış.",
+      "left": {
+        "label": "Koş, yardım et",
+        "past": "Bir müşteriye yardım için ön merdivenden koşarak indin",
+        "after": "Arabasını yukarı taşıyorsun. “Melek gibisin,” diyor.",
+        "variants": [
+          "Ayağın süpürülmüş basamakta kayıyor. Botların son anda tutuyor."
+        ]
+      },
+      "right": {
+        "label": "Kapıdan el salla",
+        "past": "Kapıdan el salladın, merdiveni tek başına çıktı",
+        "after": "Yavaş yavaş çıkıyor. Arkasındaki kuyruk uzuyor. Bay Grant iç çekiyor."
+      }
+    },
     "freezer-door": {
       "who": "Nina",
-      "text": "Yan kasadan Nina: “Soğuk odanın kolu yine bozuk, içeriden açılmıyor. Kapıya bir kasa koydum.” Müdür açık kapılardan nefret ediyor: soğuk kaçıyor.",
+      "text": "Nina: “Soğuk odanın kolu yine bozuk, içeriden açılmıyor. Kapıya bir kasa koydum.” Müdür açık kapılardan nefret eder.",
       "left": {
         "label": "Kasa kalsın",
         "past": "Soğuk odanın kapısını kasayla açık tuttun",
@@ -85,7 +102,7 @@
     },
     "stack": {
       "who": "Şampanya reyonu",
-      "text": "Bugün herkes şampanya istiyor. Palet en üst rafa gidecek. Yüksek bir kule yaparsan on dakika sürer. Merdivenle sıra sıra dizersen bir saat.",
+      "text": "Şampanya en üst rafa. Yüksek bir kule on dakika. Merdivenle sıra sıra bir saat.",
       "left": {
         "label": "Yüksek kule",
         "past": "Şampanyaları en üst rafa kule gibi dizdin",
@@ -133,7 +150,7 @@
         "past": "Çocuğu tutmak için şampanya reyonuna koştun",
         "after": "Çocuğu geri çekiyorsun. Hiçbir şey düşmüyor. Annesi teşekkür bile etmeden onu alıyor.",
         "variants": [
-          "Nina montundan yakalayıp seni geri çekiyor. En tepedeki şişe tam durduğun yere düşüyor. “Bu kuleyi kim yaptı?”"
+          "Nina montundan seni geri çekiyor. En üstteki şişe tam durduğun yerde parçalanıyor. “Bunu kim yaptı?”"
         ]
       },
       "right": {
@@ -195,7 +212,7 @@
     },
     "grapes": {
       "who": "Pazar",
-      "text": "Maya’dan mesaj: “Gece için üzüm al!! Herkese 12 tane, aile kuralı.” Büyük yeşil üzümler yarı fiyatına. Küçük çekirdeksizler iki katı.",
+      "text": "Maya yazıyor: “Gece için üzüm!! Herkese 12, aile kuralı.” Büyük yeşiller yarı fiyatına. Küçük çekirdeksizler iki katı.",
       "left": {
         "label": "Büyükler, yarı fiyat",
         "past": "Gece yarısı için iri üzümler aldın",
@@ -209,7 +226,7 @@
     },
     "van": {
       "who": "Bir minibüs",
-      "text": "Bir adam minibüsten roket satıyor, dükkânın yarı fiyatına. Kutularda etiket de yok, talimat da. Leo telefonda: “Meydan için büyüklerden al!”",
+      "text": "Minibüsten roket, dükkânın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
       "left": {
         "label": "Minibüsten al",
         "past": "Roketleri etiketsiz satan bir minibüsten aldın",
@@ -218,12 +235,12 @@
       "right": {
         "label": "Uzun kuyruklu dükkân",
         "past": "Roketleri dükkândan, kuyrukta bekleyerek aldın",
-        "after": "Kırk dakika kuyruk. Önündeki adam bütün kasayı alıyor. Ama gerçek roketler, gerçek etiketlerle."
+        "after": "Kırk dakika kuyruk. Ama bunlar gerçek roketler, gerçek etiketli."
       }
     },
     "square-day": {
       "who": "Meydan",
-      "text": "Eve dönerken meydandan geçiyorsun. İşçiler havai fişek rampasını eski taşların üstüne kuruyor. Taşlar buz tutmuş.",
+      "text": "Eve dönerken meydandan geçiyorsun. İşçiler havai fişek rampasını eski taşlara kuruyor. Taşlar buz tutmuş.",
       "left": {
         "label": "Buzu söyle",
         "past": "Meydandaki işçileri rampanın altındaki buz için uyardın",
@@ -251,7 +268,7 @@
     },
     "neighbor": {
       "who": "Bayan Moss",
-      "text": "Merdivende alt kat komşun ve köpeği Bisküvi. “Bu gece kızımdayım. 23:30’da Bisküvi’yi çıkarabilir misin? Havai fişekten çok korkar.”",
+      "text": "Komşun ve köpeği Bisküvi: “Bu gece yokum. 23:30’da onu çıkarır mısın? Havai fişekten çok korkar.”",
       "left": {
         "label": "“Tabii ki”",
         "past": "Gece yarısından önce komşunun köpeğini çıkarmaya söz verdin",
@@ -338,13 +355,13 @@
     },
     "tacos": {
       "who": "Maya",
-      "text": "Maya tortillalar için kocaman elektrikli ızgarasıyla geldi. Tek boş priz, kanepenin arkasında: Leo’nun bodrumdan çıkardığı eski, ince uzatma kablosu.",
+      "text": "Maya tortillalar için büyük elektrikli ızgarasını getirdi. Tek boş priz kanepenin arkasında: Leo’nun bodrumdan çıkardığı eski, ince kabloda.",
       "left": {
         "label": "Oraya tak",
         "past": "Maya’nın taco ızgarasını kanepenin arkasındaki eski kabloya taktın",
         "after": "Tortillalar kabarıyor. Herkes mutlu.",
         "variants": [
-          "Kanepenin arkasında eski kablo duman çıkarmaya başlıyor. Duman dedektörü çığlık atıyor, Leo fişi çekiyor. Tacolar kurtuluyor."
+          "Eski kablo duman çıkarıyor. Alarm çığlık atıyor, Leo fişi çekiyor. Tacolar kurtuluyor."
         ]
       },
       "right": {
@@ -353,7 +370,7 @@
         "after": "Balkon kararıyor. Leo’ya göre ev artık hastane gibi."
       },
       "variants": [
-        "Maya tortillalar için kocaman elektrikli ızgarasıyla geldi. Tek boş priz, televizyondan aldığın sağlam uzatma kablosunda."
+        "Maya tortillalar için büyük elektrikli ızgarasını getirdi. Tek boş priz, televizyondan aldığın sağlam kabloda."
       ]
     },
     "lanterns": {
@@ -403,7 +420,7 @@
     },
     "square-night": {
       "who": "Meydan",
-      "text": "Meydan tıklım tıklım. Maya en önde, rampanın hemen yanında. Rampa buzun üstünde duruyor, tıpkı gördüğün gibi.",
+      "text": "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Rampa buzun üstünde, tıpkı gördüğün gibi.",
       "left": {
         "label": "Maya’yı kenara çek",
         "past": "Maya’yı kalabalığın kenarına çektin",
@@ -415,7 +432,7 @@
         "after": "Manzara mükemmel. Maya sana sıcak şarap uzatıyor."
       },
       "variants": [
-        "Meydan tıklım tıklım. Maya en önde, rampanın hemen yanında. Rampanın bir ayağının altında hâlâ o kum torbası duruyor."
+        "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hâlâ duruyor."
       ]
     },
     "biscuit": {
@@ -451,13 +468,13 @@
     },
     "midnight-home": {
       "who": "Geri sayım",
-      "text": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya koştu. Üzüm torbası elinde.",
+      "text": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya indi. Üzümler elinde.",
       "left": {
         "label": "Her saniyeye bir üzüm",
         "past": "Gece yarısı üzümleri hızla yedin",
         "after": "On iki üzüm, on iki dilek. Leo’nun ilk roketi yükseliyor.",
         "variants": [
-          "Bir üzüm yanlış yere kaçıyor. Maya iki kürek kemiğinin arasına sertçe vuruyor. Üzüm odanın öbür ucuna uçuyor. “Mutlu yıllar,” diyor."
+          "Bir üzüm yanlış yere kaçıyor. Maya sırtına sertçe vuruyor, üzüm odanın öbür ucuna uçuyor. “Mutlu yıllar.”"
         ]
       },
       "right": {
@@ -466,7 +483,7 @@
         "after": "Yeşil, altın, kırmızı. Leo aşağıda sevinçten bağırıyor."
       },
       "variants": [
-        "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya koştu. Maya herkese üzüm dağıtıyor: her saniyeye bir tane."
+        "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya indi. Maya üzüm dağıtıyor: her saniyeye bir tane."
       ]
     },
     "midnight-square": {
@@ -486,7 +503,7 @@
         "after": "Maya sana bağırıyor. Botların buzu tutuyor. Arkanızda kalabalık “Bir!” diye bağırıyor."
       },
       "variants": [
-        "“On! Dokuz!” Kenarda herkes kendi roketini yakıyor. Leo da minibüsten aldığınız koliyi bir bankın üstüne koymuş, çakmağını çıkarıyor."
+        "“On! Dokuz!” Kenarda herkes kendi roketini yakıyor. Leo minibüsten aldığınız koliyi banka koyup çakmağını çıkarıyor."
       ]
     }
   },
@@ -508,6 +525,12 @@
       "text": "Spor ayakkabıların, sadece süpürdüğün basamakta kaydı. Altı şişe ve sen birlikte düştünüz.",
       "hint": "Tuz bütün gün bodrumdaydı.",
       "omen": "Basamaklar ıslak görünüyor."
+    },
+    "first-step": {
+      "title": "İlk Müşteri",
+      "text": "Ayağında spor ayakkabı, basamaklar sadece süpürülmüş. Ona yardıma koştun. Ambulansı arayan o oldu.",
+      "hint": "Tuz üç kat aşağıdaydı. Botlar kapının yanındaydı.",
+      "omen": "Biri ön merdivende düşüyor."
     },
     "tacos": {
       "title": "Taco Gecesi",

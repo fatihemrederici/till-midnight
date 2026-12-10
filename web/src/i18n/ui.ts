@@ -19,6 +19,10 @@ export const UI = {
   untilMidnight: { en: "left until midnight", tr: "gece yarısına kaldı", pl: "do północy" },
   caseFile: { en: "Case", tr: "Dosya", pl: "Sprawa" },
   continue: { en: "Open your eyes", tr: "Gözlerini aç", pl: "Otwórz oczy" },
+  timeLeft: { en: "Time left", tr: "Kalan süre", pl: "Pozostały czas" },
+  closeCall: { en: "That was close.", tr: "Kıl payı.", pl: "O włos." },
+  notToday: { en: "Not today", tr: "Bugün değil", pl: "Nie dziś" },
+  clues: { en: "What you remember", tr: "Aklında kalanlar", pl: "Co zapamiętałeś" },
   skip: { en: "Skip", tr: "Geç", pl: "Pomiń" },
   deaths: { en: "Your deaths", tr: "Ölümlerin", pl: "Twoje śmierci" },
   found: { en: "Found", tr: "Bulunan", pl: "Znalezione" },
@@ -84,4 +88,28 @@ export const DEATH = {
     tr: "Ölüm saatim {time}: {title}. Sen gece yarısına çıkabilir misin?",
     pl: "Moja godzina zgonu: {time}. {title}. Dotrwasz do północy?",
   },
+} satisfies Record<string, Text>;
+
+// Words on the survival screen and on its shared picture.
+export const SURVIVAL = {
+  closed: { en: "Case closed", tr: "Dosya kapandı", pl: "Sprawa zamknięta" },
+  sawMidnight: { en: "You saw midnight", tr: "Gece yarısını gördün", pl: "Doczekałeś północy" },
+  escapedTitle: {
+    en: "The deaths you slipped past",
+    tr: "Kıl payı kaçtığın ölümler",
+    pl: "Śmierci, które cię minęły",
+  },
+  noEscapes: {
+    en: "Not one trap came close today. Or you never set one.",
+    tr: "Bugün hiçbir tuzak yaklaşmadı. Ya da hiç kurmadın.",
+    pl: "Dziś żadna pułapka nie była blisko. Albo żadnej nie zastawiłeś.",
+  },
+  escapedCount: {
+    en: "I made it to midnight and slipped past {count} deaths. Can you?",
+    tr: "Gece yarısına çıktım, {count} ölümden kıl payı kaçtım. Sen yapabilir misin?",
+    pl: "Dotrwałem do północy i ominąłem {count} śmierci. Dasz radę?",
+  },
+  again: { en: "Live the day again", tr: "Günü yeniden yaşa", pl: "Przeżyj ten dzień jeszcze raz" },
+  share: { en: "Share your survival", tr: "Kurtuluşunu paylaş", pl: "Pochwal się przeżyciem" },
+  label: { en: "Survived", tr: "Hayatta kaldın", pl: "Przeżyłeś" },
 } satisfies Record<string, Text>;

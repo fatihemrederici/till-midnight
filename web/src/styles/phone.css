@@ -208,12 +208,28 @@
   height: 100%;
   object-fit: cover;
   filter: sepia(0.2) contrast(1.05);
-  animation: fill-in 7s ease-out both;
+  /* Slightly larger than the screen, so the slow drift never shows an edge. */
+  scale: 1.04;
+  animation:
+    fill-in 7s ease-out both,
+    drift 22s 7s ease-in-out infinite alternate;
 }
+/* A new card settles in, then the photo keeps breathing: a slow, barely visible camera drift. */
 @keyframes fill-in {
   from {
-    transform: scale(1.06);
+    scale: 1.1;
   }
+}
+@keyframes drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -1.2% -0.8%;
+  }
+}
+:root[data-effects="low"] #root .fill img {
+  animation: fill-in 7s ease-out both;
 }
 #root .fill .ghost {
   display: none;

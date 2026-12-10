@@ -12,17 +12,14 @@ const TEXTS = [
   ".play .pick",
 ];
 
-// Draws an image like CSS object-fit: cover.
-function cover(
-  context: CanvasRenderingContext2D,
-  image: HTMLImageElement,
-  width: number,
-  height: number,
-) {
-  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+// Draws an image like CSS object-fit: cover, in the box it fills on screen right now
+// (the photo drifts slowly, so its box is a little larger than the screen and moves).
+function cover(context: CanvasRenderingContext2D, image: HTMLImageElement) {
+  const box = image.getBoundingClientRect();
+  const scale = Math.max(box.width / image.naturalWidth, box.height / image.naturalHeight);
   const w = image.naturalWidth * scale;
   const h = image.naturalHeight * scale;
-  context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+  context.drawImage(image, box.left + (box.width - w) / 2, box.top + (box.height - h) / 2, w, h);
 }
 
 // Writes the text of an element inside its box, line by line, as the browser broke it.
@@ -98,7 +95,7 @@ export function drawScreen(): HTMLCanvasElement {
   context.fillStyle = "#0d0907";
   context.fillRect(0, 0, width, height);
   const photo = document.querySelector<HTMLImageElement>(".card.live .fill img");
-  if (photo?.complete && photo.naturalWidth) cover(context, photo, width, height);
+  if (photo?.complete && photo.naturalWidth) cover(context, photo);
   // The same darkening as the card: at the top for the clock, and where the text is.
   const desktop = window.matchMedia("(min-width: 900px) and (min-aspect-ratio: 1/1)").matches;
   const top = context.createLinearGradient(0, 0, 0, height);

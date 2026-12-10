@@ -52,10 +52,10 @@
       "right": {
         "label": "Przebiegnij",
         "past": "Przebiegłeś na czerwonym",
-        "after": "Ciężarówka trąbi i mija cię o włos. Mężczyzna za tobą coś krzyczy, ale się nie odwracasz.",
+        "after": "Ciężarówka trąbi i mija cię o włos. Mężczyzna za tobą krzyczy. Nie odwracasz się.",
         "variants": [
-          "Emily łapie cię za ramię i szarpie do tyłu. Słuchawka wypada ci z ucha, a ciężarówka przejeżdża tuż przed twoim nosem. W ogóle nie słyszałeś klaksonu.",
-          "Emily odciąga cię za ramię, a ciężarówka trąbiąc mija cię o włos. „Zwariowałeś?” Mężczyzna za tobą coś krzyczy."
+          "Emily szarpie cię do tyłu. Słuchawka wypada. Ciężarówka mija twój nos. Klaksonu w ogóle nie słyszałeś.",
+          "Emily odciąga cię do tyłu, ciężarówka mija cię z klaksonem. „Zwariowałeś?” Mężczyzna za tobą krzyczy."
         ]
       }
     },
@@ -103,7 +103,7 @@
     },
     "office": {
       "who": "Mężczyzna w szarym garniturze",
-      "text": "Drugi mężczyzna, który wysiadł z autobusu. Okazuje się twoim nowym kolegą z biurka. „Czwarte piętro, jedźmy windą.” Na drzwiach wisi podarta kartka „awaria”. Schody są marmurowe.",
+      "text": "Drugi mężczyzna z autobusu siedzi przy biurku obok. „Czwarte piętro, windą?” Na windzie podarta kartka „awaria”. Schody są marmurowe.",
       "left": {
         "label": "Jedź z nim windą",
         "past": "Wsiadłeś do zepsutej windy",
@@ -182,10 +182,10 @@
       "right": {
         "label": "Czekaj na ślusarza",
         "past": "Czekałeś na ślusarza",
-        "after": "Siedzisz na schodach dwie godziny. W końcu przychodzi ślusarz, otwiera drzwi i wymienia zamek."
+        "after": "Dwie godziny na schodach. Potem przychodzi ślusarz i wymienia zamek."
       },
       "variants": [
-        "Winda wypuszcza cię na dwunastym piętrze. Kieszeń jest pusta. Nie masz kluczy. Sąsiadka otwiera drzwi: „Balkony są obok siebie, możesz przejść.”"
+        "Dwunaste piętro. Kieszeń pusta, kluczy brak. Sąsiadka otwiera drzwi: „Balkony się stykają, możesz przejść.”"
       ]
     },
     "railing-first": {
@@ -204,7 +204,7 @@
     },
     "archive": {
       "who": "Mężczyzna w szarym garniturze",
-      "text": "Ustawił pudła przed windą. Kartki „awaria” już nie ma. „Chodź, zmieścimy się obaj.”",
+      "text": "Ustawił pudła przy windzie. Kartki „awaria” już nie ma. „Chodź, zmieścimy się obaj.”",
       "left": {
         "label": "Wsiądź do windy",
         "past": "Wsiadłeś z pudłami do windy"
@@ -326,7 +326,7 @@
       "right": {
         "label": "Czekaj na ślusarza",
         "past": "Czekałeś na ślusarza",
-        "after": "Siedzisz na schodach dwie godziny. W końcu przychodzi ślusarz, otwiera drzwi i wymienia zamek."
+        "after": "Dwie godziny na schodach. Potem przychodzi ślusarz i wymienia zamek."
       }
     },
     "railing-late": {
@@ -357,7 +357,7 @@
         "after": "Firanki falują. W oddali grzmi."
       },
       "variants": [
-        "Zegar w kuchni znów spieszy się pięć minut, mama zawsze tak go ustawiała. Wszystko wydaje się niebezpieczne. Chcesz zamknąć i zaryglować każde okno i drzwi.",
+        "Zegar w kuchni znów spieszy się pięć minut, jak zawsze ustawiała mama. Wszystko wydaje się groźne. Chcesz zamknąć każde okno.",
         "W drzwiach jest nowy, błyszczący zamek. Mimo to wszystko wydaje się niebezpieczne. Chcesz zamknąć i zaryglować każde okno i drzwi."
       ]
     },
@@ -470,7 +470,7 @@
     },
     "night-pill": {
       "who": "Opakowanie leków",
-      "text": "Nie możesz zasnąć. W pudełku z apteki jest jeszcze jedna tabletka. „W razie potrzeby jeszcze jedna wieczorem.”",
+      "text": "Nie możesz zasnąć. W pudełku została jedna tabletka. „W razie potrzeby jeszcze jedna wieczorem.”",
       "left": {
         "label": "Weź jeszcze jedną",
         "past": "Wieczorem wziąłeś drugą tabletkę",

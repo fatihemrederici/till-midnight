@@ -1,0 +1,113 @@
+/* The survival screen: the death report's layout, in the first light after midnight. */
+.won .death-photo img {
+  filter: grayscale(1) contrast(1.05) brightness(0.85);
+  animation: won-light 14s ease-out both;
+}
+/* Instead of blood, the warm grey-pink of a winter dawn. */
+.won .death-photo::before {
+  background: linear-gradient(rgb(70 90 120 / 0.55), rgb(214 140 90 / 0.55) 70%);
+}
+.won .death-photo::after {
+  background: linear-gradient(
+    rgb(10 8 10 / 0.25),
+    rgb(10 8 10 / 0.15) 18%,
+    rgb(12 9 9 / 0.86) 44%,
+    rgb(12 9 9 / 0.96)
+  );
+}
+@keyframes won-light {
+  from {
+    filter: grayscale(1) contrast(1.05) brightness(0.3);
+    transform: scale(1.06);
+  }
+}
+.won .won-clock {
+  color: var(--dawn-gold, #f2b440);
+  text-shadow: 0 0 34px rgb(242 180 64 / 0.5);
+  animation: won-clock 1.6s ease-out both;
+}
+@keyframes won-clock {
+  from {
+    opacity: 0;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* The deaths you slipped past, each crossed out as it lands. */
+.won-escapes {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.won-escapes li {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.won-escapes li[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.won-escapes .death-step-time {
+  color: #f2b440;
+}
+.won-escape-title {
+  position: relative;
+  justify-self: start;
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 900;
+  line-height: 1;
+}
+/* The red line through the death, drawn as the stamp lands. */
+.won-escape-title::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 52%;
+  height: 0.12em;
+  background: var(--blood);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s 0.15s ease-in;
+}
+.won-escapes li[data-on="true"] .won-escape-title::after {
+  transform: scaleX(1);
+}
+.won-escape-past {
+  margin: 6px 0 0;
+  color: rgb(236 223 198 / 0.78);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.won-none {
+  margin: 0 0 8px;
+  color: rgb(236 223 198 / 0.78);
+  font-style: italic;
+}
+/* Living the day again is the main action, in the colour of dawn. */
+.won .won-again {
+  background: #f2b440;
+  color: var(--paper-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .won .death-photo img,
+  .won .won-clock {
+    animation: none;
+  }
+  .won-escapes li,
+  .won-escape-title::after {
+    transition: none;
+  }
+}

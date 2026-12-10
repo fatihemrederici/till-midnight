@@ -73,6 +73,29 @@ export const sfx = {
     tone(4100, 4060, 2.4, 0.03);
     tone(4130, 4100, 2.2, 0.015);
   },
+  // A narrow escape: the floor drops away, then a thin ringing, like after a near crash.
+  nearMiss: () => {
+    tone(70, 26, 1.1, 0.75);
+    noise(0.5, 0.32, 700);
+    noise(0.9, 0.12, 2600, "bandpass", true);
+    tone(4300, 4280, 2.2, 0.022);
+  },
+  // A wall clock in a quiet room: tick and tock. hurry: louder and sharper, the last seconds.
+  clockTick: (tick: boolean, hurry: boolean) => {
+    const pitch = tick ? 1650 : 1250;
+    tone(pitch, pitch * 0.6, 0.035, hurry ? 0.16 : 0.09, "triangle");
+    noise(0.03, hurry ? 0.12 : 0.06, tick ? 3200 : 2400, "bandpass");
+  },
+  // Time is up: a short, dull drop.
+  timeUp: () => {
+    tone(180, 45, 0.35, 0.5, "sawtooth");
+    noise(0.2, 0.25, 600);
+  },
+  // A rubber stamp hitting paper.
+  stamp: () => {
+    tone(150, 60, 0.12, 0.55);
+    noise(0.07, 0.4, 1400);
+  },
   // The phone hitting the ground, under the sound of breaking glass.
   phoneDrop: () => {
     tone(90, 34, 0.45, 0.55);

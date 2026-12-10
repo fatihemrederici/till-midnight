@@ -1,13 +1,15 @@
 // The picture of a death that a player can share: the moment burnt red, the stopped
 // clock, the name of the death and a dare to the next player. It is drawn in the browser.
+// A survival gets the same picture in the colours of dawn.
 import type { Language } from "../game/types";
-import { DEATH, GAME_TITLE, UI } from "../i18n/ui";
+import { DEATH, GAME_TITLE, SURVIVAL, UI } from "../i18n/ui";
 
 // Portrait, the size most apps show without cropping.
 const WIDTH = 1080;
 const HEIGHT = 1350;
 const MARGIN = 72;
 const RED = "#e3321f";
+const DAWN = "#f2b440";
 const PAPER = "#ecdfc6";
 
 export type DeathPicture = {
@@ -17,6 +19,8 @@ export type DeathPicture = {
   title: string;
   text: string;
   language: Language;
+  // A survival: dawn instead of blood, and 00:00 instead of the time of death.
+  survived?: boolean;
 };
 
 // Loads an image from the game's own folder.
@@ -85,7 +89,7 @@ export async function drawDeath(picture: DeathPicture): Promise<HTMLCanvasElemen
     // Without the photo the picture is still complete.
   }
   context.globalCompositeOperation = "multiply";
-  context.fillStyle = "rgba(150, 20, 10, 0.55)";
+  context.fillStyle = picture.survived ? "rgba(214, 140, 60, 0.5)" : "rgba(150, 20, 10, 0.55)";
   context.fillRect(0, 0, WIDTH, HEIGHT);
   context.globalCompositeOperation = "source-over";
   const shade = context.createLinearGradient(0, 0, 0, HEIGHT);
@@ -106,7 +110,7 @@ export async function drawDeath(picture: DeathPicture): Promise<HTMLCanvasElemen
   context.fillText(window.location.host, MARGIN, y);
   y -= 64;
   context.font = 'italic 400 42px "Literata", Georgia, serif';
-  context.fillStyle = "#f2b440";
+  context.fillStyle = picture.survived ? PAPER : DAWN;
   context.fillText(DEATH.dare[language], MARGIN, y);
   y -= 70;
   context.font = '400 32px "Literata", Georgia, serif';
@@ -132,13 +136,17 @@ export async function drawDeath(picture: DeathPicture): Promise<HTMLCanvasElemen
   y -= 20;
   context.font = '700 28px "Courier Prime", monospace';
   context.fillStyle = "rgba(236, 223, 198, 0.75)";
-  context.fillText(UI.timeOfDeath[language], MARGIN + 6, y);
+  context.fillText(
+    picture.survived ? SURVIVAL.label[language] : UI.timeOfDeath[language],
+    MARGIN + 6,
+    y,
+  );
   y -= 40;
   // The stopped clock, glowing red.
   const [hours, minutes, seconds] = picture.time.split(":");
-  context.shadowColor = "rgba(227, 50, 31, 0.8)";
+  context.shadowColor = picture.survived ? "rgba(242, 180, 64, 0.8)" : "rgba(227, 50, 31, 0.8)";
   context.shadowBlur = 40;
-  context.fillStyle = RED;
+  context.fillStyle = picture.survived ? DAWN : RED;
   context.font = '900 230px "Big Shoulders Display", Impact, sans-serif';
   const clock = `${hours}:${minutes}`;
   context.fillText(clock, MARGIN, y);
@@ -162,9 +170,11 @@ export async function shareDeath(picture: DeathPicture): Promise<"shared" | "sav
   if (!blob) return "failed";
   const file = new File([blob], "till-midnight.png", { type: "image/png" });
   const url = window.location.origin;
-  const text = DEATH.shareText[picture.language]
-    .replace("{time}", picture.time.slice(0, 5))
-    .replace("{title}", picture.title);
+  const text = picture.survived
+    ? picture.text
+    : DEATH.shareText[picture.language]
+        .replace("{time}", picture.time.slice(0, 5))
+        .replace("{title}", picture.title);
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], text: `${text} ${url}` });

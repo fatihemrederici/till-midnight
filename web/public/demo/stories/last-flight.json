@@ -1,7 +1,7 @@
 {
   "formatVersion": 2,
   "id": "last-flight",
-  "version": "7fe54bda6ea9",
+  "version": "4710eae04702",
   "title": {
     "en": "The Last Flight",
     "tr": "Son Uçuş",
@@ -327,8 +327,7 @@
         "deaths": [
           {
             "when": {
-              "lace": true,
-              "video": true
+              "lace": true
             },
             "ending": "escalator"
           }
@@ -394,9 +393,9 @@
             "video": true
           },
           "text": {
-            "en": "Two officers take you into a room. Your video is playing on a phone on the table. “How did you know the plane would burn?”",
-            "tr": "İki polis seni bir odaya alıyor. Masada telefon, ekranda senin videon. “Uçağın yanacağını nereden bildin?”",
-            "pl": "Dwóch policjantów zabiera cię do pokoju. Na stole telefon, na ekranie twój film. „Skąd wiedziałeś, że samolot spłonie?”"
+            "en": "Two officers take you into a room. Your video plays on the table. “How did you know the plane would burn?”",
+            "tr": "İki polis seni bir odaya alıyor. Masada senin videon dönüyor. “Uçağın yanacağını nereden bildin?”",
+            "pl": "Dwóch policjantów zabiera cię do pokoju. Na stole leci twój film. „Skąd wiedziałeś, że samolot spłonie?”"
           }
         },
         {
@@ -425,9 +424,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "He doesn’t believe you, but it feels good to say it. They keep you three hours in a room with no windows and give you a sandwich.",
-          "tr": "Sana inanmıyor ama içini dökmek iyi geliyor. Seni üç saat penceresiz odada tutuyorlar, bir sandviç veriyorlar.",
-          "pl": "Nie wierzy ci, ale dobrze jest to powiedzieć. Trzymają cię trzy godziny w pokoju bez okien i dają kanapkę."
+          "en": "He doesn’t believe you, but saying it helps. Three hours in a room with no windows. One sandwich.",
+          "tr": "Sana inanmıyor ama söylemek iyi geliyor. Penceresiz odada üç saat. Bir sandviç.",
+          "pl": "Nie wierzy ci, ale mówienie pomaga. Trzy godziny w pokoju bez okien. Jedna kanapka."
         },
         "variants": null,
         "past": {
@@ -450,9 +449,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "Novak looks you in the eye for a long time. He writes your name in his notebook and lets you go.",
-          "tr": "Novak bir süre gözlerinin içine bakıyor. Adını defterine yazıp seni bırakıyor.",
-          "pl": "Novak długo patrzy ci w oczy. Zapisuje twoje nazwisko w notesie i cię puszcza."
+          "en": "Novak stares at you for a long time. He writes your name down and lets you go.",
+          "tr": "Novak uzun uzun gözlerine bakıyor. Adını deftere yazıp seni bırakıyor.",
+          "pl": "Novak długo patrzy ci w oczy. Zapisuje twoje nazwisko i cię puszcza."
         },
         "variants": null,
         "past": {
@@ -557,9 +556,9 @@
             "held": true
           },
           "text": {
-            "en": "Your phone rings in the police room and the officer lets you answer. It’s the company you were flying to: “Was that your plane? Can we do the interview online tonight at 21:00?”",
-            "tr": "Polis odasında telefonun çalıyor, memur açmana izin veriyor. Görüşmeye gideceğin şirket: “Uçağınız mı düştü? Görüşmeyi bu akşam 21:00’de online yapabilir miyiz?”",
-            "pl": "W pokoju policji dzwoni ci telefon, policjant pozwala odebrać. To firma, do której leciałeś: „To był pana samolot? Możemy zrobić rozmowę online dziś o 21:00?”"
+            "en": "Your phone rings in the police room. It’s the company you were flying to: “Was that your plane? Interview online, tonight at 21:00?”",
+            "tr": "Polis odasında telefonun çalıyor. Görüşmeye gideceğin şirket: “O sizin uçağınız mıydı? Bu akşam 21:00’de online görüşelim mi?”",
+            "pl": "W pokoju policji dzwoni telefon. To firma, do której leciałeś: „To był pana samolot? Rozmowa online dziś o 21:00?”"
           }
         }
       ],
@@ -578,9 +577,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "After the call you remember: you have your laptop, but the charger was in your suitcase. And the suitcase was on the plane.",
-          "tr": "Kapatınca hatırlıyorsun: laptopun yanında ama şarj aleti bavulda. Bavul da uçaktaydı.",
-          "pl": "Po rozmowie przypominasz sobie: laptop masz, ale ładowarka była w walizce. A walizka była w samolocie."
+          "en": "Then you remember: the laptop is with you, but its charger was in your suitcase. On the plane.",
+          "tr": "Sonra hatırlıyorsun: laptop yanında ama şarj aleti bavuldaydı. Uçakta.",
+          "pl": "Wtedy sobie przypominasz: laptop masz, ale ładowarka była w walizce. W samolocie."
         },
         "variants": null,
         "past": {
@@ -626,9 +625,9 @@
         "pl": "Stanowisko linii"
       },
       "text": {
-        "en": "“Your bag was on the plane, we’re so sorry. You get a room at the airport hotel and a seat on tomorrow’s 06:00 flight.” The hotel shuttle leaves in an hour. By the door, a man whispers: “Need a taxi?”",
-        "tr": "“Bavulunuz uçaktaydı, çok üzgünüz. Havalimanı otelinde bir oda ve yarın 06:00 uçağında bir koltuk sizin.” Otelin servis aracı bir saat sonra kalkıyor. Kapının önünde bir adam fısıldıyor: “Taksi lazım mı?”",
-        "pl": "„Pana bagaż był w samolocie, bardzo nam przykro. Dostaje pan pokój w hotelu przy lotnisku i miejsce w jutrzejszym samolocie o 6:00.” Hotelowy bus odjeżdża za godzinę. Przy drzwiach jakiś mężczyzna szepcze: „Taksówka?”"
+        "en": "“Your bag burned with the plane. Sorry. A room at the airport hotel, a seat at 06:00 tomorrow.” The shuttle leaves in an hour. A man whispers: “Taxi?”",
+        "tr": "“Bavulunuz uçakla yandı, üzgünüz. Havalimanı otelinde oda, yarın 06:00’da koltuk.” Servis bir saat sonra. Bir adam fısıldıyor: “Taksi?”",
+        "pl": "„Pana bagaż spłonął z samolotem. Przykro nam. Pokój w hotelu przy lotnisku, jutro miejsce o 6:00.” Bus za godzinę. Ktoś szepcze: „Taksówka?”"
       },
       "variants": [
         {
@@ -636,9 +635,9 @@
             "late": true
           },
           "text": {
-            "en": "“Your bag was on the plane, we’re so sorry. You get a room at the airport hotel and a seat on tomorrow’s 06:00 flight.” The shuttle just left, the next one is in an hour. By the door, a man whispers: “Need a taxi?”",
-            "tr": "“Bavulunuz uçaktaydı, çok üzgünüz. Havalimanı otelinde bir oda ve yarın 06:00 uçağında bir koltuk sizin.” Servis aracı az önce kalktı, sonraki bir saat sonra. Kapının önünde bir adam fısıldıyor: “Taksi lazım mı?”",
-            "pl": "„Pana bagaż był w samolocie, bardzo nam przykro. Dostaje pan pokój w hotelu przy lotnisku i miejsce w jutrzejszym samolocie o 6:00.” Bus właśnie odjechał, następny za godzinę. Przy drzwiach jakiś mężczyzna szepcze: „Taksówka?”"
+            "en": "“Your bag burned with the plane. Sorry. A room at the airport hotel, a seat at 06:00 tomorrow.” The shuttle just left. A man whispers: “Taxi?”",
+            "tr": "“Bavulunuz uçakla yandı, üzgünüz. Havalimanı otelinde oda, yarın 06:00’da koltuk.” Servis az önce kalktı. Bir adam fısıldıyor: “Taksi?”",
+            "pl": "„Pana bagaż spłonął z samolotem. Przykro nam. Pokój w hotelu przy lotnisku, jutro miejsce o 6:00.” Bus właśnie odjechał. Ktoś szepcze: „Taksówka?”"
           }
         }
       ],
@@ -703,9 +702,9 @@
         "pl": "Kierowca"
       },
       "text": {
-        "en": "The driver goes very fast and keeps looking at you in the mirror. “I know you from somewhere.” A fire truck is coming the other way on the narrow road.",
-        "tr": "Şoför çok hızlı gidiyor ve aynadan sürekli sana bakıyor. “Seni bir yerden tanıyorum.” Karşıdan dar yolda bir itfaiye geliyor.",
-        "pl": "Kierowca jedzie bardzo szybko i ciągle patrzy na ciebie w lusterku. „Skądś cię znam.” Z naprzeciwka wąską drogą jedzie wóz strażacki."
+        "en": "The driver goes too fast and keeps staring at you in the mirror. “I know you from somewhere.” A fire truck comes the other way.",
+        "tr": "Şoför çok hızlı gidiyor, aynadan gözünü ayırmıyor. “Seni bir yerden tanıyorum.” Karşıdan bir itfaiye geliyor.",
+        "pl": "Kierowca pędzi i ciągle gapi się na ciebie w lusterku. „Skądś cię znam.” Z naprzeciwka jedzie wóz strażacki."
       },
       "variants": null,
       "when": {
@@ -725,9 +724,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "He brakes hard and you hit the seat in front. Angry, he drops you in the rain a kilometre before the hotel.",
-          "tr": "Sert fren. Öndeki koltuğa çarpıyorsun. Sinirlenip seni yağmurda otele bir kilometre kala indiriyor.",
-          "pl": "Ostre hamowanie, uderzasz w przedni fotel. Wściekły, wysadza cię w deszczu kilometr przed hotelem."
+          "en": "He brakes hard. You hit the seat in front. Angry, he drops you in the rain, a kilometre short.",
+          "tr": "Sert fren, öndeki koltuğa çarpıyorsun. Sinirlenip seni yağmurda bir kilometre önce indiriyor.",
+          "pl": "Ostre hamowanie, uderzasz w fotel. Wściekły, wysadza cię w deszczu kilometr przed hotelem."
         },
         "variants": null,
         "past": {
@@ -780,9 +779,9 @@
         "pl": "Recepcja"
       },
       "text": {
-        "en": "“We have two rooms left. One on the ninth floor with a balcony, but the fire-stairs door doesn’t close properly. Or one on the ground floor, next to the boiler room. It gets a bit warm.”",
-        "tr": "“İki oda kaldı. Dokuzuncu katta balkonlu bir oda, ama yangın merdiveninin kapısı tam kapanmıyor. Ya da zemin katta, kazan dairesinin yanında. Orası biraz sıcak olur.”",
-        "pl": "„Zostały dwa pokoje. Na dziewiątym piętrze z balkonem, ale drzwi na schody pożarowe się nie domykają. Albo na parterze, obok kotłowni. Tam jest trochę ciepło.”"
+        "en": "“Two rooms left. Ninth floor with a balcony, but the fire-stairs door won’t close. Or the ground floor, next to the boiler room. It gets warm.”",
+        "tr": "“İki oda kaldı. Dokuzuncu kat, balkonlu, ama yangın merdiveni kapısı kapanmıyor. Ya da zemin kat, kazan dairesinin yanı. Biraz sıcak olur.”",
+        "pl": "„Zostały dwa pokoje. Dziewiąte piętro z balkonem, ale drzwi na schody pożarowe się nie domykają. Albo parter, obok kotłowni. Bywa ciepło.”"
       },
       "variants": [
         {
@@ -790,9 +789,9 @@
             "warned": true
           },
           "text": {
-            "en": "Daniel arrives too, with the same voucher. Reception: “We have two rooms left. One on the ninth floor with a balcony, but the fire-stairs door doesn’t close properly. Or one on the ground floor, next to the boiler room. It gets a bit warm.” Daniel will take the other one.",
-            "tr": "Daniel de geliyor, aynı kuponla. Resepsiyon: “İki oda kaldı. Dokuzuncu katta balkonlu bir oda, ama yangın merdiveninin kapısı tam kapanmıyor. Ya da zemin katta, kazan dairesinin yanında. Orası biraz sıcak olur.” Daniel öbürünü alacak.",
-            "pl": "Daniel też przychodzi, z tym samym voucherem. Recepcja: „Zostały dwa pokoje. Na dziewiątym piętrze z balkonem, ale drzwi na schody pożarowe się nie domykają. Albo na parterze, obok kotłowni. Tam jest trochę ciepło.” Daniel weźmie drugi."
+            "en": "Daniel takes one of the last two rooms. Yours: ninth floor with a balcony, fire-stairs door won’t close. Or the ground floor, next to the boiler room.",
+            "tr": "Son iki odadan birini Daniel alıyor. Seninki: dokuzuncu kat, balkonlu, yangın merdiveni kapısı kapanmıyor. Ya da zemin kat, kazan dairesinin yanı.",
+            "pl": "Daniel bierze jeden z dwóch ostatnich pokoi. Twój: dziewiąte piętro z balkonem, drzwi pożarowe się nie domykają. Albo parter, obok kotłowni."
           }
         }
       ],
@@ -857,9 +856,9 @@
         "pl": "Recepcja"
       },
       "text": {
-        "en": "“A charger? This is all we have, five euros.” No brand, a thin cable. The nearest electronics shop is a twenty-five-minute walk in the rain.",
-        "tr": "“Şarj aleti mi? Sadece bu var, beş euro.” Markasız, kablosu ince. En yakın elektronik mağazası yağmurda yirmi beş dakika yürüme mesafesinde.",
-        "pl": "„Ładowarka? Mamy tylko tę, pięć euro.” Bez marki, cienki kabel. Najbliższy sklep z elektroniką jest dwadzieścia pięć minut pieszo w deszczu."
+        "en": "“A charger? Only this one, five euros.” No brand, a thin cable. A real shop is twenty-five minutes away, in the rain.",
+        "tr": "“Şarj aleti mi? Sadece bu var, beş euro.” Markasız, ince kablolu. Gerçek bir mağaza yağmurda yirmi beş dakika uzakta.",
+        "pl": "„Ładowarka? Tylko ta, pięć euro.” Bez marki, cienki kabel. Prawdziwy sklep jest dwadzieścia pięć minut stąd, w deszczu."
       },
       "variants": null,
       "when": {
@@ -1039,9 +1038,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "At the far end of the corridor you find a second staircase. The door says “Staff only”, but it isn’t locked.",
-          "tr": "Koridorların sonunda ikinci bir merdiven buluyorsun. Kapısında “Personel” yazıyor ama kilitli değil.",
-          "pl": "Na końcu korytarza znajdujesz drugą klatkę schodową. Na drzwiach „Tylko dla personelu”, ale nie są zamknięte."
+          "en": "At the far end of the corridor: a second staircase. “Staff only”, but not locked.",
+          "tr": "Koridorun sonunda ikinci bir merdiven. “Personel”, ama kilitli değil.",
+          "pl": "Na końcu korytarza druga klatka schodowa. „Tylko dla personelu”, ale otwarta."
         },
         "variants": null,
         "past": {
@@ -1304,9 +1303,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "The waiter puts down the tray and mutters: “The boiler’s broken again, the water’s only warm.” The food is good, but you’re alone, and the TV is on the news again.",
-          "tr": "Garson tepsiyi bırakırken söyleniyor: “Kazan yine bozuk, su ılık.” Yemek güzel, ama odada yalnızsın ve televizyon yine haberlerde.",
-          "pl": "Kelner stawia tacę i mruczy: „Kocioł znowu się zepsuł, woda jest letnia.” Jedzenie jest dobre, ale jesteś sam, a w telewizji znowu wiadomości."
+          "en": "The waiter mutters: “The boiler’s broken again, the water’s only warm.” Good food. You eat alone, with the news on.",
+          "tr": "Garson söyleniyor: “Kazan yine bozuk, su ılık.” Yemek güzel. Haberler açık, yalnız yiyorsun.",
+          "pl": "Kelner mruczy: „Kocioł znowu zepsuty, woda ledwo letnia.” Dobre jedzenie. Jesz sam, przy wiadomościach."
         },
         "variants": null,
         "past": {
@@ -1384,9 +1383,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "“It’s an old boiler, it’s normal,” they say. But someone calls the basement on the radio, and they go to check the ground-floor rooms.",
-          "tr": "“Eski kazan, normal,” diyorlar. Ama biri telsizle bodrumu arıyor ve zemin kattaki odaları kontrol etmeye gidiyorlar.",
-          "pl": "„Stary kocioł, to normalne” – mówią. Ale ktoś dzwoni przez radio do piwnicy i idą sprawdzić pokoje na parterze."
+          "en": "“Old boiler, it’s normal.” But someone radios the basement, and they go to check the ground floor.",
+          "tr": "“Eski kazan, normal.” Ama biri telsizle bodrumu arıyor, zemin katı kontrole gidiyorlar.",
+          "pl": "„Stary kocioł, to normalne.” Ale ktoś wzywa piwnicę przez radio i idą sprawdzić parter."
         },
         "variants": null,
         "past": {
@@ -2238,9 +2237,9 @@
         "pl": "Hol"
       },
       "text": {
-        "en": "The lobby is full of smoke. The main door is swollen from the heat and stuck. To the right, the kitchen door is open; there should be another exit behind it.",
-        "tr": "Lobi duman dolu. Ana kapı ısıdan şişmiş, sıkışmış. Sağda mutfağın kapısı açık; arkasında bir çıkış daha olmalı.",
-        "pl": "Hol jest pełen dymu. Główne drzwi spuchły od gorąca i się zacięły. Po prawej otwarte drzwi do kuchni; za nią powinno być drugie wyjście."
+        "en": "Smoke fills the lobby. The main door is swollen shut. To the right, the kitchen door is open. Another exit should be behind it.",
+        "tr": "Lobi duman dolu. Ana kapı ısıdan sıkışmış. Sağda mutfak kapısı açık; arkasında bir çıkış olmalı.",
+        "pl": "Hol jest pełen dymu. Główne drzwi zacięły się od gorąca. Po prawej otwarta kuchnia, za nią powinno być wyjście."
       },
       "variants": [
         {
@@ -2248,9 +2247,9 @@
             "helped": true
           },
           "text": {
-            "en": "The lobby is full of smoke. The main door is swollen from the heat and stuck. The receptionist grabs your arm: “Not through the kitchen! The boiler is there!”",
-            "tr": "Lobi duman dolu. Ana kapı ısıdan şişmiş, sıkışmış. Görevli koluna asılıyor: “Mutfaktan değil! Kazan orada!”",
-            "pl": "Hol jest pełen dymu. Główne drzwi spuchły od gorąca i się zacięły. Recepcjonistka łapie cię za ramię: „Nie przez kuchnię! Tam jest kocioł!”"
+            "en": "Smoke fills the lobby. The main door is swollen shut. The receptionist grabs you: “Not the kitchen! The boiler is there!”",
+            "tr": "Lobi duman dolu. Ana kapı ısıdan sıkışmış. Görevli koluna yapışıyor: “Mutfaktan değil! Kazan orada!”",
+            "pl": "Hol jest pełen dymu. Główne drzwi zacięły się od gorąca. Recepcjonistka łapie cię: „Nie przez kuchnię! Tam jest kocioł!”"
           }
         }
       ],
@@ -2347,9 +2346,9 @@
             "leftHer": true
           },
           "text": {
-            "en": "Everyone is counted in the rain, under blankets. The receptionist you left on the stairs isn’t there. The firefighters are looking for another way in.",
-            "tr": "Herkes yağmurda, battaniyelerin altında sayılıyor. Merdivende bıraktığın görevli yok. İtfaiyeciler ikinci bir yol arıyor.",
-            "pl": "Wszystkich liczą na deszczu, pod kocami. Nie ma recepcjonistki, którą zostawiłeś na schodach. Strażacy szukają innej drogi do środka."
+            "en": "They count everyone in the rain. The receptionist you left on the stairs is missing. The firefighters need another way in.",
+            "tr": "Herkesi yağmurda sayıyorlar. Merdivende bıraktığın görevli yok. İtfaiyecilerin başka bir yola ihtiyacı var.",
+            "pl": "Liczą wszystkich na deszczu. Nie ma recepcjonistki, którą zostawiłeś na schodach. Strażacy potrzebują innej drogi."
           }
         }
       ],
@@ -2374,9 +2373,9 @@
           }
         ],
         "after": {
-          "en": "You show them the second staircase. In the smoke you find a voice first, then a hand. When you come out, the firefighters pat you on the back.",
-          "tr": "İkinci merdiveni gösteriyorsun. Dumandan önce sesini, sonra elini buluyorsunuz. Dışarı çıktığınızda itfaiyeciler sırtına vuruyor.",
-          "pl": "Pokazujesz im drugie schody. W dymie najpierw znajdujecie głos, potem rękę. Kiedy wychodzicie, strażacy klepią cię po plecach."
+          "en": "You show them the second staircase. In the smoke: first a voice, then a hand. Outside, a firefighter pats your back.",
+          "tr": "Onlara ikinci merdiveni gösteriyorsun. Dumanda önce bir ses, sonra bir el. Dışarıda bir itfaiyeci sırtına vuruyor.",
+          "pl": "Pokazujesz im drugie schody. W dymie najpierw głos, potem ręka. Na zewnątrz strażak klepie cię po plecach."
         },
         "variants": null,
         "past": {
@@ -2489,9 +2488,9 @@
         "pl": "Ruchome schody"
       },
       "text": {
-        "en": "Your eyes were on the video on your phone. Your loose lace got caught in the teeth of the step and pulled you down.",
-        "tr": "Gözün telefondaki videodaydı. Çözük bağcığın basamağın dişlerine takıldı ve seni aşağı çekti.",
-        "pl": "Patrzyłeś na film w telefonie. Rozwiązana sznurówka wkręciła się w zęby stopnia i pociągnęła cię w dół."
+        "en": "You ran with your lace undone. On the crowded escalator it caught in the teeth of a step and pulled you down.",
+        "tr": "Bağcığın çözük koştun. Kalabalık yürüyen merdivende bağcık basamağın dişlerine takıldı ve seni aşağı çekti.",
+        "pl": "Biegłeś z rozwiązanym sznurowadłem. Na zatłoczonych schodach ruchomych wkręciło się w zęby stopnia i pociągnęło cię w dół."
       },
       "hint": {
         "en": "Tying a shoe takes ten seconds.",

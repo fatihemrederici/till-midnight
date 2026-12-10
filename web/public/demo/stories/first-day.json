@@ -293,9 +293,9 @@
           }
         ],
         "after": {
-          "en": "A truck hits its horn and only just misses you. The man behind you shouts something, but you don’t look back.",
-          "tr": "Bir kamyon kornaya basarak kıl payı geçiyor. Arkandaki adam bir şey bağırıyor ama dönüp bakmıyorsun.",
-          "pl": "Ciężarówka trąbi i mija cię o włos. Mężczyzna za tobą coś krzyczy, ale się nie odwracasz."
+          "en": "A truck blasts its horn and just misses you. The man behind you shouts. You don’t look back.",
+          "tr": "Bir kamyon kornaya basıp kıl payı geçiyor. Arkandaki adam bağırıyor. Dönüp bakmıyorsun.",
+          "pl": "Ciężarówka trąbi i mija cię o włos. Mężczyzna za tobą krzyczy. Nie odwracasz się."
         },
         "variants": [
           {
@@ -303,9 +303,9 @@
               "ear": true
             },
             "text": {
-              "en": "Emily grabs your arm and pulls you back. Your earbud falls out. A truck goes past right in front of you. You never heard its horn.",
-              "tr": "Emily kolundan asılıp seni geri çekiyor. Kulaklığın yere düşüyor, kamyon burnunun dibinden geçiyor. Kornayı hiç duymamıştın.",
-              "pl": "Emily łapie cię za ramię i szarpie do tyłu. Słuchawka wypada ci z ucha, a ciężarówka przejeżdża tuż przed twoim nosem. W ogóle nie słyszałeś klaksonu."
+              "en": "Emily pulls you back. Your earbud falls out. A truck flies past your face. You never heard its horn.",
+              "tr": "Emily seni geri çekiyor. Kulaklığın düşüyor, kamyon burnunun dibinden geçiyor. Kornayı hiç duymadın.",
+              "pl": "Emily szarpie cię do tyłu. Słuchawka wypada. Ciężarówka mija twój nos. Klaksonu w ogóle nie słyszałeś."
             }
           },
           {
@@ -313,9 +313,9 @@
               "emily": true
             },
             "text": {
-              "en": "Emily pulls you back by the arm. A truck goes past, very close, horn on. “Are you crazy?” The man behind you shouts something.",
-              "tr": "Emily kolundan çekiyor, kamyon kornaya basarak kıl payı geçiyor. “Delirdin mi?” Arkandaki adam bir şey bağırıyor.",
-              "pl": "Emily odciąga cię za ramię, a ciężarówka trąbiąc mija cię o włos. „Zwariowałeś?” Mężczyzna za tobą coś krzyczy."
+              "en": "Emily pulls you back. A truck roars past, horn on. “Are you crazy?” The man behind you shouts.",
+              "tr": "Emily seni geri çekiyor, kamyon kornayla geçiyor. “Delirdin mi?” Arkandaki adam bağırıyor.",
+              "pl": "Emily odciąga cię do tyłu, ciężarówka mija cię z klaksonem. „Zwariowałeś?” Mężczyzna za tobą krzyczy."
             }
           }
         ],
@@ -545,9 +545,9 @@
         "pl": "Mężczyzna w szarym garniturze"
       },
       "text": {
-        "en": "It’s the other man who got off the bus. He works at the desk next to yours. “Fourth floor, let’s take the lift.” There’s a torn “out of order” note on the lift door. The stairs are marble.",
-        "tr": "Otobüsten inen öbür adam. Yeni masa arkadaşın çıkıyor. “Dördüncü kat, asansöre binelim.” Kapıda yırtık bir “bakımda” kâğıdı var, merdivenler mermer.",
-        "pl": "Drugi mężczyzna, który wysiadł z autobusu. Okazuje się twoim nowym kolegą z biurka. „Czwarte piętro, jedźmy windą.” Na drzwiach wisi podarta kartka „awaria”. Schody są marmurowe."
+        "en": "The other man from the bus sits at the desk next to yours. “Fourth floor, lift?” A torn “out of order” note hangs on the lift. The stairs are marble.",
+        "tr": "Otobüsten inen öbür adam, yan masadaki yeni arkadaşın. “Dördüncü kat, asansör?” Kapıda yırtık bir “bakımda” kâğıdı. Merdivenler mermer.",
+        "pl": "Drugi mężczyzna z autobusu siedzi przy biurku obok. „Czwarte piętro, windą?” Na windzie podarta kartka „awaria”. Schody są marmurowe."
       },
       "variants": null,
       "when": {
@@ -924,9 +924,9 @@
             "homeLift": true
           },
           "text": {
-            "en": "The lift lets you out on the twelfth floor. Your pocket is empty. No keys. The neighbour opens her door: “The balconies are next to each other, you can climb over.”",
-            "tr": "Asansör seni on ikinci katta bırakıyor. Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
-            "pl": "Winda wypuszcza cię na dwunastym piętrze. Kieszeń jest pusta. Nie masz kluczy. Sąsiadka otwiera drzwi: „Balkony są obok siebie, możesz przejść.”"
+            "en": "Twelfth floor. Your pocket is empty: no keys. The neighbour opens her door: “The balconies touch. You can climb over.”",
+            "tr": "On ikinci kat. Cebin boş, anahtar yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
+            "pl": "Dwunaste piętro. Kieszeń pusta, kluczy brak. Sąsiadka otwiera drzwi: „Balkony się stykają, możesz przejść.”"
           }
         }
       ],
@@ -976,9 +976,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "You sit on the stairs for two hours. Then the locksmith comes, opens the door and puts in a new lock.",
-          "tr": "İki saat merdivende oturuyorsun. Sonunda çilingir geliyor, kapıyı açıp kilidi değiştiriyor.",
-          "pl": "Siedzisz na schodach dwie godziny. W końcu przychodzi ślusarz, otwiera drzwi i wymienia zamek."
+          "en": "Two hours on the stairs. Then the locksmith comes and puts in a new lock.",
+          "tr": "İki saat merdivende. Sonra çilingir gelip kilidi değiştiriyor.",
+          "pl": "Dwie godziny na schodach. Potem przychodzi ślusarz i wymienia zamek."
         },
         "variants": null,
         "past": {
@@ -1072,9 +1072,9 @@
         "pl": "Mężczyzna w szarym garniturze"
       },
       "text": {
-        "en": "He has put the boxes in front of the lift. The “out of order” note is gone. “Come on, there’s room for both of us.”",
-        "tr": "Kolileri asansörün önüne dizmiş. Kapıdaki “bakımda” kâğıdı yok. “Gel, ikimiz de sığarız.”",
-        "pl": "Ustawił pudła przed windą. Kartki „awaria” już nie ma. „Chodź, zmieścimy się obaj.”"
+        "en": "He has stacked the boxes by the lift. The “out of order” note is gone. “Come on, we both fit.”",
+        "tr": "Kolileri asansörün önüne dizmiş. “Bakımda” kâğıdı yok. “Gel, ikimiz de sığarız.”",
+        "pl": "Ustawił pudła przy windzie. Kartki „awaria” już nie ma. „Chodź, zmieścimy się obaj.”"
       },
       "variants": null,
       "when": {
@@ -1683,9 +1683,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "You sit on the stairs for two hours. Then the locksmith comes, opens the door and puts in a new lock.",
-          "tr": "İki saat merdivende oturuyorsun. Sonunda çilingir geliyor, kapıyı açıp kilidi değiştiriyor.",
-          "pl": "Siedzisz na schodach dwie godziny. W końcu przychodzi ślusarz, otwiera drzwi i wymienia zamek."
+          "en": "Two hours on the stairs. Then the locksmith comes and puts in a new lock.",
+          "tr": "İki saat merdivende. Sonra çilingir gelip kilidi değiştiriyor.",
+          "pl": "Dwie godziny na schodach. Potem przychodzi ślusarz i wymienia zamek."
         },
         "variants": null,
         "past": {
@@ -1789,9 +1789,9 @@
             "work": true
           },
           "text": {
-            "en": "The kitchen clock is five minutes fast again. Your mum always set it that way. Everything looks dangerous. You want to shut and lock every window and door.",
-            "tr": "Mutfak saati yine beş dakika ileri, annen hep öyle kurardı. Her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun.",
-            "pl": "Zegar w kuchni znów spieszy się pięć minut, mama zawsze tak go ustawiała. Wszystko wydaje się niebezpieczne. Chcesz zamknąć i zaryglować każde okno i drzwi."
+            "en": "The kitchen clock is five minutes fast again, the way Mum always set it. Everything looks dangerous. You want to lock every window.",
+            "tr": "Mutfak saati yine beş dakika ileri, annen hep öyle kurardı. Her şey tehlikeli görünüyor. Bütün pencereleri kilitlemek istiyorsun.",
+            "pl": "Zegar w kuchni znów spieszy się pięć minut, jak zawsze ustawiała mama. Wszystko wydaje się groźne. Chcesz zamknąć każde okno."
           }
         },
         {
@@ -2400,9 +2400,9 @@
         "pl": "Opakowanie leków"
       },
       "text": {
-        "en": "You can’t sleep. There’s one more pill in the box from the pharmacy. “You can take one more in the evening if you need it.”",
-        "tr": "Uyuyamıyorsun. Eczacının verdiği kutuda bir hap daha var. “Gerekirse akşam bir tane daha.”",
-        "pl": "Nie możesz zasnąć. W pudełku z apteki jest jeszcze jedna tabletka. „W razie potrzeby jeszcze jedna wieczorem.”"
+        "en": "You can’t sleep. One more pill is left in the box. “One more in the evening, if you need it.”",
+        "tr": "Uyuyamıyorsun. Kutuda bir hap daha var. “Gerekirse akşam bir tane daha.”",
+        "pl": "Nie możesz zasnąć. W pudełku została jedna tabletka. „W razie potrzeby jeszcze jedna wieczorem.”"
       },
       "variants": null,
       "when": {

@@ -207,11 +207,13 @@ export function App() {
       // Survival or death?
       return ending.won ? (
         <WinScreen
-          language={language}
-          onLanguage={setLanguage}
+          {...common}
           ending={ending}
+          state={state!}
+          found={foundDeaths}
           tries={tries}
           onAgain={startOver}
+          onDeaths={openDeaths}
           onChapters={openChapters}
         />
       ) : (

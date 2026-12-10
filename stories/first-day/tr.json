@@ -52,10 +52,10 @@
       "right": {
         "label": "Koşarak geç",
         "past": "Kırmızıda koşarak geçtin",
-        "after": "Bir kamyon kornaya basarak kıl payı geçiyor. Arkandaki adam bir şey bağırıyor ama dönüp bakmıyorsun.",
+        "after": "Bir kamyon kornaya basıp kıl payı geçiyor. Arkandaki adam bağırıyor. Dönüp bakmıyorsun.",
         "variants": [
-          "Emily kolundan asılıp seni geri çekiyor. Kulaklığın yere düşüyor, kamyon burnunun dibinden geçiyor. Kornayı hiç duymamıştın.",
-          "Emily kolundan çekiyor, kamyon kornaya basarak kıl payı geçiyor. “Delirdin mi?” Arkandaki adam bir şey bağırıyor."
+          "Emily seni geri çekiyor. Kulaklığın düşüyor, kamyon burnunun dibinden geçiyor. Kornayı hiç duymadın.",
+          "Emily seni geri çekiyor, kamyon kornayla geçiyor. “Delirdin mi?” Arkandaki adam bağırıyor."
         ]
       }
     },
@@ -103,7 +103,7 @@
     },
     "office": {
       "who": "Gri takımlı adam",
-      "text": "Otobüsten inen öbür adam. Yeni masa arkadaşın çıkıyor. “Dördüncü kat, asansöre binelim.” Kapıda yırtık bir “bakımda” kâğıdı var, merdivenler mermer.",
+      "text": "Otobüsten inen öbür adam, yan masadaki yeni arkadaşın. “Dördüncü kat, asansör?” Kapıda yırtık bir “bakımda” kâğıdı. Merdivenler mermer.",
       "left": {
         "label": "Onunla asansöre bin",
         "past": "Bakımdaki asansöre bindin",
@@ -182,10 +182,10 @@
       "right": {
         "label": "Çilingiri bekle",
         "past": "Çilingiri bekledin",
-        "after": "İki saat merdivende oturuyorsun. Sonunda çilingir geliyor, kapıyı açıp kilidi değiştiriyor."
+        "after": "İki saat merdivende. Sonra çilingir gelip kilidi değiştiriyor."
       },
       "variants": [
-        "Asansör seni on ikinci katta bırakıyor. Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”"
+        "On ikinci kat. Cebin boş, anahtar yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”"
       ]
     },
     "railing-first": {
@@ -204,7 +204,7 @@
     },
     "archive": {
       "who": "Gri takımlı adam",
-      "text": "Kolileri asansörün önüne dizmiş. Kapıdaki “bakımda” kâğıdı yok. “Gel, ikimiz de sığarız.”",
+      "text": "Kolileri asansörün önüne dizmiş. “Bakımda” kâğıdı yok. “Gel, ikimiz de sığarız.”",
       "left": {
         "label": "Asansöre bin",
         "past": "Kolilerle birlikte asansöre bindin"
@@ -326,7 +326,7 @@
       "right": {
         "label": "Çilingiri bekle",
         "past": "Çilingiri bekledin",
-        "after": "İki saat merdivende oturuyorsun. Sonunda çilingir geliyor, kapıyı açıp kilidi değiştiriyor."
+        "after": "İki saat merdivende. Sonra çilingir gelip kilidi değiştiriyor."
       }
     },
     "railing-late": {
@@ -357,7 +357,7 @@
         "after": "Perdeler uçuşuyor. Uzaktan gök gürlüyor."
       },
       "variants": [
-        "Mutfak saati yine beş dakika ileri, annen hep öyle kurardı. Her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun.",
+        "Mutfak saati yine beş dakika ileri, annen hep öyle kurardı. Her şey tehlikeli görünüyor. Bütün pencereleri kilitlemek istiyorsun.",
         "Kapında yeni, parlak bir kilit var. Yine de her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun."
       ]
     },
@@ -470,7 +470,7 @@
     },
     "night-pill": {
       "who": "İlaç kutusu",
-      "text": "Uyuyamıyorsun. Eczacının verdiği kutuda bir hap daha var. “Gerekirse akşam bir tane daha.”",
+      "text": "Uyuyamıyorsun. Kutuda bir hap daha var. “Gerekirse akşam bir tane daha.”",
       "left": {
         "label": "Bir tane daha al",
         "past": "Akşam ikinci sakinleştiriciyi aldın",

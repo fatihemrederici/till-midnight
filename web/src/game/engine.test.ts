@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { dayProgress } from "./clock";
-import { afterText, cardText, choose, deathChain, holds, newGame, replay } from "./engine";
+import {
+  afterText,
+  cardText,
+  choose,
+  deathChain,
+  escapeOf,
+  escapesOf,
+  holds,
+  newGame,
+  replay,
+} from "./engine";
 import type { Card, Choice, Side, Story, Text } from "./types";
 
 // Rules of every chapter. The engine never reads texts, so language files are not needed.
@@ -112,6 +122,23 @@ describe("engine", () => {
     state = choose(mini, state, "right");
     expect(state.endingId).toBe("m-home");
     expect(story_card(mini, state.index)).toBe("c");
+  });
+
+  // Taking the safe side of a card whose other side a set trap made deadly is a narrow escape.
+  it("notices a death escaped because of a set trap", () => {
+    const trapped = replay(mini, ["left", "left"]);
+    expect(escapeOf(mini, trapped, "right")?.ending).toBe("fire");
+    expect(escapeOf(mini, trapped, "left")).toBeNull();
+    // Without the trap, the same card is no escape.
+    const safe = replay(mini, ["right", "left"]);
+    expect(escapeOf(mini, safe, "right")).toBeNull();
+  });
+
+  // In a real chapter: earbuds in, then waiting at the red light escapes the truck.
+  it("lists the escapes of a run", () => {
+    const firstDay = chapters.find((chapter) => chapter.id === "first-day")!;
+    const escapes = escapesOf(firstDay, ["right", "left", "left"]);
+    expect(escapes.map((escape) => escape.ending)).toEqual(["horn"]);
   });
 
   // A trap death's chain: the choice that set the trap, the one that opened the card and the one that killed, with times.

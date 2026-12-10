@@ -3,7 +3,10 @@ import { Meters } from "../components/Meters";
 import { SwipeCard } from "../components/SwipeCard";
 // The photo of the place behind the cards.
 import { PlaceBackdrop } from "../components/PlaceBackdrop";
-import { choose, currentCard } from "../game/engine";
+import { choose, currentCard, escapeOf, type Escape } from "../game/engine";
+import { timerOf } from "../game/timers";
+import { NearMiss } from "../components/NearMiss";
+import { Countdown } from "../components/Countdown";
 import { Blink, Eyelids, HeartPulse } from "../components/MeterEffects";
 import { dayPhase, dayProgress, toMinutes } from "../game/clock";
 import { Clock } from "../components/Clock";
@@ -67,8 +70,21 @@ export function PlayScreen({
   const [touring, setTouring] = useState(() => !tutorialSeen());
   // The low meter hint, shown once ever.
   const [hint, setHint] = useState<string | null>(null);
+  // A death just escaped, shown before the game goes on.
+  const [escape, setEscape] = useState<Escape | null>(null);
+  // Every choice first checks whether it was a narrow escape.
+  const chooseSide = (side: Side) => {
+    const found = escapeOf(story, state, side);
+    if (found && !choose(story, state, side).endingId) setEscape(found);
+    onChoose(side);
+  };
   // Finger, buttons and keyboard.
-  const swipe = useSwipe(onChoose, touring || dying);
+  const swipe = useSwipe(chooseSide, touring || dying || escape !== null);
+  // The countdown of a critical card. None while something else holds the screen or the card
+  // is already flying, and none for players who turned the effects down.
+  const lowEffects = document.documentElement.dataset.effects === "low";
+  const timer =
+    touring || dying || escape || lowEffects || swipe.leaving ? null : timerOf(story.id, card.id);
   // The last hour: after 23:00.
   const late = toMinutes(time) >= LAST_HOUR;
   // Heartbeat, hum and hits.
@@ -221,8 +237,24 @@ export function PlayScreen({
         cardId={card.id}
         flags={state.flags}
         language={language}
-        paused={touring || dying}
+        paused={touring || dying || escape !== null}
       />
+      {timer && (
+        <Countdown
+          key={card.id}
+          timer={timer}
+          language={language}
+          onTimeout={() => swipe.fling(timer.side)}
+        />
+      )}
+      {escape && (
+        <NearMiss
+          story={story}
+          escape={escape}
+          language={language}
+          onDone={() => setEscape(null)}
+        />
+      )}
       {dying && moment && <DeathMomentOverlay time={shown} moment={moment} />}
       {touring && <Tutorial steps={steps} language={language} onDone={endTour} />}
     </div>

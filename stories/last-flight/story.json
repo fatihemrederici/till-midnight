@@ -116,8 +116,7 @@
           {
             "ending": "escalator",
             "when": {
-              "lace": true,
-              "video": true
+              "lace": true
             }
           }
         ]

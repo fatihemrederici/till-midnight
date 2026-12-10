@@ -15,7 +15,7 @@
   "cards": {
     "wake": {
       "who": "Your phone",
-      "text": "December 31. The plan for tonight is the same as every year: midnight at the square, you, Leo and Maya. In your head, the rockets are still flying into the crowd. Work starts at 08:30.",
+      "text": "December 31. Midnight at the square, like every year: you, Leo and Maya. In your head, rockets still fly into the crowd. Work at 08:30.",
       "left": {
         "label": "Text Maya now",
         "past": "You texted Maya about the vision in the morning",
@@ -57,7 +57,7 @@
     },
     "salt": {
       "who": "Mr Grant, the manager",
-      "text": "“It snowed all night. Put salt on the front steps before we open. The salt bags are in the cellar.” The cellar is three floors down. The broom is right here.",
+      "text": "“It snowed all night. Salt the front steps before we open.” The salt is three floors down in the cellar. The broom is right here.",
       "left": {
         "label": "Get the salt",
         "past": "You carried salt up from the cellar for the steps",
@@ -69,9 +69,26 @@
         "after": "The snow is gone. The steps look clean and black."
       }
     },
+    "first-customer": {
+      "who": "The front door",
+      "text": "Doors open. An old lady with a shopping trolley is stuck at the bottom of the front steps.",
+      "left": {
+        "label": "Run down and help her",
+        "past": "You ran down the front steps to help a customer",
+        "after": "You carry her trolley up. “You’re an angel,” she says.",
+        "variants": [
+          "Your foot slides on the swept step. Your boots hold, just."
+        ]
+      },
+      "right": {
+        "label": "Wave her up from the door",
+        "past": "You waved from the door and let her climb alone",
+        "after": "She climbs slowly. The queue behind her grows. Mr Grant sighs."
+      }
+    },
     "freezer-door": {
       "who": "Nina",
-      "text": "Nina, from the next till: “The freezer room handle is broken again. You can’t open it from inside. I put a crate in the door.” The manager hates open doors. The cold gets out.",
+      "text": "Nina: “The freezer room handle is broken again. It won’t open from inside. I put a crate in the door.” The manager hates open doors.",
       "left": {
         "label": "Leave the crate",
         "past": "You kept the freezer door open with a crate",
@@ -85,7 +102,7 @@
     },
     "stack": {
       "who": "The champagne aisle",
-      "text": "Everybody wants champagne today. The pallet has to go on the top shelf. A tall stack takes ten minutes. Rows from the ladder take an hour.",
+      "text": "Champagne for the top shelf. A tall stack takes ten minutes. Rows from the ladder take an hour.",
       "left": {
         "label": "Stack it high",
         "past": "You stacked the champagne high on the top shelf",
@@ -133,7 +150,7 @@
         "past": "You ran into the champagne aisle for the boy",
         "after": "You pull him back. Nothing falls. His mother takes him without a word.",
         "variants": [
-          "Nina grabs your coat and pulls you back. The top bottle falls right where you were standing. “Who built this thing?”"
+          "Nina yanks you back by the coat. The top bottle smashes where you stood. “Who built this thing?”"
         ]
       },
       "right": {
@@ -195,7 +212,7 @@
     },
     "grapes": {
       "who": "The market",
-      "text": "A text from Maya: “Buy grapes for midnight!! 12 each, family rule.” The big green grapes are half price. The small seedless ones cost double.",
+      "text": "Maya texts: “Grapes for midnight!! 12 each, family rule.” Big green ones are half price. Small seedless ones cost double.",
       "left": {
         "label": "Big ones, half price",
         "past": "You bought big grapes for midnight",
@@ -209,7 +226,7 @@
     },
     "van": {
       "who": "A van",
-      "text": "A man is selling rockets from a van, half the shop price. The boxes have no labels and no instructions. Leo, on the phone: “Get the big ones for the square!”",
+      "text": "Rockets from a van, half the shop price. No labels, no instructions. Leo on the phone: “Get the big ones for the square!”",
       "left": {
         "label": "Buy from the van",
         "past": "You bought rockets with no labels from a van",
@@ -218,12 +235,12 @@
       "right": {
         "label": "The shop with the long queue",
         "past": "You queued in the cold for rockets from a shop",
-        "after": "Forty minutes in the queue. The man in front of you buys half the shop. But these are real rockets, with real labels."
+        "after": "Forty minutes in the queue. But these are real rockets, with real labels."
       }
     },
     "square-day": {
       "who": "The square",
-      "text": "On your way home you cross the square. Workers are putting up the fireworks rack on the old stones. The stones are covered in ice.",
+      "text": "On the way home you cross the square. Workers are setting the fireworks rack on the old stones. The stones are covered in ice.",
       "left": {
         "label": "Tell them about the ice",
         "past": "You warned the workers about the ice under the rack",
@@ -251,7 +268,7 @@
     },
     "neighbor": {
       "who": "Mrs Moss",
-      "text": "On the stairs: your neighbour from downstairs and her dog, Biscuit. “I’m at my daughter’s tonight. Could you walk Biscuit at half past eleven? He hates fireworks.”",
+      "text": "Your neighbour and her dog, Biscuit: “I’m away tonight. Could you walk him at half past eleven? He hates fireworks.”",
       "left": {
         "label": "“Of course”",
         "past": "You promised to walk the neighbour’s dog before midnight",
@@ -338,13 +355,13 @@
     },
     "tacos": {
       "who": "Maya",
-      "text": "Maya is here with her big electric grill plate for the tortillas. The only free socket is behind the sofa, on Leo’s old, thin cord from the basement.",
+      "text": "Maya brings her big electric grill for the tortillas. The only free socket is behind the sofa, on Leo’s old, thin cord from the basement.",
       "left": {
         "label": "Plug it in there",
         "past": "You plugged Maya’s taco grill into the old cord behind the sofa",
         "after": "The tortillas puff up. Everyone is happy.",
         "variants": [
-          "Behind the sofa, the old cord starts to smoke. The smoke alarm screams and Leo pulls the plug. The tacos survive."
+          "The old cord starts to smoke. The alarm screams, Leo pulls the plug. The tacos survive."
         ]
       },
       "right": {
@@ -353,7 +370,7 @@
         "after": "The balcony goes dark. Leo says the flat looks like a hospital now."
       },
       "variants": [
-        "Maya is here with her big electric grill plate for the tortillas. The only free socket is on the good cord you took from the TV."
+        "Maya brings her big electric grill for the tortillas. The only free socket is on the good cord you took from the TV."
       ]
     },
     "lanterns": {
@@ -403,7 +420,7 @@
     },
     "square-night": {
       "who": "The square",
-      "text": "The square is packed. Maya is at the front, right next to the rack. The rack is standing on the ice, exactly as you saw it.",
+      "text": "The square is packed. Maya is at the front, right by the rack. The rack stands on the ice, exactly as you saw it.",
       "left": {
         "label": "Pull Maya to the edge",
         "past": "You pulled Maya to the edge of the crowd",
@@ -415,7 +432,7 @@
         "after": "The view is perfect. Maya hands you a hot wine."
       },
       "variants": [
-        "The square is packed. Maya is at the front, right next to the rack. Under one leg of the rack, the bag of sand is still there."
+        "The square is packed. Maya is at the front, right by the rack. Under one leg, the bag of sand is still there."
       ]
     },
     "biscuit": {
@@ -451,13 +468,13 @@
     },
     "midnight-home": {
       "who": "The countdown",
-      "text": "On the TV, the countdown starts: “Ten! Nine!” Leo has run down to the courtyard with the rockets. The bag of grapes is in your hand.",
+      "text": "The TV counts down: “Ten! Nine!” Leo ran down to the courtyard with the rockets. The grapes are in your hand.",
       "left": {
         "label": "One grape for every second",
         "past": "You ate the grapes fast at midnight",
         "after": "Twelve grapes, twelve wishes. Leo’s first rocket goes up.",
         "variants": [
-          "One grape goes the wrong way. Maya hits you hard between the shoulders. It flies across the room. “Happy New Year,” she says."
+          "A grape goes down the wrong way. Maya slams you between the shoulders. It flies across the room. “Happy New Year.”"
         ]
       },
       "right": {
@@ -466,7 +483,7 @@
         "after": "Green, gold, red. Down below, Leo is screaming with joy."
       },
       "variants": [
-        "On the TV, the countdown starts: “Ten! Nine!” Leo has run down to the courtyard with the rockets. Maya hands out the grapes: one for every second."
+        "The TV counts down: “Ten! Nine!” Leo ran down to the courtyard with the rockets. Maya hands out grapes: one per second."
       ]
     },
     "midnight-square": {
@@ -486,7 +503,7 @@
         "after": "Maya shouts at you. Your boots grip the ice. Behind you, the crowd shouts “One!”"
       },
       "variants": [
-        "“Ten! Nine!” At the edge, people are lighting their own rockets. Leo has put the box from the van on a bench and is taking out his lighter."
+        "“Ten! Nine!” At the edge, people light their own rockets. Leo puts the box from the van on a bench and takes out his lighter."
       ]
     }
   },
@@ -508,6 +525,12 @@
       "text": "Your trainers slid on the steps you only swept. Six bottles and you went down together.",
       "hint": "The salt was in the cellar the whole time.",
       "omen": "The steps look wet."
+    },
+    "first-step": {
+      "title": "The First Customer",
+      "text": "Trainers, and steps you only swept. You ran down to help her. She was the one who called the ambulance.",
+      "hint": "The salt was three floors down. The boots were by the door.",
+      "omen": "Someone falls on the front steps."
     },
     "tacos": {
       "title": "Taco Night",

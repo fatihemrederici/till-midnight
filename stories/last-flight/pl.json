@@ -75,15 +75,15 @@
       "left": {
         "label": "Opowiedz o wizji",
         "past": "Opowiedziałeś policji o wizji",
-        "after": "Nie wierzy ci, ale dobrze jest to powiedzieć. Trzymają cię trzy godziny w pokoju bez okien i dają kanapkę."
+        "after": "Nie wierzy ci, ale mówienie pomaga. Trzy godziny w pokoju bez okien. Jedna kanapka."
       },
       "right": {
         "label": "„Miałem atak paniki”",
         "past": "Okłamałeś policję",
-        "after": "Novak długo patrzy ci w oczy. Zapisuje twoje nazwisko w notesie i cię puszcza."
+        "after": "Novak długo patrzy ci w oczy. Zapisuje twoje nazwisko i cię puszcza."
       },
       "variants": [
-        "Dwóch policjantów zabiera cię do pokoju. Na stole telefon, na ekranie twój film. „Skąd wiedziałeś, że samolot spłonie?”",
+        "Dwóch policjantów zabiera cię do pokoju. Na stole leci twój film. „Skąd wiedziałeś, że samolot spłonie?”",
         "Dwóch policjantów zabiera cię do pokoju. „Mówiłeś wszystkim w samolocie, że spłonie. Skąd wiedziałeś?”"
       ]
     },
@@ -107,7 +107,7 @@
       "left": {
         "label": "„Tak, dziś wieczorem”",
         "past": "Zgodziłeś się na rozmowę online dziś wieczorem",
-        "after": "Po rozmowie przypominasz sobie: laptop masz, ale ładowarka była w walizce. A walizka była w samolocie."
+        "after": "Wtedy sobie przypominasz: laptop masz, ale ładowarka była w walizce. W samolocie."
       },
       "right": {
         "label": "„Dziś nie dam rady”",
@@ -115,12 +115,12 @@
         "after": "„Rozumiem” – mówi. Coś zmienia się w jej głosie. Ta praca przepadła."
       },
       "variants": [
-        "W pokoju policji dzwoni ci telefon, policjant pozwala odebrać. To firma, do której leciałeś: „To był pana samolot? Możemy zrobić rozmowę online dziś o 21:00?”"
+        "W pokoju policji dzwoni telefon. To firma, do której leciałeś: „To był pana samolot? Rozmowa online dziś o 21:00?”"
       ]
     },
     "airline": {
       "who": "Stanowisko linii",
-      "text": "„Pana bagaż był w samolocie, bardzo nam przykro. Dostaje pan pokój w hotelu przy lotnisku i miejsce w jutrzejszym samolocie o 6:00.” Hotelowy bus odjeżdża za godzinę. Przy drzwiach jakiś mężczyzna szepcze: „Taksówka?”",
+      "text": "„Pana bagaż spłonął z samolotem. Przykro nam. Pokój w hotelu przy lotnisku, jutro miejsce o 6:00.” Bus za godzinę. Ktoś szepcze: „Taksówka?”",
       "left": {
         "label": "Czekaj na busa",
         "past": "Czekałeś na hotelowego busa",
@@ -132,16 +132,16 @@
         "after": "Na aucie nie ma znaku taxi. Na tylnym siedzeniu zapięcie pasa jest urwane."
       },
       "variants": [
-        "„Pana bagaż był w samolocie, bardzo nam przykro. Dostaje pan pokój w hotelu przy lotnisku i miejsce w jutrzejszym samolocie o 6:00.” Bus właśnie odjechał, następny za godzinę. Przy drzwiach jakiś mężczyzna szepcze: „Taksówka?”"
+        "„Pana bagaż spłonął z samolotem. Przykro nam. Pokój w hotelu przy lotnisku, jutro miejsce o 6:00.” Bus właśnie odjechał. Ktoś szepcze: „Taksówka?”"
       ]
     },
     "ride": {
       "who": "Kierowca",
-      "text": "Kierowca jedzie bardzo szybko i ciągle patrzy na ciebie w lusterku. „Skądś cię znam.” Z naprzeciwka wąską drogą jedzie wóz strażacki.",
+      "text": "Kierowca pędzi i ciągle gapi się na ciebie w lusterku. „Skądś cię znam.” Z naprzeciwka jedzie wóz strażacki.",
       "left": {
         "label": "„Patrz na drogę!”",
         "past": "Krzyknąłeś na kierowcę",
-        "after": "Ostre hamowanie, uderzasz w przedni fotel. Wściekły, wysadza cię w deszczu kilometr przed hotelem."
+        "after": "Ostre hamowanie, uderzasz w fotel. Wściekły, wysadza cię w deszczu kilometr przed hotelem."
       },
       "right": {
         "label": "Porozmawiaj z nim",
@@ -151,7 +151,7 @@
     },
     "reception": {
       "who": "Recepcja",
-      "text": "„Zostały dwa pokoje. Na dziewiątym piętrze z balkonem, ale drzwi na schody pożarowe się nie domykają. Albo na parterze, obok kotłowni. Tam jest trochę ciepło.”",
+      "text": "„Zostały dwa pokoje. Dziewiąte piętro z balkonem, ale drzwi na schody pożarowe się nie domykają. Albo parter, obok kotłowni. Bywa ciepło.”",
       "left": {
         "label": "Dziewiąte piętro",
         "past": "Wziąłeś pokój na dziewiątym piętrze",
@@ -163,12 +163,12 @@
         "after": "W pokoju jest ciepło. Zza ściany dochodzi głuchy szum."
       },
       "variants": [
-        "Daniel też przychodzi, z tym samym voucherem. Recepcja: „Zostały dwa pokoje. Na dziewiątym piętrze z balkonem, ale drzwi na schody pożarowe się nie domykają. Albo na parterze, obok kotłowni. Tam jest trochę ciepło.” Daniel weźmie drugi."
+        "Daniel bierze jeden z dwóch ostatnich pokoi. Twój: dziewiąte piętro z balkonem, drzwi pożarowe się nie domykają. Albo parter, obok kotłowni."
       ]
     },
     "charger": {
       "who": "Recepcja",
-      "text": "„Ładowarka? Mamy tylko tę, pięć euro.” Bez marki, cienki kabel. Najbliższy sklep z elektroniką jest dwadzieścia pięć minut pieszo w deszczu.",
+      "text": "„Ładowarka? Tylko ta, pięć euro.” Bez marki, cienki kabel. Prawdziwy sklep jest dwadzieścia pięć minut stąd, w deszczu.",
       "left": {
         "label": "Kup tę za pięć euro",
         "past": "Kupiłeś w recepcji tanią ładowarkę bez marki",
@@ -205,7 +205,7 @@
       "right": {
         "label": "Obejdź hotel",
         "past": "Obszedłeś hotel i znalazłeś drugie schody",
-        "after": "Na końcu korytarza znajdujesz drugą klatkę schodową. Na drzwiach „Tylko dla personelu”, ale nie są zamknięte."
+        "after": "Na końcu korytarza druga klatka schodowa. „Tylko dla personelu”, ale otwarta."
       }
     },
     "window-high": {
@@ -259,7 +259,7 @@
       "left": {
         "label": "Room service",
         "past": "Zjadłeś w pokoju",
-        "after": "Kelner stawia tacę i mruczy: „Kocioł znowu się zepsuł, woda jest letnia.” Jedzenie jest dobre, ale jesteś sam, a w telewizji znowu wiadomości."
+        "after": "Kelner mruczy: „Kocioł znowu zepsuty, woda ledwo letnia.” Dobre jedzenie. Jesz sam, przy wiadomościach."
       },
       "right": {
         "label": "Restauracja hotelowa",
@@ -273,7 +273,7 @@
       "left": {
         "label": "Zgłoś w recepcji",
         "past": "Zgłosiłeś zapach gazu",
-        "after": "„Stary kocioł, to normalne” – mówią. Ale ktoś dzwoni przez radio do piwnicy i idą sprawdzić pokoje na parterze."
+        "after": "„Stary kocioł, to normalne.” Ale ktoś wzywa piwnicę przez radio i idą sprawdzić parter."
       },
       "right": {
         "label": "Stary hotel, odpuść",
@@ -435,7 +435,7 @@
     },
     "exit-door": {
       "who": "Hol",
-      "text": "Hol jest pełen dymu. Główne drzwi spuchły od gorąca i się zacięły. Po prawej otwarte drzwi do kuchni; za nią powinno być drugie wyjście.",
+      "text": "Hol jest pełen dymu. Główne drzwi zacięły się od gorąca. Po prawej otwarta kuchnia, za nią powinno być wyjście.",
       "left": {
         "label": "Pchnij drzwi barkiem",
         "past": "Wyważyłeś barkiem zacięte drzwi",
@@ -447,7 +447,7 @@
         "after": "Przechodzisz przez kuchnię i tylnymi drzwiami wychodzisz do ogrodu."
       },
       "variants": [
-        "Hol jest pełen dymu. Główne drzwi spuchły od gorąca i się zacięły. Recepcjonistka łapie cię za ramię: „Nie przez kuchnię! Tam jest kocioł!”"
+        "Hol jest pełen dymu. Główne drzwi zacięły się od gorąca. Recepcjonistka łapie cię: „Nie przez kuchnię! Tam jest kocioł!”"
       ]
     },
     "count": {
@@ -456,7 +456,7 @@
       "left": {
         "label": "Wejdź ze strażakami",
         "past": "Wszedłeś ze strażakami do płonącego hotelu",
-        "after": "Pokazujesz im drugie schody. W dymie najpierw znajdujecie głos, potem rękę. Kiedy wychodzicie, strażacy klepią cię po plecach."
+        "after": "Pokazujesz im drugie schody. W dymie najpierw głos, potem ręka. Na zewnątrz strażak klepie cię po plecach."
       },
       "right": {
         "label": "Powiedz strażakom i czekaj",
@@ -465,7 +465,7 @@
       },
       "variants": [
         "Wszystkich liczą na deszczu, pod kocami. Nie ma Daniela. Strażacy szukają innej drogi do środka.",
-        "Wszystkich liczą na deszczu, pod kocami. Nie ma recepcjonistki, którą zostawiłeś na schodach. Strażacy szukają innej drogi do środka."
+        "Liczą wszystkich na deszczu. Nie ma recepcjonistki, którą zostawiłeś na schodach. Strażacy potrzebują innej drogi."
       ]
     },
     "boarding": {
@@ -486,7 +486,7 @@
   "endings": {
     "escalator": {
       "title": "Ruchome schody",
-      "text": "Patrzyłeś na film w telefonie. Rozwiązana sznurówka wkręciła się w zęby stopnia i pociągnęła cię w dół.",
+      "text": "Biegłeś z rozwiązanym sznurowadłem. Na zatłoczonych schodach ruchomych wkręciło się w zęby stopnia i pociągnęło cię w dół.",
       "hint": "Zawiązanie buta zajmuje dziesięć sekund.",
       "omen": "Coś ciągnie cię za nogę."
     },

@@ -52,10 +52,10 @@
       "right": {
         "label": "Run across",
         "past": "You ran the red light",
-        "after": "A truck hits its horn and only just misses you. The man behind you shouts something, but you don’t look back.",
+        "after": "A truck blasts its horn and just misses you. The man behind you shouts. You don’t look back.",
         "variants": [
-          "Emily grabs your arm and pulls you back. Your earbud falls out. A truck goes past right in front of you. You never heard its horn.",
-          "Emily pulls you back by the arm. A truck goes past, very close, horn on. “Are you crazy?” The man behind you shouts something."
+          "Emily pulls you back. Your earbud falls out. A truck flies past your face. You never heard its horn.",
+          "Emily pulls you back. A truck roars past, horn on. “Are you crazy?” The man behind you shouts."
         ]
       }
     },
@@ -103,7 +103,7 @@
     },
     "office": {
       "who": "The man in the grey suit",
-      "text": "It’s the other man who got off the bus. He works at the desk next to yours. “Fourth floor, let’s take the lift.” There’s a torn “out of order” note on the lift door. The stairs are marble.",
+      "text": "The other man from the bus sits at the desk next to yours. “Fourth floor, lift?” A torn “out of order” note hangs on the lift. The stairs are marble.",
       "left": {
         "label": "Take the lift with him",
         "past": "You took the broken lift",
@@ -182,10 +182,10 @@
       "right": {
         "label": "Wait for a locksmith",
         "past": "You waited for the locksmith",
-        "after": "You sit on the stairs for two hours. Then the locksmith comes, opens the door and puts in a new lock."
+        "after": "Two hours on the stairs. Then the locksmith comes and puts in a new lock."
       },
       "variants": [
-        "The lift lets you out on the twelfth floor. Your pocket is empty. No keys. The neighbour opens her door: “The balconies are next to each other, you can climb over.”"
+        "Twelfth floor. Your pocket is empty: no keys. The neighbour opens her door: “The balconies touch. You can climb over.”"
       ]
     },
     "railing-first": {
@@ -204,7 +204,7 @@
     },
     "archive": {
       "who": "The man in the grey suit",
-      "text": "He has put the boxes in front of the lift. The “out of order” note is gone. “Come on, there’s room for both of us.”",
+      "text": "He has stacked the boxes by the lift. The “out of order” note is gone. “Come on, we both fit.”",
       "left": {
         "label": "Get in the lift",
         "past": "You got in the lift with the boxes"
@@ -326,7 +326,7 @@
       "right": {
         "label": "Wait for a locksmith",
         "past": "You waited for the locksmith",
-        "after": "You sit on the stairs for two hours. Then the locksmith comes, opens the door and puts in a new lock."
+        "after": "Two hours on the stairs. Then the locksmith comes and puts in a new lock."
       }
     },
     "railing-late": {
@@ -357,7 +357,7 @@
         "after": "The curtains move in the wind. You hear thunder far away."
       },
       "variants": [
-        "The kitchen clock is five minutes fast again. Your mum always set it that way. Everything looks dangerous. You want to shut and lock every window and door.",
+        "The kitchen clock is five minutes fast again, the way Mum always set it. Everything looks dangerous. You want to lock every window.",
         "There’s a shiny new lock on your door. Still, everything looks dangerous. You want to shut and lock every window and door."
       ]
     },
@@ -470,7 +470,7 @@
     },
     "night-pill": {
       "who": "The pill box",
-      "text": "You can’t sleep. There’s one more pill in the box from the pharmacy. “You can take one more in the evening if you need it.”",
+      "text": "You can’t sleep. One more pill is left in the box. “One more in the evening, if you need it.”",
       "left": {
         "label": "Take another one",
         "past": "You took a second pill in the evening",

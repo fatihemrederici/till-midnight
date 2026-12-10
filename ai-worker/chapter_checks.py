@@ -1,8 +1,8 @@
 # Java checks whether a chapter can be played.
 # This file checks the strict rules of a good chapter: without asking an AI, with the same result every time.
 
-# Most words in a card text and a choice label. The longest live texts fit on a phone, so they set the limit.
-MAX_TEXT_WORDS = 50
+# Most words in a card text and a choice label. Players skim, so cards stay short: about two lines on a phone.
+MAX_TEXT_WORDS = 30
 MAX_LABEL_WORDS = 8
 # Highest share of cards that have no later effect.
 MAX_FILLER_SHARE = 0.33

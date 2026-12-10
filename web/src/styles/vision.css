@@ -184,6 +184,41 @@
 .vision-wake .go {
   justify-self: start;
 }
+/* What the vision left behind: three notes in red ink, one after another. */
+.vision-clues {
+  display: grid;
+  gap: 6px;
+}
+.vision-clues-title {
+  margin: 0;
+  color: rgb(236 223 198 / 0.75);
+  font-family: var(--type);
+  font-size: 14px;
+}
+.vision-clues ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vision-clues li {
+  color: #f06a5a;
+  font-family: var(--hand);
+  font-size: clamp(24px, 6vw, 30px);
+  line-height: 1.15;
+  text-shadow: 0 2px 12px #000;
+  animation: clue-in 0.6s ease-out both;
+}
+.vision-clues li::before {
+  content: "– ";
+}
+@keyframes clue-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
 .skip {
   position: fixed;
   right: max(16px, env(safe-area-inset-right, 0px));
@@ -201,7 +236,8 @@
   .vision-lid,
   .vision-flash,
   .vision-line,
-  .vision-wake {
+  .vision-wake,
+  .vision-clues li {
     animation: none;
   }
   .vision-lid {

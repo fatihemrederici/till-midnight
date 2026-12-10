@@ -1,7 +1,7 @@
 {
   "formatVersion": 2,
   "id": "new-years-eve",
-  "version": "f9ebc397cf60",
+  "version": "b8c3845ad55c",
   "title": {
     "en": "The Countdown",
     "tr": "Geri Sayım",
@@ -105,9 +105,9 @@
         "pl": "Twój telefon"
       },
       "text": {
-        "en": "December 31. The plan for tonight is the same as every year: midnight at the square, you, Leo and Maya. In your head, the rockets are still flying into the crowd. Work starts at 08:30.",
-        "tr": "31 Aralık. Bu gecenin planı belli: gece yarısı meydanda, sen, Leo ve Maya. Kafanda roketler hâlâ kalabalığa uçuyor. İşe 08:30’da girmen lazım.",
-        "pl": "31 grudnia. Plan na dziś jest taki jak co roku: północ na rynku, ty, Leo i Maya. W głowie wciąż widzisz rakiety lecące w tłum. Do pracy masz na 8:30."
+        "en": "December 31. Midnight at the square, like every year: you, Leo and Maya. In your head, rockets still fly into the crowd. Work at 08:30.",
+        "tr": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hâlâ kalabalığa uçuyor. İş 08:30’da.",
+        "pl": "31 grudnia. Jak co roku północ na rynku: ty, Leo i Maya. W głowie rakiety wciąż lecą w tłum. Praca o 8:30."
       },
       "variants": null,
       "when": null,
@@ -309,9 +309,9 @@
         "pl": "Kierownik, pan Grant"
       },
       "text": {
-        "en": "“It snowed all night. Put salt on the front steps before we open. The salt bags are in the cellar.” The cellar is three floors down. The broom is right here.",
-        "tr": "“Bütün gece kar yağdı. Açmadan önce ön merdivene tuz dök. Tuz çuvalları bodrumda.” Bodrum üç kat aşağıda. Süpürge ise hemen yanında.",
-        "pl": "„Całą noc padało. Posyp schody przed otwarciem. Worki z solą są w piwnicy.” Piwnica jest trzy piętra niżej. Miotła stoi tuż obok."
+        "en": "“It snowed all night. Salt the front steps before we open.” The salt is three floors down in the cellar. The broom is right here.",
+        "tr": "“Bütün gece kar yağdı. Açmadan ön merdivene tuz dök.” Tuz üç kat aşağıda, bodrumda. Süpürge hemen yanında.",
+        "pl": "„Całą noc padało. Posyp schody przed otwarciem.” Sól jest trzy piętra niżej, w piwnicy. Miotła stoi tuż obok."
       },
       "variants": null,
       "when": null,
@@ -363,6 +363,91 @@
       }
     },
     {
+      "id": "first-customer",
+      "time": "08:55",
+      "shownTime": null,
+      "place": "work",
+      "emoji": "🛒",
+      "image": "first-customer.jpg",
+      "who": {
+        "en": "The front door",
+        "tr": "Ön kapı",
+        "pl": "Drzwi wejściowe"
+      },
+      "text": {
+        "en": "Doors open. An old lady with a shopping trolley is stuck at the bottom of the front steps.",
+        "tr": "Kapılar açılıyor. Alışveriş arabalı yaşlı bir kadın ön merdivenin dibinde kalmış.",
+        "pl": "Otwieracie. Starsza pani z wózkiem na zakupy utknęła u stóp schodów przed sklepem."
+      },
+      "variants": null,
+      "when": null,
+      "left": {
+        "label": {
+          "en": "Run down and help her",
+          "tr": "Koş, yardım et",
+          "pl": "Zbiegnij jej pomóc"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": null,
+        "deaths": [
+          {
+            "when": {
+              "noSalt": true,
+              "trainers": true
+            },
+            "ending": "first-step"
+          }
+        ],
+        "after": {
+          "en": "You carry her trolley up. “You’re an angel,” she says.",
+          "tr": "Arabasını yukarı taşıyorsun. “Melek gibisin,” diyor.",
+          "pl": "Wnosisz jej wózek na górę. „Aniołek z ciebie” – mówi."
+        },
+        "variants": [
+          {
+            "when": {
+              "noSalt": true
+            },
+            "text": {
+              "en": "Your foot slides on the swept step. Your boots hold, just.",
+              "tr": "Ayağın süpürülmüş basamakta kayıyor. Botların son anda tutuyor.",
+              "pl": "Noga ślizga się na zamiecionym stopniu. Buty trzymają, w ostatniej chwili."
+            }
+          }
+        ],
+        "past": {
+          "en": "You ran down the front steps to help a customer",
+          "tr": "Bir müşteriye yardım için ön merdivenden koşarak indin",
+          "pl": "Zbiegłeś po schodach pomóc klientce"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Wave her up from the door",
+          "tr": "Kapıdan el salla",
+          "pl": "Pomachaj jej od drzwi"
+        },
+        "effects": {
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "She climbs slowly. The queue behind her grows. Mr Grant sighs.",
+          "tr": "Yavaş yavaş çıkıyor. Arkasındaki kuyruk uzuyor. Bay Grant iç çekiyor.",
+          "pl": "Wchodzi powoli. Kolejka za nią rośnie. Pan Grant wzdycha."
+        },
+        "variants": null,
+        "past": {
+          "en": "You waved from the door and let her climb alone",
+          "tr": "Kapıdan el salladın, merdiveni tek başına çıktı",
+          "pl": "Pomachałeś od drzwi i wspinała się sama"
+        }
+      }
+    },
+    {
       "id": "freezer-door",
       "time": "09:10",
       "shownTime": null,
@@ -375,9 +460,9 @@
         "pl": "Nina"
       },
       "text": {
-        "en": "Nina, from the next till: “The freezer room handle is broken again. You can’t open it from inside. I put a crate in the door.” The manager hates open doors. The cold gets out.",
-        "tr": "Yan kasadan Nina: “Soğuk odanın kolu yine bozuk, içeriden açılmıyor. Kapıya bir kasa koydum.” Müdür açık kapılardan nefret ediyor: soğuk kaçıyor.",
-        "pl": "Nina z sąsiedniej kasy: „Klamka w chłodni znowu zepsuta, od środka się nie otworzy. Wstawiłam skrzynkę w drzwi.” Kierownik nie znosi otwartych drzwi. Ucieka zimno."
+        "en": "Nina: “The freezer room handle is broken again. It won’t open from inside. I put a crate in the door.” The manager hates open doors.",
+        "tr": "Nina: “Soğuk odanın kolu yine bozuk, içeriden açılmıyor. Kapıya bir kasa koydum.” Müdür açık kapılardan nefret eder.",
+        "pl": "Nina: „Klamka w chłodni znowu zepsuta, od środka się nie otworzy. Wstawiłam skrzynkę w drzwi.” Kierownik nie znosi otwartych drzwi."
       },
       "variants": null,
       "when": null,
@@ -443,9 +528,9 @@
         "pl": "Alejka z szampanem"
       },
       "text": {
-        "en": "Everybody wants champagne today. The pallet has to go on the top shelf. A tall stack takes ten minutes. Rows from the ladder take an hour.",
-        "tr": "Bugün herkes şampanya istiyor. Palet en üst rafa gidecek. Yüksek bir kule yaparsan on dakika sürer. Merdivenle sıra sıra dizersen bir saat.",
-        "pl": "Dziś wszyscy chcą szampana. Paleta musi trafić na najwyższą półkę. Wysoka wieża to dziesięć minut. Rzędy z drabiny to godzina."
+        "en": "Champagne for the top shelf. A tall stack takes ten minutes. Rows from the ladder take an hour.",
+        "tr": "Şampanya en üst rafa. Yüksek bir kule on dakika. Merdivenle sıra sıra bir saat.",
+        "pl": "Szampan na najwyższą półkę. Wysoka wieża to dziesięć minut. Rzędy z drabiny to godzina."
       },
       "variants": null,
       "when": null,
@@ -683,9 +768,9 @@
               "highStack": true
             },
             "text": {
-              "en": "Nina grabs your coat and pulls you back. The top bottle falls right where you were standing. “Who built this thing?”",
-              "tr": "Nina montundan yakalayıp seni geri çekiyor. En tepedeki şişe tam durduğun yere düşüyor. “Bu kuleyi kim yaptı?”",
-              "pl": "Nina łapie cię za kurtkę i ciągnie do tyłu. Butelka z samej góry spada dokładnie tam, gdzie stałeś. „Kto to zbudował?”"
+              "en": "Nina yanks you back by the coat. The top bottle smashes where you stood. “Who built this thing?”",
+              "tr": "Nina montundan seni geri çekiyor. En üstteki şişe tam durduğun yerde parçalanıyor. “Bunu kim yaptı?”",
+              "pl": "Nina szarpie cię za kurtkę. Butelka z góry rozbija się tam, gdzie stałeś. „Kto to zbudował?”"
             }
           }
         ],
@@ -975,9 +1060,9 @@
         "pl": "Targ"
       },
       "text": {
-        "en": "A text from Maya: “Buy grapes for midnight!! 12 each, family rule.” The big green grapes are half price. The small seedless ones cost double.",
-        "tr": "Maya’dan mesaj: “Gece için üzüm al!! Herkese 12 tane, aile kuralı.” Büyük yeşil üzümler yarı fiyatına. Küçük çekirdeksizler iki katı.",
-        "pl": "SMS od Mai: „Kup winogrona na północ!! Po 12 dla każdego, rodzinna tradycja.” Duże zielone są za pół ceny. Małe bez pestek kosztują dwa razy tyle."
+        "en": "Maya texts: “Grapes for midnight!! 12 each, family rule.” Big green ones are half price. Small seedless ones cost double.",
+        "tr": "Maya yazıyor: “Gece için üzüm!! Herkese 12, aile kuralı.” Büyük yeşiller yarı fiyatına. Küçük çekirdeksizler iki katı.",
+        "pl": "Maya pisze: „Winogrona na północ!! Po 12, rodzinna tradycja.” Duże zielone za pół ceny. Małe bez pestek dwa razy drożej."
       },
       "variants": null,
       "when": null,
@@ -1043,9 +1128,9 @@
         "pl": "Bus dostawczy"
       },
       "text": {
-        "en": "A man is selling rockets from a van, half the shop price. The boxes have no labels and no instructions. Leo, on the phone: “Get the big ones for the square!”",
-        "tr": "Bir adam minibüsten roket satıyor, dükkânın yarı fiyatına. Kutularda etiket de yok, talimat da. Leo telefonda: “Meydan için büyüklerden al!”",
-        "pl": "Facet sprzedaje rakiety z busa, za pół ceny ze sklepu. Na pudełkach nie ma etykiet ani instrukcji. Leo przez telefon: „Bierz duże, na rynek!”"
+        "en": "Rockets from a van, half the shop price. No labels, no instructions. Leo on the phone: “Get the big ones for the square!”",
+        "tr": "Minibüsten roket, dükkânın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
+        "pl": "Rakiety z busa, za pół ceny. Bez etykiet i instrukcji. Leo przez telefon: „Bierz duże, na rynek!”"
       },
       "variants": null,
       "when": null,
@@ -1086,9 +1171,9 @@
         "set": null,
         "deaths": null,
         "after": {
-          "en": "Forty minutes in the queue. The man in front of you buys half the shop. But these are real rockets, with real labels.",
-          "tr": "Kırk dakika kuyruk. Önündeki adam bütün kasayı alıyor. Ama gerçek roketler, gerçek etiketlerle.",
-          "pl": "Czterdzieści minut w kolejce. Facet przed tobą kupuje pół sklepu. Ale to prawdziwe rakiety, z prawdziwymi etykietami."
+          "en": "Forty minutes in the queue. But these are real rockets, with real labels.",
+          "tr": "Kırk dakika kuyruk. Ama bunlar gerçek roketler, gerçek etiketli.",
+          "pl": "Czterdzieści minut w kolejce. Ale to prawdziwe rakiety, z prawdziwymi etykietami."
         },
         "variants": null,
         "past": {
@@ -1111,9 +1196,9 @@
         "pl": "Rynek"
       },
       "text": {
-        "en": "On your way home you cross the square. Workers are putting up the fireworks rack on the old stones. The stones are covered in ice.",
-        "tr": "Eve dönerken meydandan geçiyorsun. İşçiler havai fişek rampasını eski taşların üstüne kuruyor. Taşlar buz tutmuş.",
-        "pl": "Wracając do domu, przechodzisz przez rynek. Robotnicy stawiają rampę do fajerwerków na starych kamieniach. Kamienie pokrywa lód."
+        "en": "On the way home you cross the square. Workers are setting the fireworks rack on the old stones. The stones are covered in ice.",
+        "tr": "Eve dönerken meydandan geçiyorsun. İşçiler havai fişek rampasını eski taşlara kuruyor. Taşlar buz tutmuş.",
+        "pl": "W drodze do domu przechodzisz przez rynek. Robotnicy stawiają rampę na starych kamieniach. Kamienie pokrywa lód."
       },
       "variants": null,
       "when": null,
@@ -1249,9 +1334,9 @@
         "pl": "Pani Moss"
       },
       "text": {
-        "en": "On the stairs: your neighbour from downstairs and her dog, Biscuit. “I’m at my daughter’s tonight. Could you walk Biscuit at half past eleven? He hates fireworks.”",
-        "tr": "Merdivende alt kat komşun ve köpeği Bisküvi. “Bu gece kızımdayım. 23:30’da Bisküvi’yi çıkarabilir misin? Havai fişekten çok korkar.”",
-        "pl": "Na schodach sąsiadka z dołu i jej pies Biszkopt. „Dziś jestem u córki. Wyprowadzisz Biszkopta o wpół do dwunastej? Boi się fajerwerków.”"
+        "en": "Your neighbour and her dog, Biscuit: “I’m away tonight. Could you walk him at half past eleven? He hates fireworks.”",
+        "tr": "Komşun ve köpeği Bisküvi: “Bu gece yokum. 23:30’da onu çıkarır mısın? Havai fişekten çok korkar.”",
+        "pl": "Sąsiadka i jej pies Biszkopt: „Dziś mnie nie ma. Wyprowadzisz go o wpół do dwunastej? Boi się fajerwerków.”"
       },
       "variants": null,
       "when": null,
@@ -1670,9 +1755,9 @@
         "pl": "Maya"
       },
       "text": {
-        "en": "Maya is here with her big electric grill plate for the tortillas. The only free socket is behind the sofa, on Leo’s old, thin cord from the basement.",
-        "tr": "Maya tortillalar için kocaman elektrikli ızgarasıyla geldi. Tek boş priz, kanepenin arkasında: Leo’nun bodrumdan çıkardığı eski, ince uzatma kablosu.",
-        "pl": "Maya przyszła z dużym elektrycznym grillem do tortilli. Jedyne wolne gniazdko jest za kanapą, na starym, cienkim przedłużaczu Leo z piwnicy."
+        "en": "Maya brings her big electric grill for the tortillas. The only free socket is behind the sofa, on Leo’s old, thin cord from the basement.",
+        "tr": "Maya tortillalar için büyük elektrikli ızgarasını getirdi. Tek boş priz kanepenin arkasında: Leo’nun bodrumdan çıkardığı eski, ince kabloda.",
+        "pl": "Maya przynosi duży elektryczny grill do tortilli. Jedyne wolne gniazdko jest za kanapą, na starym, cienkim przedłużaczu Leo z piwnicy."
       },
       "variants": [
         {
@@ -1680,9 +1765,9 @@
             "oldCord": false
           },
           "text": {
-            "en": "Maya is here with her big electric grill plate for the tortillas. The only free socket is on the good cord you took from the TV.",
-            "tr": "Maya tortillalar için kocaman elektrikli ızgarasıyla geldi. Tek boş priz, televizyondan aldığın sağlam uzatma kablosunda.",
-            "pl": "Maya przyszła z dużym elektrycznym grillem do tortilli. Jedyne wolne gniazdko jest na porządnym przedłużaczu od telewizora."
+            "en": "Maya brings her big electric grill for the tortillas. The only free socket is on the good cord you took from the TV.",
+            "tr": "Maya tortillalar için büyük elektrikli ızgarasını getirdi. Tek boş priz, televizyondan aldığın sağlam kabloda.",
+            "pl": "Maya przynosi duży elektryczny grill do tortilli. Jedyne wolne gniazdko jest na porządnym przedłużaczu od telewizora."
           }
         }
       ],
@@ -1717,9 +1802,9 @@
               "oldCord": true
             },
             "text": {
-              "en": "Behind the sofa, the old cord starts to smoke. The smoke alarm screams and Leo pulls the plug. The tacos survive.",
-              "tr": "Kanepenin arkasında eski kablo duman çıkarmaya başlıyor. Duman dedektörü çığlık atıyor, Leo fişi çekiyor. Tacolar kurtuluyor.",
-              "pl": "Za kanapą stary kabel zaczyna dymić. Czujnik dymu wyje, Leo wyciąga wtyczkę. Tacos ocalały."
+              "en": "The old cord starts to smoke. The alarm screams, Leo pulls the plug. The tacos survive.",
+              "tr": "Eski kablo duman çıkarıyor. Alarm çığlık atıyor, Leo fişi çekiyor. Tacolar kurtuluyor.",
+              "pl": "Stary kabel zaczyna dymić. Czujnik wyje, Leo wyciąga wtyczkę. Tacos ocalały."
             }
           }
         ],
@@ -1984,9 +2069,9 @@
         "pl": "Rynek"
       },
       "text": {
-        "en": "The square is packed. Maya is at the front, right next to the rack. The rack is standing on the ice, exactly as you saw it.",
-        "tr": "Meydan tıklım tıklım. Maya en önde, rampanın hemen yanında. Rampa buzun üstünde duruyor, tıpkı gördüğün gibi.",
-        "pl": "Rynek jest pełny. Maya stoi z przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie tak, jak to widziałeś."
+        "en": "The square is packed. Maya is at the front, right by the rack. The rack stands on the ice, exactly as you saw it.",
+        "tr": "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Rampa buzun üstünde, tıpkı gördüğün gibi.",
+        "pl": "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie jak w wizji."
       },
       "variants": [
         {
@@ -1994,9 +2079,9 @@
             "warnedCrew": true
           },
           "text": {
-            "en": "The square is packed. Maya is at the front, right next to the rack. Under one leg of the rack, the bag of sand is still there.",
-            "tr": "Meydan tıklım tıklım. Maya en önde, rampanın hemen yanında. Rampanın bir ayağının altında hâlâ o kum torbası duruyor.",
-            "pl": "Rynek jest pełny. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą rampy wciąż leży worek piasku."
+            "en": "The square is packed. Maya is at the front, right by the rack. Under one leg, the bag of sand is still there.",
+            "tr": "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hâlâ duruyor.",
+            "pl": "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą wciąż leży worek piasku."
           }
         }
       ],
@@ -2232,9 +2317,9 @@
         "pl": "Odliczanie"
       },
       "text": {
-        "en": "On the TV, the countdown starts: “Ten! Nine!” Leo has run down to the courtyard with the rockets. The bag of grapes is in your hand.",
-        "tr": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya koştu. Üzüm torbası elinde.",
-        "pl": "W telewizji zaczyna się odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Torba winogron jest w twojej ręce."
+        "en": "The TV counts down: “Ten! Nine!” Leo ran down to the courtyard with the rockets. The grapes are in your hand.",
+        "tr": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya indi. Üzümler elinde.",
+        "pl": "W telewizji odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Winogrona masz w ręce."
       },
       "variants": [
         {
@@ -2242,9 +2327,9 @@
             "mayaHome": true
           },
           "text": {
-            "en": "On the TV, the countdown starts: “Ten! Nine!” Leo has run down to the courtyard with the rockets. Maya hands out the grapes: one for every second.",
-            "tr": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya koştu. Maya herkese üzüm dağıtıyor: her saniyeye bir tane.",
-            "pl": "W telewizji zaczyna się odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Maya rozdaje winogrona: jedno na każdą sekundę."
+            "en": "The TV counts down: “Ten! Nine!” Leo ran down to the courtyard with the rockets. Maya hands out grapes: one per second.",
+            "tr": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya indi. Maya üzüm dağıtıyor: her saniyeye bir tane.",
+            "pl": "W telewizji odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Maya rozdaje winogrona: jedno na sekundę."
           }
         }
       ],
@@ -2279,9 +2364,9 @@
               "bigGrapes": true
             },
             "text": {
-              "en": "One grape goes the wrong way. Maya hits you hard between the shoulders. It flies across the room. “Happy New Year,” she says.",
-              "tr": "Bir üzüm yanlış yere kaçıyor. Maya iki kürek kemiğinin arasına sertçe vuruyor. Üzüm odanın öbür ucuna uçuyor. “Mutlu yıllar,” diyor.",
-              "pl": "Jedno winogrono wpada nie tam, gdzie trzeba. Maya mocno uderza cię między łopatki. Winogrono leci przez cały pokój. „Szczęśliwego Nowego Roku” – mówi."
+              "en": "A grape goes down the wrong way. Maya slams you between the shoulders. It flies across the room. “Happy New Year.”",
+              "tr": "Bir üzüm yanlış yere kaçıyor. Maya sırtına sertçe vuruyor, üzüm odanın öbür ucuna uçuyor. “Mutlu yıllar.”",
+              "pl": "Winogrono wpada nie tam, gdzie trzeba. Maya wali cię między łopatki. Leci przez cały pokój. „Szczęśliwego Nowego Roku.”"
             }
           }
         ],
@@ -2344,9 +2429,9 @@
             "vanRockets": true
           },
           "text": {
-            "en": "“Ten! Nine!” At the edge, people are lighting their own rockets. Leo has put the box from the van on a bench and is taking out his lighter.",
-            "tr": "“On! Dokuz!” Kenarda herkes kendi roketini yakıyor. Leo da minibüsten aldığınız koliyi bir bankın üstüne koymuş, çakmağını çıkarıyor.",
-            "pl": "„Dziesięć! Dziewięć!” Na skraju ludzie odpalają własne rakiety. Leo postawił pudło z busa na ławce i wyjmuje zapalniczkę."
+            "en": "“Ten! Nine!” At the edge, people light their own rockets. Leo puts the box from the van on a bench and takes out his lighter.",
+            "tr": "“On! Dokuz!” Kenarda herkes kendi roketini yakıyor. Leo minibüsten aldığınız koliyi banka koyup çakmağını çıkarıyor.",
+            "pl": "„Dziesięć! Dziewięć!” Na skraju ludzie odpalają własne rakiety. Leo stawia pudło z busa na ławce i wyjmuje zapalniczkę."
           }
         }
       ],
@@ -2508,6 +2593,31 @@
         "en": "The steps look wet.",
         "tr": "Basamaklar ıslak görünüyor.",
         "pl": "Schody wyglądają na mokre."
+      }
+    },
+    {
+      "id": "first-step",
+      "won": false,
+      "when": null,
+      "title": {
+        "en": "The First Customer",
+        "tr": "İlk Müşteri",
+        "pl": "Pierwsza klientka"
+      },
+      "text": {
+        "en": "Trainers, and steps you only swept. You ran down to help her. She was the one who called the ambulance.",
+        "tr": "Ayağında spor ayakkabı, basamaklar sadece süpürülmüş. Ona yardıma koştun. Ambulansı arayan o oldu.",
+        "pl": "Tenisówki i schody, które tylko zamiotłeś. Zbiegłeś jej pomóc. To ona wezwała karetkę."
+      },
+      "hint": {
+        "en": "The salt was three floors down. The boots were by the door.",
+        "tr": "Tuz üç kat aşağıdaydı. Botlar kapının yanındaydı.",
+        "pl": "Sól była trzy piętra niżej. Buty stały przy drzwiach."
+      },
+      "omen": {
+        "en": "Someone falls on the front steps.",
+        "tr": "Biri ön merdivende düşüyor.",
+        "pl": "Ktoś przewraca się na schodach przed sklepem."
       }
     },
     {
@@ -3029,6 +3139,7 @@
     "tower",
     "closing",
     "steps",
+    "first-step",
     "tacos",
     "lantern",
     "frozen",

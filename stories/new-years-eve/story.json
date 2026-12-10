@@ -122,6 +122,39 @@
       "image": "salt.jpg"
     },
     {
+      "id": "first-customer",
+      "time": "08:55",
+      "place": "work",
+      "emoji": "🛒",
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "deaths": [
+          {
+            "ending": "first-step",
+            "when": {
+              "noSalt": true,
+              "trainers": true
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
+              "noSalt": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "effects": {
+          "mind": -1
+        }
+      },
+      "image": "first-customer.jpg"
+    },
+    {
       "id": "freezer-door",
       "time": "09:10",
       "place": "work",
@@ -855,6 +888,10 @@
     },
     {
       "id": "steps",
+      "won": false
+    },
+    {
+      "id": "first-step",
       "won": false
     },
     {

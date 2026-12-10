@@ -15,7 +15,7 @@
   "cards": {
     "wake": {
       "who": "Twój telefon",
-      "text": "31 grudnia. Plan na dziś jest taki jak co roku: północ na rynku, ty, Leo i Maya. W głowie wciąż widzisz rakiety lecące w tłum. Do pracy masz na 8:30.",
+      "text": "31 grudnia. Jak co roku północ na rynku: ty, Leo i Maya. W głowie rakiety wciąż lecą w tłum. Praca o 8:30.",
       "left": {
         "label": "Napisz od razu do Mai",
         "past": "Rano napisałeś Mai o wizji",
@@ -57,7 +57,7 @@
     },
     "salt": {
       "who": "Kierownik, pan Grant",
-      "text": "„Całą noc padało. Posyp schody przed otwarciem. Worki z solą są w piwnicy.” Piwnica jest trzy piętra niżej. Miotła stoi tuż obok.",
+      "text": "„Całą noc padało. Posyp schody przed otwarciem.” Sól jest trzy piętra niżej, w piwnicy. Miotła stoi tuż obok.",
       "left": {
         "label": "Przynieś sól",
         "past": "Przyniosłeś sól z piwnicy na schody",
@@ -69,9 +69,26 @@
         "after": "Śnieg znika. Schody wyglądają czysto i czarno."
       }
     },
+    "first-customer": {
+      "who": "Drzwi wejściowe",
+      "text": "Otwieracie. Starsza pani z wózkiem na zakupy utknęła u stóp schodów przed sklepem.",
+      "left": {
+        "label": "Zbiegnij jej pomóc",
+        "past": "Zbiegłeś po schodach pomóc klientce",
+        "after": "Wnosisz jej wózek na górę. „Aniołek z ciebie” – mówi.",
+        "variants": [
+          "Noga ślizga się na zamiecionym stopniu. Buty trzymają, w ostatniej chwili."
+        ]
+      },
+      "right": {
+        "label": "Pomachaj jej od drzwi",
+        "past": "Pomachałeś od drzwi i wspinała się sama",
+        "after": "Wchodzi powoli. Kolejka za nią rośnie. Pan Grant wzdycha."
+      }
+    },
     "freezer-door": {
       "who": "Nina",
-      "text": "Nina z sąsiedniej kasy: „Klamka w chłodni znowu zepsuta, od środka się nie otworzy. Wstawiłam skrzynkę w drzwi.” Kierownik nie znosi otwartych drzwi. Ucieka zimno.",
+      "text": "Nina: „Klamka w chłodni znowu zepsuta, od środka się nie otworzy. Wstawiłam skrzynkę w drzwi.” Kierownik nie znosi otwartych drzwi.",
       "left": {
         "label": "Zostaw skrzynkę",
         "past": "Zostawiłeś drzwi chłodni podparte skrzynką",
@@ -85,7 +102,7 @@
     },
     "stack": {
       "who": "Alejka z szampanem",
-      "text": "Dziś wszyscy chcą szampana. Paleta musi trafić na najwyższą półkę. Wysoka wieża to dziesięć minut. Rzędy z drabiny to godzina.",
+      "text": "Szampan na najwyższą półkę. Wysoka wieża to dziesięć minut. Rzędy z drabiny to godzina.",
       "left": {
         "label": "Ułóż wysoko",
         "past": "Ułożyłeś szampana w wysoką wieżę na górnej półce",
@@ -133,7 +150,7 @@
         "past": "Wbiegłeś w alejkę z szampanem po chłopca",
         "after": "Odciągasz go. Nic nie spada. Mama zabiera go bez słowa.",
         "variants": [
-          "Nina łapie cię za kurtkę i ciągnie do tyłu. Butelka z samej góry spada dokładnie tam, gdzie stałeś. „Kto to zbudował?”"
+          "Nina szarpie cię za kurtkę. Butelka z góry rozbija się tam, gdzie stałeś. „Kto to zbudował?”"
         ]
       },
       "right": {
@@ -195,7 +212,7 @@
     },
     "grapes": {
       "who": "Targ",
-      "text": "SMS od Mai: „Kup winogrona na północ!! Po 12 dla każdego, rodzinna tradycja.” Duże zielone są za pół ceny. Małe bez pestek kosztują dwa razy tyle.",
+      "text": "Maya pisze: „Winogrona na północ!! Po 12, rodzinna tradycja.” Duże zielone za pół ceny. Małe bez pestek dwa razy drożej.",
       "left": {
         "label": "Duże, za pół ceny",
         "past": "Kupiłeś duże winogrona na północ",
@@ -209,7 +226,7 @@
     },
     "van": {
       "who": "Bus dostawczy",
-      "text": "Facet sprzedaje rakiety z busa, za pół ceny ze sklepu. Na pudełkach nie ma etykiet ani instrukcji. Leo przez telefon: „Bierz duże, na rynek!”",
+      "text": "Rakiety z busa, za pół ceny. Bez etykiet i instrukcji. Leo przez telefon: „Bierz duże, na rynek!”",
       "left": {
         "label": "Kup z busa",
         "past": "Kupiłeś rakiety bez etykiet z busa",
@@ -218,12 +235,12 @@
       "right": {
         "label": "Sklep z długą kolejką",
         "past": "Stałeś w kolejce na mrozie po rakiety ze sklepu",
-        "after": "Czterdzieści minut w kolejce. Facet przed tobą kupuje pół sklepu. Ale to prawdziwe rakiety, z prawdziwymi etykietami."
+        "after": "Czterdzieści minut w kolejce. Ale to prawdziwe rakiety, z prawdziwymi etykietami."
       }
     },
     "square-day": {
       "who": "Rynek",
-      "text": "Wracając do domu, przechodzisz przez rynek. Robotnicy stawiają rampę do fajerwerków na starych kamieniach. Kamienie pokrywa lód.",
+      "text": "W drodze do domu przechodzisz przez rynek. Robotnicy stawiają rampę na starych kamieniach. Kamienie pokrywa lód.",
       "left": {
         "label": "Powiedz im o lodzie",
         "past": "Ostrzegłeś robotników przed lodem pod rampą",
@@ -251,7 +268,7 @@
     },
     "neighbor": {
       "who": "Pani Moss",
-      "text": "Na schodach sąsiadka z dołu i jej pies Biszkopt. „Dziś jestem u córki. Wyprowadzisz Biszkopta o wpół do dwunastej? Boi się fajerwerków.”",
+      "text": "Sąsiadka i jej pies Biszkopt: „Dziś mnie nie ma. Wyprowadzisz go o wpół do dwunastej? Boi się fajerwerków.”",
       "left": {
         "label": "„Jasne”",
         "past": "Obiecałeś wyprowadzić psa sąsiadki przed północą",
@@ -338,13 +355,13 @@
     },
     "tacos": {
       "who": "Maya",
-      "text": "Maya przyszła z dużym elektrycznym grillem do tortilli. Jedyne wolne gniazdko jest za kanapą, na starym, cienkim przedłużaczu Leo z piwnicy.",
+      "text": "Maya przynosi duży elektryczny grill do tortilli. Jedyne wolne gniazdko jest za kanapą, na starym, cienkim przedłużaczu Leo z piwnicy.",
       "left": {
         "label": "Podłącz tam",
         "past": "Podłączyłeś grill Mai do starego przedłużacza za kanapą",
         "after": "Tortille się nadymają. Wszyscy są szczęśliwi.",
         "variants": [
-          "Za kanapą stary kabel zaczyna dymić. Czujnik dymu wyje, Leo wyciąga wtyczkę. Tacos ocalały."
+          "Stary kabel zaczyna dymić. Czujnik wyje, Leo wyciąga wtyczkę. Tacos ocalały."
         ]
       },
       "right": {
@@ -353,7 +370,7 @@
         "after": "Balkon gaśnie. Leo mówi, że mieszkanie wygląda teraz jak szpital."
       },
       "variants": [
-        "Maya przyszła z dużym elektrycznym grillem do tortilli. Jedyne wolne gniazdko jest na porządnym przedłużaczu od telewizora."
+        "Maya przynosi duży elektryczny grill do tortilli. Jedyne wolne gniazdko jest na porządnym przedłużaczu od telewizora."
       ]
     },
     "lanterns": {
@@ -403,7 +420,7 @@
     },
     "square-night": {
       "who": "Rynek",
-      "text": "Rynek jest pełny. Maya stoi z przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie tak, jak to widziałeś.",
+      "text": "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie jak w wizji.",
       "left": {
         "label": "Odciągnij Maję na bok",
         "past": "Odciągnąłeś Maję na skraj tłumu",
@@ -415,7 +432,7 @@
         "after": "Widok jest idealny. Maya podaje ci grzane wino."
       },
       "variants": [
-        "Rynek jest pełny. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą rampy wciąż leży worek piasku."
+        "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą wciąż leży worek piasku."
       ]
     },
     "biscuit": {
@@ -451,13 +468,13 @@
     },
     "midnight-home": {
       "who": "Odliczanie",
-      "text": "W telewizji zaczyna się odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Torba winogron jest w twojej ręce.",
+      "text": "W telewizji odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Winogrona masz w ręce.",
       "left": {
         "label": "Winogrono na każdą sekundę",
         "past": "O północy szybko jadłeś winogrona",
         "after": "Dwanaście winogron, dwanaście życzeń. Pierwsza rakieta Leo leci w górę.",
         "variants": [
-          "Jedno winogrono wpada nie tam, gdzie trzeba. Maya mocno uderza cię między łopatki. Winogrono leci przez cały pokój. „Szczęśliwego Nowego Roku” – mówi."
+          "Winogrono wpada nie tam, gdzie trzeba. Maya wali cię między łopatki. Leci przez cały pokój. „Szczęśliwego Nowego Roku.”"
         ]
       },
       "right": {
@@ -466,7 +483,7 @@
         "after": "Zielony, złoty, czerwony. Na dole Leo krzyczy z radości."
       },
       "variants": [
-        "W telewizji zaczyna się odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Maya rozdaje winogrona: jedno na każdą sekundę."
+        "W telewizji odliczanie: „Dziesięć! Dziewięć!” Leo zbiegł z rakietami na podwórko. Maya rozdaje winogrona: jedno na sekundę."
       ]
     },
     "midnight-square": {
@@ -486,7 +503,7 @@
         "after": "Maya na ciebie krzyczy. Buty trzymają się lodu. Za wami tłum krzyczy „Jeden!”"
       },
       "variants": [
-        "„Dziesięć! Dziewięć!” Na skraju ludzie odpalają własne rakiety. Leo postawił pudło z busa na ławce i wyjmuje zapalniczkę."
+        "„Dziesięć! Dziewięć!” Na skraju ludzie odpalają własne rakiety. Leo stawia pudło z busa na ławce i wyjmuje zapalniczkę."
       ]
     }
   },
@@ -508,6 +525,12 @@
       "text": "Twoje adidasy pojechały na schodach, które tylko zamiotłeś. Sześć butelek i ty spadliście razem.",
       "hint": "Sól cały czas była w piwnicy.",
       "omen": "Schody wyglądają na mokre."
+    },
+    "first-step": {
+      "title": "Pierwsza klientka",
+      "text": "Tenisówki i schody, które tylko zamiotłeś. Zbiegłeś jej pomóc. To ona wezwała karetkę.",
+      "hint": "Sól była trzy piętra niżej. Buty stały przy drzwiach.",
+      "omen": "Ktoś przewraca się na schodach przed sklepem."
     },
     "tacos": {
       "title": "Wieczór tacos",
