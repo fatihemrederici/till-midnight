@@ -17,6 +17,8 @@ type Box = { top: number; left: number; width: number; height: number };
 const PAD = 8;
 // Widest the tip gets. Must match .tour-tip in tutorial.css.
 const TIP_WIDTH = 460;
+// Room the tip needs above or below the lit part, in pixels.
+const TIP_HEIGHT = 190;
 
 // Where a part of the screen is right now.
 function measure(selector: string): Box | null {
@@ -65,18 +67,26 @@ export function Tutorial({
     return () => window.removeEventListener("keydown", onKey);
   }, [next, onDone]);
 
-  // The tip goes under the lit part if there is room, otherwise above it,
-  // and stays as close to it sideways as the screen allows.
-  const below = box ? box.top + box.height + 190 < window.innerHeight : true;
+  // The tip goes under the lit part if there is room, otherwise above it. When the lit part
+  // fills most of the screen (the full-screen card), there is room for neither, so the tip sits
+  // over its upper part, on the photo. Sideways it stays as close as the screen allows.
+  const height = window.innerHeight;
+  const below = box ? box.top + box.height + TIP_HEIGHT < height : true;
+  const above = box ? box.top - TIP_HEIGHT > 0 : false;
   const half = Math.min(TIP_WIDTH, window.innerWidth - 32) / 2;
   const center = box
     ? Math.min(Math.max(box.left + box.width / 2, half + 16), window.innerWidth - half - 16)
     : window.innerWidth / 2;
-  const tipStyle = box
-    ? below
+  const tipStyle = !box
+    ? { top: "40%", left: center }
+    : below
       ? { top: box.top + box.height + 14, left: center }
-      : { bottom: window.innerHeight - box.top + 14, left: center }
-    : { top: "40%", left: center };
+      : above
+        ? { bottom: height - box.top + 14, left: center }
+        : {
+            top: Math.min(Math.max(box.top + box.height * 0.3, 16), height - TIP_HEIGHT),
+            left: center,
+          };
 
   return (
     <div className="tour" role="dialog" aria-modal="true" aria-label={TUTORIAL.howToPlay[language]}>
