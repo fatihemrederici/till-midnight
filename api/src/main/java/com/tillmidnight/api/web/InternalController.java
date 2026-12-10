@@ -1,54 +1,45 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.web;
 
-// Hikâye kontrolü.
 import com.tillmidnight.api.story.StoryChecker;
-// Hikâye okuyucu.
 import com.tillmidnight.api.story.StoryLoader;
-// Liste arayüzü.
 import java.util.List;
-// POST adresi tanımlama etiketi.
 import org.springframework.web.bind.annotation.PostMapping;
-// İstek gövdesini okuma etiketi.
 import org.springframework.web.bind.annotation.RequestBody;
-// "Bu sınıf REST API" etiketi.
 import org.springframework.web.bind.annotation.RestController;
-// Jackson'ın JSON okuma hatası tipi.
 import tools.jackson.core.JacksonException;
 
-// AI'ın yazdığı hikâyeleri denetleyecek adres.
-// Dikkat: Yayına çıkmadan önce bu adres korumaya alınacak.
+// The endpoint that checks stories written by the AI.
+// Note: this endpoint must be protected before going live.
 @RestController
 public class InternalController {
 
-    // Hikâye kontrolü.
+    // Story check.
     private final StoryChecker checker;
 
-    // Spring kontrol edeni buraya verir.
+    // Spring passes the checker in.
     public InternalController(StoryChecker checker) {
-        // Kontrol edeni sakla.
         this.checker = checker;
     }
 
-    // {"rules": {...}, "texts": {"en": {...}}} paketini alır, kullanılabilir mi diye cevap verir.
-    // Sadece paketteki diller zorunludur, böylece çeviriden önce taslak denetlenebilir.
+    // Takes a {"rules": {...}, "texts": {"en": {...}}} package and answers whether it can be used.
+    // Only the languages in the package are required, so a draft can be checked before translation.
     @PostMapping("/internal/validate")
     public ValidationResponse validate(@RequestBody String json) {
-        // Okunan paket.
+        // The package that was read.
         StoryLoader.Pack pack;
         try {
-            // Metni çevir.
+            // Parse the text.
             pack = StoryLoader.parsePack(json);
         } catch (JacksonException exception) {
-            // Bozuk JSON ya da bilinmeyen alan.
+            // Broken JSON or an unknown field.
             return new ValidationResponse(false, List.of("Invalid JSON: " + exception.getOriginalMessage()), null);
         } catch (IllegalArgumentException | ClassCastException exception) {
-            // Eksik paket, yanlış yapı ya da kullanılmayan metin.
+            // Missing package, wrong structure or unused text.
             return new ValidationResponse(false, List.of(exception.getMessage()), null);
         }
-        // Hikâyeyi kontrol et.
+        // Check the story.
         StoryChecker.Report report = checker.check(pack.story(), pack.languages());
-        // Raporu döndür.
+        // Return the report.
         return new ValidationResponse(report.errors().isEmpty(), report.errors(), report.analysis());
     }
 }

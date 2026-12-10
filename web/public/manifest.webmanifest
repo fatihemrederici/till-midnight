@@ -1,0 +1,16 @@
+{
+  "name": "Till Midnight",
+  "short_name": "Till Midnight",
+  "description": "You saw how you die. Swipe to reach midnight. One small choice can kill you hours later.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15100f",
+  "theme_color": "#15100f",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

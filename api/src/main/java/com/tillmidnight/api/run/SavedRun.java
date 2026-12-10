@@ -1,10 +1,8 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.run;
 
-// Benzersiz kimlik tipi.
 import java.util.UUID;
 
-// Kaydedilecek koşu.
+// A run to save.
 public record SavedRun(
         UUID runId,
         UUID playerId,

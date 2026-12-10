@@ -1,25 +1,25 @@
-// Tarayıcı deposu gizli modda hata verebilir. Oyun bundan etkilenmesin diye tüm okuma ve yazmalar burada.
+// Browser storage can throw in private mode. Every read and write lives here so the game is not affected.
 
-// Tüm anahtarların ön eki.
+// Prefix of every key.
 const PREFIX = "till-midnight.";
 
-// Bir değeri okur. Yoksa ya da depo çalışmıyorsa null döner.
+// Reads a value. null if missing or if storage does not work.
 export function readValue(key: string): string | null {
   try {
-    // Değeri oku.
+    // Read the value.
     return localStorage.getItem(PREFIX + key);
   } catch {
-    // Depo yok.
+    // No storage.
     return null;
   }
 }
 
-// Bir değeri yazar. Yazılamazsa değer sadece bu oturumda geçerli olur.
+// Writes a value. If it cannot be written, the value only lasts this session.
 export function writeValue(key: string, value: string): void {
   try {
-    // Değeri yaz.
+    // Write the value.
     localStorage.setItem(PREFIX + key, value);
   } catch {
-    // Oyun deposuz da çalışır.
+    // The game works without storage too.
   }
 }

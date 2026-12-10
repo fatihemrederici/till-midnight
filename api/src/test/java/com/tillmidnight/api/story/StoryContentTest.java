@@ -1,51 +1,45 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// İki değer eşit değilse testi kaldırır.
 import static org.junit.jupiter.api.Assertions.assertEquals;
-// Değer true değilse testi kaldırır.
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Liste tipi.
 import java.util.List;
-// Parametreli test etiketi.
 import org.junit.jupiter.params.ParameterizedTest;
-// Test değerlerini metottan alan etiket.
 import org.junit.jupiter.params.provider.MethodSource;
 
-// Bölüm dosyalarının içerik kontrolleri. Yeni bölüm eklenince otomatik olarak o da denenir.
+// Content checks for the chapter files. A new chapter is checked automatically once added.
 class StoryContentTest {
 
-    // Testlere verilecek bölüm kimlikleri.
+    // Chapter ids given to the tests.
     static List<String> chapters() {
-        // chapters.json dosyasından oku.
+        // Read from chapters.json.
         return StoryLoader.chapterIds();
     }
 
-    // Her bölüm için çalışan test.
+    // Runs for every chapter.
     @ParameterizedTest
     @MethodSource("chapters")
-    // Yapı hatası olmamalı. Bir metnin Lehçesi eksikse bu test kalır.
+    // No structure errors. Fails if a text is missing its Polish version.
     void hasNoStructuralErrors(String id) {
-        // Hata listesi boş olmalı.
+        // The error list must be empty.
         assertEquals(List.of(), new StoryValidator().validate(StoryLoader.loadChapter(id)));
     }
 
-    // Her bölüm için çalışan test.
+    // Runs for every chapter.
     @ParameterizedTest
     @MethodSource("chapters")
-    // Tüm kartlar ve sonlar ulaşılabilir olmalı, kurtuluş da mümkün olmalı.
+    // Every card and ending must be reachable, and survival must be possible.
     void everythingCanBeReached(String id) {
-        // Tüm yolları dene.
+        // Try every path.
         StoryAnalysis analysis = new StoryAnalyzer(new StoryEngine()).analyze(StoryLoader.loadChapter(id));
 
-        // Görülmeyen kart yok.
+        // No unseen cards.
         assertEquals(List.of(), analysis.unreachableCards());
-        // Ulaşılamayan son yok.
+        // No unreachable endings.
         assertEquals(List.of(), analysis.unreachableEndings());
-        // Kurtuluş mümkün ama kolay değil.
+        // Survival is possible but not easy.
         assertTrue(analysis.survivalPercent() > 0 && analysis.survivalPercent() < 50);
-        // Bilgi için: Rastgele oyuncunun sonuçları.
+        // For information: the random player's results.
         System.out.println(id + " " + analysis);
     }
 }

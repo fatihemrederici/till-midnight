@@ -1,4 +1,4 @@
-/* Tek ekranlık gerilim oyunu: Üstte saat, başparmağın altında tek bir kâğıt kart. Bilerek tek koyu görünüm. */
+/* A one-screen thriller: the clock on top, a single paper card under the thumb. One dark look on purpose. */
 :root {
   color-scheme: dark;
   --night: #15100f;
@@ -11,19 +11,19 @@
   --dust: #a8988a;
   --dawn: #1f3b33;
   --display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-  /* Daktilo: Tutanaklar ve ofis kâğıtları. */
+  /* Typewriter: reports and office papers. */
   --type: "Courier Prime", "Courier New", monospace;
-  /* El yazısı: Tutanağın kenarındaki not. */
+  /* Handwriting: the note in the report's margin. */
   --hand: "Caveat", "Comic Sans MS", cursive;
   --body: "Literata", Georgia, serif;
 }
 
-/* Kutu ölçüleri kenarlığı da içersin. */
+/* Box sizes include the border. */
 * {
   box-sizing: border-box;
 }
 
-/* Sayfa kaymasın: Oyun tek ekran. */
+/* The page does not scroll: the game is one screen. */
 html,
 body,
 #root {
@@ -31,7 +31,7 @@ body,
   margin: 0;
 }
 
-/* Temel. */
+/* Base. */
 body {
   overflow: hidden;
   background: var(--night);
@@ -43,7 +43,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Tüm düğmeler aynı yazı tipini kullansın. */
+/* Every button uses the same font. */
 button {
   font: inherit;
   color: inherit;
@@ -51,8 +51,9 @@ button {
   touch-action: manipulation;
 }
 
-/* Klavye odağı. */
-button:focus-visible {
+/* Keyboard focus. */
+button:focus-visible,
+a:focus-visible {
   outline: 3px solid var(--paper);
   outline-offset: 2px;
 }

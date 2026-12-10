@@ -1,13 +1,10 @@
-// React araçları.
 import { useEffect, useRef } from "react";
-// Kalp atışını dinlemek için.
 import { onBeat } from "../audio/ambience";
-// Göz kapağı sesleri.
 import { sfx } from "../audio/sfx";
 
-// Animasyonun süresi ve hangi anında hangi sesin çalacağı. Oranlar effects.css'teki anahtar karelerle aynı.
+// The animation's length and which sound plays at which moment. The ratios match the keyframes in effects.css.
 type Timeline = { ms: number; sounds: [number, () => void][] };
-// Uyuklama: 50% ağırlaşmaya başlar, 76% kapanır, 82% irkilerek açılır, 90.5% hızlı kırpar.
+// Dozing: 50% starts getting heavy, 76% closes, 82% snaps open, 90.5% blinks fast.
 const DOZE: Timeline = {
   ms: 6000,
   sounds: [
@@ -17,9 +14,9 @@ const DOZE: Timeline = {
     [0.905, sfx.lidClose],
   ],
 };
-// Tek kırpış: 35% kapanır.
+// A single blink: closes at 35%.
 const ONCE: Timeline = { ms: 450, sounds: [[0.33, sfx.lidClose]] };
-// Derin kırpış: 25% kapanır, 50% titreyerek açılmaya başlar.
+// A deep blink: closes at 25%, starts to open with a flutter at 50%.
 const DEEP: Timeline = {
   ms: 1700,
   sounds: [
@@ -28,25 +25,25 @@ const DEEP: Timeline = {
   ],
 };
 
-// Sesleri animasyonun kendi saatine bağlar: Her tur başladığında o turun seslerini zamanlar.
-// Böylece ses ile göz kapağı hep aynı anda olur; ayrı bir zamanlayıcı gibi kaymaz.
+// Ties the sounds to the animation's own clock: each new round schedules that round's sounds.
+// That way the sound and the eyelids always line up and never drift like a separate timer.
 function useLidSounds(timeline: Timeline) {
-  // Bekleyen sesler.
+  // Waiting sounds.
   const timers = useRef<number[]>([]);
-  // Bileşen kalkınca bekleyenleri iptal et.
+  // Cancel what is waiting when the component goes away.
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
-  // Bir tur başladı: O turun seslerini zamanla.
+  // A round started: schedule its sounds.
   const play = () => {
     timers.current = timeline.sounds.map(([at, sound]) =>
       window.setTimeout(sound, at * timeline.ms),
     );
   };
-  // Animasyonun ilk başlangıcı ve her yeni turu.
+  // The animation's first start and every new round.
   return { onAnimationStart: play, onAnimationIteration: play };
 }
 
-// Göz kapakları: Üst kapak yolun çoğunu iner, alt kapak az yükselir.
-// Kapanınca kapaklardan sızan ışık kırmızı görünür.
+// Eyelids: the top lid comes most of the way down, the bottom lid rises a little.
+// When closed, light leaking through the lids looks red.
 function Lids() {
   return (
     <>
@@ -57,11 +54,11 @@ function Lids() {
   );
 }
 
-// Sağlık 1'deyken göz ağırlaşır: Yavaşça kapanır, irkilerek açılır, bazen hızlı kırpar.
+// When Body is at 1, the eyes grow heavy: they close slowly, snap open, sometimes blink fast.
 export function Eyelids({ level }: { level: number }) {
-  // Ses, animasyonla aynı anda.
+  // Sound in step with the animation.
   const sounds = useLidSounds(DOZE);
-  // Etki yoksa çizme.
+  // No effect, nothing to draw.
   if (level === 0) return null;
   return (
     <div className="eyelids loop" data-level={level} aria-hidden="true" {...sounds}>
@@ -70,17 +67,17 @@ export function Eyelids({ level }: { level: number }) {
   );
 }
 
-// Sağlık düştüğü anda gözler bir kez kırpar. deep: Ağır bir kapanış ve titrek açılış.
+// When Body drops, the eyes blink once. deep: a heavy close and a fluttering open.
 export function Blink({ count, deep }: { count: number; deep: boolean }) {
-  // Daha düşüş olmadı.
+  // No drop yet.
   if (count === 0) return null;
-  // key değişince animasyon ve sesler baştan oynar.
+  // When key changes, the animation and sounds play again from the start.
   return <OneBlink key={count} deep={deep} />;
 }
 
-// Tek bir kırpış ve sesi.
+// A single blink and its sound.
 function OneBlink({ deep }: { deep: boolean }) {
-  // Ses, animasyonla aynı anda.
+  // Sound in step with the animation.
   const sounds = useLidSounds(deep ? DEEP : ONCE);
   return (
     <div className="eyelids once" data-deep={deep} aria-hidden="true" {...sounds}>
@@ -89,17 +86,17 @@ function OneBlink({ deep }: { deep: boolean }) {
   );
 }
 
-// Sağlık düşükken ekran kenarları kalp sesiyle aynı anda atar: Küt-küt.
+// When Body is low, the screen edges pulse with the heartbeat: lub-dub.
 export function HeartPulse({ active }: { active: boolean }) {
-  // Atan katman.
+  // The pulsing layer.
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Etki yoksa dinleme.
+    // No effect, no listening.
     if (!active) return;
-    // Hareket istemeyenler için atmaz.
+    // No pulsing for people who prefer less motion.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Her atışta iki vuruşluk parlama. İkinci vuruş sesteki ikinci tonla aynı anda.
+    // A two-beat glow on every beat. The second beat lands with the second tone of the sound.
     return onBeat(() =>
       layer.current?.animate(
         [
@@ -114,7 +111,7 @@ export function HeartPulse({ active }: { active: boolean }) {
     );
   }, [active]);
 
-  // Etki yoksa çizme.
+  // No effect, nothing to draw.
   if (!active) return null;
   return <div className="heart-pulse" ref={layer} aria-hidden="true" />;
 }

@@ -1,42 +1,42 @@
-// Oyunun saat hesapları.
+// The game's time maths.
 
-// Gece yarısının dakikası. Her bölüm burada biter.
+// Midnight in minutes. Every chapter ends here.
 const MIDNIGHT = 24 * 60;
 
-// "14:30" saatini dakikaya çevirir.
+// Turns "14:30" into minutes.
 export function toMinutes(time: string): number {
-  // Saat ve dakikayı ayır.
+  // Split hours and minutes.
   const [hours, minutes] = time.split(":").map(Number);
-  // Toplam dakika.
+  // Total minutes.
   return hours * 60 + minutes;
 }
 
-// Dakikayı "08:14" biçimine çevirir.
+// Turns minutes into the "08:14" format.
 export function formatMinutes(total: number): string {
-  // Saat ve dakika, gerekiyorsa başına sıfır eklenir.
+  // Hours and minutes, with a leading zero when needed.
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
 
-// Günün ışığı: Arka plan saate göre değişir.
+// Daylight: the background changes with the time.
 export type Phase = "morning" | "noon" | "afternoon" | "night" | "late";
 
-// Saatin hangi ışığa düştüğü.
+// Which light the time falls into.
 export function dayPhase(time: string): Phase {
   const minutes = toMinutes(time);
-  // Sabah: 10:00'a kadar.
+  // Morning: until 10:00.
   if (minutes < 10 * 60) return "morning";
-  // Öğle: 15:00'e kadar.
+  // Noon: until 15:00.
   if (minutes < 15 * 60) return "noon";
-  // Akşamüstü: 19:00'a kadar.
+  // Late afternoon: until 19:00.
   if (minutes < 19 * 60) return "afternoon";
-  // Gece: 23:00'e kadar, sonrası son saat.
+  // Night: until 23:00; after that, the last hour.
   return minutes < 23 * 60 ? "night" : "late";
 }
 
-// Saati bölümün ilerleme oranına çevirir: 0 bölümün başlangıç saati, 1 gece yarısı.
+// Turns the time into the chapter's progress: 0 is the chapter's start time, 1 is midnight.
 export function dayProgress(time: string, start: string): number {
-  // Başlangıçtan bu yana geçen oran.
+  // Share passed since the start.
   const progress = (toMinutes(time) - toMinutes(start)) / (MIDNIGHT - toMinutes(start));
-  // 0 ile 1 arasında tut.
+  // Keep it between 0 and 1.
   return Math.max(0, Math.min(1, progress));
 }

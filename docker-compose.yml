@@ -1,25 +1,25 @@
-# Geliştirme ortamındaki servisler. Şimdilik sadece veritabanı var.
+# Services for development. Only the database for now.
 services:
-  # Servisin adı.
+  # The service's name.
   db:
-    # Kullanılacak PostgreSQL sürümü.
+    # The PostgreSQL version to use.
     image: postgres:16-alpine
-    # Bilgisayar yeniden başlasa da otomatik başlasın.
+    # Start again automatically after the computer restarts.
     restart: unless-stopped
     environment:
-      # Oluşturulacak veritabanı.
+      # The database to create.
       POSTGRES_DB: tillmidnight
-      # Kullanıcı adı.
+      # User name.
       POSTGRES_USER: tillmidnight
-      # Şifre. Sadece kendi bilgisayarımız için, yayında farklı olacak.
+      # Password. Only for our own computer; production will use a different one.
       POSTGRES_PASSWORD: tillmidnight
     ports:
-      # Bilgisayarın 5433 portu, konteynerin 5432 portuna bağlanır.
+      # Port 5433 on the computer connects to port 5432 in the container.
       - "5433:5432"
     volumes:
-      # Veriler konteyner silinse de kalsın.
+      # Keep the data even if the container is deleted.
       - db-data:/var/lib/postgresql/data
 
-# Kalıcı veri alanları.
+# Persistent data volumes.
 volumes:
   db-data:

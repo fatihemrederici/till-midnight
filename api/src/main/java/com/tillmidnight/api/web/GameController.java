@@ -1,58 +1,41 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.web;
 
-// Koşu deposu.
 import com.tillmidnight.api.run.RunRepository;
-// Kaydedilecek koşu.
 import com.tillmidnight.api.run.SavedRun;
-// Hikâye tipi.
 import com.tillmidnight.api.story.Story;
-// Bölüm listesi.
 import com.tillmidnight.api.story.StoryCatalog;
-// Motor.
 import com.tillmidnight.api.story.StoryEngine;
-// Liste tipi.
 import java.util.List;
-// HTTP durum kodları.
 import org.springframework.http.HttpStatus;
-// GET adresi tanımlama etiketi.
 import org.springframework.web.bind.annotation.GetMapping;
-// Adresteki değeri okuma etiketi.
 import org.springframework.web.bind.annotation.PathVariable;
-// POST adresi tanımlama etiketi.
 import org.springframework.web.bind.annotation.PostMapping;
-// İstek gövdesini okuma etiketi.
 import org.springframework.web.bind.annotation.RequestBody;
-// "Bu sınıf REST API" etiketi.
 import org.springframework.web.bind.annotation.RestController;
-// Belirli bir HTTP koduyla hata fırlatmaya yarar.
 import org.springframework.web.server.ResponseStatusException;
 
-// Oyuncunun kullandığı API adresleri.
+// The API addresses the player uses.
 @RestController
 public class GameController {
 
-    // Hikâyeleri tutan sınıf.
+    // Holds the stories.
     private final StoryCatalog catalog;
-    // Motor.
+    // The engine.
     private final StoryEngine engine;
-    // Koşu deposu.
+    // The run store.
     private final RunRepository runs;
 
-    // Spring gerekenleri buraya kendisi verir. Buna dependency injection denir.
+    // Spring passes in what is needed. This is called dependency injection.
     public GameController(StoryCatalog catalog, StoryEngine engine, RunRepository runs) {
-        // Kataloğu sakla.
         this.catalog = catalog;
-        // Motoru sakla.
         this.engine = engine;
-        // Depoyu sakla.
         this.runs = runs;
     }
 
-    // GET /stories: bölüm listesi.
+    // GET /stories: the chapter list.
     @GetMapping("/stories")
     public List<StorySummary> stories() {
-        // Her bölümün adını ve ölümlerini çıkar.
+        // Take each chapter's name and deaths.
         return catalog.all().stream()
                 .map(story -> new StorySummary(
                         story.id(),
@@ -61,41 +44,41 @@ public class GameController {
                 .toList();
     }
 
-    // GET /stories/{id}: bir bölümün tamamı. Kaydırma anında tepki versin diye kurallar da gider;
-    // bu tek oyunculu bir hikâye olduğu için kabul edilebilir, sonuç yine sunucuda doğrulanır.
+    // GET /stories/{id}: a whole chapter. The rules go too, so swipes react instantly;
+    // this is a single-player story, so that is acceptable, and the result is still checked on the server.
     @GetMapping("/stories/{id}")
     public Story story(@PathVariable String id) {
-        // Bölümü bul.
+        // Find the chapter.
         Story story = catalog.findById(id);
-        // Yoksa 404.
+        // 404 if missing.
         if (story == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Story not found");
         }
-        // Bölümü döndür.
+        // Return the chapter.
         return story;
     }
 
-    // POST /runs: biten bir koşuyu doğrular ve kaydeder.
+    // POST /runs: checks a finished run and saves it.
     @PostMapping("/runs")
     public RunResponse run(@RequestBody RunRequest request) {
-        // Hikâyeyi bul.
+        // Find the story.
         Story story = catalog.findById(request.storyId());
-        // Yoksa 404.
+        // 404 if missing.
         if (story == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Story not found");
         }
-        // Oyuncu eski sürümü oynadıysa seçimleri yeni kurallarla oynatmak yanlış sonuç verir.
+        // If the player played an old version, replaying the choices with new rules would give a wrong result.
         if (!story.version().equals(request.storyVersion())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Story has changed");
         }
-        // Kimlikler ve seçimler zorunlu.
+        // Ids and choices are required.
         if (request.runId() == null || request.playerId() == null || request.choices() == null) {
             throw new IllegalArgumentException("runId, playerId and choices are required");
         }
 
-        // Seçimleri motorda baştan oynat. Sonucu tarayıcıya değil buna güveniyoruz.
+        // Replay the choices in the engine. We trust this, not the browser's result.
         StoryEngine.Result result = engine.play(story, request.choices());
-        // Koşuyu kaydet.
+        // Save the run.
         runs.save(new SavedRun(
                 request.runId(),
                 request.playerId(),
@@ -104,7 +87,7 @@ public class GameController {
                 result.endingId(),
                 result.won(),
                 result.cardsPlayed()));
-        // Sonucu ve istatistikleri döndür.
+        // Return the result and the stats.
         return new RunResponse(result.endingId(), result.won(), runs.stats(story.id(), result.endingId()));
     }
 }

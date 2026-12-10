@@ -1,14 +1,10 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.web;
 
-// Kaydırma yönü.
 import com.tillmidnight.api.story.StoryEngine;
-// Liste tipi.
 import java.util.List;
-// Benzersiz kimlik tipi.
 import java.util.UUID;
 
-// POST /runs isteği. Tarayıcı sonucu değil seçimleri gönderir; sonucu sunucu hesaplar.
+// The POST /runs request. The browser sends the choices, not the result; the server works out the result.
 public record RunRequest(
         String storyId,
         String storyVersion,

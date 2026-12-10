@@ -1,22 +1,19 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Liste tipi.
 import java.util.List;
-// Anahtar-değer tipi.
 import java.util.Map;
 
-// Hikâyenin raporu. Olasılıklar, her kartta rastgele sola ya da sağa kaydıran bir oyuncuya göredir.
+// The story's report. Odds are for a player who swipes left or right at random on every card.
 public record StoryAnalysis(
-        // Toplam farklı yol sayısı.
+        // Number of distinct paths.
         long paths,
-        // En uzun yoldaki kart sayısı.
+        // Cards on the longest path.
         int longestRun,
-        // Son -> rastgele oyuncunun o sona ulaşma yüzdesi.
+        // Ending -> the random player's chance of reaching it, in percent.
         Map<String, Double> endingPercent,
-        // Hiçbir yolda çıkmayan kartlar.
+        // Cards that appear on no path.
         List<String> unreachableCards,
-        // Hiçbir yolla ulaşılamayan sonlar.
+        // Endings no path reaches.
         List<String> unreachableEndings,
-        // Rastgele oyuncunun gece yarısına ulaşma yüzdesi.
+        // The random player's chance of reaching midnight, in percent.
         double survivalPercent) {}

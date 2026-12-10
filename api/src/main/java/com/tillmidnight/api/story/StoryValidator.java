@@ -1,37 +1,28 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Değiştirilebilir liste.
 import java.util.ArrayList;
-// Değiştirilebilir küme.
 import java.util.HashSet;
-// Liste arayüzü.
 import java.util.List;
-// Anahtar-değer arayüzü.
 import java.util.Map;
-// Akışta boş olabilen değerleri atlamak için.
 import java.util.Objects;
-// Küme arayüzü.
 import java.util.Set;
-// Akış: İç içe listeleri tek akışa çevirmek için.
 import java.util.stream.Stream;
-// Spring'in "bu sınıfı sen yönet" etiketi.
 import org.springframework.stereotype.Component;
 
-// Hikâyenin kurallara uyup uymadığını kontrol eder. Yolları denemez, onu StoryAnalyzer yapar.
-// Buradaki kurallar oyunun tasarımıdır: Bedelsiz seçim yok, her ölümün bir sebebi var, her tuzak bir yerde öldürür.
+// Checks whether a story follows the rules. It does not try paths; StoryAnalyzer does that.
+// These rules are the game's design: no free choice, every death has a cause, every trap kills somewhere.
 @Component
 public class StoryValidator {
 
-    // Oyunun dilleri.
+    // The game's languages.
     public static final List<String> LANGUAGES = List.of("en", "tr", "pl");
 
-    // Bir bölümdeki en fazla kart.
+    // Most cards in a chapter.
     private static final int MAX_CARDS = 40;
 
-    // Hikâyeyi sadece verilen dillerle kontrol eder. Taslaklar tek dille de kontrol edilebilir.
+    // Checks the story only in the given languages. Drafts can be checked with one language.
     public List<String> validate(Story story, List<String> languages) {
-        // Verilmeyen dillerin eksik metin hatalarını at.
+        // Drop missing-text errors for languages not given.
         return validate(story).stream()
                 .filter(error -> LANGUAGES.stream()
                         .filter(language -> !languages.contains(language))
@@ -39,34 +30,34 @@ public class StoryValidator {
                 .toList();
     }
 
-    // Hikâyeyi tüm dillerle kontrol eder. Boş liste: hata yok.
+    // Checks the story in every language. Empty list: no errors.
     public List<String> validate(Story story) {
-        // Bulunan hatalar.
+        // Errors found.
         List<String> errors = new ArrayList<>();
-        // Hikâye hiç yoksa devam edilemez.
+        // Without a story we cannot go on.
         if (story == null) {
             errors.add("Story is empty");
             return errors;
         }
-        // Zorunlu alanlar yoksa devam edilemez.
+        // Without the required fields we cannot go on.
         if (story.id() == null || story.meters() == null || story.cards() == null || story.endings() == null
                 || story.start() == null) {
             errors.add("id, start, meters, cards and endings are required");
             return errors;
         }
-        // Format sürümü.
+        // Format version.
         if (story.formatVersion() != 2) {
             errors.add("formatVersion must be 2");
         }
-        // Görünüş adı: küçük harf ve tire. Web, bu adla bölümün stilini seçer.
+        // Look name: lowercase and dashes. The web picks the chapter's style by this name.
         if (story.theme() != null && !story.theme().matches("[a-z-]+")) {
             errors.add("theme must look like flight");
         }
-        // Kart sayısı.
+        // Number of cards.
         if (story.cards().isEmpty() || story.cards().size() > MAX_CARDS) {
             errors.add("A story must have between 1 and " + MAX_CARDS + " cards");
         }
-        // Başlık, uyanış ve kehanet.
+        // Title, wake line and vision.
         checkText(story.title(), "title", errors);
         checkText(story.wake(), "wake", errors);
         if (story.vision() == null || story.vision().isEmpty()) {
@@ -75,53 +66,53 @@ public class StoryValidator {
             story.vision().forEach(line -> checkText(line, "vision", errors));
         }
 
-        // Sonlar.
+        // Endings.
         Set<String> endingIds = new HashSet<>();
         Set<String> deathIds = new HashSet<>();
         for (Story.Ending ending : story.endings()) {
-            // Aynı kimlik iki kez olmaz.
+            // No id twice.
             if (!endingIds.add(ending.id())) {
                 errors.add("Duplicate ending: " + ending.id());
             }
-            // Ölümler ayrıca tutulur.
+            // Deaths are kept separately.
             if (!ending.won()) {
                 deathIds.add(ending.id());
-                // Akıl efekti her ölüm için bir cümleye ihtiyaç duyar.
+                // The Mind effect needs a line for every death.
                 checkText(ending.omen(), "Ending " + ending.id() + " omen", errors);
             }
-            // Metinler.
+            // Texts.
             checkText(ending.title(), "Ending " + ending.id() + " title", errors);
             checkText(ending.text(), "Ending " + ending.id() + " text", errors);
             checkText(ending.hint(), "Ending " + ending.id() + " hint", errors);
         }
-        // Koşulsuz bir kurtuluş olmalı, yoksa gece yarısında hiçbir son tutmayabilir.
+        // There must be an unconditional survival, or no ending may hold at midnight.
         if (story.endings().stream().noneMatch(e -> e.won() && e.when() == null)) {
             errors.add("A story needs a winning ending without a condition");
         }
 
-        // Göstergeler: Her bölümde aynı ikisi, aynı sırada.
+        // Meters: the same two in every chapter, in the same order.
         List<String> meterIds = story.meters().stream().map(Story.Meter::id).toList();
         if (!meterIds.equals(Story.METERS)) {
             errors.add("Meters must be exactly " + Story.METERS);
         }
         for (Story.Meter meter : story.meters()) {
-            // Adı.
+            // Name.
             checkText(meter.label(), "Meter " + meter.id(), errors);
-            // Her yer için bir ölüm.
+            // A death for every place.
             for (String place : Story.PLACES) {
                 String ending = meter.endings() == null ? null : meter.endings().get(place);
                 if (!deathIds.contains(ending)) {
                     errors.add("Meter " + meter.id() + ": needs a death for " + place);
                 }
             }
-            // Başlangıç değeri.
+            // Starting value.
             Integer value = story.start().get(meter.id());
             if (value == null || value < 1 || value > story.maxMeter()) {
                 errors.add("Meter " + meter.id() + ": start must be between 1 and " + story.maxMeter());
             }
         }
 
-        // Bir seçimle doğru yapılan işaretler. Koşullardaki yazım hatalarını yakalamak için.
+        // Flags set true by some choice. Catches typos in conditions.
         Set<String> setFlags = new HashSet<>();
         story.cards().stream()
                 .flatMap(card -> Stream.of(card.left(), card.right()))
@@ -132,23 +123,23 @@ public class StoryValidator {
                         setFlags.add(flag);
                     }
                 }));
-        // Koşullarda kullanılan işaretler.
+        // Flags used in conditions.
         Set<String> usedFlags = new HashSet<>();
 
-        // Kartlar.
+        // Cards.
         Set<String> cardIds = new HashSet<>();
         String previousTime = "";
         for (Story.Card card : story.cards()) {
-            // Aynı kimlik iki kez olmaz.
+            // No id twice.
             if (!cardIds.add(card.id())) {
                 errors.add("Duplicate card: " + card.id());
             }
             String name = "Card " + card.id();
-            // Yer.
+            // Place.
             if (!Story.PLACES.contains(card.place())) {
                 errors.add(name + ": place must be one of " + Story.PLACES);
             }
-            // Saat biçimi ve sırası.
+            // Time format and order.
             if (card.time() == null || !card.time().matches("[0-2][0-9]:[0-5][0-9]")) {
                 errors.add(name + ": time must look like 14:30");
             } else if (card.time().compareTo(previousTime) < 0) {
@@ -156,18 +147,18 @@ public class StoryValidator {
             } else {
                 previousTime = card.time();
             }
-            // Fotoğraf adı: küçük harf, rakam, tire ve .jpg.
+            // Photo name: lowercase letters, digits, dashes and .jpg.
             if (card.image() != null && !card.image().matches("[a-z0-9-]+\\.jpg")) {
                 errors.add(name + ": image must look like bus-stop.jpg");
             }
-            // Ekranda gösterilen saat de saat biçiminde olmalı.
+            // The shown time must use the time format too.
             if (card.shownTime() != null && !card.shownTime().matches("[0-2][0-9]:[0-5][0-9]")) {
                 errors.add(name + ": shownTime must look like 14:30");
             }
-            // Metinler.
+            // Texts.
             checkText(card.who(), name + " who", errors);
             checkText(card.text(), name + " text", errors);
-            // Koşullar.
+            // Conditions.
             checkFlags(card.when(), name, setFlags, usedFlags, errors);
             if (card.variants() != null) {
                 for (Story.Variant variant : card.variants()) {
@@ -175,7 +166,7 @@ public class StoryValidator {
                     checkFlags(variant.when(), name + " variant", setFlags, usedFlags, errors);
                 }
             }
-            // İki seçim zorunlu.
+            // Both choices are required.
             if (card.left() == null || card.right() == null) {
                 errors.add(name + ": left and right are required");
                 continue;
@@ -183,10 +174,10 @@ public class StoryValidator {
             checkChoice(card, card.left(), name + " left", deathIds, setFlags, usedFlags, errors);
             checkChoice(card, card.right(), name + " right", deathIds, setFlags, usedFlags, errors);
         }
-        // Kurtuluş koşulları da işaret kullanır.
+        // Survival conditions use flags too.
         story.endings().forEach(e -> checkFlags(e.when(), "Ending " + e.id(), setFlags, usedFlags, errors));
 
-        // Tuzaklar: Bir yerde kurulmalı ve bir yerde işe yaramalı.
+        // Traps: each must be set somewhere and matter somewhere.
         for (String trap : story.traps() == null ? List.<String>of() : story.traps()) {
             if (!setFlags.contains(trap)) {
                 errors.add("Trap " + trap + " is never set");
@@ -195,18 +186,18 @@ public class StoryValidator {
                 errors.add("Trap " + trap + " never matters");
             }
         }
-        // Hatalar.
+        // Errors.
         return errors;
     }
 
-    // Bir seçimi kontrol eder.
+    // Checks a choice.
     private void checkChoice(
             Story.Card card, Story.Choice choice, String name, Set<String> deathIds,
             Set<String> setFlags, Set<String> usedFlags, List<String> errors) {
-        // Metinler.
+        // Texts.
         checkText(choice.label(), name + " label", errors);
         checkText(choice.past(), name + " past", errors);
-        // Göstergeler sadece akıl ve sağlık olabilir.
+        // Meters can only be mind and body.
         if (choice.effects() != null) {
             for (String meter : choice.effects().keySet()) {
                 if (!Story.METERS.contains(meter)) {
@@ -214,36 +205,36 @@ public class StoryValidator {
                 }
             }
         }
-        // Ölümler.
+        // Deaths.
         List<Story.Death> deaths = choice.deaths() == null ? List.of() : choice.deaths();
         boolean alwaysDies = false;
         for (Story.Death death : deaths) {
-            // Bilinen bir ölüm olmalı.
+            // It must be a known death.
             if (!deathIds.contains(death.ending())) {
                 errors.add(name + ": unknown ending " + death.ending());
             }
             checkFlags(death.when(), name, setFlags, usedFlags, errors);
-            // Her ölümün bir sebebi olmalı: Ya kendi koşulu ya da kartın koşulu en az bir işarete bağlı.
+            // Every death needs a cause: its own condition or the card's depends on at least one flag.
             if (!hasTrueFlag(death.when()) && !hasTrueFlag(card.when())) {
                 errors.add(name + ": a death needs a trap or a card condition");
             }
-            // Koşulsuz ölüm her zaman öldürür.
+            // A death without a condition always kills.
             if (death.when() == null) {
                 alwaysDies = true;
             }
         }
-        // Sonuç metni, seçim her zaman öldürmüyorsa zorunlu.
+        // A result text is required unless the choice always kills.
         if (!alwaysDies) {
             checkText(choice.after(), name + " after", errors);
         }
-        // Duruma göre değişen sonuç metinleri.
+        // Result texts that depend on state.
         if (choice.variants() != null) {
             for (Story.Variant variant : choice.variants()) {
                 checkText(variant.text(), name + " variant", errors);
                 checkFlags(variant.when(), name + " variant", setFlags, usedFlags, errors);
             }
         }
-        // Bedelsiz seçim yok: Gösterge düşürür, bir işaret kurar ya da öldürebilir.
+        // No free choice: it lowers a meter, sets a flag or can kill.
         boolean costs = (choice.effects() != null && choice.effects().values().stream().anyMatch(v -> v < 0))
                 || (choice.set() != null && choice.set().containsValue(true))
                 || !deaths.isEmpty();
@@ -252,15 +243,15 @@ public class StoryValidator {
         }
     }
 
-    // Koşuldaki işaretlerin bir yerde kurulduğunu kontrol eder ve kullanılanları kaydeder.
+    // Checks that the flags in a condition are set somewhere and records the ones used.
     private void checkFlags(
             Map<String, Boolean> when, String name, Set<String> setFlags, Set<String> usedFlags, List<String> errors) {
-        // Koşul yoksa kontrol edecek bir şey yok.
+        // No condition, nothing to check.
         if (when == null) {
             return;
         }
         for (String flag : when.keySet()) {
-            // Hiçbir seçim bu işareti kurmuyorsa büyük ihtimalle yazım hatası.
+            // If no choice sets this flag, it is most likely a typo.
             if (!setFlags.contains(flag)) {
                 errors.add(name + ": flag " + flag + " is never set");
             }
@@ -268,20 +259,20 @@ public class StoryValidator {
         }
     }
 
-    // Koşulda doğru olması beklenen en az bir işaret var mı?
+    // Is there at least one flag that must be true in the condition?
     private static boolean hasTrueFlag(Map<String, Boolean> when) {
-        // Koşul yoksa yok.
+        // No condition, no.
         return when != null && when.containsValue(true);
     }
 
-    // Metnin üç dilde de dolu olup olmadığını kontrol eder.
+    // Checks that the text is filled in all three languages.
     private void checkText(Map<String, String> text, String name, List<String> errors) {
-        // Hiç yoksa.
+        // None at all.
         if (text == null) {
             errors.add(name + ": text is missing");
             return;
         }
-        // Her dil.
+        // Each language.
         for (String language : LANGUAGES) {
             String value = text.get(language);
             if (value == null || value.isBlank()) {

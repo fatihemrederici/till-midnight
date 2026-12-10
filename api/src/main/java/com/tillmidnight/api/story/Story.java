@@ -1,66 +1,63 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Liste tipi.
 import java.util.List;
-// Anahtar-değer tipi.
 import java.util.Map;
 
-// Hikâye JSON dosyasının Java karşılığı. Kurallar için docs/story-format.md dosyasına bak.
-// Metinler Map<dil, metin> olarak tutulur: {"en": "...", "tr": "...", "pl": "..."}.
+// The Java form of a story JSON file. See docs/story-format.md for the rules.
+// Texts are kept as Map<language, text>: {"en": "...", "tr": "...", "pl": "..."}.
 public record Story(
-        // Format sürümü.
+        // Format version.
         int formatVersion,
-        // Hikâyenin adı, örneğin "first-day".
+        // The story's name, for example "first-day".
         String id,
-        // Kuralların parmak izi. Dosyalarda yazmaz, yükleyici hesaplar. Sadece çeviri değişirse aynı kalır.
+        // Fingerprint of the rules. Not in the files; the loader computes it. It stays the same when only translations change.
         String version,
-        // Başlık, üç dilde.
+        // Title, in three languages.
         Map<String, String> title,
-        // Bölümün görünüşü, örneğin "flight". Yoksa oyunun varsayılan görünüşü.
+        // The chapter's look, for example "flight". Missing means the game's default look.
         String theme,
-        // Başlangıçtaki kehanet cümleleri.
+        // The opening vision lines.
         List<Map<String, String>> vision,
-        // Kehanetten uyanış cümlesi.
+        // The line for waking from the vision.
         Map<String, String> wake,
-        // Göstergelerin başlangıç değerleri.
+        // Starting values of the meters.
         Map<String, Integer> start,
-        // Bir göstergenin çıkabileceği en yüksek değer.
+        // The highest value a meter can reach.
         int maxMeter,
-        // Göstergeler: Her bölümde aynı ikisi, akıl ve sağlık.
+        // Meters: the same two in every chapter, mind and body.
         List<Meter> meters,
-        // Tuzak işaretleri: Oyuncuya görünmez, kurulunca sadece hafif bir ses çalar.
+        // Trap flags: invisible to the player; setting one only plays a soft sound.
         List<String> traps,
-        // Kartlar, oynanacak sırayla.
+        // Cards, in the order they are played.
         List<Card> cards,
-        // Tüm sonlar: ölümler ve kurtuluşlar.
+        // All endings: deaths and survivals.
         List<Ending> endings,
-        // Oyuncunun gerçekten bulabileceği ölümler. Dosyada yazmaz, sunucu açılırken analizden hesaplanır.
+        // Deaths the player can really reach. Not in the file; computed from the analysis when the server starts.
         List<String> deaths) {
 
-    // Aynı hikâyeyi bulunabilen ölümlerle döndürür.
+    // Returns the same story with its reachable deaths.
     public Story withDeaths(List<String> found) {
-        // Record değişmez, bu yüzden yeni bir kopya.
+        // Records cannot change, so this is a new copy.
         return new Story(formatVersion, id, version, title, theme, vision, wake, start, maxMeter, meters, traps, cards, endings, found);
     }
 
-    // Kartların geçebileceği yerler. Gösterge ölümü bu yere göre seçilir.
+    // Places a card can happen in. A meter death is chosen by place.
     public static final List<String> PLACES = List.of("street", "home", "work");
-    // Her bölümdeki göstergeler, bu sırayla.
+    // The meters of every chapter, in this order.
     public static final List<String> METERS = List.of("mind", "body");
 
-    // Bir gösterge. Sıfıra inince oyun biter; endings, o an bulunulan yere göre hangi sonun geleceğini söyler.
+    // A meter. At zero the game ends; endings says which ending comes for the current place.
     public record Meter(String id, String emoji, Map<String, String> label, Map<String, String> endings) {}
 
-    // Bir kart. when doluysa sadece koşul tutarsa çıkar. place: sokak, ev ya da iş.
-    // shownTime: Ekranda gösterilen saat, gerçek saatten farklıysa. Örneğin ileri giden bir saat.
+    // A card. If when is set, it appears only when the condition holds. place: street, home or work.
+    // shownTime: the time shown on screen when it differs from the real time, for example a clock that runs fast.
     public record Card(
             String id,
             String time,
             String shownTime,
             String place,
             String emoji,
-            // Kartın fotoğrafı: stories/<bölüm>/images/ klasöründeki dosyanın adı. Yoksa emoji görünür.
+            // The card's photo: a file name in stories/<chapter>/images/. Missing means an emoji is shown.
             String image,
             Map<String, String> who,
             Map<String, String> text,
@@ -69,27 +66,27 @@ public record Story(
             Choice left,
             Choice right) {}
 
-    // Duruma göre değişen kart metni.
+    // Card text that depends on state.
     public record Variant(Map<String, Boolean> when, Map<String, String> text) {}
 
-    // Kartı sola ya da sağa kaydırmanın sonucu.
+    // The result of swiping a card left or right.
     public record Choice(
             Map<String, String> label,
             Map<String, Integer> effects,
             Map<String, Boolean> set,
-            // Koşulu tutan ilk ölüm oyunu bitirir.
+            // The first death whose condition holds ends the game.
             List<Death> deaths,
             Map<String, String> after,
-            // Önceki seçimlere göre after yerine geçen metinler. İlk tutan kazanır.
+            // Texts that replace after, based on earlier choices. The first that holds wins.
             List<Variant> variants,
-            // Ölüm zincirinde bu seçimi anlatan geçmiş zaman cümlesi.
+            // The past-tense sentence that tells this choice in the death chain.
             Map<String, String> past) {}
 
-    // Bu seçim, koşul tutarsa oyuncuyu öldürür. Koşul yoksa her zaman öldürür.
+    // This choice kills the player if the condition holds. Without a condition it always kills.
     public record Death(Map<String, Boolean> when, String ending) {}
 
-    // Bir son. won true ise kurtuluştur; when, hangi kurtuluşun seçileceğini belirler.
-    // omen: Akıl düşükken kartın yerine bir anlığına geçen, bu ölümü ima eden cümle.
+    // An ending. If won is true it is a survival; when decides which survival is chosen.
+    // omen: a line that hints at this death, shown for a moment instead of the card when Mind is low.
     public record Ending(
             String id,
             boolean won,

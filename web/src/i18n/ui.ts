@@ -1,11 +1,15 @@
-// Tip.
 import type { Text } from "../game/types";
 
 // The game's name is a brand: it stays the same in every language.
 export const GAME_TITLE = "Till Midnight";
 
-// Hikâye dışındaki tüm arayüz yazıları.
+// Every interface text outside the story.
 export const UI = {
+  feedback: {
+    en: "Send feedback",
+    tr: "Fikrini yaz",
+    pl: "Wyślij opinię",
+  },
   tagline: {
     en: "You saw how you die. Swipe to reach midnight. One small choice can kill you hours later.",
     tr: "Nasıl öleceğini gördün. Gece yarısına kadar dayan. Küçücük bir seçim saatler sonra seni öldürebilir.",

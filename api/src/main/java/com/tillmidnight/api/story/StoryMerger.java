@@ -1,209 +1,196 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Değiştirilebilir liste.
 import java.util.ArrayList;
-// Değiştirilebilir anahtar-değer.
 import java.util.HashMap;
-// Değiştirilebilir küme.
 import java.util.HashSet;
-// Liste arayüzü.
 import java.util.List;
-// Anahtar-değer arayüzü.
 import java.util.Map;
-// Küme arayüzü.
 import java.util.Set;
-// Bir nesneye uygulanan işlem.
 import java.util.function.Consumer;
-// JSON ağacı.
 import tools.jackson.databind.JsonNode;
-// JSON listesi.
 import tools.jackson.databind.node.ArrayNode;
-// Yeni JSON düğümü üretir.
 import tools.jackson.databind.node.JsonNodeFactory;
-// JSON nesnesi.
 import tools.jackson.databind.node.ObjectNode;
 
-// Kural dosyasını (story.json) ve dil dosyalarını (en.json...) tek hikâyede birleştirir.
-// Sonuçtaki her metin {"en": "...", "tr": "...", "pl": "..."} biçimindedir.
-// Eksik dil burada hata vermez, çünkü StoryValidator hepsini tek listede raporluyor.
+// Merges the rules file (story.json) and the language files (en.json...) into one story.
+// Every text in the result looks like {"en": "...", "tr": "...", "pl": "..."}.
+// A missing language is not an error here, because StoryValidator reports them all in one list.
 final class StoryMerger {
 
-    // Boş JSON düğümleri üretir.
+    // Makes empty JSON nodes.
     private static final JsonNodeFactory NODES = JsonNodeFactory.instance;
 
-    // Dil -> o dilin metin ağacı.
+    // Language -> that language's text tree.
     private final Map<String, JsonNode> texts;
-    // Dil -> kullanılan metinlerin yolları. Sonda fazlalık metinleri bulmaya yarar.
+    // Language -> paths of texts used. Finds leftover texts at the end.
     private final Map<String, Set<String>> used = new HashMap<>();
 
-    // Nesneyi sadece merge metodu üretir.
+    // Only merge creates an instance.
     private StoryMerger(Map<String, JsonNode> texts) {
-        // Metinleri sakla.
+        // Keep the texts.
         this.texts = texts;
-        // Her dil için boş küme aç.
+        // An empty set for each language.
         texts.keySet().forEach(language -> used.put(language, new HashSet<>()));
     }
 
-    // Birleştirilmiş hikâyeyi döndürür. Kullanılmayan metin varsa hata fırlatır.
+    // Returns the merged story. Throws if any text is unused.
     static ObjectNode merge(JsonNode rules, Map<String, JsonNode> texts) {
-        // Çalışacak nesneyi oluştur.
+        // Make the working instance.
         StoryMerger merger = new StoryMerger(texts);
-        // Kuralların kopyası üzerinde çalış.
+        // Work on a copy of the rules.
         ObjectNode story = (ObjectNode) rules.deepCopy();
-        // Başlık ve uyanış.
+        // Title and wake line.
         merger.addText(story, "title", "/title");
         merger.addText(story, "wake", "/wake");
-        // Kehanet cümleleri.
+        // Vision lines.
         story.set("vision", merger.visionLines());
-        // Göstergeler, kartlar ve sonlar.
+        // Meters, cards and endings.
         each(story, "meters", merger::addMeterTexts);
         each(story, "cards", card -> merger.addCardTexts(card, "/cards/" + id(card)));
         each(story, "endings", merger::addEndingTexts);
-        // Hikâyede karşılığı olmayan metin yanlış yazılmış bir kimlik demektir.
+        // A text with no match in the story means a mistyped id.
         merger.failOnUnusedTexts(id(story));
-        // Sonucu döndür.
+        // Return the result.
         return story;
     }
 
-    // Bir göstergenin adı.
+    // A meter's name.
     private void addMeterTexts(ObjectNode meter) {
-        // Göstergenin adı.
         addText(meter, "label", "/meters/" + id(meter));
     }
 
-    // Bir kartın ve iki seçiminin metinleri.
+    // The texts of a card and its two choices.
     private void addCardTexts(ObjectNode card, String path) {
-        // Kişi ve metin.
+        // Speaker and text.
         addText(card, "who", path + "/who");
         addText(card, "text", path + "/text");
-        // Duruma göre değişen metinler sırayla eşleşir.
+        // Texts that depend on state match in order.
         addIndexedTexts(card, "variants", path + "/variants");
-        // İki seçim.
+        // The two choices.
         for (String side : List.of("left", "right")) {
-            // Seçim yoksa atla. Eksik taraf, metni kullanılmamış olarak raporlanır.
+            // Skip a missing choice. The missing side is reported as an unused text.
             if (!(card.get(side) instanceof ObjectNode choice)) {
                 continue;
             }
-            // Seçim yazısı.
+            // The choice label.
             addText(choice, "label", path + "/" + side + "/label");
-            // Seçimin sonucu, sadece bazı seçimlerde var.
+            // The choice's result, only on some choices.
             addText(choice, "after", path + "/" + side + "/after");
-            // Önceki seçimlere göre değişen sonuç metinleri.
+            // Result texts that change with earlier choices.
             addIndexedTexts(choice, "variants", path + "/" + side + "/variants");
-            // Ölüm zincirindeki geçmiş zaman cümlesi.
+            // The past-tense sentence in the death chain.
             addText(choice, "past", path + "/" + side + "/past");
         }
     }
 
-    // Bir sonun metinleri.
+    // An ending's texts.
     private void addEndingTexts(ObjectNode ending) {
-        // Metinlerin dil dosyasındaki yeri.
+        // Where the texts are in the language file.
         String path = "/endings/" + id(ending);
-        // Başlık, metin ve ipucu.
+        // Title, text and clue.
         addText(ending, "title", path + "/title");
         addText(ending, "text", path + "/text");
         addText(ending, "hint", path + "/hint");
-        // Akıl düşükken görünen ölüm cümlesi.
+        // The death line shown when Mind is low.
         addText(ending, "omen", path + "/omen");
     }
 
-    // Listedeki her öğeye sırayla metnini ekler.
+    // Adds its text to each item in a list, in order.
     private void addIndexedTexts(ObjectNode parent, String field, String path) {
-        // Liste yoksa yapılacak iş yok.
+        // No list, nothing to do.
         JsonNode items = parent.get(field);
         if (items == null) {
             return;
         }
-        // Öğeleri sırayla dön.
+        // Go through the items in order.
         for (int i = 0; i < items.size(); i++) {
             addText((ObjectNode) items.get(i), "text", path + "/" + i);
         }
     }
 
-    // Kehanet cümleleri kural dosyasında yok, sayısı dil dosyalarından gelir.
+    // Vision lines are not in the rules file; their count comes from the language files.
     private ArrayNode visionLines() {
-        // En uzun listeyi bul. Kısa kalan dil eksik metin olarak raporlanır.
+        // Find the longest list. A shorter language is reported as missing text.
         int count = texts.values().stream().mapToInt(text -> text.path("vision").size()).max().orElse(0);
-        // Cümleler.
+        // The lines.
         ArrayNode lines = NODES.arrayNode();
-        // Her cümleyi dillerden topla.
+        // Collect each line from the languages.
         for (int i = 0; i < count; i++) {
             lines.add(textObject("/vision/" + i));
         }
-        // Listeyi döndür.
+        // Return the list.
         return lines;
     }
 
-    // Bir alana metin nesnesini ekler. Hiçbir dilde yoksa alan eklenmez.
+    // Adds a text object to a field. If no language has it, the field is not added.
     private void addText(ObjectNode target, String field, String path) {
-        // Metni dillerden topla.
+        // Collect the text from the languages.
         ObjectNode text = textObject(path);
-        // Boş değilse ekle.
+        // Add it if not empty.
         if (!text.isEmpty()) {
             target.set(field, text);
         }
     }
 
-    // Bir yoldaki metni tüm dillerden toplar: {"en": "...", "tr": "..."}.
+    // Collects the text at a path from every language: {"en": "...", "tr": "..."}.
     private ObjectNode textObject(String path) {
-        // Boş nesne.
+        // Empty object.
         ObjectNode text = NODES.objectNode();
-        // Dilleri dön.
+        // Go through the languages.
         texts.forEach((language, tree) -> {
-            // Metni bul.
+            // Find the text.
             JsonNode value = tree.at(path);
-            // Varsa ekle ve kullanıldı diye işaretle.
+            // If it exists, add it and mark it used.
             if (value.isString()) {
                 text.set(language, value);
                 used.get(language).add(path);
             }
         });
-        // Nesneyi döndür.
+        // Return the object.
         return text;
     }
 
-    // Dil dosyalarında kullanılmayan metin varsa durur.
+    // Stops if a language file has unused texts.
     private void failOnUnusedTexts(String storyId) {
-        // Bulunan fazlalıklar.
+        // Leftovers found.
         List<String> unused = new ArrayList<>();
-        // Dilleri dön.
+        // Go through the languages.
         texts.forEach((language, tree) -> collectUnused(tree, "", language, unused));
-        // Fazlalık varsa hikâye açılmaz.
+        // With leftovers the story does not load.
         if (!unused.isEmpty()) {
             throw new IllegalArgumentException("Story " + storyId + " has unused texts: " + unused);
         }
     }
 
-    // Metin ağacını gezip kullanılmayan yolları toplar.
+    // Walks the text tree and collects unused paths.
     private void collectUnused(JsonNode node, String path, String language, List<String> unused) {
-        // Yaprak düğüm bir metindir.
+        // A leaf node is a text.
         if (node.isString()) {
             if (!used.get(language).contains(path)) {
                 unused.add(language + path);
             }
         } else if (node.isArray()) {
-            // Liste öğelerini sırayla gez.
+            // Walk list items in order.
             for (int i = 0; i < node.size(); i++) {
                 collectUnused(node.get(i), path + "/" + i, language, unused);
             }
         } else {
-            // Nesne alanlarını gez.
+            // Walk object fields.
             for (Map.Entry<String, JsonNode> entry : node.properties()) {
                 collectUnused(entry.getValue(), path + "/" + entry.getKey(), language, unused);
             }
         }
     }
 
-    // Bir listedeki her nesneye işlem uygular.
+    // Runs an action on each object in a list.
     private static void each(ObjectNode story, String field, Consumer<ObjectNode> action) {
-        // Listenin öğelerini dön.
+        // Go through the list's items.
         story.path(field).forEach(item -> action.accept((ObjectNode) item));
     }
 
-    // Düğümün kimliği.
+    // The node's id.
     private static String id(JsonNode node) {
-        // id alanını metin olarak döndür.
+        // Return the id field as text.
         return node.path("id").asString();
     }
 }

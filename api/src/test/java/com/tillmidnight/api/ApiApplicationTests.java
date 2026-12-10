@@ -1,18 +1,13 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api;
 
-// Test etiketini içeri alıyoruz.
 import org.junit.jupiter.api.Test;
-// Uygulamayı test içinde başlatan etiketi içeri alıyoruz.
 import org.springframework.boot.test.context.SpringBootTest;
 
-// Bu etiket test sırasında tüm Spring uygulamasını gerçekten başlatır.
+// Starts the whole Spring app for real during the test.
 @SpringBootTest
-// Test sınıfı.
 class ApiApplicationTests {
 
-    // Bu metot bir test.
     @Test
-    // İçi boş: uygulama hatasız açılırsa test geçer.
+    // Empty: the test passes if the app starts without errors.
     void contextLoads() {}
 }

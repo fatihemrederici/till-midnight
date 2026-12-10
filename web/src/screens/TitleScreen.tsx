@@ -1,25 +1,18 @@
-// Ses motoru.
 import { unlockAudio } from "../audio/synth";
 // Airport-board digits, the same clock as in the game.
 import { Clock } from "../components/Clock";
-// Dil ve ses düğmeleri.
 import { Controls } from "../components/Controls";
-// Tipler.
 import type { Language, StorySummary } from "../game/types";
-// Saklı ilerleme.
 import { readFound } from "../hooks/useFoundEndings";
 // The real countdown to tonight's midnight.
 import { useTimeToMidnight } from "../hooks/useTimeToMidnight";
 // Photo and hook line of each chapter.
 import { CHAPTER_COVERS, coverUrl } from "../i18n/chapters";
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Yazılar.
 import { GAME_TITLE, UI } from "../i18n/ui";
 // "How to play" explains the game right here, without starting it.
 import { useEffect, useRef, useState } from "react";
 import { HowToPlay } from "../components/HowToPlay";
-// Snow falling past the clock tower.
 import { Snow } from "../components/Snow";
 import { TUTORIAL } from "../i18n/tutorial";
 
@@ -86,7 +79,7 @@ export function TitleScreen({
         </header>
         <ol className="files">
           {chapters.map((chapter, i) => {
-            // Bu bölümde bulunan ölüm sayısı.
+            // Number of deaths found in this chapter.
             const found = readFound(chapter.id).filter((id) => chapter.deaths.includes(id)).length;
             const cover = CHAPTER_COVERS[chapter.id];
             return (
@@ -94,7 +87,7 @@ export function TitleScreen({
                 <button
                   className="file"
                   onClick={() => {
-                    // Tarayıcı sesi ilk dokunuştan sonra açar.
+                    // The browser turns sound on after the first tap.
                     unlockAudio();
                     onPick(chapter.id);
                   }}

@@ -1,113 +1,103 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Değiştirilebilir anahtar-değer tablosu.
 import java.util.HashMap;
-// Değiştirilebilir küme.
 import java.util.HashSet;
-// Sıralı anahtar-değer tablosu.
 import java.util.LinkedHashMap;
-// Liste arayüzü.
 import java.util.List;
-// Anahtar-değer arayüzü.
 import java.util.Map;
-// Küme arayüzü.
 import java.util.Set;
-// Sıralı tablo ve küme: Durum anahtarı her seferinde aynı sırada yazılsın diye.
 import java.util.TreeMap;
 import java.util.TreeSet;
-// Spring'in "bu sınıfı sen yönet" etiketi.
 import org.springframework.stereotype.Component;
 
-// Tüm seçim yollarını gerçek motorla dener ve her sonun olasılığını hesaplar.
-// Aynı duruma farklı yollardan gelinebildiği için her durum bir kez hesaplanır ve saklanır (memoization).
-// Böylece milyonlarca yol saniyeler içinde değil, milisaniyeler içinde sayılır.
+// Tries every path of choices with the real engine and works out the odds of each ending.
+// The same state can be reached by different paths, so each state is computed once and stored (memoization).
+// That way millions of paths are counted in milliseconds, not seconds.
 @Component
 public class StoryAnalyzer {
 
-    // Gerçek motor. Kurallar iki yerde yazılmaz.
+    // The real engine. The rules are never written twice.
     private final StoryEngine engine;
 
-    // Spring motoru buraya kendisi verir.
+    // Spring passes the engine in itself.
     public StoryAnalyzer(StoryEngine engine) {
-        // Motoru sakla.
         this.engine = engine;
     }
 
-    // Bir durumdan sonrasının özeti: hangi son ne olasılıkla, kaç yol, en uzun yol.
+    // Summary of what follows a state: which ending with what odds, how many paths, the longest path.
     private record Outcome(Map<String, Double> chance, long paths, int longest) {}
 
-    // Hikâyeyi analiz eder.
+    // Analyses the story.
     public StoryAnalysis analyze(Story story) {
-        // Daha önce hesaplanan durumlar.
+        // States already computed.
         Map<String, Outcome> memo = new HashMap<>();
-        // Görülen kartlar.
+        // Cards seen.
         Set<String> seenCards = new HashSet<>();
-        // Her karttan sonra hâlâ bir koşulda geçen işaretler.
+        // Flags still read by some condition after each card.
         List<Set<String>> live = liveFlags(story);
-        // Baştan hesapla.
+        // Compute from the start.
         Outcome all = visit(story, engine.start(story), memo, seenCards, live);
 
-        // Hiç görülmeyen kartları bul.
+        // Find cards never seen.
         List<String> unreachableCards = story.cards().stream()
                 .map(Story.Card::id)
                 .filter(id -> !seenCards.contains(id))
                 .toList();
-        // Göstergelerin yer ölümleri bir güvenlik ağıdır: Örneğin işte akıl hiç bitmeyebilir, bu bir hata değil.
+        // A meter's place deaths are a safety net: Mind may never run out at work, for example, and that is not an error.
         Set<String> safetyNets = new HashSet<>();
         story.meters().forEach(meter -> safetyNets.addAll(meter.endings().values()));
-        // Hiç ulaşılmayan sonları bul.
+        // Find endings never reached.
         List<String> unreachableEndings = story.endings().stream()
                 .map(Story.Ending::id)
                 .filter(id -> !all.chance().containsKey(id) && !safetyNets.contains(id))
                 .toList();
-        // Kurtuluş olasılığı.
+        // Chance of survival.
         double survived = story.endings().stream()
                 .filter(Story.Ending::won)
                 .mapToDouble(ending -> all.chance().getOrDefault(ending.id(), 0.0))
                 .sum();
-        // Yüzdeye çevir, dosyadaki son sırasıyla.
+        // Turn into percent, in the file's ending order.
         Map<String, Double> percent = new LinkedHashMap<>();
         story.endings().forEach(ending -> percent.put(ending.id(), round(all.chance().getOrDefault(ending.id(), 0.0))));
-        // Raporu oluştur.
+        // Build the report.
         return new StoryAnalysis(all.paths(), all.longest(), percent, unreachableCards, unreachableEndings, round(survived));
     }
 
-    // Bir durumdan sonrasını hesaplar. Kendini çağırarak iki yönü de dener.
+    // Computes what follows a state. Calls itself to try both directions.
     private Outcome visit(Story story, StoryEngine.State state, Map<String, Outcome> memo, Set<String> seenCards, List<Set<String>> live) {
-        // Oyun bittiyse tek bir yol, kesin bir son.
+        // If the game is over: one path, one certain ending.
         if (state.endingId() != null) {
             return new Outcome(Map.of(state.endingId(), 1.0), 1, 0);
         }
-        // Bu durum daha önce hesaplandıysa tekrar etme.
+        // If this state was computed before, do not repeat it.
         String key = key(state, live.get(state.index()));
         Outcome known = memo.get(key);
         if (known != null) {
             return known;
         }
-        // Bu kart görüldü.
+        // This card was seen.
         seenCards.add(engine.currentCard(story, state).id());
-        // İki yönün sonuçları.
+        // Results of both directions.
         Outcome left = visit(story, engine.step(story, state, StoryEngine.Side.LEFT), memo, seenCards, live);
         Outcome right = visit(story, engine.step(story, state, StoryEngine.Side.RIGHT), memo, seenCards, live);
-        // Rastgele oyuncu iki yönü yarı yarıya seçer.
+        // The random player picks each direction half the time.
         Map<String, Double> chance = new HashMap<>();
         left.chance().forEach((id, p) -> chance.merge(id, p / 2, Double::sum));
         right.chance().forEach((id, p) -> chance.merge(id, p / 2, Double::sum));
-        // Sonucu sakla ve döndür.
+        // Store and return the result.
         Outcome outcome = new Outcome(chance, left.paths() + right.paths(), 1 + Math.max(left.longest(), right.longest()));
         memo.put(key, outcome);
         return outcome;
     }
 
-    // Her kart için: o karttan itibaren bir koşulda geçen işaretler.
-    // Bir daha hiç sorulmayacak işaret sonucu değiştiremez. Anahtara girmezse aynı durumlar birleşir
-    // ve büyük bölümlerde bellek patlamaz.
+    // For every card: the flags read by a condition from that card on.
+    // A flag that is never asked again cannot change the result. Leaving it out of the key merges equal states,
+    // so memory does not blow up on large chapters.
     private static List<Set<String>> liveFlags(Story story) {
-        // Sonların koşulları oyunun sonunda sorulur, her kart için geçerli.
+        // Ending conditions are asked at the end of the game, so they count for every card.
         Set<String> tail = new HashSet<>();
         story.endings().forEach(ending -> addKeys(tail, ending.when()));
-        // Sondan başa doğru topla.
+        // Collect from the end to the start.
         java.util.ArrayList<Set<String>> live = new java.util.ArrayList<>();
         Set<String> running = new HashSet<>(tail);
         for (int i = story.cards().size() - 1; i >= 0; i--) {
@@ -120,34 +110,34 @@ public class StoryAnalyzer {
             }
             live.add(0, new HashSet<>(running));
         }
-        // Oyun bittiğinde gösterilen indeks son kartın da ötesinde olabilir.
+        // When the game ends, the index shown can be past the last card.
         live.add(new HashSet<>(tail));
         return live;
     }
 
-    // Bir koşuldaki işaret adlarını kümeye ekler.
+    // Adds the flag names in a condition to the set.
     private static void addKeys(Set<String> into, Map<String, Boolean> when) {
         if (when != null) {
             into.addAll(when.keySet());
         }
     }
 
-    // Durumu tek bir metne çevirir: kart, göstergeler ve hâlâ önemli olan işaretler.
+    // Turns a state into one string: card, meters and the flags that still matter.
     private String key(StoryEngine.State state, Set<String> live) {
-        // Doğru olan ve ileride sorulacak işaretler, sıralı.
+        // Flags that are true and will be asked later, sorted.
         Set<String> on = new TreeSet<>();
         state.flags().forEach((flag, value) -> {
             if (value && live.contains(flag)) {
                 on.add(flag);
             }
         });
-        // Göstergeler, sıralı.
+        // Meters, sorted.
         return state.index() + "|" + new TreeMap<>(state.meters()) + "|" + on;
     }
 
-    // Olasılığı yüzdeye çevirir, bir ondalıkla.
+    // Turns a probability into percent with one decimal.
     private static double round(double chance) {
-        // Örnek: 0.1234 -> 12.3
+        // Example: 0.1234 -> 12.3
         return Math.round(chance * 1000) / 10.0;
     }
 }

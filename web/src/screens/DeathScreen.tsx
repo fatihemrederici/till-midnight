@@ -6,6 +6,7 @@ import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
 import { Controls } from "../components/Controls";
+import { FeedbackLink } from "../components/FeedbackLink";
 import type { DeathMoment } from "../components/DeathMoment";
 import { pingFor } from "../components/Pings";
 import { cardPhoto } from "../data/images";
@@ -182,6 +183,7 @@ export function DeathScreen({
               {UI.chapters[language]}
             </button>
           </p>
+          <FeedbackLink language={language} />
           {share !== null && (
             <p className="death-stats">
               {UI.shareOfPlayers[language].replace("{percent}", String(share))}

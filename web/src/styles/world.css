@@ -1,37 +1,37 @@
-/* Oyunun dünyası: Günün ışığı, yerin kâğıdı, tutanaklar ve morg etiketleri. */
+/* The game's world: the day's light, the place's paper, reports and morgue tags. */
 
-/* ---------- Günün ışığı: Arka plan kartın saatine göre değişir. ---------- */
+/* ---------- Daylight: the background changes with the card's time. ---------- */
 .app[data-phase] {
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%);
   transition: background 1.2s;
 }
-/* Sabah: Soğuk, gri-mavi bir aydınlık. */
+/* Morning: a cold, grey-blue light. */
 .app[data-phase="morning"] {
   --sky-top: #3a4d5c;
   --sky-bottom: #12171c;
 }
-/* Öğle: Sert, soluk bir ışık. */
+/* Noon: a hard, pale light. */
 .app[data-phase="noon"] {
   --sky-top: #5b574b;
   --sky-bottom: #1a1815;
 }
-/* Akşamüstü: Kehribar. */
+/* Late afternoon: amber. */
 .app[data-phase="afternoon"] {
   --sky-top: #7a4a22;
   --sky-bottom: #1c120b;
 }
-/* Gece: Koyu lacivert. */
+/* Night: dark navy. */
 .app[data-phase="night"] {
   --sky-top: #1d2544;
   --sky-bottom: #090b14;
 }
-/* Son saat: Karanlık kırmızıya kayar. */
+/* The last hour: the dark turns red. */
 .app[data-phase="late"] {
   --sky-top: #4f0f0b;
   --sky-bottom: #110606;
 }
 
-/* ---------- Çevrilen rakamlı saat. ---------- */
+/* ---------- The flipping-digit clock. ---------- */
 .time {
   display: flex;
   gap: 3px;
@@ -48,7 +48,7 @@
   transform-origin: 50% 0;
   animation: flip 0.42s ease-out both;
 }
-/* Tabeladaki ortadaki çizgi. */
+/* The line across the middle of the board. */
 .digit::after {
   content: "";
   position: absolute;
@@ -66,13 +66,13 @@
     opacity: 0.4;
   }
 }
-/* Yalan söyleyen saat: Rakamların zemini kızarır. */
+/* The lying clock: the digits' background turns red. */
 .time[data-lie="true"] .digit {
   background: rgb(194 42 29 / 0.35);
 }
 
-/* ---------- Kartın kâğıdı bulunduğun yere göre değişir. ---------- */
-/* Sokak: Bilet. Kenarlarında delikler, isim altında kesik çizgi. */
+/* ---------- The card's paper changes with where you are. ---------- */
+/* Street: a ticket. Holes on the edges, a dashed line under the name. */
 .card.live[data-place="street"] {
   background: #f1ece2;
   -webkit-mask:
@@ -86,7 +86,7 @@
   padding-bottom: 10px;
   border-bottom: 2px dashed rgb(35 23 20 / 0.3);
 }
-/* Ev: Defter sayfası. Mavi çizgiler, kırmızı kenar çizgisi, üstte bant. */
+/* Home: a notebook page. Blue lines, a red margin line, tape on top. */
 .card.live[data-place="home"] {
   background-color: #f3ead2;
   background-image:
@@ -106,7 +106,7 @@
   transform: translateX(-50%) rotate(-3deg);
   pointer-events: none;
 }
-/* İş: Ofis notu. Beyaz kâğıt, daktilo başlık, çift çizgi. */
+/* Work: an office memo. White paper, a typed header, a double rule. */
 .card.live[data-place="work"] {
   background: #faf8f3;
 }
@@ -117,14 +117,14 @@
   font-weight: 700;
 }
 
-/* ---------- Emojiler kâğıda basılmış gibi. ---------- */
+/* ---------- Emojis look printed on the paper. ---------- */
 .face {
   position: relative;
   filter: grayscale(0.85) sepia(0.4) contrast(1.25) brightness(0.95);
   mix-blend-mode: multiply;
 }
 
-/* ---------- Film greni: Bütün ekranda çok hafif. ---------- */
+/* ---------- Film grain: very light, over the whole screen. ---------- */
 body::after {
   content: "";
   position: fixed;
@@ -152,13 +152,13 @@ body::after {
     transform: translate(3%, 3%);
   }
 }
-/* Efektler azsa gren durur ve azalır. */
+/* With reduced effects the grain stops and fades. */
 :root[data-effects="low"] body::after {
   opacity: 0.04;
   animation: none;
 }
 
-/* ---------- Ölüm ekranı: Olay tutanağı. ---------- */
+/* ---------- Death screen: an incident report. ---------- */
 .dead-screen {
   overflow-y: auto;
 }
@@ -226,7 +226,7 @@ body::after {
   color: var(--blood-dark);
   font-family: var(--type);
 }
-/* Kenar notu: Kırmızı mürekkeple el yazısı. */
+/* Margin note: handwriting in red ink. */
 .report .could {
   margin-top: 16px;
   padding: 0;
@@ -237,8 +237,8 @@ body::after {
   line-height: 1.1;
   transform: rotate(-1.5deg);
 }
-/* Damga. */
-/* Kâğıdın üst kenarına taşan damga: Başlığın üstüne binmez. */
+/* Stamp. */
+/* A stamp that spills over the paper's top edge without covering the title. */
 .report-stamp {
   position: absolute;
   top: -16px;
@@ -270,7 +270,7 @@ body::after {
   margin: 0;
 }
 
-/* ---------- Ölümler: Morg etiketleri. ---------- */
+/* ---------- Deaths: morgue tags. ---------- */
 .death-list li {
   position: relative;
   padding: 12px 14px 12px 38px;
@@ -280,7 +280,7 @@ body::after {
   font-weight: 700;
   clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
 }
-/* Etiketin deliği. */
+/* The tag's hole. */
 .death-list li::before {
   content: "";
   position: absolute;
@@ -293,7 +293,7 @@ body::after {
   background: var(--night);
   transform: translateY(-50%);
 }
-/* Bulunmamış ölüm: Boş, soluk etiket. */
+/* An unfound death: an empty, faded tag. */
 .death-list li[data-found="false"] {
   background: #5a4a36;
   color: #8f7d63;
@@ -303,7 +303,7 @@ body::after {
   color: #2b1a0c;
 }
 
-/* ---------- Kurtuluş: Gece yarısından sonra soluk bir sabah ışığı. ---------- */
+/* ---------- Survival: a pale morning light after midnight. ---------- */
 .won-screen {
   background: linear-gradient(180deg, #1c2b35 0%, #3f5866 55%, #c99a72 100%);
   animation: dawn 2.4s ease-out both;
@@ -314,7 +314,7 @@ body::after {
   }
 }
 
-/* ---------- Geri sarma: VHS kaset. ---------- */
+/* ---------- Rewind: a VHS tape. ---------- */
 .rewind::before {
   content: "";
   position: fixed;
@@ -352,9 +352,9 @@ body::after {
   }
 }
 
-/* ---------- Geniş ekran. ---------- */
+/* ---------- Wide screen. ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  /* Saat sol sütuna sığsın: Rakam kutuları göstergelere değmesin. */
+  /* The clock fits the left column: the digit boxes do not touch the meters. */
   .time {
     gap: 4px;
     font-size: clamp(56px, 7.5vh, 88px);
@@ -412,7 +412,7 @@ body::after {
   }
 }
 
-/* Büyük monitörler: Desktop.css'teki geniş sütunlar korunur, saat sütunu biraz genişler. */
+/* Large monitors: the wide columns from desktop.css stay; the clock column grows a little. */
 @media (min-width: 1600px) and (min-height: 900px) {
   .play {
     grid-template-columns: minmax(300px, 1fr) minmax(760px, 1120px) minmax(220px, 1fr);
@@ -422,7 +422,7 @@ body::after {
   }
 }
 
-/* ---------- Kartın fotoğrafı: Bantla tutturulmuş, beyaz kenarlı bir baskı. ---------- */
+/* ---------- The card's photo: a print with a white border, taped on. ---------- */
 .face[data-photo="true"] {
   display: flex;
   align-items: center;
@@ -439,7 +439,7 @@ body::after {
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
   transform: rotate(-2deg);
 }
-/* Her kartın fotoğrafı biraz farklı eğik dursun. */
+/* Each card's photo sits at a slightly different tilt. */
 .card.live[data-place="home"] .photo {
   transform: rotate(1.6deg);
 }
@@ -455,7 +455,7 @@ body::after {
   pointer-events: none;
   user-select: none;
 }
-/* Fotoğrafın üstündeki bant. */
+/* The tape over the photo. */
 .photo::before {
   content: "";
   position: absolute;
@@ -476,7 +476,7 @@ body::after {
     max-height: min(42vh, 360px);
   }
 }
-/* Kısa ekranlarda fotoğraf küçülür ki başlığın ve yazının üstüne binmesin. */
+/* On short screens the photo shrinks so it does not cover the title and text. */
 @media (max-height: 700px) {
   .photo {
     padding: 6px 6px 16px;

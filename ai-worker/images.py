@@ -1,54 +1,44 @@
-# Kart fotoğraflarını üretir: Sahneleri yazar, yapay zekâya çizdirir, seçilen kareyi oyuna koyar.
+# Makes the card photos: writes the scenes, has an AI draw them, puts the chosen frame into the game.
 #
-#   python images.py scenes first-day            Eksik sahneleri Gemini yazar. Dosyayı okuyup düzeltebilirsin.
-#   python images.py draw first-day              Her kart için 2 taslak çizer. Var olan taslağa dokunmaz.
+#   python images.py scenes first-day            Gemini writes the missing scenes. You can read and edit the file.
+#   python images.py draw first-day              Draws 2 drafts per card. Existing drafts are left alone.
 #   python images.py draw first-day bus --takes 3
 #   python images.py pick first-day bus=2 midnight=1@120,520,792,1024
-#                                                Seçilen taslağı filtreleyip oyuna koyar. @ sonrası kırpma kutusu.
+#                                                Develops the chosen draft and puts it in the game. After @ is a crop box.
 
-# Komut satırı için.
 import argparse
-# Cloudflare resmi metin olarak yolluyor.
 import base64
-# JSON dosyaları için.
 import json
-# Gizli anahtarları okumak için.
 import os
-# Kırpma kutusunu okumak için.
 import re
-# Dosya yolları için.
 from pathlib import Path
 
-# Cloudflare'e istek atmak için.
 import httpx
-# .env dosyasını okumak için.
 from dotenv import load_dotenv
-# Fotoğraf işlemek için.
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
-# Gemini cevabının kalıbı için.
 from pydantic import BaseModel
 
-# Bu dosyanın klasörü ve projenin kökü.
+# This file's folder and the project root.
 HERE = Path(__file__).parent
 STORIES = HERE.parent / "stories"
-# Kartların sahne tarifleri. Elle düzeltilebilsin diye ayrı dosyada.
+# Scene descriptions for the cards. In their own file so they can be edited by hand.
 SCENES = HERE / "scenes"
-# Ham taslaklar. GitHub'a gitmez.
+# Raw drafts. They do not go to GitHub.
 DRAFTS = HERE / "drafts" / "images"
 
-# Cloudflare'deki çizim modeli.
+# The drawing model on Cloudflare.
 FLUX_URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-# Bütün fotoğrafların ortak tarzı. Böylece bölümler aynı albümden çıkmış gibi durur.
+# The shared style of every photo, so all chapters look like the same album.
 STYLE = (
     "Black and white documentary photograph, 1970s 35mm film, heavy film grain, high contrast, "
     "slightly underexposed. No text, no logos, no readable signs, no faces visible."
 )
-# Bir kart için en fazla kaç taslak. Fatura şişmesin.
+# Most drafts per card, so the bill stays small.
 MAX_TAKES = 4
 # Width of a photo in the game. Sharp on a large desktop screen too.
 SIDE = 1400
 
-# Gemini'ye sahne yazdırma görevi.
+# The task for Gemini to write scenes.
 SCENE_INSTRUCTIONS = """
 You describe photos for the cards of Till Midnight, a swipe survival game where death comes back through small everyday choices.
 Each card gets one black and white photo of the moment it shows.
@@ -61,7 +51,7 @@ The cards:
 """
 
 
-# Gemini'nin cevabının kalıbı.
+# The shape of Gemini's answer.
 class Scene(BaseModel):
     card: str
     scene: str
@@ -71,18 +61,18 @@ class Scenes(BaseModel):
     scenes: list[Scene]
 
 
-# Bölümün kurallarını okur.
+# Reads the chapter's rules.
 def load_story(chapter):
     return json.loads((STORIES / chapter / "story.json").read_text(encoding="utf-8"))
 
 
-# Bölümün sahne dosyası. Yoksa boş.
+# The chapter's scene file. Empty if missing.
 def load_scenes(chapter):
     path = SCENES / f"{chapter}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-# Sahneleri kart sırasıyla yazar ki dosya okunaklı kalsın.
+# Writes the scenes in card order so the file stays readable.
 def save_scenes(chapter, scenes):
     order = [card["id"] for card in load_story(chapter)["cards"]]
     ordered = {card: scenes[card] for card in order if card in scenes}
@@ -91,14 +81,14 @@ def save_scenes(chapter, scenes):
     (SCENES / f"{chapter}.json").write_text(text, encoding="utf-8")
 
 
-# Sahnesi olmayan kartlar için Gemini'den sahne ister. Var olanlara dokunmaz.
+# Asks Gemini for scenes of cards that have none. Existing ones are left alone.
 def write_scenes(client, chapter, asker=None):
-    # Testte sahte Gemini verilebilsin. Gerçek çağrı sadece burada yüklenir.
+    # Tests can pass a fake Gemini. The real client is loaded only here.
     if asker is None:
         from gemini_client import ask as asker
     scenes = load_scenes(chapter)
     english = json.loads((STORIES / chapter / "en.json").read_text(encoding="utf-8"))["cards"]
-    # Sahnesi eksik kartların kimi ve metni.
+    # Who speaks and what the text is on cards without a scene.
     missing = {
         card["id"]: {"who": english[card["id"]]["who"], "text": english[card["id"]]["text"]}
         for card in load_story(chapter)["cards"]
@@ -107,7 +97,7 @@ def write_scenes(client, chapter, asker=None):
     if not missing:
         return []
     answer = asker(client, SCENE_INSTRUCTIONS + json.dumps(missing, ensure_ascii=False), Scenes)
-    # Gemini'nin uydurduğu kart kimlikleri atlanır.
+    # Card ids Gemini made up are skipped.
     added = [scene for scene in answer.scenes if scene.card in missing]
     for scene in added:
         scenes[scene.card] = scene.scene
@@ -115,16 +105,16 @@ def write_scenes(client, chapter, asker=None):
     return [scene.card for scene in added]
 
 
-# Kartlar için taslak çizer. Var olan taslağa dokunmaz, böylece yarıda kalırsa kaldığı yerden sürer.
+# Draws drafts for cards. Existing drafts are left alone, so an interrupted run picks up where it stopped.
 def draw(chapter, cards, takes, post=httpx.post):
     if not 1 <= takes <= MAX_TAKES:
         raise SystemExit(f"Takes must be between 1 and {MAX_TAKES}.")
     scenes = load_scenes(chapter)
-    # Sahnesi olmayan kart çizilemez.
+    # A card without a scene cannot be drawn.
     lost = [card for card in cards if card not in scenes]
     if lost:
         raise SystemExit(f"No scene for {', '.join(lost)}. Run: python images.py scenes {chapter}")
-    # Anahtarlar sadece ortamdan okunur, hiçbir yere yazılmaz.
+    # Keys are read only from the environment and never written anywhere.
     url = FLUX_URL.format(account=os.environ["CLOUDFLARE_ACCOUNT_ID"])
     headers = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"}
     folder = DRAFTS / chapter
@@ -137,7 +127,7 @@ def draw(chapter, cards, takes, post=httpx.post):
                 continue
             answer = post(url, headers=headers, json={"prompt": f"{STYLE} {scenes[card]}", "steps": 8}, timeout=120)
             body = answer.json()
-            # Hata mesajı anahtar içermez, ekrana yazılabilir.
+            # The error message holds no keys, so it can be printed.
             if not body.get("success"):
                 raise SystemExit(f"Cloudflare refused {card}-{take} ({answer.status_code}): {body.get('errors')}")
             path.write_bytes(base64.b64decode(body["result"]["image"]))
@@ -170,7 +160,7 @@ def develop(raw, crop=None):
     return ImageOps.colorize(image, black="#1a0f0c", white="#efe4cf", mid="#8a7560")
 
 
-# "midnight=1@120,520,792,1024" gibi bir seçimi kart, taslak ve kırpma kutusuna ayırır.
+# Splits a pick like "midnight=1@120,520,792,1024" into card, draft and crop box.
 def parse_pick(text):
     match = re.fullmatch(r"([a-z0-9-]+)=(\d+)(?:@(\d+),(\d+),(\d+),(\d+))?", text)
     if not match:
@@ -180,7 +170,7 @@ def parse_pick(text):
     return card, int(take), crop
 
 
-# Seçilen taslakları filtreleyip oyuna koyar ve kartlara fotoğraf adını yazar.
+# Develops the chosen drafts, puts them in the game and writes the photo name on the cards.
 def pick(chapter, choices):
     story = load_story(chapter)
     cards = {card["id"]: card for card in story["cards"]}
@@ -196,7 +186,7 @@ def pick(chapter, choices):
         develop(Image.open(draft), crop).save(images / f"{card}.jpg", quality=74, progressive=True, optimize=True)
         cards[card]["image"] = f"{card}.jpg"
         print(f"picked {card}-{take}")
-    # Hikâye dosyası Java'nın beklediği biçimde, sonda boş satır olmadan yazılır.
+    # The story file is written the way Java expects, with no trailing newline.
     (STORIES / chapter / "story.json").write_text(json.dumps(story, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
@@ -213,10 +203,9 @@ def main():
     picking.add_argument("chapter")
     picking.add_argument("choices", nargs="+", help="Like bus=2 or midnight=1@120,520,792,1024")
     args = parser.parse_args()
-    # Anahtarlar bu klasördeki .env dosyasından gelir.
+    # Keys come from the .env file in this folder.
     load_dotenv(HERE / ".env")
     if args.command == "scenes":
-        # Gemini paketi sadece burada gerekir.
         from google import genai
 
         added = write_scenes(genai.Client(), args.chapter)

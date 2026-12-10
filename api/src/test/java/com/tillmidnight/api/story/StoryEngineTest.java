@@ -1,64 +1,54 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Test kontrolleri.
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Kaydırma yönü.
 import com.tillmidnight.api.story.StoryEngine.Side;
-// Dosya okuma hatası.
 import java.io.IOException;
-// Metin kodlaması.
 import java.nio.charset.StandardCharsets;
-// Liste.
 import java.util.List;
-// Anahtar-değer.
 import java.util.Map;
-// JUnit test etiketi.
 import org.junit.jupiter.api.Test;
-// Her bölüm için aynı testi tekrar çalıştırmak için.
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
-// Test kaynak dosyalarını okumak için.
 import org.springframework.core.io.ClassPathResource;
 
-// Motorun testleri. Spring açılmaz, motor doğrudan oluşturulur.
+// Engine tests. Spring is not started; the engine is built directly.
 class StoryEngineTest {
 
-    // Gerçek bölüm.
+    // A real chapter.
     private final Story story = StoryLoader.loadChapter("first-day");
-    // Test edilen motor.
+    // The engine under test.
     private final StoryEngine engine = new StoryEngine();
 
-    // Tüm bölümler.
+    // Every chapter.
     static List<String> chapters() {
         return StoryLoader.chapterIds();
     }
 
-    // story-paths dosyasındaki her yol beklenen sonla biter. Web motoru aynı dosyayla test edilir.
+    // Every path in the story-paths file ends with the expected ending. The web engine is tested with the same file.
     @ParameterizedTest
     @MethodSource("chapters")
     void everyKnownPathEndsAsExpected(String id) throws IOException {
-        // Bölümü yükle.
+        // Load the chapter.
         Story chapter = StoryLoader.loadChapter(id);
-        // Satırlar "LRL stairs" biçiminde.
+        // Lines look like "LRL stairs".
         List<String> lines = new ClassPathResource("story-paths/" + id + ".txt")
                 .getContentAsString(StandardCharsets.UTF_8)
                 .lines()
                 .toList();
-        // Her satırı oynat.
+        // Play each line.
         for (String line : lines) {
             String[] parts = line.split(" ");
             List<Side> choices = parts[0].chars().mapToObj(c -> c == 'L' ? Side.LEFT : Side.RIGHT).toList();
             assertEquals(parts[1], engine.play(chapter, choices).endingId(), line);
         }
-        // Dosya boş olmamalı.
+        // The file must not be empty.
         assertTrue(lines.size() > 100);
     }
 
-    // Küçük bir test bölümü: Akıl biterse ölüm, bulunulan yere göre seçilir.
+    // A small test chapter: when Mind runs out, the death is chosen by the current place.
     private static final String MINI = """
             {"rules":{"formatVersion":2,"id":"mini","start":{"mind":1,"body":2},"maxMeter":5,
             "meters":[{"id":"mind","emoji":"x","endings":{"street":"m-street","home":"m-home","work":"m-work"}},
@@ -82,15 +72,15 @@ class StoryEngineTest {
             "win":{"title":"t","text":"t","hint":"h"}}}}}
             """;
 
-    // Gösterge biterse ölüm, o kartın yerine göre seçilir.
+    // When a meter runs out, the death is chosen by that card's place.
     @Test
     void anEmptyMeterKillsYouWhereYouAre() {
         Story mini = StoryLoader.parsePack(MINI).story();
-        // Evde akıl biter.
+        // Mind runs out at home.
         assertEquals("m-home", engine.play(mini, List.of(Side.RIGHT, Side.RIGHT)).endingId());
     }
 
-    // Tuzak kurulduysa tetikleyen seçim öldürür; aynı seçimde ilk tutan ölüm kazanır.
+    // If a trap was set, the choice that triggers it kills; on one choice the first death that holds wins.
     @Test
     void aTrapKillsWhenItIsTriggered() {
         Story mini = StoryLoader.parsePack(MINI).story();
@@ -98,17 +88,17 @@ class StoryEngineTest {
         assertEquals("flood", engine.play(mini, List.of(Side.RIGHT, Side.LEFT)).endingId());
     }
 
-    // Küçük bölüm de doğrulayıcıdan geçer.
+    // The small chapter passes the validator too.
     @Test
     void theMiniStoryIsValid() {
         Story mini = StoryLoader.parsePack(MINI).story();
         assertEquals(List.of(), new StoryValidator().validate(mini, List.of("en")));
     }
 
-    // Sakinleştirici aldın, bir saat sonra yıkanmış merdiveni seçtin.
+    // You took the sedative, then an hour later chose the freshly washed stairs.
     @Test
     void aSedativeKillsYouOnTheMoppedStairs() {
-        // Uzaklaş, haberler, bekle, otur, hastayım, sakinleştirici, merdiven.
+        // Walk away, news, wait, sit, I am sick, sedative, stairs.
         StoryEngine.Result result = engine.play(story, List.of(
                 Side.RIGHT, Side.RIGHT, Side.LEFT, Side.LEFT, Side.RIGHT, Side.LEFT, Side.LEFT));
 
@@ -117,7 +107,7 @@ class StoryEngineTest {
         assertEquals(7, result.cardsPlayed());
     }
 
-    // Yarım ya da fazla uzun koşu kabul edilmez.
+    // Unfinished or too long runs are rejected.
     @Test
     void rejectsInvalidRuns() {
         assertThrows(IllegalArgumentException.class, () -> engine.play(story, List.of(Side.LEFT)));
@@ -125,7 +115,7 @@ class StoryEngineTest {
                 Side.RIGHT, Side.RIGHT, Side.LEFT, Side.LEFT, Side.RIGHT, Side.LEFT, Side.LEFT, Side.LEFT)));
     }
 
-    // Hiç ayarlanmamış işaret false sayılır.
+    // A flag never set counts as false.
     @Test
     void treatsMissingFlagsAsFalse() {
         assertTrue(StoryEngine.holds(null, Map.of()));

@@ -1,62 +1,57 @@
-// React araçları.
 import { useEffect, useRef, useState } from "react";
-// Ses etkileri.
 import { type Level, setRinging, stopMoods } from "../audio/moods";
-// Ölüm cümlesi seçici.
 import { type Omen, knownOmens, pickOmen } from "../game/omens";
-// Parazit süresi.
 import { STATIC_MS } from "../components/TvStatic";
-// Tipler.
 import type { GameState, Story } from "../game/types";
 
-// Etkilerin başladığı gösterge değeri.
+// The meter value where the effects start.
 const EFFECT_LIMIT = 2;
-// Akıl düştüğü an: Sonuç cümlesi okunduktan sonra bir cümle.
+// When Mind drops: one line after the result sentence is read.
 const DROP_DELAY_MS = 900;
 const DROP_HOLD_MS = 900;
-// Akıl 1'deyken: Her beş saniyede bir kısa cümle. Kart okunabilsin diye kısa kalır.
+// When Mind is at 1: a short line every five seconds. Kept short so the card stays readable.
 const OMEN_EVERY_MS = 5000;
 const OMEN_HOLD_MS = 800;
-// Parazitin ortasında yazı değişir, böylece değişim görünmez.
+// The text changes in the middle of the static, so the change is not seen.
 const SWAP_MS = 110;
-// Yalan söyleyen saat: İki cümlenin arasında, bazen.
+// The lying clock: sometimes, between two lines.
 const LIE_AT_MS = 2500;
 const LIE_MS = 450;
 const LIE_CHANCE = 0.35;
 
-// Sürekli etkinin gücü: Gösterge 1'e düşünce açılır.
+// Strength of the lasting effect: turns on when the meter drops to 1.
 function levelOf(state: GameState, meter: string): Level {
   return state.meters[meter] <= 1 ? 1 : 0;
 }
 
-// Görünen parazit: id her seferinde yenidir, sound girişte cızırdar.
+// The visible static: id is new each time, sound hisses on the way in.
 export type StaticBurst = { id: number; sound: boolean };
 
-// Biten göstergelerin ekrandaki ve sesteki etkisi. Her bölümde aynı iki gösterge: akıl ve sağlık.
+// The on-screen and audio effects of meters running out. Every chapter has the same two meters: mind and body.
 export function useMeterEffects(story: Story, state: GameState) {
-  // Sürekli etkilerin gücü.
+  // Strength of the lasting effects.
   const mind = levelOf(state, "mind");
   const body = levelOf(state, "body");
 
-  // Tek seferlik göz kırpma: Sayaç değişince yeniden oynar.
+  // A one-off blink: plays again when the counter changes.
   const [blink, setBlink] = useState({ count: 0, deep: false });
-  // Görünen ölüm cümlesi, yazının üstündeki parazit ve yalan söyleyen saat.
+  // The death line shown, the static over the text, and the lying clock.
   const [omen, setOmen] = useState<Omen | null>(null);
   const [burst, setBurst] = useState<StaticBurst | null>(null);
   const [clockLie, setClockLie] = useState(false);
-  // Bir önceki göstergeler: Neyin düştüğünü anlamak için.
+  // The previous meters, to see what dropped.
   const previous = useRef(state.meters);
-  // Zamanlayıcılar en güncel durumu okusun diye.
+  // So timers read the latest state.
   const latest = useRef(state);
   latest.current = state;
-  // Son cümle: Aynısı üst üste gelmesin.
+  // The last line, so the same one never comes twice in a row.
   const lastOmen = useRef<Omen | null>(null);
-  // Parazitlere sıra numarası.
+  // A running number for each static.
   const burstId = useRef(0);
 
-  // Yazı paraziti ile kartın bir an başka bir cümleye dönüşmesi.
+  // Text static and the card briefly turning into another line.
   const hallucinate = (timers: number[], start: number, hold: number) => {
-    // Parazit başlar, yazı parazitin altında değişir, parazit kalkar.
+    // The static starts, the text changes under it, the static lifts.
     const glitch = (at: number, sound: boolean, change: () => void) => {
       timers.push(
         window.setTimeout(() => setBurst({ id: ++burstId.current, sound }), at),
@@ -64,51 +59,51 @@ export function useMeterEffects(story: Story, state: GameState) {
         window.setTimeout(() => setBurst(null), at + STATIC_MS),
       );
     };
-    // Giriş: Yeni cümle o an seçilir, böylece en güncel durumu bilir.
+    // In: the new line is picked at that moment, so it knows the latest state.
     glitch(start, true, () => {
       const next = pickOmen(story, latest.current, knownOmens(story), lastOmen.current);
       lastOmen.current = next;
       setOmen(next);
     });
-    // Dönüş: Kartın kendi metni.
+    // Back: the card's own text.
     glitch(start + hold, false, () => setOmen(null));
   };
 
-  // Sesleri güce göre ayarla.
+  // Set the sounds by strength.
   useEffect(() => setRinging(mind), [mind]);
-  // Oyun ekranından çıkınca hepsini sustur.
+  // Silence everything when leaving the game screen.
   useEffect(() => stopMoods, []);
 
-  // Göstergeler değişince düşüş etkilerini başlat.
+  // When the meters change, start the drop effects.
   useEffect(() => {
-    // Gösterge az önce düştü mü? Etkiler sadece gösterge 2 ve altına inince çalışır.
+    // Did a meter just drop? The effects run only when a meter goes to 2 or below.
     const dropped = (meter: string) =>
       state.meters[meter] < previous.current[meter] && state.meters[meter] <= EFFECT_LIMIT;
-    // Bekleyen zamanlayıcılar.
+    // Waiting timers.
     const timers: number[] = [];
-    // Sağlık: Göz bir kez kapanıp açılır. Sona yaklaştıkça daha derin.
+    // Body: the eye closes once and opens. Deeper as the end gets closer.
     if (dropped("body")) {
       setBlink((current) => ({ count: current.count + 1, deep: state.meters.body <= 1 }));
     }
-    // Akıl: Kart metni bir anlığına bir ölüm cümlesine dönüşür.
+    // Mind: the card text briefly turns into a death line.
     if (dropped("mind")) hallucinate(timers, DROP_DELAY_MS, DROP_HOLD_MS);
     previous.current = state.meters;
-    // Yeni kart gelirse eski bekleyenler iptal olur.
+    // If a new card comes, the old waiting ones are cancelled.
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
       setOmen(null);
       setBurst(null);
     };
-    // Sadece göstergeler değişince çalışsın.
+    // Run only when the meters change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.meters]);
 
-  // Akıl 1'deyken: Her beş saniyede bir ölüm cümlesi, arada bazen saat yalan söyler.
-  // Yeni kart gelince sayaç baştan başlar: Oyuncu okumaya başlar başlamaz cümle çıkmaz.
+  // When Mind is at 1: a death line every five seconds, and in between the clock sometimes lies.
+  // When a new card comes, the timer starts over, so no line appears as soon as the player starts reading.
   useEffect(() => {
-    // Akıl yerindeyse bir şey yok.
+    // If Mind is fine, nothing.
     if (mind === 0) return;
-    // Bekleyen zamanlayıcılar.
+    // Waiting timers.
     const timers: number[] = [];
     const cycle = () => {
       hallucinate(timers, 0, OMEN_HOLD_MS);
@@ -127,10 +122,10 @@ export function useMeterEffects(story: Story, state: GameState) {
       setBurst(null);
       setClockLie(false);
     };
-    // Akıl ya da kart değişince yeniden kur.
+    // Set up again when Mind or the card changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mind, state.index]);
 
-  // Ekranın ihtiyacı olanları döndür.
+  // Return what the screen needs.
   return { mind, body, blink, omen, burst, clockLie };
 }

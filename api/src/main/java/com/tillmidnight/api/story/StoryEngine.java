@@ -1,50 +1,45 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Değiştirilebilir anahtar-değer tablosu.
 import java.util.HashMap;
-// Liste arayüzü.
 import java.util.List;
-// Anahtar-değer arayüzü.
 import java.util.Map;
-// Spring'in "bu sınıfı sen yönet" etiketi.
 import org.springframework.stereotype.Component;
 
-// Hikâye motoru. Deterministik: aynı seçimler her zaman aynı sonu verir.
-// Web'deki engine.ts dosyası aynı kuralların kopyasıdır; ikisi aynı test dosyasıyla kontrol edilir.
+// The story engine. Deterministic: the same choices always give the same ending.
+// engine.ts in the web client is a copy of the same rules; both are checked with the same test file.
 @Component
 public class StoryEngine {
 
-    // Kaydırma yönü.
+    // Swipe direction.
     public enum Side { LEFT, RIGHT }
 
-    // Oyunun anlık hali. index: sıradaki kart. endingId doluysa oyun bitti.
+    // The game's current state. index: the next card. If endingId is set, the game is over.
     public record State(Map<String, Boolean> flags, Map<String, Integer> meters, int index, String endingId) {}
 
-    // Koşunun sonucu.
+    // The result of a run.
     public record Result(String endingId, boolean won, int cardsPlayed) {}
 
-    // Yeni bir oyun başlatır.
+    // Starts a new game.
     public State start(Story story) {
-        // Boş işaretler, başlangıç göstergeleri, ilk uygun kart.
+        // No flags, starting meters, the first card that fits.
         Map<String, Boolean> flags = Map.of();
         return new State(flags, story.start(), nextCard(story, flags, 0), null);
     }
 
-    // Oyuncunun önündeki kart.
+    // The card in front of the player.
     public Story.Card currentCard(Story story, State state) {
-        // Sıradaki kart.
+        // The next card.
         return story.cards().get(state.index());
     }
 
-    // Bir seçimi uygular ve yeni durumu döndürür. Eski durum değişmez.
+    // Applies a choice and returns the new state. The old state does not change.
     public State step(Story story, State state, Side side) {
-        // Şu anki kart.
+        // The current card.
         Story.Card card = currentCard(story, state);
-        // Seçilen taraf.
+        // The chosen side.
         Story.Choice choice = side == Side.LEFT ? card.left() : card.right();
 
-        // Ölüm koşulları, seçimin işaretleri eklenmeden önceki duruma bakar. İlk tutan kazanır.
+        // Death conditions look at the state before the choice's flags are added. The first that holds wins.
         if (choice.deaths() != null) {
             for (Story.Death death : choice.deaths()) {
                 if (holds(death.when(), state.flags())) {
@@ -53,109 +48,102 @@ public class StoryEngine {
             }
         }
 
-        // İşaretleri kopyala ve seçimin işaretlerini ekle.
+        // Copy the flags and add the choice's flags.
         Map<String, Boolean> flags = new HashMap<>(state.flags());
-        // set boş olabilir.
+        // set may be empty.
         if (choice.set() != null) {
             flags.putAll(choice.set());
         }
 
-        // Göstergeleri kopyala ve etkileri uygula.
+        // Copy the meters and apply the effects.
         Map<String, Integer> meters = new HashMap<>(state.meters());
-        // effects boş olabilir.
+        // effects may be empty.
         if (choice.effects() != null) {
-            // Her etkiyi dön.
             for (Map.Entry<String, Integer> effect : choice.effects().entrySet()) {
-                // 0 ile en yüksek değer arasında tut.
+                // Keep it between 0 and the maximum.
                 int value = meters.get(effect.getKey()) + effect.getValue();
                 meters.put(effect.getKey(), Math.min(story.maxMeter(), Math.max(0, value)));
             }
         }
 
-        // Sıfıra inen gösterge varsa dosyadaki sırayla ilki, bu kartın yerine göre oyunu bitirir.
+        // If a meter hit zero, the first one in file order ends the game based on this card's place.
         for (Story.Meter meter : story.meters()) {
             if (meters.get(meter.id()) <= 0) {
                 return new State(flags, meters, state.index(), meter.endings().get(card.place()));
             }
         }
-        // Sıradaki uygun kart.
+        // The next card that fits.
         int next = nextCard(story, flags, state.index() + 1);
-        // Kart kalmadıysa gece yarısına ulaşıldı.
+        // No cards left: midnight was reached.
         if (next < 0) {
             return new State(flags, meters, next, winningEnding(story, flags));
         }
-        // Oyun sürüyor.
+        // The game goes on.
         return new State(flags, meters, next, null);
     }
 
-    // Bir seçim listesini baştan oynatır. Sunucu, tarayıcının sonucuna güvenmek yerine bunu çalıştırır.
+    // Replays a list of choices from the start. The server runs this instead of trusting the browser's result.
     public Result play(Story story, List<Side> choices) {
-        // Oyunu başlat.
+        // Start the game.
         State state = start(story);
-        // Kaç kart oynandı.
+        // How many cards were played.
         int played = 0;
-        // Seçimleri sırayla uygula.
+        // Apply the choices in order.
         for (Side side : choices) {
-            // Oyun bittiyse fazladan seçim geçersizdir.
+            // Extra choices after the game ended are invalid.
             if (state.endingId() != null) {
                 throw new IllegalArgumentException("Too many choices");
             }
-            // Seçimi uygula.
             state = step(story, state, side);
-            // Sayacı artır.
             played++;
         }
-        // Seçimler bitti ama oyun bitmediyse koşu yarımdır.
+        // Choices ran out but the game did not end, so the run is unfinished.
         if (state.endingId() == null) {
             throw new IllegalArgumentException("Run is not finished");
         }
-        // Sonun kazanç olup olmadığını bul.
+        // Find out whether the ending is a win.
         String endingId = state.endingId();
         boolean won = story.endings().stream().anyMatch(e -> e.id().equals(endingId) && e.won());
-        // Sonucu döndür.
         return new Result(endingId, won, played);
     }
 
-    // Verilen koşullar tutuyor mu? Hiç ayarlanmamış işaret false sayılır. Koşul yoksa true.
+    // Do the given conditions hold? A flag never set counts as false. No conditions means true.
     public static boolean holds(Map<String, Boolean> condition, Map<String, Boolean> flags) {
-        // Koşul yok.
+        // No conditions.
         if (condition == null) {
             return true;
         }
-        // Her koşulu dön.
         for (Map.Entry<String, Boolean> entry : condition.entrySet()) {
-            // Değer beklenenden farklıysa tutmuyor.
+            // If a value differs from the expected one, it does not hold.
             if (flags.getOrDefault(entry.getKey(), false) != entry.getValue()) {
                 return false;
             }
         }
-        // Hepsi tuttu.
+        // All of them held.
         return true;
     }
 
-    // from sırasından başlayarak koşulu tutan ilk kartı bulur. Yoksa -1.
+    // Finds the first card from index from whose condition holds. -1 if none.
     private int nextCard(Story story, Map<String, Boolean> flags, int from) {
-        // Kartları dön.
         for (int i = from; i < story.cards().size(); i++) {
-            // Koşul tutuyorsa bu karttır.
+            // If the condition holds, this is the card.
             if (holds(story.cards().get(i).when(), flags)) {
                 return i;
             }
         }
-        // Kart kalmadı.
+        // No cards left.
         return -1;
     }
 
-    // Koşulu tutan ilk kurtuluş sonunu bulur.
+    // Finds the first survival ending whose condition holds.
     private String winningEnding(Story story, Map<String, Boolean> flags) {
-        // Sonları dön.
         for (Story.Ending ending : story.endings()) {
-            // Kurtuluşsa ve koşul tutuyorsa bu sondur.
+            // A survival whose condition holds is the one.
             if (ending.won() && holds(ending.when(), flags)) {
                 return ending.id();
             }
         }
-        // Doğrulayıcı bunu önler, yine de net bir hata verelim.
+        // The validator prevents this, but give a clear error anyway.
         throw new IllegalStateException("No winning ending matches");
     }
 }

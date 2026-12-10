@@ -1,133 +1,113 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.web;
 
-// Listede bu eleman olmalı.
 import static org.hamcrest.Matchers.hasItem;
-// Sahte POST isteği oluşturur.
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-// Cevaptaki JSON alanlarını kontrol eder.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
-// Metin kodlaması.
 import java.nio.charset.StandardCharsets;
-// Test etiketi.
 import org.junit.jupiter.api.Test;
-// Spring'in nesne verme etiketi.
 import org.springframework.beans.factory.annotation.Autowired;
-// Uygulamayı test içinde başlatan etiket.
 import org.springframework.boot.test.context.SpringBootTest;
-// MockMvc'yi otomatik ayarlayan etiket.
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-// Test dosyalarını okur.
 import org.springframework.core.io.ClassPathResource;
-// İstek gövdesinin JSON olduğunu belirtmek için.
 import org.springframework.http.MediaType;
-// Gerçek sunucu açmadan HTTP isteği denemeye yarar.
 import org.springframework.test.web.servlet.MockMvc;
-// İstek sonucunu kontrol etmeye yarar.
 import org.springframework.test.web.servlet.ResultActions;
 
-// Uygulamayı başlat.
+// Start the app.
 @SpringBootTest
-// MockMvc'yi hazırla.
+// Set up MockMvc.
 @AutoConfigureMockMvc
-// Hikâye denetiminin testleri. Sağlam hikâyeyi bozup yakalandığını kontrol eder.
+// Tests for the story check. Breaks a sound story and checks that it is caught.
 class InternalApiTest {
 
-    // Spring, MockMvc nesnesini buraya verir.
+    // Spring passes MockMvc in.
     @Autowired
     private MockMvc mockMvc;
 
-    // Bu metot bir test.
     @Test
-    // Sağlam hikâye geçmeli.
+    // A sound story must pass.
     void acceptsTheStory() throws Exception {
-        // Hikâyeyi gönder.
+        // Send the story.
         validate(pack())
-                // Geçerli.
+                // Valid.
                 .andExpect(jsonPath("$.valid").value(true))
-                // Analiz gelmeli.
+                // The analysis must come back.
                 .andExpect(jsonPath("$.analysis.survivalPercent").isNumber());
     }
 
-    // Bu metot bir test.
     @Test
-    // Bozuk JSON açıklama döndürmeli.
+    // Broken JSON must return an explanation.
     void reportsBrokenJson() throws Exception {
-        // Yarım JSON.
+        // Half a JSON.
         validate("{ not json").andExpect(jsonPath("$.valid").value(false));
     }
 
-    // Bu metot bir test.
     @Test
-    // Eksik çeviri yakalanmalı.
+    // A missing translation must be caught.
     void reportsAMissingTranslation() throws Exception {
-        // Başlığın Lehçesini sil.
+        // Delete the Polish title.
         validate(pack().replace("\"Pierwszy dzień\"", "\"\""))
-                // Hata mesajı gelmeli.
+                // An error message must come back.
                 .andExpect(jsonPath("$.errors", hasItem("title: missing language pl")));
     }
 
-    // Bu metot bir test.
     @Test
-    // Olmayan sona giden seçim yakalanmalı.
+    // A choice leading to an ending that does not exist must be caught.
     void reportsAnUnknownEnding() throws Exception {
-        // Ölüm sonunu boz.
+        // Break the death ending.
         validate(pack().replace("\"ending\": \"balcony\"", "\"ending\": \"ghost\""))
-                // Hata mesajı gelmeli.
+                // An error message must come back.
                 .andExpect(jsonPath("$.errors", hasItem("Card locked left: unknown ending ghost")));
     }
 
-    // Bu metot bir test.
     @Test
-    // Çeviri yapılmadan önce sadece İngilizce taslak geçebilmeli.
+    // Before translation, an English-only draft must be able to pass.
     void acceptsADraftWithOneLanguage() throws Exception {
-        // Sadece İngilizce gönder.
+        // Send only English.
         validate("{\"rules\":%s,\"texts\":{\"en\":%s}}".formatted(file("story"), file("en")))
-                // Geçerli.
+                // Valid.
                 .andExpect(jsonPath("$.valid").value(true));
     }
 
-    // Bu metot bir test.
     @Test
-    // Hiçbir kartın kullanmadığı metin, yanlış yazılmış kimlik demektir.
+    // A text no card uses means a mistyped id.
     void reportsAnUnusedText() throws Exception {
-        // Kart kimliğini boz.
+        // Break the card id.
         validate(pack().replace("\"bus\": {", "\"buss\": {"))
-                // Geçersiz.
+                // Invalid.
                 .andExpect(jsonPath("$.valid").value(false));
     }
 
-    // Bu metot bir test.
     @Test
-    // Yapay zekânın yazdığı bozuk yapı sunucuyu düşürmemeli, rapor olarak dönmeli.
+    // A broken structure written by the AI must not crash the server; it must come back as a report.
     void reportsACardWithoutAChoiceInsteadOfCrashing() throws Exception {
-        // Tek kartlı, sol tarafı olmayan paket.
+        // A one-card package with no left side.
         String rules = "{\"id\":\"x\",\"start\":{},\"meters\":[],\"endings\":[],"
                 + "\"cards\":[{\"id\":\"a\",\"right\":{}}]}";
         String english = "{\"cards\":{\"a\":{\"left\":{\"label\":\"Go\"},\"right\":{\"label\":\"Stay\"}}}}";
-        // İsteği gönder.
+        // Send the request.
         validate("{\"rules\":%s,\"texts\":{\"en\":%s}}".formatted(rules, english))
-                // 200 ve geçersiz.
+                // 200 and invalid.
                 .andExpect(jsonPath("$.valid").value(false));
     }
 
-    // Yardımcı metot: Bölümün tamamını paket olarak verir.
+    // Helper: gives the whole chapter as a package.
     private String pack() throws Exception {
-        // Kurallar ve üç dil.
+        // Rules and three languages.
         return "{\"rules\":%s,\"texts\":{\"en\":%s,\"tr\":%s,\"pl\":%s}}"
                 .formatted(file("story"), file("en"), file("tr"), file("pl"));
     }
 
-    // Yardımcı metot: Bölüm klasöründen bir dosya okur.
+    // Helper: reads a file from the chapter folder.
     private String file(String name) throws Exception {
-        // UTF-8 olarak oku.
+        // Read it as UTF-8.
         return new ClassPathResource("stories/first-day/" + name + ".json").getContentAsString(StandardCharsets.UTF_8);
     }
 
-    // Yardımcı metot: POST /internal/validate isteği gönderir.
+    // Helper: sends a POST /internal/validate request.
     private ResultActions validate(String json) throws Exception {
-        // Gövdesi JSON olan isteği gönder.
+        // Send a request with a JSON body.
         return mockMvc.perform(post("/internal/validate").contentType(MediaType.APPLICATION_JSON).content(json));
     }
 }

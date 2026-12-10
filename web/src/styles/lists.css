@@ -1,4 +1,4 @@
-/* Geri sarma. */
+/* Rewind. */
 .rewind {
   position: fixed;
   inset: 0;
@@ -20,12 +20,12 @@
   }
 }
 
-/* Ölüm listesi. */
+/* Death list. */
 .list-screen {
   justify-content: flex-start;
   padding-top: 8px;
 }
-/* Düğme hep görünsün, sadece liste kayar. */
+/* The button always shows; only the list scrolls. */
 .death-list {
   display: grid;
   flex: 1;

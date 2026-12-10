@@ -1,22 +1,19 @@
-// React araçları.
 import { useEffect, useRef, useState } from "react";
-// Sesler.
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
 import { unlockAudio } from "../audio/synth";
-// Tip.
 import type { Side } from "../game/types";
 
-// Karar eşiği: Kart bu kadar piksel kayarsa seçim yapılmış sayılır.
+// Decision line: if the card moves this many pixels, the choice is made.
 const THRESHOLD = 80;
 // A quick flick also counts, even if the card moved less than the threshold (pixels per millisecond).
 const FLICK_SPEED = 0.45;
 // A flick still has to move the card a little, so a tap is never a choice.
 const FLICK_MIN = 30;
-// Kartın uçuş süresi. Must match the .card.live[data-leaving] transition in play.css.
+// How long the card flies. Must match the .card.live[data-leaving] transition in play.css.
 const FLING_MS = 320;
 
-// Hareket azaltma tercihi açık mı?
+// Does the player prefer reduced motion?
 const prefersCalm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Where the card is and how it is held.
@@ -45,23 +42,23 @@ export function cardTransform({ dx, dy, leaving }: CardPose, screenWidth: number
   return `translate3d(${dx}px, ${Math.round(dy * 0.15)}px, 0) rotate(${Number(tilt.toFixed(2))}deg)`;
 }
 
-// Kart kaydırma davranışı: Parmak, düğme ve ok tuşları hepsi buradan geçer.
+// Card swipe behaviour: finger, buttons and arrow keys all go through here.
 // locked: While the tutorial is open, the card can't be chosen.
 export function useSwipe(onChoose: (side: Side) => void, locked = false) {
-  // Kartın konumu: Parmak kadar kayar.
+  // The card's position: it moves with the finger.
   const [dx, setDx] = useState(0);
   const [dy, setDy] = useState(0);
-  // Parmak kartta mı?
+  // Is a finger on the card?
   const [moving, setMoving] = useState(false);
-  // Kart uçuyor mu? Uçarken yeni dokunuş alınmaz.
+  // Is the card flying? No new touch is taken while it flies.
   const [leaving, setLeaving] = useState<Side | null>(null);
-  // Farenin üzerinde durduğu seçim. Tarayıcıda kaydırmadan önizleme sağlar.
+  // The choice the mouse is over. Gives a preview without swiping in a browser.
   const [hover, setHover] = useState<Side | null>(null);
-  // Parmağın başladığı yer.
+  // Where the finger started.
   const start = useRef({ x: 0, y: 0 });
   // The last two finger positions, to know how fast the card was thrown.
   const trail = useRef<{ x: number; t: number }[]>([]);
-  // Karar eşiğini geçti mi? Tık sesi bir kez çalsın diye.
+  // Did it cross the decision line? So the tick plays only once.
   const past = useRef(false);
   // The latest distance, read on release: fast flicks end before React has drawn the last move.
   const lastDx = useRef(0);
@@ -72,17 +69,17 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
   const pending = useRef<{ dx: number; dy: number } | null>(null);
   const frame = useRef(0);
 
-  // Kartı uçurur, sonra seçimi uygular.
+  // Flies the card away, then applies the choice.
   const fling = (side: Side) => {
-    // Uçarken tekrar seçilemez.
+    // No choosing again while it flies.
     if (leaving || locked) return;
-    // Ses motorunu garantiye al.
+    // Make sure the audio engine is on.
     unlockAudio();
-    // Hışırtı ve küçük titreşim.
+    // A swish and a small vibration.
     sfx.swipe();
     vibrate(15);
     setLeaving(side);
-    // Animasyon bitince seçimi uygula.
+    // Apply the choice when the animation ends.
     window.setTimeout(
       () => {
         setLeaving(null);
@@ -96,7 +93,7 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
     );
   };
 
-  // Klavyedeki ok tuşları.
+  // Arrow keys on the keyboard.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") fling("left");
@@ -114,10 +111,10 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
     return b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0;
   };
 
-  // Kartın üzerine bağlanacak parmak olayları.
+  // Pointer events bound to the card.
   const handlers = {
     onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
-      // Uçarken dokunma yok.
+      // No touch while flying.
       if (leaving || locked) return;
       held.current = true;
       setMoving(true);
@@ -127,7 +124,7 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
       event.currentTarget.setPointerCapture?.(event.pointerId);
     },
     onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
-      // Parmak kartta değilse geç.
+      // Skip if the finger is not on the card.
       if (!held.current) return;
       const moved = event.clientX - start.current.x;
       lastDx.current = moved;
@@ -145,7 +142,7 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
       trail.current = [...trail.current, { x: event.clientX, t: now }].filter(
         (point) => now - point.t < 100,
       );
-      // Eşik geçilince tık.
+      // A tick when the line is crossed.
       const over = Math.abs(moved) > THRESHOLD;
       if (over && !past.current) {
         sfx.snap();
@@ -154,7 +151,7 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
       past.current = over;
     },
     onPointerUp: () => {
-      // Parmak kalktı.
+      // The finger lifted.
       if (!held.current) return;
       held.current = false;
       setMoving(false);
@@ -177,15 +174,15 @@ export function useSwipe(onChoose: (side: Side) => void, locked = false) {
     },
   };
 
-  // Kartın anlık dönüşümü. Pointing at a choice on a computer does not move the card:
+  // The card's current transform. Pointing at a choice on a computer does not move the card:
   // the choice is only stamped on it.
   const transform = cardTransform({ dx, dy, leaving }, window.innerWidth);
   // How far the card has been pulled, from 0 to 1.
   const pull = leaving ? 1 : Math.min(1, Math.abs(dx) / 220);
 
-  // Sürüklenen yön. Küçük titremeler sayılmaz.
+  // The direction dragged. Small jitters do not count.
   const side: Side | null = Math.abs(dx) > 14 ? (dx > 0 ? "right" : "left") : hover;
 
-  // Ekranın ihtiyacı olanları döndür.
+  // Return what the screen needs.
   return { dx, side, moving, leaving, pull, transform, handlers, fling, setHover };
 }

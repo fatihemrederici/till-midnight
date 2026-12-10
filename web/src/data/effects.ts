@@ -1,20 +1,19 @@
-// Efekt ayarı: "Tam" ya da "Az". Az seçilince göz kapakları, kalp atışı ve parazit kapanır, sesler kalır.
 import { readValue, writeValue } from "./storage";
 
-// Kayıt anahtarı.
+// Storage key.
 const KEY = "effects";
 
-// Efektler azaltılmış mı?
+// Are effects reduced?
 export function isLowEffects(): boolean {
   return readValue(KEY) === "low";
 }
 
-// Ayarı sayfaya uygular: CSS, html etiketindeki data-effects değerine bakar.
+// Applies the setting to the page: CSS reads data-effects on the html tag.
 export function applyEffects(): void {
   document.documentElement.dataset.effects = isLowEffects() ? "low" : "full";
 }
 
-// Ayarı değiştirir ve uygular.
+// Changes the setting and applies it.
 export function setLowEffects(low: boolean): void {
   writeValue(KEY, low ? "low" : "full");
   applyEffects();

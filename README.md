@@ -11,6 +11,8 @@
 
 Three chapters, playable in English, Turkish and Polish, with the language switching instantly mid-game.
 
+**[Play it in your browser](https://till-midnight.pages.dev)** Free, no sign-up, works on phones and computers. On a phone, *Add to Home Screen* opens it full screen like an app.
+
 <p align="center">
   <img src="docs/screenshots/gameplay.webp" alt="Playing The Countdown: the title screen, the vision, waking up and the first cards" width="800">
 </p>

@@ -1,4 +1,4 @@
-// Havaalanı tabelası gibi saat: Değişen her rakam yukarıdan çevrilerek gelir.
+// A clock like an airport board: every digit that changes flips in from above.
 export function Clock({ value, lie }: { value: string; lie: boolean }) {
   return (
     <div className="time" data-lie={lie} aria-label={value}>
@@ -8,7 +8,7 @@ export function Clock({ value, lie }: { value: string; lie: boolean }) {
             :
           </span>
         ) : (
-          // key rakamı da içerir: Sadece değişen rakam yeniden çizilir ve çevrilir.
+          // key holds the digit too: only the changed digit is drawn again and flipped.
           <span className="digit" key={`${i}-${char}`} aria-hidden="true">
             {char}
           </span>

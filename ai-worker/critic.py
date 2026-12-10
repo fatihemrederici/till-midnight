@@ -1,10 +1,8 @@
-# Verinin kalıbını tanımlamak için.
 from pydantic import BaseModel
 
-# Gemini çağrısı.
 from gemini_client import ask
 
-# Eleştirmenin görevi. Kesin kurallar chapter_checks.py'de, burada sadece insan yargısı gereken şeyler var.
+# The critic's task. Strict rules live in chapter_checks.py; this covers only what needs human judgement.
 INSTRUCTIONS = """
 You are a harsh story editor for Till Midnight, a swipe survival game where death comes back through small everyday choices.
 Judge this chapter as a player would. Most drafts deserve a score below 7.
@@ -23,13 +21,13 @@ The chapter:
 """
 
 
-# Eleştirmenin cevabının kalıbı.
+# The shape of the critic's answer.
 class Critique(BaseModel):
     score: int
     problems: list[str]
 
 
-# Bölümü eleştirmene okutur.
+# Has the critic read the chapter.
 def review(client, chapter):
-    # Bölümü metin olarak ekleyip sor.
+    # Ask with the chapter added as text.
     return ask(client, INSTRUCTIONS + chapter.model_dump_json(), Critique)

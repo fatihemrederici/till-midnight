@@ -1,14 +1,10 @@
-// React'i HTML sayfasına bağlayan fonksiyon.
 import { createRoot } from "react-dom/client";
-// Efekt ayarı.
 import { applyEffects } from "./data/effects";
-// Ana bileşenimiz.
 import { App } from "./App";
-// Stiller.
 import "./styles/index.css";
 
-// index.html içindeki root kutusunu bul ve uygulamayı oraya çiz.
-// StrictMode yok: Geliştirme sırasında efektleri iki kez çalıştırıyor, bu da her sesi iki kez çaldırırdı.
-// Efekt ayarını ilk çizimden önce uygula.
+// Find the root box in index.html and draw the app there.
+// No StrictMode: in development it runs effects twice, which would play every sound twice.
+// Apply the effects setting before the first draw.
 applyEffects();
 createRoot(document.getElementById("root")!).render(<App />);

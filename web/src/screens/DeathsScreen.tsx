@@ -1,13 +1,9 @@
-// Dil ve ses düğmeleri.
 import { Controls } from "../components/Controls";
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Yazılar.
 import { UI } from "../i18n/ui";
-// Ortak özellikler.
 import type { ScreenProps } from "./types";
 
-// Bulunan ölümler listesi. Bulunmayanlar gizli kalır.
+// The list of deaths found. Unfound ones stay hidden.
 export function DeathsScreen({
   story,
   language,
@@ -15,9 +11,9 @@ export function DeathsScreen({
   found,
   onBack,
 }: ScreenProps & { found: string[]; onBack: () => void }) {
-  // Sadece bulunabilen ölümler, dosyadaki sırayla.
+  // Only deaths that can be found, in file order.
   const deaths = story.endings.filter((ending) => story.deaths.includes(ending.id));
-  // Bulunan ölüm sayısı.
+  // Number of deaths found.
   const foundCount = deaths.filter((ending) => found.includes(ending.id)).length;
   return (
     <div className="app">

@@ -1,21 +1,15 @@
-// React araçları.
 import { useEffect } from "react";
-// Sesler.
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
-// Dil ve ses düğmeleri.
 import { Controls } from "../components/Controls";
-// Tipler.
+import { FeedbackLink } from "../components/FeedbackLink";
 import type { Ending } from "../game/types";
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Yazılar.
 import { UI } from "../i18n/ui";
-// Ortak özellikler.
 import type { ScreenProps } from "./types";
 
-// Kurtuluş ekranı.
+// The survival screen.
 export function WinScreen({
   language,
   onLanguage,
@@ -29,7 +23,7 @@ export function WinScreen({
   onAgain: () => void;
   onChapters: () => void;
 }) {
-  // Ekran açılınca: Akor ve sessizlik.
+  // When the screen opens: a chord and silence.
   useEffect(() => {
     sfx.win();
     vibrate(30);
@@ -52,6 +46,7 @@ export function WinScreen({
         <button className="link" onClick={onChapters}>
           {UI.chapters[language]}
         </button>
+        <FeedbackLink language={language} />
       </div>
     </div>
   );

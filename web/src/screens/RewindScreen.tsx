@@ -1,15 +1,12 @@
-// React araçları.
 import { useEffect, useState } from "react";
-// Sesler.
 import { setDrone } from "../audio/ambience";
 import { sfx } from "../audio/sfx";
-// Saat hesapları.
 import { formatMinutes, toMinutes } from "../game/clock";
 
-// Geri sarmanın süresi.
+// How long the rewind lasts.
 const REWIND_MS = 1100;
 
-// Zamanın geri sarılması: Saat hızla geriye akar, sonra oyun başlar.
+// Time rewinding: the clock runs back fast, then the game starts.
 export function RewindScreen({
   from,
   to,
@@ -19,23 +16,23 @@ export function RewindScreen({
   to: string;
   onDone: () => void;
 }) {
-  // Ekranda görünen dakika.
+  // The minute shown on screen.
   const [now, setNow] = useState(toMinutes(from));
 
   useEffect(() => {
-    // Hareket azaltma açıksa hemen geç.
+    // If reduced motion is on, skip at once.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       onDone();
       return;
     }
-    // Geri sarma sesi.
+    // Rewind sound.
     sfx.rewind();
     setDrone(0.06);
-    // Başlangıç anı ve saatler.
+    // Start time and clocks.
     const started = performance.now();
     const start = toMinutes(from);
     const end = toMinutes(to);
-    // Her karede saati güncelle.
+    // Update the clock every frame.
     let frame = requestAnimationFrame(function update(time) {
       const progress = Math.min(1, (time - started) / REWIND_MS);
       setNow(Math.round(start + (end - start) * progress * progress));
@@ -43,7 +40,7 @@ export function RewindScreen({
       else onDone();
     });
     return () => cancelAnimationFrame(frame);
-    // Sadece ekran açılınca çalışsın.
+    // Run only when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

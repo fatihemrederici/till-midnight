@@ -1,7 +1,6 @@
-// Tipler.
 import type { Language, Story } from "../game/types";
 
-// Çoğu ekranın ortak aldığı şeyler.
+// What most screens take in common.
 export type ScreenProps = {
   story: Story;
   language: Language;

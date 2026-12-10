@@ -1,36 +1,20 @@
-// Dil ve ses düğmeleri.
 import { Controls } from "../components/Controls";
-// Göstergeler.
 import { Meters } from "../components/Meters";
-// Kaydırılan kart.
 import { SwipeCard } from "../components/SwipeCard";
 // The photo of the place behind the cards.
 import { PlaceBackdrop } from "../components/PlaceBackdrop";
-// Motor.
 import { choose, currentCard } from "../game/engine";
-// Biten göstergelerin ekran etkileri.
 import { Blink, Eyelids, HeartPulse } from "../components/MeterEffects";
-// Saat hesapları.
 import { dayPhase, dayProgress, toMinutes } from "../game/clock";
-// Çevrilen rakamlı saat.
 import { Clock } from "../components/Clock";
-// Ölüm cümlesinin metni.
 import { omenText } from "../game/omens";
-// Tipler.
 import type { GameState, Side } from "../game/types";
-// Sesli geri bildirim.
 import { useGameFeedback } from "../hooks/useGameFeedback";
-// Biten göstergelerin etkisi.
 import { useMeterEffects } from "../hooks/useMeterEffects";
-// Kaydırma davranışı.
 import { useSwipe } from "../hooks/useSwipe";
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Yazılar.
 import { UI } from "../i18n/ui";
-// Ortak özellikler.
 import type { ScreenProps } from "./types";
-// Fotoğrafları önceden yüklemek için.
 import { useEffect, useState } from "react";
 // First-game tutorial and the low meter hint.
 import { Tutorial, type TutorialStep } from "../components/Tutorial";
@@ -41,15 +25,13 @@ import {
   tutorialSeen,
 } from "../hooks/useTutorial";
 import { lowMeterText, metersText, TUTORIAL, type MeterName } from "../i18n/tutorial";
-// Photo addresses.
 import { imagesOf, placePhoto } from "../data/images";
 // Phone notifications and the cracked screen of death.
 import { Pings } from "../components/Pings";
 import { type DeathMoment, DeathMomentOverlay, prepareDeath } from "../components/DeathMoment";
-// Arka plan müziği.
 import { setScore, stopScore } from "../audio/score";
 
-// Son saatin başladığı dakika: 23:00.
+// The minute the last hour starts: 23:00.
 const LAST_HOUR = 23 * 60;
 // How long the low meter hint stays on screen.
 const HINT_MS = 6000;
@@ -57,7 +39,7 @@ const HINT_MS = 6000;
 // Devices with a mouse also get the arrow keys explained.
 const hasKeyboard = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// Oyun ekranı: Saat, göstergeler ve kaydırılan kart.
+// The play screen: clock, meters and the swiped card.
 export function PlayScreen({
   story,
   language,
@@ -76,24 +58,24 @@ export function PlayScreen({
   // The second the clock stopped at.
   moment?: DeathMoment | null;
 }) {
-  // Şu anki kart.
+  // The current card.
   const card = currentCard(story, state);
-  // Kartın gerçek saati ve ekranda görünen saati. Mutfak saati gibi yalan söyleyebilir.
+  // The card's real time and the time shown. Like the kitchen clock, it can lie.
   const time = card.time;
   const shown = card.shownTime ?? time;
   // The tutorial shows in the player's first game, until they finish or skip it.
   const [touring, setTouring] = useState(() => !tutorialSeen());
   // The low meter hint, shown once ever.
   const [hint, setHint] = useState<string | null>(null);
-  // Parmak, düğme ve klavye.
+  // Finger, buttons and keyboard.
   const swipe = useSwipe(onChoose, touring || dying);
-  // Son saat: 23:00'ten sonra.
+  // The last hour: after 23:00.
   const late = toMinutes(time) >= LAST_HOUR;
-  // Kalp, uğultu ve darbe.
+  // Heartbeat, hum and hits.
   const { danger, hit } = useGameFeedback(story, state, card.id, late);
-  // Biten göstergenin etkisi.
+  // The effect of a meter running out.
   const effects = useMeterEffects(story, state);
-  // Görünen ölüm cümlesi.
+  // The death line shown.
   const hallucination = effects.omen === null ? null : omenText(story, effects.omen, language);
   // The breaking glass is loaded in the background once the game is running.
   useEffect(() => {
@@ -113,13 +95,13 @@ export function PlayScreen({
       if (upcoming.image) new Image().src = `${imagesOf(story.id)}/${upcoming.image}`;
     }
   }, [story, state]);
-  // Arka plan müziği ve ortam sesi kartın saatine ve yerine göre değişir.
+  // Background music and ambience change with the card's time and place.
   useEffect(() => {
     setScore(card.time, card.place);
   }, [card.time, card.place]);
-  // Ekrandan çıkınca (ölüm ya da gece yarısı) müzik bir anda kesilir.
+  // When the screen closes (death or midnight), the music cuts off at once.
   useEffect(() => () => stopScore(), []);
-  // Kaydırılan seçimin etkileyeceği göstergeler.
+  // Meters the swiped choice will affect.
   const affected = swipe.side ? Object.keys(card[swipe.side].effects ?? {}) : [];
 
   // A meter as the player sees it.
@@ -171,15 +153,15 @@ export function PlayScreen({
       <Eyelids level={effects.body} />
       <Blink count={effects.blink.count} deep={effects.blink.deep} />
       <HeartPulse active={effects.body > 0} />
-      {/* Sarsıntı katmanı: key değişince animasyon baştan başlar. */}
+      {/* Shake layer: when key changes, the animation starts over. */}
       <div className="play" key={hit.count} data-shake={hit.count > 0}>
         <div className="top">
-          {/* Akıl bitince saat bir an gece yarısını gösterir. */}
+          {/* When Mind runs out, the clock briefly shows midnight. */}
           <Clock value={effects.clockLie ? "00:00" : shown} lie={effects.clockLie} />
           <Controls language={language} onLanguage={onLanguage} />
         </div>
 
-        {/* Günün ilerlemesi: Hedef gece yarısı. */}
+        {/* Progress of the day: the goal is midnight. */}
         <div className="day" aria-label={UI.goal[language]}>
           <div
             className="day-fill"
@@ -209,7 +191,7 @@ export function PlayScreen({
           swipe={swipe}
         />
 
-        {/* Düğmeler: Kaydırmak istemeyenler için. */}
+        {/* Buttons: for people who do not want to swipe. */}
         <div className="choices">
           <button
             className="pick l"

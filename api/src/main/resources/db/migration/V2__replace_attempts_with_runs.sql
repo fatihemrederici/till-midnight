@@ -1,23 +1,23 @@
--- Oyun kart oyununa döndü: eski deneme tablosu artık kullanılmıyor.
+-- The game became a card game: the old attempts table is no longer used.
 DROP TABLE attempts;
 
--- Her satır oynanmış bir koşudur: oyuncu bir hikâyeye başlayıp bir sona ulaştı.
+-- Each row is a played run: a player started a story and reached an ending.
 CREATE TABLE runs (
-    -- Koşunun kimliği. Tarayıcı üretir, böylece aynı koşu iki kez kaydedilmez.
+    -- The run's id. The browser makes it, so the same run is never saved twice.
     run_id       UUID PRIMARY KEY,
-    -- Oyuncunun kimliği. Hesap yok, tarayıcıda saklanan rastgele bir değer.
+    -- The player's id. No accounts: a random value kept in the browser.
     player_id    UUID NOT NULL,
-    -- Oynanan hikâye.
+    -- The story played.
     story_id     TEXT NOT NULL,
-    -- Ulaşılan son. Tarayıcının söylediği değil, sunucunun hesapladığı.
+    -- The ending reached. Worked out by the server, not taken from the browser.
     ending_id    TEXT NOT NULL,
-    -- Oyuncu hayatta kaldı mı?
+    -- Did the player survive?
     won          BOOLEAN NOT NULL,
-    -- Kaç kart oynandı.
+    -- How many cards were played.
     cards_played INT NOT NULL,
-    -- Satırın oluştuğu an.
+    -- When the row was created.
     created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- İstatistik sorguları hikâyeye göre filtreler. Index bu aramayı hızlandırır.
+-- Stats queries filter by story. The index speeds that up.
 CREATE INDEX runs_story_idx ON runs (story_id, ending_id);

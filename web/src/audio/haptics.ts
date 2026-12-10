@@ -1,9 +1,9 @@
-// Telefonu titretir. Desteklemeyen cihazlarda hiçbir şey yapmaz (iPhone Safari gibi).
+// Vibrates the phone. Does nothing on devices without support (like iPhone Safari).
 export function vibrate(pattern: number | number[]): void {
   try {
-    // Destek varsa titret.
+    // Vibrate if supported.
     navigator.vibrate?.(pattern);
   } catch {
-    // Titreşim olmadan da oyun çalışır.
+    // The game works without vibration too.
   }
 }

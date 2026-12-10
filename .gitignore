@@ -1,31 +1,31 @@
-# Java derleme çıktıları
+# Java build output
 target/
 *.class
 
-# Node: indirilen paketler ve derleme çıktısı
+# Node: downloaded packages and build output
 node_modules/
 dist/
 
-# Python: önbellekler ve sanal ortam
+# Python: caches and virtual environment
 __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
 
-# Gizli anahtarlar GitHub'a asla gitmesin
+# Secret keys never go to GitHub
 .env
 .env.*
-# Örnek dosya gidebilir, içinde gerçek anahtar yok
+# The example file may go; it holds no real keys
 !.env.example
 
-# Editör ve işletim sistemi dosyaları
+# Editor and operating system files
 .idea/
 .vscode/
 *.iml
 .DS_Store
 
-# Python aracının reddedilen son taslağı.
+# The Python tool's last rejected draft.
 ai-worker/last_draft.json
 
-# Python aracının ham fotoğraf taslakları.
+# The Python tool's raw photo drafts.
 ai-worker/drafts/

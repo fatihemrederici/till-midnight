@@ -1,4 +1,3 @@
-# Sahte cevaplar üretmek için.
 import base64
 import io
 import json
@@ -6,26 +5,23 @@ import shutil
 from pathlib import Path
 from types import SimpleNamespace
 
-# Testi çalıştıran araç.
 import pytest
-# Sahte fotoğraf için.
 from PIL import Image
 
-# Test edilen araç.
 import images
 
-# Projedeki hikâyeler.
+# The project's stories.
 STORIES = Path(__file__).parent.parent.parent / "stories"
 
 
-# Küçük, gri bir JPEG.
+# A small grey JPEG.
 def fake_jpeg(size=(64, 64)):
     buffer = io.BytesIO()
     Image.new("RGB", size, "gray").save(buffer, "JPEG")
     return buffer.getvalue()
 
 
-# Her test kendi kopyası üzerinde çalışır, gerçek hikâye bozulmaz.
+# Each test works on its own copy, so the real story is never touched.
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     shutil.copytree(STORIES / "first-day", tmp_path / "stories" / "first-day")
@@ -38,7 +34,7 @@ def world(tmp_path, monkeypatch):
     return tmp_path
 
 
-# Yayındaki bölümün her kartının sahnesi olmalı ki fotoğraflar yeniden çizilebilsin.
+# Every card of a live chapter needs a scene so its photo can be drawn again.
 def test_every_first_day_card_has_a_scene():
     cards = [card["id"] for card in images.load_story("first-day")["cards"]]
     assert list(images.load_scenes("first-day")) == cards
@@ -57,7 +53,7 @@ def test_develop_keeps_the_shape_of_a_crop():
     assert photo.size == (images.SIDE, 1050)
 
 
-# Seçimler kart, taslak ve kırpma kutusuna ayrılmalı.
+# Picks must split into card, draft and crop box.
 def test_reads_picks():
     assert images.parse_pick("bus=2") == ("bus", 2, None)
     assert images.parse_pick("midnight=1@120,520,792,1024") == ("midnight", 1, (120, 520, 792, 1024))
@@ -65,7 +61,7 @@ def test_reads_picks():
         images.parse_pick("bus 2")
 
 
-# Var olan taslak yeniden çizilmemeli: Hem zaman hem para.
+# An existing draft must not be drawn again: it costs time and money.
 def test_draw_skips_drafts_that_exist(world):
     images.save_scenes("first-day", {"bus": "A bus."})
     (world / "drafts" / "first-day").mkdir(parents=True)
@@ -82,7 +78,7 @@ def test_draw_skips_drafts_that_exist(world):
     assert calls == [f"{images.STYLE} A bus."]
 
 
-# Cloudflare reddederse araç durmalı ve sebebini söylemeli.
+# If Cloudflare refuses, the tool must stop and say why.
 def test_draw_stops_when_cloudflare_refuses(world):
     images.save_scenes("first-day", {"bus": "A bus."})
 
@@ -93,13 +89,13 @@ def test_draw_stops_when_cloudflare_refuses(world):
         images.draw("first-day", ["bus"], 1, post=post)
 
 
-# Sahnesi olmayan kart çizilmeye çalışılmamalı.
+# A card without a scene must not be drawn.
 def test_draw_needs_a_scene(world):
     with pytest.raises(SystemExit, match="No scene for bus"):
         images.draw("first-day", ["bus"], 1, post=None)
 
 
-# Gemini sadece eksik kartları yazmalı, uydurduğu kartlar atlanmalı.
+# Gemini must write only the missing cards; cards it made up are skipped.
 def test_scenes_fill_only_missing_cards(world):
     story = images.load_story("first-day")
     known = {card["id"]: "Old scene." for card in story["cards"][1:]}
@@ -116,7 +112,7 @@ def test_scenes_fill_only_missing_cards(world):
     assert list(scenes)[0] == first
 
 
-# Seçilen taslak oyuna girmeli ve karta adı yazılmalı.
+# The chosen draft must enter the game and its name must be written on the card.
 def test_pick_puts_the_photo_on_the_card(world):
     (world / "drafts" / "first-day").mkdir(parents=True)
     (world / "drafts" / "first-day" / "bus-2.jpg").write_bytes(fake_jpeg((1024, 1024)))
@@ -132,7 +128,7 @@ def test_pick_puts_the_photo_on_the_card(world):
     assert Image.open(world / "stories" / "first-day" / "images" / "bus.jpg").size == (images.SIDE, images.SIDE)
 
 
-# Taslağı olmayan seçim durmalı.
+# A pick without a draft must stop.
 def test_pick_needs_a_draft(world):
     with pytest.raises(SystemExit, match="Missing draft"):
         images.pick("first-day", ["bus=3"])

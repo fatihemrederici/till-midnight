@@ -1,4 +1,4 @@
-/* Dil ve ses düğmeleri. */
+/* Language and sound buttons. */
 .controls {
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
   color: var(--paper-ink);
 }
 
-/* Dar telefonlar: Saat ve beş düğme aynı satıra sığsın. */
+/* Narrow phones: the clock and five buttons fit on one row. */
 @media (max-width: 420px) {
   .controls {
     gap: 2px;

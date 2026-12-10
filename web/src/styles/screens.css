@@ -1,10 +1,10 @@
-/* Yazı ekranları. */
+/* Text screens. */
 .screen {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 16px;
-  /* safe: Yazı sığmazsa üstü kesilmesin, kaydırılabilsin. */
+  /* safe: if the text does not fit, its top is not cut off and it can scroll. */
   justify-content: safe center;
   min-height: 0;
   overflow-y: auto;
@@ -56,4 +56,12 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
+/* The feedback link is an address, not a button, but looks the same. */
+a.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  /* The same inner space a button has, so it lines up with the links above. */
+  padding: 1px 6px;
+}

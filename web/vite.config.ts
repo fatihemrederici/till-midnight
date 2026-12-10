@@ -1,14 +1,10 @@
-// Vite'ın ayar fonksiyonu.
 import { defineConfig } from "vite";
-// React desteği.
 import react from "@vitejs/plugin-react";
 
-// Vite ayarları.
 export default defineConfig({
-  // React'i etkinleştir.
   plugins: [react()],
   server: {
-    // Bu adreslere gelen istekleri Java sunucusuna ilet. Böylece tarayıcı tek adresle konuşur.
+    // Forward requests to these paths to the Java server, so the browser talks to one address.
     proxy: {
       "/stories": "http://localhost:8080",
       "/runs": "http://localhost:8080",

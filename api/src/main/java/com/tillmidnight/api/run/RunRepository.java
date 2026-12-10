@@ -1,27 +1,22 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.run;
 
-// Spring'in SQL çalıştırma aracı.
 import org.springframework.jdbc.core.simple.JdbcClient;
-// "Bu sınıf veritabanıyla konuşur" etiketi.
 import org.springframework.stereotype.Repository;
 
-// Koşularla ilgili tüm SQL burada.
+// All SQL about runs lives here.
 @Repository
 public class RunRepository {
 
-    // SQL çalıştıran araç.
     private final JdbcClient jdbc;
 
-    // Spring JdbcClient'ı buraya kendisi verir.
+    // Spring passes the JdbcClient in itself.
     public RunRepository(JdbcClient jdbc) {
-        // Aracı sakla.
         this.jdbc = jdbc;
     }
 
-    // Koşuyu kaydeder. Aynı runId ikinci kez gelirse hiçbir şey yapmaz; bir koşu değiştirilemez.
+    // Saves a run. If the same runId arrives again, nothing happens; a run cannot be changed.
     public void save(SavedRun run) {
-        // :isim parametredir; değerleri SQL'e elle eklemek SQL injection açığı yaratırdı.
+        // :name is a parameter; pasting values into the SQL by hand would open an SQL injection hole.
         jdbc.sql("""
                 INSERT INTO runs (run_id, player_id, story_id, story_version, ending_id, won, cards_played)
                 VALUES (:runId, :playerId, :storyId, :storyVersion, :endingId, :won, :cardsPlayed)
@@ -37,9 +32,9 @@ public class RunRepository {
                 .update();
     }
 
-    // Bir hikâyenin istatistiklerini ve bir sona ulaşma sayısını hesaplar.
+    // Counts a story's stats and how many runs reached one ending.
     public StoryStats stats(String storyId, String endingId) {
-        // FILTER: sadece koşulu tutan satırları say.
+        // FILTER: count only the rows that match the condition.
         return jdbc.sql("""
                 SELECT COUNT(*) AS runs,
                        COUNT(DISTINCT player_id) AS players,
@@ -50,13 +45,13 @@ public class RunRepository {
                 """)
                 .param("storyId", storyId)
                 .param("endingId", endingId)
-                // Satırı StoryStats record'una çevir.
+                // Turn the row into a StoryStats record.
                 .query((row, index) -> new StoryStats(
                         row.getInt("runs"),
                         row.getInt("players"),
                         row.getInt("survived"),
                         row.getInt("same_ending")))
-                // Tek satır gelir.
+                // Exactly one row comes back.
                 .single();
     }
 }

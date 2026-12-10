@@ -1,37 +1,32 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Sırasını koruyan anahtar-değer.
 import java.util.LinkedHashMap;
-// Liste arayüzü.
 import java.util.List;
-// Anahtar-değer arayüzü.
 import java.util.Map;
-// Spring'in "bu sınıfı sen yönet" etiketi.
 import org.springframework.stereotype.Component;
 
-// Oyunun tüm bölümlerini tutar. Sunucu açılırken bir kere okunur ve kontrol edilir.
+// Holds every chapter of the game. Read and checked once when the server starts.
 @Component
 public class StoryCatalog {
 
-    // Bölüm kimliği -> hikâye, oynanacak sırayla.
+    // Chapter id -> story, in play order.
     private final Map<String, Story> stories = new LinkedHashMap<>();
 
-    // Spring kontrol edeni buraya verir.
+    // Spring passes the checker in.
     public StoryCatalog(StoryChecker checker) {
-        // Bölümleri dön.
+        // Go through the chapters.
         for (String id : StoryLoader.chapterIds()) {
-            // Dosyaları oku.
+            // Read the files.
             Story story = StoryLoader.loadChapter(id);
-            // Kontrol et.
+            // Check them.
             StoryChecker.Report report = checker.check(story);
             List<String> errors = report.errors();
-            // Bozuk hikâyeyle sunucu açılmaz: Hata oyuncuya değil bize görünsün.
+            // The server does not start with a broken story: the error shows up for us, not for players.
             if (!errors.isEmpty()) {
                 throw new IllegalStateException("Chapter " + id + " is broken: " + errors);
             }
-            // Listeye ekle.
-            // Oyuncunun bulabileceği ölümler: En az bir yolla ulaşılan, kurtuluş olmayan sonlar.
+            // Add to the list.
+            // Deaths the player can find: endings reached by at least one path that are not survivals.
             List<String> deaths = story.endings().stream()
                     .filter(ending -> !ending.won())
                     .map(Story.Ending::id)
@@ -41,15 +36,15 @@ public class StoryCatalog {
         }
     }
 
-    // Tüm bölümler, oynanacak sırayla.
+    // Every chapter, in play order.
     public List<Story> all() {
-        // Değiştirilemez kopya döndür.
+        // Return a copy that cannot be changed.
         return List.copyOf(stories.values());
     }
 
-    // Verilen adda bölüm varsa döndürür, yoksa null.
+    // Returns the chapter with the given name, or null.
     public Story findById(String id) {
-        // Bulunan hikâye ya da null.
+        // The story found, or null.
         return stories.get(id);
     }
 }

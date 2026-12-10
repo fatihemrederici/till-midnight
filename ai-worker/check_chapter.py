@@ -1,56 +1,49 @@
-# JSON dosyalarını okumak için.
 import json
-# Komut satırına yazılan değeri almak için.
 import sys
-# Dosya yollarıyla çalışmak için.
 from pathlib import Path
 
-# Java sunucusuna istek atmak için.
 import httpx
 
-# Java'daki hikâye kontrol adresi.
+# Java's story check endpoint.
 VALIDATE_URL = "http://localhost:8080/internal/validate"
-# Oyunun dilleri.
+# The game's languages.
 LANGUAGES = ["en", "tr", "pl"]
-# Bu dosyanın bir üst klasöründeki stories klasörü.
+# The stories folder one level above this file.
 STORIES = Path(__file__).parent.parent / "stories"
 
 
-# Bir JSON dosyasını okuyup Python sözlüğüne çevirir.
+# Reads a JSON file into a Python dict.
 def read_json(path):
-    # Türkçe ve Lehçe harfler bozulmasın diye UTF-8.
+    # UTF-8 so Turkish and Polish letters survive.
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-# Bir bölümün kurallarını ve dillerini tek pakette toplar.
+# Collects a chapter's rules and languages into one package.
 def load_pack(chapter):
-    # Bölümün klasörü, örneğin stories/first-day.
+    # The chapter folder, for example stories/first-day.
     folder = STORIES / chapter
-    # Java'nın beklediği biçim: {"rules": ..., "texts": {"en": ..., "tr": ..., "pl": ...}}.
+    # The format Java expects: {"rules": ..., "texts": {"en": ..., "tr": ..., "pl": ...}}.
     return {
         "rules": read_json(folder / "story.json"),
         "texts": {language: read_json(folder / f"{language}.json") for language in LANGUAGES},
     }
 
 
-# Programın başladığı yer.
 def main():
-    # Komutta yazılan bölüm adı, örneğin first-day.
+    # The chapter name given on the command line, for example first-day.
     chapter = sys.argv[1]
-    # Paketi JSON olarak Java'ya gönder.
+    # Send the package to Java as JSON.
     response = httpx.post(VALIDATE_URL, json=load_pack(chapter))
-    # Cevabı sözlüğe çevir.
     report = response.json()
 
-    # Bölüm geçerliyse yol sayısını yaz.
+    # If the chapter is valid, print the number of paths.
     if report["valid"]:
         print(f"{chapter} is valid: {report['analysis']['paths']} paths")
-    # Değilse hataları tek tek yaz.
+    # Otherwise print each error.
     else:
         print(f"{chapter} has problems:")
         for error in report["errors"]:
             print(f"- {error}")
 
 
-# Programı çalıştır.
 main()

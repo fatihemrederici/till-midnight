@@ -1,93 +1,80 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// İki değer eşit değilse testi kaldırır.
 import static org.junit.jupiter.api.Assertions.assertEquals;
-// Beklenen hata fırlatılmazsa testi kaldırır.
 import static org.junit.jupiter.api.Assertions.assertThrows;
-// Değer true değilse testi kaldırır.
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Sırasını koruyan anahtar-değer.
 import java.util.LinkedHashMap;
-// Anahtar-değer arayüzü.
 import java.util.Map;
-// Test etiketi.
 import org.junit.jupiter.api.Test;
-// JSON ağacı.
 import tools.jackson.databind.JsonNode;
-// JSON okuyucu.
 import tools.jackson.databind.json.JsonMapper;
 
-// Kurallar ve dil dosyalarının birleşmesi.
+// Merging the rules with the language files.
 class StoryMergerTest {
 
-    // JSON okuyucu.
+    // JSON reader.
     private static final JsonMapper JSON = JsonMapper.builder().build();
-    // En küçük kural dosyası.
+    // The smallest rules file.
     private static final String RULES = "{\"id\":\"mini\",\"meters\":[{\"id\":\"mind\"}]}";
 
-    // Bu metot bir test.
     @Test
-    // Aynı yerdeki metinler dillerine göre birleşmeli.
+    // Texts at the same place must merge by language.
     void combinesLanguagesIntoOneText() {
-        // İki dil.
+        // Two languages.
         JsonNode story = StoryMerger.merge(JSON.readTree(RULES), texts(
                 "{\"title\":\"Hello\",\"meters\":{\"mind\":\"Mind\"}}",
                 "{\"title\":\"Merhaba\",\"meters\":{\"mind\":\"Akıl\"}}"));
 
-        // Başlık iki dilde.
+        // The title in two languages.
         assertEquals("Merhaba", story.at("/title/tr").asString());
-        // Gösterge etiketi kuraldaki sırayla eşleşir.
+        // The meter label matches the order in the rules.
         assertEquals("Akıl", story.at("/meters/0/label/tr").asString());
     }
 
-    // Bu metot bir test.
     @Test
-    // Seçimin duruma göre değişen sonuç metni, kuraldaki sırasıyla eşleşmeli.
+    // A choice's state-dependent result text must match its order in the rules.
     void combinesChoiceVariants() {
-        // Tek kartlı, sağ seçiminde bir varyant olan bölüm.
+        // A one-card chapter with a variant on its right choice.
         String rules = "{\"id\":\"mini\",\"cards\":[{\"id\":\"road\",\"right\":{\"variants\":[{\"when\":{\"emily\":true}}]}}]}";
         JsonNode story = StoryMerger.merge(JSON.readTree(rules), texts(
                 "{\"cards\":{\"road\":{\"right\":{\"variants\":[\"Emily pulls you back.\"]}}}}",
                 "{\"cards\":{\"road\":{\"right\":{\"variants\":[\"Emily seni çekiyor.\"]}}}}"));
 
-        // Varyantın metni iki dilde.
+        // The variant's text in two languages.
         assertEquals("Emily seni çekiyor.", story.at("/cards/0/right/variants/0/text/tr").asString());
     }
 
-    // Bu metot bir test.
     @Test
-    // Eksik dil burada hata vermez, doğrulayıcının listesine düşer.
+    // A missing language is not an error here; it goes to the validator's list.
     void leavesMissingTextsForTheValidator() {
-        // Türkçe başlık yok.
+        // No Turkish title.
         JsonNode story = StoryMerger.merge(JSON.readTree(RULES), texts("{\"title\":\"Hello\"}", "{}"));
 
-        // Sadece İngilizce gelmeli.
+        // Only English should come back.
         assertTrue(story.at("/title/tr").isMissingNode());
     }
 
-    // Bu metot bir test.
     @Test
-    // Yanlış yazılmış kimliğin metni sessizce kaybolmamalı.
+    // The text of a mistyped id must not vanish silently.
     void rejectsTextsThatNothingUses() {
-        // Olmayan bir gösterge.
+        // A meter that does not exist.
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> StoryMerger.merge(
                 JSON.readTree(RULES), texts("{\"meters\":{\"ghost\":\"Ghost\"}}", "{}")));
 
-        // Mesaj dili ve yeri söylemeli.
+        // The message must name the language and the place.
         assertTrue(error.getMessage().contains("en/meters/ghost"));
     }
 
-    // Yardımcı metot: İngilizce ve Türkçe metin ağaçları.
+    // Helper: English and Turkish text trees.
     private Map<String, JsonNode> texts(String english, String turkish) {
-        // Sıralı harita.
+        // An ordered map.
         Map<String, JsonNode> texts = new LinkedHashMap<>();
-        // İngilizce.
+        // English.
         texts.put("en", JSON.readTree(english));
-        // Türkçe.
+        // Turkish.
         texts.put("tr", JSON.readTree(turkish));
-        // Haritayı döndür.
+        // Return the map.
         return texts;
     }
 }

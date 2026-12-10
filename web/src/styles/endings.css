@@ -1,4 +1,4 @@
-/* Ölüm ekranı. */
+/* Death screen. */
 .dead-screen {
   max-width: none;
   background: var(--blood);
@@ -60,7 +60,7 @@
   padding: 0;
   list-style: none;
 }
-/* Adımlar görününceye kadar yer kaplar, böylece ekran zıplamaz. */
+/* Steps take up space before they appear, so the screen does not jump. */
 .chain li {
   position: relative;
   padding-left: 20px;
@@ -87,7 +87,7 @@
 .chain li:last-child {
   font-weight: 600;
 }
-/* Zincirin saati: Ne zaman olduğunu gösterir. */
+/* The chain's clock: shows when it happened. */
 .chain-time {
   margin-right: 6px;
   font-family: var(--display);
@@ -109,7 +109,7 @@
   opacity: 1;
 }
 
-/* Kurtuluş ekranı. */
+/* Survival screen. */
 .won-screen {
   max-width: none;
   background: var(--dawn);

@@ -1,14 +1,13 @@
-// Ses motoru ve ton üretici.
 import { engine, tone, whenReady } from "./synth";
 
-// Ortam sesinin ses seviyesi.
+// Ambient sound volume.
 let droneGain: GainNode | null = null;
-// Kalp atışı zamanlayıcısı.
+// Heartbeat timer.
 let heartTimer: number | null = null;
-// Her atışta haber verilecekler: Ekranın atışı sesle aynı anda olsun diye.
+// Listeners told on every beat, so the screen pulses with the sound.
 const beatListeners = new Set<() => void>();
 
-// Kalp atışlarını dinler. Dönen fonksiyon dinlemeyi bırakır.
+// Listens to heartbeats. The returned function stops listening.
 export function onBeat(listener: () => void): () => void {
   beatListeners.add(listener);
   return () => {
@@ -16,18 +15,18 @@ export function onBeat(listener: () => void): () => void {
   };
 }
 
-// Ses motoru açılınca uğultuyu başlat.
+// Start the hum once the audio engine is on.
 whenReady((context, output) => {
-  // Ortam sesi seviyesi, sessiz başlar.
+  // Ambient level, starts silent.
   droneGain = context.createGain();
   droneGain.gain.value = 0;
-  // Keskin sesleri kesen filtre.
+  // A filter that cuts sharp sounds.
   const filter = context.createBiquadFilter();
   filter.type = "lowpass";
   filter.frequency.value = 170;
   filter.connect(droneGain);
   droneGain.connect(output);
-  // Birbirine yakın iki frekans yavaş bir dalgalanma yaratır.
+  // Two close frequencies make a slow beat.
   [55, 55.7].forEach((frequency) => {
     const oscillator = context.createOscillator();
     oscillator.type = "sawtooth";
@@ -37,31 +36,30 @@ whenReady((context, output) => {
   });
 });
 
-// Ortam sesinin seviyesini yumuşakça değiştirir.
+// Changes the ambient level smoothly.
 export function setDrone(level: number): void {
-  // Motor.
   const audio = engine();
-  // Hazır değilse çık.
+  // Leave if it is not ready.
   if (!audio || !droneGain) return;
-  // Bir saniyede yeni seviyeye geç.
+  // Reach the new level in one second.
   droneGain.gain.setTargetAtTime(level, audio.context.currentTime, 0.6);
 }
 
-// Kalp atışını ayarlar: 0 durdurur, sayı ise atışlar arası milisaniyedir.
+// Sets the heartbeat: 0 stops it, any other number is milliseconds between beats.
 export function setHeartbeat(interval: number): void {
-  // Eskisini durdur.
+  // Stop the old one.
   if (heartTimer !== null) window.clearInterval(heartTimer);
   heartTimer = null;
-  // 0 ise atış yok.
+  // 0 means no beat.
   if (interval <= 0) return;
-  // Çift vuruş: Küt-küt.
+  // Double beat: lub-dub.
   const beat = () => {
     tone(60, 38, 0.13, 0.55);
     tone(52, 34, 0.15, 0.4, "sine", 0.18);
-    // Ses kapalı olsa da ekran atar.
+    // The screen pulses even when sound is off.
     beatListeners.forEach((listener) => listener());
   };
-  // Hemen başla, sonra tekrarla.
+  // Start now, then repeat.
   beat();
   heartTimer = window.setInterval(beat, interval);
 }

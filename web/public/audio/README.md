@@ -12,6 +12,8 @@ The game plays these files in a loop and fades between them. A missing file stay
 | `ambience/home.mp3`      | Cards at home until 19:00                        |
 | `ambience/home-rain.mp3` | Cards at home after 19:00, when the storm starts |
 
+The four ambience loops are synthesized by `scripts/make-ambience.py` (NumPy and SciPy: filtered noise, hum, passing cars, rain and one far thunder), then levelled with ffmpeg `loudnorm`: street −22, work −26, home −30 and home-rain −21 LUFS. A real recording can replace any of them under the same name.
+
 Use MP3 files without vocals. Before adding a track, level it and make its end blend into its start so the loop has no seam (the tracks here were made with ffmpeg `loudnorm` and a 3 second `acrossfade` from the end into the start).
 
 ## Sound effects

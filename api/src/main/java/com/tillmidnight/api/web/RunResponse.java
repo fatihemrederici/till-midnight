@@ -1,8 +1,6 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.web;
 
-// İstatistik tipi.
 import com.tillmidnight.api.run.StoryStats;
 
-// POST /runs cevabı: sunucunun hesapladığı son ve istatistikler.
+// The POST /runs answer: the ending and stats the server worked out.
 public record RunResponse(String endingId, boolean won, StoryStats stats) {}

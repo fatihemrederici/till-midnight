@@ -1,46 +1,43 @@
-// Arka plan: Saate göre değişen müzik ve mekâna göre değişen ortam sesi.
-// Dosyalar web/public/audio altında durur. Bir dosya yoksa o katman sessiz kalır, oyun bozulmaz.
+// Background: music that changes with the time and ambience that changes with the place.
+// Files live in web/public/audio. If one is missing, that layer stays silent and the game still works.
 
-// Ses motoru.
 import { engine } from "./synth";
-// Saatin günün hangi dilimine düştüğü.
 import { dayPhase, toMinutes } from "../game/clock";
-// Kartın geçtiği yer.
 import type { Place } from "../game/types";
 
-// İki katman: Müzik ve ortam sesi.
+// Two layers: music and ambience.
 type LayerName = "music" | "ambience";
-// Bir katmanda çalan parça.
+// The track playing on a layer.
 type Playing = { name: string; source: AudioBufferSourceNode; gain: GainNode };
 
-// Geçişlerin süresi (saniye): Parçalar birbirine yavaşça karışır. Müzik daha uzun sürede değişir.
+// Crossfade lengths (seconds): tracks blend slowly. Music changes over a longer time.
 const CROSSFADE: Record<LayerName, number> = { music: 5, ambience: 2.5 };
-// Gece müziğinin başladığı saat (dakika).
+// When the night music starts (minutes).
 const NIGHT_FROM = 22 * 60;
-// Katmanların ses seviyesi. Efektlerin altında kalsınlar.
+// Layer volumes. They stay under the effects.
 const VOLUME: Record<LayerName, number> = { music: 0.32, ambience: 0.22 };
 
-// Yüklenen ses dosyaları. Aynı dosya iki kez indirilmez.
+// Loaded audio files. The same file is never downloaded twice.
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
-// Her katmanda şu an çalan parça.
+// The track now playing on each layer.
 const playing: Record<LayerName, Playing | null> = { music: null, ambience: null };
-// Her katmanda çalması istenen parça. Yükleme bitince hâlâ isteniyor mu diye bakılır.
+// The track wanted on each layer. When loading ends, we check it is still wanted.
 const wanted: Record<LayerName, string | null> = { music: null, ambience: null };
 
-// Müzik: Eve gelene kadar gündüz, evde 22:00'ye kadar akşam, sonra gece.
+// Music: day until home, evening at home until 22:00, then night.
 export function musicFor(time: string, place: Place): string {
   if (toMinutes(time) >= NIGHT_FROM) return "night";
   return place === "home" ? "evening" : "day";
 }
 
-// Yere ve saate göre ortam sesi: Akşam fırtına başlar, evde yağmur duyulur.
+// Ambience by place and time: the storm starts in the evening, rain is heard at home.
 export function ambienceFor(place: Place, time: string): string {
   const phase = dayPhase(time);
   if (place === "home" && (phase === "night" || phase === "late")) return "home-rain";
   return place;
 }
 
-// Ses dosyasını indirir ve çözer. Dosya yoksa ya da bozuksa null.
+// Downloads and decodes an audio file. null if it is missing or broken.
 function load(path: string): Promise<AudioBuffer | null> {
   const audio = engine();
   if (!audio) return Promise.resolve(null);
@@ -55,7 +52,7 @@ function load(path: string): Promise<AudioBuffer | null> {
   return buffer;
 }
 
-// Çalan parçayı verilen sürede kısıp durdurur.
+// Fades the playing track out over the given time and stops it.
 function fadeOut(layer: LayerName, seconds: number): void {
   const audio = engine();
   const current = playing[layer];
@@ -68,17 +65,17 @@ function fadeOut(layer: LayerName, seconds: number): void {
   playing[layer] = null;
 }
 
-// Katmanda istenen parçayı çalar. Aynı parça zaten çalıyorsa dokunmaz.
+// Plays the wanted track on a layer. Does nothing if it is already playing.
 async function play(layer: LayerName, name: string): Promise<void> {
   wanted[layer] = name;
   if (playing[layer]?.name === name) return;
   const buffer = await load(`/audio/${layer}/${name}.mp3`);
   const audio = engine();
-  // Yüklenirken oyuncu başka yere geçtiyse ya da dosya yoksa vazgeç.
+  // Give up if the player moved on while loading, or the file is missing.
   if (!audio || wanted[layer] !== name || playing[layer]?.name === name) return;
   fadeOut(layer, CROSSFADE[layer]);
   if (!buffer) return;
-  // Yeni parça sessiz başlar ve yavaşça yükselir. Döngüde çalar.
+  // The new track starts silent and rises slowly. It loops.
   const source = audio.context.createBufferSource();
   source.buffer = buffer;
   source.loop = true;
@@ -88,18 +85,18 @@ async function play(layer: LayerName, name: string): Promise<void> {
   gain.gain.linearRampToValueAtTime(VOLUME[layer], now + CROSSFADE[layer]);
   source.connect(gain);
   gain.connect(audio.master);
-  // Parçanın hep başından değil, rastgele bir yerinden başla: Her oyunda aynı an duyulmasın.
+  // Start at a random point, not always the beginning, so each game does not hear the same moment.
   source.start(now, Math.random() * buffer.duration);
   playing[layer] = { name, source, gain };
 }
 
-// Kart değişince çağrılır: Saate ve yere uyan müziği ve ortam sesini çalar.
+// Called when the card changes: plays the music and ambience that fit the time and place.
 export function setScore(time: string, place: Place): void {
   void play("music", musicFor(time, place));
   void play("ambience", ambienceFor(place, time));
 }
 
-// Oyundan çıkınca çağrılır. Ölümde müzik bir anda kesilir, bu yüzden geçiş kısa.
+// Called when leaving the game. On death the music cuts off, so the fade is short.
 export function stopScore(seconds = 0.15): void {
   wanted.music = null;
   wanted.ambience = null;

@@ -1,4 +1,4 @@
-# Her push ve pull request'te sunucu ve oyun testleri çalışır.
+# Runs the server and game tests on every push and pull request.
 name: CI
 
 on:
@@ -6,11 +6,11 @@ on:
   pull_request:
 
 jobs:
-  # Java sunucusu: Bölüm kuralları, motor, analiz ve API testleri.
+  # Java server: chapter rules, engine, analysis and API tests.
   api:
     runs-on: ubuntu-latest
     services:
-      # Testlerin kullandığı veritabanı, yerelde docker compose ile aynı ayarlarla.
+      # The database the tests use, with the same settings as docker compose locally.
       db:
         image: postgres:16-alpine
         env:
@@ -36,7 +36,7 @@ jobs:
           cache: maven
       - run: ./mvnw -B test
 
-  # React oyunu: Motor testleri ve derleme.
+  # React game: engine tests and build.
   web:
     runs-on: ubuntu-latest
     defaults:

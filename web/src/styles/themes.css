@@ -1,16 +1,16 @@
-/* Bölümlere özel görünüşler. Bölüm dosyasındaki "theme" alanı .app'e data-look olarak yazılır. */
-/* Varsayılan görünüş (classic) world.css'te; buradaki kurallar sadece kendi temasında çalışır. */
+/* Chapter-specific looks. The chapter file's "theme" field is written on .app as data-look. */
+/* The default look (classic) is in world.css; the rules here only apply to their own theme. */
 
-/* ========== Son Uçuş: Havayolu evrakı ========== */
+/* ========== The Last Flight: airline paperwork ========== */
 .app[data-look="flight"] {
-  /* Havayolunun lacivert rengi ve kalkış panosunun kehribarı. */
+  /* The airline's navy and the departure board's amber. */
   --airline: #1d3557;
   --board: #ffb547;
   --board-glow: rgb(255 170 60 / 0.55);
   --board-off: #1c1a16;
 }
 
-/* ---------- Gökyüzü: Pist grisi, otel koridorunun sarı ışığı, yangın. ---------- */
+/* ---------- Sky: runway grey, the hotel corridor's yellow light, fire. ---------- */
 .app[data-look="flight"][data-phase="morning"] {
   --sky-top: #4b5761;
   --sky-bottom: #111518;
@@ -36,14 +36,14 @@
   --sky-bottom: #140603;
 }
 
-/* ---------- Saat: Kalkış panosu gibi noktalı, kehribar rakamlar. ---------- */
+/* ---------- Clock: dotted amber digits like a departure board. ---------- */
 .app[data-look="flight"] .digit {
   background: #0d0c0a;
   color: var(--board);
   text-shadow: 0 0 8px var(--board-glow);
 }
 
-/* Rakamın üstüne ince bir ızgara: Işıklı noktalardan oluşmuş gibi. */
+/* A fine grid over the digits, as if made of lit dots. */
 .app[data-look="flight"] .digit::after {
   inset: 0;
   height: auto;
@@ -61,7 +61,7 @@
   color: #ff6a4d;
 }
 
-/* ---------- Göstergeler: Panodaki küçük ışıklar. ---------- */
+/* ---------- Meters: small lights on the board. ---------- */
 .app[data-look="flight"] .pip {
   background: var(--board-off);
 }
@@ -76,18 +76,18 @@
   box-shadow: 0 0 6px rgb(194 42 29 / 0.6);
 }
 
-/* ---------- Bütün kartlar: Köşesi kıvrık kâğıt yerine düz evrak. ---------- */
+/* ---------- All cards: flat paperwork instead of paper with a curled corner. ---------- */
 .app[data-look="flight"] .card.live {
   clip-path: none;
 }
 
-/* Arkadaki kart da düz evrak. */
+/* The card behind is flat paperwork too. */
 .app[data-look="flight"] .card.back {
   border-radius: 14px;
   clip-path: none;
 }
 
-/* Fotoğraf evrakın üstüne basılmış: Bant yok, eğiklik yok. */
+/* The photo is printed on the paperwork: no tape, no tilt. */
 .app[data-look="flight"] .card.live .photo {
   padding: 6px;
   background: #fff;
@@ -99,22 +99,26 @@
   display: none;
 }
 
-/* ---------- Havalimanı: Biniş kartı. ---------- */
-/* Lacivert başlık bandı, sağda delikli çizgiyle ayrılmış barkodlu kupon, kenarlarda kesik. */
+/* ---------- Airport: boarding pass. ---------- */
+/* A navy header band, a barcode stub split off by a perforated line on the right, notches on the edges. */
 .app[data-look="flight"] .card.live[data-place="work"] {
   --stub: 62px;
   padding-right: calc(18px + var(--stub));
   border-radius: 14px;
   background: #f6f4ee;
   -webkit-mask:
-    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat,
-    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom / 100% 51% no-repeat;
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100%
+      51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom /
+      100% 51% no-repeat;
   mask:
-    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat,
-    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom / 100% 51% no-repeat;
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 11px, #000 11.5px) top / 100%
+      51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 11px, #000 11.5px) bottom /
+      100% 51% no-repeat;
 }
 
-/* Başlık bandı: Gölgeyle kartın kenarlarına kadar uzar, kart maskesi taşanı keser. */
+/* Header band: a shadow stretches it to the card's edges; the card mask cuts off the overflow. */
 .app[data-look="flight"] .card.live[data-place="work"] .who {
   position: relative;
   z-index: 1;
@@ -130,7 +134,7 @@
   text-transform: uppercase;
 }
 
-/* Bandın altındaki küçük alanlar. */
+/* Small fields under the band. */
 .app[data-look="flight"] .card.live[data-place="work"] .who::after {
   content: "BOARDING PASS · GATE B7 · 14C";
   display: block;
@@ -142,7 +146,7 @@
   opacity: 0.75;
 }
 
-/* Kupon: Delikli çizgi ve dikey barkod. */
+/* Stub: perforated line and vertical barcode. */
 .app[data-look="flight"] .card.live[data-place="work"]::after {
   content: "";
   position: absolute;
@@ -152,28 +156,33 @@
   width: var(--stub);
   border-left: 2px dashed rgb(29 53 87 / 0.35);
   background:
-    repeating-linear-gradient(0deg,
-      #2a2622 0 2px,
-      transparent 2px 4px,
-      #2a2622 4px 5px,
-      transparent 5px 8px,
-      #2a2622 8px 11px,
-      transparent 11px 13px) center 40% / 26px 55% no-repeat,
+    repeating-linear-gradient(
+        0deg,
+        #2a2622 0 2px,
+        transparent 2px 4px,
+        #2a2622 4px 5px,
+        transparent 5px 8px,
+        #2a2622 8px 11px,
+        transparent 11px 13px
+      )
+      center 40% / 26px 55% no-repeat,
     #efece4;
   pointer-events: none;
 }
 
-/* ---------- Dışarısı: Islak bir taksi makbuzu. ---------- */
-/* Termal kâğıt, solmuş mürekkep, yırtılmış zikzak kenarlar. */
+/* ---------- Outside: a wet taxi receipt. ---------- */
+/* Thermal paper, faded ink, torn zigzag edges. */
 .app[data-look="flight"] .card.live[data-place="street"] {
   padding-bottom: 28px;
   background: #eeece6;
   color: #3e3a34;
   -webkit-mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51%
+      repeat-x,
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x;
   mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51%
+      repeat-x,
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x;
 }
 
@@ -196,13 +205,13 @@
   font-family: var(--type);
 }
 
-/* Makbuz fotoğrafı: Termal baskı gibi soluk. */
+/* Receipt photo: faded like a thermal print. */
 .app[data-look="flight"] .card.live[data-place="street"] .photo img {
   filter: contrast(0.85) brightness(1.08);
 }
 
-/* ---------- Otel: Antetli kâğıt. ---------- */
-/* Krem kalın kâğıt, üstte otelin adı, altın renkli çift çizgi. Defter çizgileri ve bant yok. */
+/* ---------- Hotel: letterhead. ---------- */
+/* Thick cream paper, the hotel's name on top, a gold double rule. No notebook lines and no tape. */
 .app[data-look="flight"] .card.live[data-place="home"] {
   padding-top: 44px;
   padding-left: 18px;
@@ -239,7 +248,7 @@
   box-shadow: 0 0 0 1px rgb(138 109 59 / 0.5);
 }
 
-/* ---------- Geniş ekran: Kart iç boşlukları desktop.css'teki gibi. ---------- */
+/* ---------- Wide screen: card padding as in desktop.css. ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .app[data-look="flight"] .card.live[data-place="work"] {
     --stub: 92px;
@@ -267,10 +276,9 @@
   }
 }
 
-
-/* ========== Geri Sayım: Yılbaşı gecesi ========== */
+/* ========== The Countdown: New Year's Eve ========== */
 .app[data-look="countdown"] {
-  /* Şampanya altını, kış mavisi ve süpermarket etiketinin kırmızısı. */
+  /* Champagne gold, winter blue and the supermarket tag's red. */
   --gold: #e2bd62;
   --gold-glow: rgb(226 189 98 / 0.55);
   --night: #0f1a2e;
@@ -279,7 +287,7 @@
   --tag-red: #c8102e;
 }
 
-/* ---------- Gökyüzü: Karlı sabah, gri öğle, mor akşamüstü, lacivert gece, altın gece yarısı. ---------- */
+/* ---------- Sky: snowy morning, grey noon, purple late afternoon, navy night, gold midnight. ---------- */
 .app[data-look="countdown"][data-phase="morning"] {
   --sky-top: #45596c;
   --sky-bottom: #0e141b;
@@ -305,7 +313,7 @@
   --sky-bottom: #07060a;
 }
 
-/* ---------- Saat: Meydandaki geri sayım ekranı gibi altın rakamlar. ---------- */
+/* ---------- Clock: gold digits like the countdown screen on the square. ---------- */
 .app[data-look="countdown"] .digit {
   background: var(--night);
   color: var(--gold);
@@ -335,7 +343,7 @@
   box-shadow: 0 0 6px rgb(194 42 29 / 0.6);
 }
 
-/* ---------- Bütün kartlar: Kıvrık köşe yok, fotoğraf düz basılı. ---------- */
+/* ---------- All cards: no curled corner, the photo printed flat. ---------- */
 .app[data-look="countdown"] .card.live,
 .app[data-look="countdown"] .card.back {
   border-radius: 12px;
@@ -353,11 +361,11 @@
   display: none;
 }
 
-/* ---------- Süpermarket: Sarı indirim etiketi. ---------- */
-/* Kırmızı başlık bandı, köşede barkod, askı deliği. */
+/* ---------- Supermarket: a yellow sale tag. ---------- */
+/* A red header band, a barcode in the corner, a hanging hole. */
 .app[data-look="countdown"] .card.live[data-place="work"] {
   overflow: hidden;
-  /* Alttaki barkod yazının üstüne binmesin. */
+  /* The barcode at the bottom must not cover the text. */
   padding-bottom: 50px;
   background: var(--tag);
   color: #231714;
@@ -389,7 +397,7 @@
   opacity: 0.85;
 }
 
-/* Askı deliği: Etiket rafa böyle asılır. */
+/* Hanging hole: this is how the tag hangs on the shelf. */
 .app[data-look="countdown"] .card.live[data-place="work"]::before {
   content: "";
   position: absolute;
@@ -403,7 +411,7 @@
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
 }
 
-/* Köşede küçük barkod. */
+/* A small barcode in the corner. */
 .app[data-look="countdown"] .card.live[data-place="work"]::after {
   content: "";
   position: absolute;
@@ -411,19 +419,21 @@
   bottom: 14px;
   width: 64px;
   height: 26px;
-  background: repeating-linear-gradient(90deg,
-      #231714 0 2px,
-      transparent 2px 4px,
-      #231714 4px 5px,
-      transparent 5px 8px,
-      #231714 8px 11px,
-      transparent 11px 13px);
+  background: repeating-linear-gradient(
+    90deg,
+    #231714 0 2px,
+    transparent 2px 4px,
+    #231714 4px 5px,
+    transparent 5px 8px,
+    #231714 8px 11px,
+    transparent 11px 13px
+  );
   opacity: 0.75;
   pointer-events: none;
 }
 
-/* ---------- Şehir: Buzlu cam. ---------- */
-/* Köşelerde kırağı, üstünde kar taneleri, ince mavi çerçeve. */
+/* ---------- City: frosted glass. ---------- */
+/* Frost in the corners, snowflakes on top, a thin blue frame. */
 .app[data-look="countdown"] .card.live[data-place="street"] {
   -webkit-mask: none;
   mask: none;
@@ -452,8 +462,8 @@
   color: #7896b4;
 }
 
-/* ---------- Ev: Yılbaşı kartı. ---------- */
-/* Krem kalın kâğıt, altın çift çerçeve, üstte renkli yılbaşı ışıkları. */
+/* ---------- Home: a New Year card. ---------- */
+/* Thick cream paper, a gold double frame, coloured New Year lights on top. */
 .app[data-look="countdown"] .card.live[data-place="home"] {
   padding-top: 40px;
   padding-left: 18px;
@@ -466,7 +476,7 @@
     inset 0 0 0 12px rgb(184 142 56 / 0.45);
 }
 
-/* Işık dizisi: Teli ve beş renkli ampuller. */
+/* String of lights: the wire and five coloured bulbs. */
 .app[data-look="countdown"] .card.live[data-place="home"]::before {
   top: 14px;
   left: 24px;
@@ -497,7 +507,7 @@
   box-shadow: 0 0 0 1px rgb(184 142 56 / 0.5);
 }
 
-/* ---------- Geniş ekran ---------- */
+/* ---------- Wide screen ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .app[data-look="countdown"] .card.live[data-place="work"] .who::after {
     font-size: 14px;

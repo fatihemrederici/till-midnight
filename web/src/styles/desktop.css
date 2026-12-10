@@ -1,10 +1,10 @@
-/* Tarayıcı düzeni: Tüm ekranı kullanan yatay sahne. Daha dar ekranlar telefon düzeninde kalır. */
+/* Browser layout: a wide stage that uses the whole screen. Narrower screens keep the phone layout. */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   body {
     font-size: 19px;
   }
 
-  /* Sahne tüm ekranı kaplar. */
+  /* The stage fills the screen. */
   .app {
     width: 100%;
     max-width: none;
@@ -12,7 +12,7 @@
     padding: 28px 48px 32px;
   }
 
-  /* Dil ve ses düğmeleri her ekranda sağ üstte. */
+  /* Language and sound buttons top right on every screen. */
   .controls {
     position: absolute;
     top: 24px;
@@ -26,7 +26,7 @@
     font-size: 15px;
   }
 
-  /* Oyun ekranı: Üstte durum, ortada kart, iki yanda seçimler. */
+  /* Play screen: status on top, the card in the middle, choices on both sides. */
   .play {
     display: grid;
     grid-template-columns: minmax(180px, 1fr) minmax(520px, 860px) minmax(180px, 1fr);
@@ -35,7 +35,7 @@
     row-gap: 14px;
   }
 
-  /* Üst bant: Saat solda, göstergeler ortada, gün çubuğu altta. */
+  /* Top band: clock on the left, meters in the middle, day bar below. */
   .play > .top {
     grid-column: 1;
     grid-row: 1;
@@ -71,7 +71,7 @@
     line-height: 24px;
   }
 
-  /* Sonuç cümlesi kartın üstünde, ortada. */
+  /* The result line above the card, centred. */
   .after {
     grid-column: 2;
     grid-row: 3;
@@ -83,7 +83,7 @@
     text-align: center;
   }
 
-  /* Kart: Yatay bir kâğıt. Solda görsel, sağda metin. */
+  /* Card: a wide sheet of paper. Image on the left, text on the right. */
   .table {
     grid-column: 2;
     grid-row: 4;
@@ -135,7 +135,7 @@
     display: none;
   }
 
-  /* Seçimler kartın iki yanında: Sola kaydırma solda, sağa kaydırma sağda. */
+  /* Choices on both sides of the card: swipe left on the left, swipe right on the right. */
   .choices {
     display: contents;
   }
@@ -163,7 +163,7 @@
     background: var(--night-2);
   }
 
-  /* Yazı ekranları iki sütuna yayılır. */
+  /* Text screens spread over two columns. */
   .screen {
     gap: 22px;
   }
@@ -195,7 +195,7 @@
     color: #fff;
   }
 
-  /* Kehanet: Ekranı dolduran dev yazı. */
+  /* Vision: huge text that fills the screen. */
   /* The vision's subtitles stay subtitles on a big screen. */
   .vision-line {
     font-size: clamp(28px, 2.6vw, 42px);
@@ -208,20 +208,20 @@
     bottom: 36px;
   }
 
-  /* Son ekranları: Solda ne oldu, sağda neden oldu. */
+  /* Ending screens: what happened on the left, why on the right. */
   .dead-screen > *,
   .won-screen > * {
     max-width: none;
     margin-inline: 0;
   }
-  /* Kurtuluş: Ortada, sakin. */
+  /* Survival: centred, calm. */
   .won-screen .screen {
     max-width: 1000px;
     margin-inline: auto;
     padding: 0 16px;
   }
 
-  /* Ölümler: Sütunlara yayılan liste. */
+  /* Deaths: a list spread over columns. */
   .list-screen {
     justify-content: center;
     max-width: 1000px;
@@ -240,13 +240,13 @@
     font-size: 84px;
   }
 
-  /* Geri sarma saati ekranı doldurur. */
+  /* The rewind clock fills the screen. */
   .rewind-clock {
     font-size: clamp(160px, 26vw, 420px);
   }
 }
 
-/* Alçak dizüstü ekranları: Kartı biraz sıkıştır. */
+/* Short laptop screens: squeeze the card a little. */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-height: 720px) {
   .app {
     padding: 18px 36px 20px;
@@ -266,7 +266,7 @@
   }
 }
 
-/* Büyük monitörler: Sahne ekranla birlikte büyür. */
+/* Large monitors: the stage grows with the screen. */
 @media (min-width: 1600px) and (min-height: 900px) {
   body {
     font-size: 22px;

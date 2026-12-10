@@ -1,34 +1,30 @@
-// Test araçları.
 import { describe, expect, it } from "vitest";
-// Saat hesapları.
 import { dayProgress } from "./clock";
-// Test edilen motor.
 import { afterText, cardText, choose, deathChain, holds, newGame, replay } from "./engine";
-// Tipler.
 import type { Card, Choice, Side, Story, Text } from "./types";
 
-// Tüm bölümlerin kuralları. Motor metinlere bakmadığı için dil dosyaları gerekmiyor.
+// Rules of every chapter. The engine never reads texts, so language files are not needed.
 const stories = import.meta.glob("../../../stories/*/story.json", { eager: true });
-// Beklenen yollar: Java testinin kullandığı dosyalar. Satırlar "LRL stairs" biçiminde.
+// Expected paths: the files the Java test uses. Lines look like "LRL stairs".
 const allPaths = import.meta.glob("../../../api/src/test/resources/story-paths/*.txt", {
   eager: true,
   query: "?raw",
   import: "default",
 }) as Record<string, string>;
-// Bölüm kimliği -> kurallar.
+// Chapter id -> rules.
 const chapters = Object.values(stories).map((module) => module as unknown as Story);
 
-// Sıradaki kartın kimliği.
+// Id of the next card.
 const story_card = (story: Story, index: number) => story.cards[index].id;
 
-// Testler için üç dilde aynı metin.
+// The same text in three languages, for tests.
 const text = (value: string): Text => ({ en: value, tr: value, pl: value });
 
-// Motorun testleri.
+// Engine tests.
 describe("engine", () => {
-  // Yeni bölüm eklenince test otomatik onu da kapsar.
+  // A new chapter is covered automatically once it is added.
   it("finds every chapter", () => {
-    // Üç bölüm var.
+    // There are three chapters.
     expect(chapters.map((story) => story.id).sort()).toEqual([
       "first-day",
       "last-flight",
@@ -36,35 +32,35 @@ describe("engine", () => {
     ]);
   });
 
-  // Java motoruyla birebir aynı sonuçlar çıkmalı.
+  // Results must match the Java engine exactly.
   it.each(chapters.map((story) => [story.id, story] as const))(
     "ends every known path of %s like the server does",
     (id, story) => {
-      // Bölümün yol dosyası.
+      // The chapter's path file.
       const path = Object.keys(allPaths).find((key) => key.endsWith(`/${id}.txt`))!;
-      // Dosyanın satırları.
+      // The file's lines.
       const lines = allPaths[path].trim().split("\n");
-      // Her yolu dene.
+      // Try every path.
       for (const line of lines) {
-        // Seçimleri ve sonu ayır.
+        // Split the choices and the ending.
         const [choices, ending] = line.split(" ");
-        // Oyunu başlat.
+        // Start the game.
         let state = newGame(story);
-        // Her seçimi uygula.
+        // Apply each choice.
         for (const letter of choices) {
           const side: Side = letter === "L" ? "left" : "right";
           state = choose(story, state, side);
         }
-        // Beklenen son.
+        // The expected ending.
         expect(state.endingId).toBe(ending);
-        // Seçimler kaydedilmiş olmalı.
+        // The choices must be recorded.
         expect(state.choices.length).toBe(choices.length);
       }
     },
   );
 
-  // Sıfıra inen gösterge krize girmeli, ödenince 1'e dönmeli.
-  // Küçük bir test bölümü. Metinler sadece zincirde kullanılan "past" alanında var.
+  // A meter that hits zero must go into crisis and return to 1 once paid.
+  // A small test chapter. Texts exist only in the "past" field used by the chain.
   const step = (past: string, extra: object = {}) => ({
     label: text(past),
     past: text(past),
@@ -109,7 +105,7 @@ describe("engine", () => {
     ],
   } as unknown as Story;
 
-  // Gösterge biterse ölüm, o kartın yerine göre seçilir.
+  // When a meter runs out, the death is chosen by that card's place.
   it("ends by place when a meter runs out", () => {
     let state = choose(mini, newGame(mini), "left");
     state = choose(mini, state, "left");
@@ -118,7 +114,7 @@ describe("engine", () => {
     expect(story_card(mini, state.index)).toBe("c");
   });
 
-  // Tuzak ölümünün zinciri: Tuzağı kuran, kartı açan ve öldüren seçim, saatleriyle.
+  // A trap death's chain: the choice that set the trap, the one that opened the card and the one that killed, with times.
   it("explains a trap death with a timed chain", () => {
     const chain = deathChain(mini, ["left", "left", "left"]);
     expect(chain.map((item) => `${item.time} ${item.text.en}`)).toEqual([
@@ -128,13 +124,13 @@ describe("engine", () => {
     ]);
   });
 
-  // Gösterge ölümünün zinciri: O göstergeyi düşüren seçimler.
+  // A meter death's chain: the choices that lowered that meter.
   it("explains a meter death with the choices that drained it", () => {
     const chain = deathChain(mini, ["left", "left", "right"]);
     expect(chain.map((item) => item.text.en)).toEqual(["panicked"]);
   });
 
-  // Gerçek bölümde de her ölüm bir zincirle açıklanır.
+  // In a real chapter too, every death is explained by a chain.
   it.each(chapters.map((story) => [story.id, story] as const))(
     "explains every death of %s with a chain",
     (id, story) => {
@@ -149,26 +145,26 @@ describe("engine", () => {
   );
 
   it("treats missing flags as false", () => {
-    // Beklenti false, işaret yok: tutar.
+    // Expected false, no flag: holds.
     expect(holds({ emily: false }, {})).toBe(true);
-    // Beklenti true, işaret yok: tutmaz.
+    // Expected true, no flag: does not hold.
     expect(holds({ emily: true }, {})).toBe(false);
   });
 
-  // Durum değişken metni seçmeli.
+  // The state must pick the text variant.
   it("picks the variant text when its condition holds", () => {
-    // En küçük kart.
+    // The smallest card.
     const card = {
       text: text("normal"),
       variants: [{ when: { warned: true }, text: text("warned") }],
     } as unknown as Card;
-    // Koşul tutuyorsa değişken.
+    // If the condition holds, the variant.
     expect(cardText(card, { warned: true }).en).toBe("warned");
-    // Tutmuyorsa normal metin.
+    // Otherwise the normal text.
     expect(cardText(card, {}).en).toBe("normal");
   });
 
-  // Seçimin sonucu da önceki seçimlere göre değişebilmeli. Örneğin Emily yanındaysa seni geri çeker.
+  // A choice's result must also be able to change with earlier choices. If Emily is with you, she pulls you back.
   it("picks the after text that matches earlier choices", () => {
     const choice = {
       after: text("missed"),
@@ -179,13 +175,13 @@ describe("engine", () => {
     expect(afterText({} as Choice, {})).toBeNull();
   });
 
-  // Saat, gün çubuğuna doğru çevrilmeli.
+  // The time must turn into the right point on the day bar.
   it("converts the clock to day progress", () => {
-    // Bölümün başlangıcı.
+    // The chapter's start.
     expect(dayProgress("08:00", "08:00")).toBe(0);
-    // Sabah başlayan bölümde 16:00 yolun yarısı.
+    // In a chapter that starts in the morning, 16:00 is halfway.
     expect(dayProgress("16:00", "08:00")).toBe(0.5);
-    // Akşam başlayan bölümde 22:00 da yolun yarısı.
+    // In a chapter that starts in the evening, 22:00 is halfway too.
     expect(dayProgress("22:00", "20:00")).toBe(0.5);
   });
 });

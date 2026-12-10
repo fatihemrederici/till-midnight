@@ -1,60 +1,54 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Değiştirilebilir liste.
 import java.util.ArrayList;
-// Liste arayüzü.
 import java.util.List;
-// Spring'in "bu sınıfı sen yönet" etiketi.
 import org.springframework.stereotype.Component;
 
-// Bir hikâyenin oynanabilir olup olmadığını söyler: Önce yapı, sonra tüm yollar.
-// Hem sunucu açılışında hem /internal/validate adresinde bu sınıf kullanılır.
+// Says whether a story can be played: first its structure, then every path.
+// Used both when the server starts and at /internal/validate.
 @Component
 public class StoryChecker {
 
-    // Kontrolün sonucu. errors boşsa hikâye geçerlidir; yapı bozuksa analysis null olur.
+    // The check's result. Empty errors means the story is valid; if the structure is broken, analysis is null.
     public record Report(List<String> errors, StoryAnalysis analysis) {}
 
-    // Yapı kontrolü.
+    // Structure check.
     private final StoryValidator validator;
-    // Yol analizi.
+    // Path analysis.
     private final StoryAnalyzer analyzer;
 
-    // Spring ikisini de buraya verir.
+    // Spring passes both in.
     public StoryChecker(StoryValidator validator, StoryAnalyzer analyzer) {
-        // Doğrulayıcıyı sakla.
         this.validator = validator;
-        // Analizciyi sakla.
         this.analyzer = analyzer;
     }
 
-    // Hikâyeyi tüm dillerle kontrol eder.
+    // Checks the story in every language.
     public Report check(Story story) {
-        // Oyuna girecek hikâyede her dil zorunlu.
+        // A story going into the game needs every language.
         return check(story, StoryValidator.LANGUAGES);
     }
 
-    // Hikâyeyi sadece verilen dillerle kontrol eder.
+    // Checks the story only in the given languages.
     public Report check(Story story, List<String> languages) {
-        // Yapı hatalarını bul.
+        // Find structure errors.
         List<String> errors = new ArrayList<>(validator.validate(story, languages));
-        // Yapı bozuksa yolları denemek güvenli değil.
+        // Trying paths is not safe if the structure is broken.
         if (!errors.isEmpty()) {
             return new Report(errors, null);
         }
 
-        // Tüm yolları dene.
+        // Try every path.
         StoryAnalysis analysis = analyzer.analyze(story);
-        // Kurtuluş yolu olmalı.
+        // There must be a path that survives.
         if (analysis.survivalPercent() == 0) {
             errors.add("Story has no surviving path");
         }
-        // Ulaşılamayan kart olmamalı.
+        // No card may be unreachable.
         analysis.unreachableCards().forEach(id -> errors.add("Card can never appear: " + id));
-        // Ulaşılamayan son olmamalı.
+        // No ending may be unreachable.
         analysis.unreachableEndings().forEach(id -> errors.add("Ending can never be reached: " + id));
-        // Raporu döndür.
+        // Return the report.
         return new Report(errors, analysis);
     }
 }

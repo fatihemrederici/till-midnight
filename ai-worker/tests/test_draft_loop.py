@@ -1,24 +1,18 @@
-# Sahte nesne üretmek için.
 from types import SimpleNamespace
 
-# Testi çalıştıran araç.
 import pytest
 
-# Test edilen fonksiyonlar.
 from draft_chapter import draft, find_problems
-# Gemini çağrısı.
 from gemini_client import ask
-# Eleştirmenin kalıbı.
 from critic import Critique
-# Örnek bölümü okumak için.
 from test_chapter_checks import load
 
 
-# Java'nın "geçerli" cevabı.
+# Java's "valid" answer.
 VALID = {"valid": True, "errors": [], "analysis": {"paths": 10, "survivalPercent": 20}}
 
 
-# Java hatası varsa eleştirmene hiç gidilmemeli: O çağrı para ve zaman harcar.
+# If Java finds errors, the critic must not be called at all: that call costs money and time.
 def test_java_errors_skip_the_critic():
     def critic(client, chapter):
         raise AssertionError("The critic should not run")
@@ -27,20 +21,20 @@ def test_java_errors_skip_the_critic():
     assert find_problems(load("last-flight"), None, lambda c: report, critic) == ["Broken"]
 
 
-# Düşük puan, sorun sayılmalı.
+# A low score must count as a problem.
 def test_a_low_score_is_a_problem():
     critique = Critique(score=4, problems=["Card desk is boring"])
     problems = find_problems(load("last-flight"), None, lambda c: VALID, lambda cl, c: critique)
     assert problems == ["Card desk is boring"]
 
 
-# Yüksek puan geçmeli.
+# A high score must pass.
 def test_a_high_score_passes():
     critique = Critique(score=8, problems=[])
     assert find_problems(load("last-flight"), None, lambda c: VALID, lambda cl, c: critique) == []
 
 
-# Bulunan sorunlar bir sonraki denemeye gitmeli.
+# Problems found must go into the next attempt.
 def test_problems_reach_the_next_attempt():
     prompts = []
     answers = [["Card desk is boring"], []]
@@ -53,13 +47,13 @@ def test_problems_reach_the_next_attempt():
     assert "Card desk is boring" in prompts[1]
 
 
-# Deneme hakkı bitince kötü bölüm kaydedilmemeli.
+# When tries run out, a bad chapter must not be saved.
 def test_stops_after_the_last_attempt():
     with pytest.raises(SystemExit):
         draft("test", None, lambda client, prompt: load("last-flight"), lambda c, cl: ["Still bad"])
 
 
-# Gemini cevabı kalıba çevrilmeli.
+# The Gemini answer must be turned into the schema.
 def test_ask_reads_the_answer_into_the_model():
     answer = SimpleNamespace(output_text='{"score": 6, "problems": ["Too slow"]}')
     client = SimpleNamespace(interactions=SimpleNamespace(create=lambda **kwargs: answer))
@@ -67,7 +61,7 @@ def test_ask_reads_the_answer_into_the_model():
 
 
 
-# Model yoğunsa sıradaki model denenmeli.
+# If a model is busy, the next model must be tried.
 def test_ask_moves_to_the_next_model_when_one_is_busy():
     used = []
     answer = SimpleNamespace(output_text='{"score": 6, "problems": []}')
@@ -83,7 +77,7 @@ def test_ask_moves_to_the_next_model_when_one_is_busy():
     assert len(used) == 2
 
 
-# Hiçbir model cevap vermezse program anlaşılır bir mesajla durmalı.
+# If no model answers, the program must stop with a clear message.
 def test_ask_stops_when_every_model_is_busy():
     def create(**kwargs):
         raise RuntimeError("high demand")

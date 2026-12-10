@@ -1,4 +1,4 @@
-/* Tüm stiller. Sıra önemli: Sondaki dosya öncekileri ezebilir. */
+/* Every stylesheet. Order matters: a later file can override earlier ones. */
 @import "./base.css";
 @import "./layout.css";
 @import "./controls.css";

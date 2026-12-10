@@ -1,37 +1,27 @@
-# JSON dosyaları için.
 import json
-# Komut satırı değerleri için.
 import sys
-# Dosya yolları için.
 from pathlib import Path
 
-# Java'ya istek atmak için.
 import httpx
-# .env dosyasını okumak için.
 from dotenv import load_dotenv
-# Gemini paketi.
 from google import genai
 
-# Kesin kurallar.
 from chapter_checks import check_chapter
-# Bölüm kalıbı ve çeviriler.
 from chapter_models import Chapter, from_pack, to_pack
-# Eleştirmen ajan.
 from critic import review
-# Gemini çağrısı.
 from gemini_client import ask
 
-# Java'daki kontrol adresi.
+# Java's check endpoint.
 VALIDATE_URL = "http://localhost:8080/internal/validate"
-# Gemini'ye en fazla kaç kez yazdıracağız. Sonsuz döngü ve fatura olmasın.
+# Most times we ask Gemini to write. No endless loop and no big bill.
 MAX_ATTEMPTS = 5
-# Eleştirmenden en az kaç puan almalı.
+# Lowest score the critic must give.
 MIN_SCORE = 7
-# Bu dosyanın klasörü ve projenin kökü.
+# This file's folder and the project root.
 HERE = Path(__file__).parent
 STORIES = HERE.parent / "stories"
 
-# Gemini'ye oyunun kuralları.
+# The game's rules for Gemini.
 INSTRUCTIONS = """
 You write chapters for Till Midnight, a swipe survival game where death comes back through small everyday choices.
 The player had a vision of a disaster, escaped it, and must survive until midnight.
@@ -68,67 +58,63 @@ Here is a complete example chapter:
 """
 
 
-# Bir JSON dosyasını okur.
+# Reads a JSON file.
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-# Gemini'ye istek metnini hazırlar. Önceki deneme hatalıysa onu da ekler.
+# Builds the prompt for Gemini. Adds the last attempt if it had errors.
 def build_prompt(brief, example, previous, errors):
-    # Temel metin: Kurallar, örnek ve görev.
+    # Base text: rules, example and task.
     prompt = f"{INSTRUCTIONS}\n{example}\n\nWrite a new chapter. Brief: {brief}\n"
-    # Hata varsa düzeltmesini iste.
+    # If there are errors, ask for a fix.
     if errors:
         problems = "\n".join(f"- {error}" for error in errors)
         prompt += f"\nYour previous draft:\n{previous}\n\nThe checker found these problems. Fix all of them:\n{problems}\n"
     return prompt
 
 
-# Gemini'den bir bölüm ister.
+# Asks Gemini for a chapter.
 def write_chapter(client, prompt):
-    # Bölüm kalıbıyla sor.
+    # Ask with the chapter schema.
     return ask(client, prompt, Chapter)
 
 
-# Bölümü Java'ya kontrol ettirir ve raporu döndürür.
+# Has Java check the chapter and returns the report.
 def validate(chapter):
-    # İsteği gönder.
     response = httpx.post(VALIDATE_URL, json=to_pack(chapter), timeout=60)
-    # Cevabı sözlüğe çevir.
     report = response.json()
-    # Java rapor yerine hata döndürdüyse taslağı sakla ve dur.
+    # If Java returned an error instead of a report, save the draft and stop.
     if "valid" not in report:
         (HERE / "last_draft.json").write_text(chapter.model_dump_json(indent=2), encoding="utf-8")
         raise SystemExit(f"Java error {response.status_code}: {report}. Draft saved to last_draft.json")
-    # Raporu döndür.
     return report
 
 
-# Geçerli taslağı drafts klasörüne yazar. Oyuna girmesi senin onayınla olur.
+# Writes a valid draft to the drafts folder. It enters the game only after your approval.
 def save_draft(chapter):
-    # Paket.
     pack = to_pack(chapter)
-    # Taslağın klasörü.
+    # The draft's folder.
     folder = HERE / "drafts" / chapter.id
     folder.mkdir(parents=True, exist_ok=True)
-    # Kurallar ve İngilizce metin.
+    # Rules and English text.
     (folder / "story.json").write_text(json.dumps(pack["rules"], ensure_ascii=False, indent=2), encoding="utf-8")
     (folder / "en.json").write_text(json.dumps(pack["texts"]["en"], ensure_ascii=False, indent=2), encoding="utf-8")
     return folder
 
 
-# Bir taslağın sorunlarını bulur: Önce ucuz ve kesin kontroller, en son eleştirmen.
+# Finds a draft's problems: cheap strict checks first, the critic last.
 def find_problems(chapter, client, check=validate, critique=review):
-    # Oynanabilir mi? Karar Java'nın.
+    # Can it be played? Java decides.
     report = check(chapter)
     if not report["valid"]:
         return report["errors"]
     print(f"Java: {report['analysis']['paths']} paths, {report['analysis']['survivalPercent']}% survive")
-    # Kesin kurallara uyuyor mu?
+    # Does it follow the strict rules?
     errors = check_chapter(chapter)
     if errors:
         return errors
-    # İyi mi? Bunu eleştirmen söyler.
+    # Is it good? The critic says.
     result = critique(client, chapter)
     print(f"Critic: {result.score}/10")
     if result.score < MIN_SCORE:
@@ -136,50 +122,47 @@ def find_problems(chapter, client, check=validate, critique=review):
     return []
 
 
-# Yaz, kontrol ettir, hatayı düzelttir döngüsü.
+# The write, check, fix loop.
 def draft(brief, client, write=write_chapter, problems_of=find_problems):
-    # Örnek bölüm: first-day.
+    # Example chapter: first-day.
     example = from_pack(
         read_json(STORIES / "first-day" / "story.json"),
         read_json(STORIES / "first-day" / "en.json"),
     ).model_dump_json()
-    # Önceki deneme ve sorunları.
+    # The last attempt and its problems.
     previous = ""
     errors = []
-    # Sınırlı sayıda dene.
+    # Try a limited number of times.
     for attempt in range(1, MAX_ATTEMPTS + 1):
         print(f"Attempt {attempt}: asking Gemini, this can take a few minutes...")
-        # Gemini yazar.
+        # Gemini writes.
         chapter = write(client, build_prompt(brief, example, previous, errors))
-        # Taslağı kontrol et.
+        # Check the draft.
         errors = problems_of(chapter, client)
-        # Sorun yoksa iş bitti.
+        # No problems: done.
         if not errors:
             return chapter
-        # Sorunları bir sonraki denemeye taşı.
+        # Carry the problems into the next attempt.
         previous = chapter.model_dump_json()
         print(f"{len(errors)} problems:")
         for error in errors[:10]:
             print(f"- {error}")
-    # Sınır doldu: Taslağı oyuna sokma ama okuyabilmen için sakla.
+    # Out of tries: keep the draft out of the game but save it so you can read it.
     (HERE / "last_draft.json").write_text(previous, encoding="utf-8")
     raise SystemExit("No good chapter. The last try is in last_draft.json, so you can read it.")
 
 
-# Programın başladığı yer.
 def main():
-    # Komutta yazılan kısa tarif.
+    # The short brief given on the command line.
     brief = sys.argv[1]
-    # .env dosyasını yükle.
+    # Load the .env file.
     load_dotenv()
-    # Gemini istemcisi.
     client = genai.Client()
-    # Taslağı üret.
+    # Make the draft.
     chapter = draft(brief, client)
-    # Kaydet.
     print(f"Saved to {save_draft(chapter)}")
 
 
-# Dosya doğrudan çalıştırılınca main çalışsın, başka dosyadan yüklenince çalışmasın.
+# Run main only when the file is run directly, not when it is imported.
 if __name__ == "__main__":
     main()

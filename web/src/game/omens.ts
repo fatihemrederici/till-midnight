@@ -1,33 +1,30 @@
-// Akıl düşükken görünen ölüm cümlelerini seçer. Sadece hangi ölümün seçileceğine karar verir, metni bölüm dosyası verir.
 import { holds } from "./engine";
-// Tipler.
 import type { GameState, Language, Story } from "./types";
-// Bölümde cümle yoksa kullanılan genel cümleler.
 import { HALLUCINATIONS } from "../i18n/whispers";
 
-// Bir ölüm cümlesi: Bölümün bir ölümüne ait ya da genel bir cümle.
+// A death line: one of the chapter's deaths, or a general line.
 export type Omen = { ending: string } | { generic: number };
 
-// Yaklaşan ölüm varken gerçeği söyleme ihtimali. Gerisi yanıltır.
+// Chance of telling the truth when a death is close. The rest misleads.
 const TRUTH = 0.4;
 
-// Şu an gerçekten yaklaşan ölümler.
+// Deaths that are really close right now.
 export function armedEndings(story: Story, state: GameState): string[] {
-  // Aynı ölüm iki kez sayılmasın.
+  // Do not count the same death twice.
   const armed = new Set<string>();
-  // Kartın yeri: Gösterge ölümü bu yere göre gelir.
+  // The card's place: a meter death depends on it.
   const place = story.cards[state.index]?.place ?? "home";
-  // Sonuna gelmiş göstergenin ölümü.
+  // The death of a meter at its end.
   for (const meter of story.meters) {
     if (state.meters[meter.id] <= 1) armed.add(meter.endings[place]);
   }
-  // Önümüzdeki kartlardaki ölümcül seçimler.
+  // Deadly choices on the cards ahead.
   story.cards.slice(state.index).forEach((card, offset) => {
     for (const choice of [card.left, card.right]) {
       for (const death of choice.deaths ?? []) {
-        // Şartlı ölüm: Önceki seçimlerin kurduğu tuzak.
+        // A conditional death: a trap set by earlier choices.
         const conditional = Object.keys(death.when ?? {}).length > 0;
-        // Şartsız ölümü sadece şu anki kartta say, yoksa her şey yakın görünür.
+        // Count unconditional deaths only on the current card, otherwise everything looks close.
         if ((offset === 0 || conditional) && holds(death.when, state.flags))
           armed.add(death.ending);
       }
@@ -36,12 +33,12 @@ export function armedEndings(story: Story, state: GameState): string[] {
   return [...armed];
 }
 
-// Bölümde cümlesi olan ölümler.
+// The chapter's deaths that have a line.
 export function knownOmens(story: Story): string[] {
   return story.endings.filter((ending) => !ending.won && ending.omen).map((ending) => ending.id);
 }
 
-// Bir sonraki cümleyi seçer. known: Cümlesi olan ölümler.
+// Picks the next line. known: deaths that have a line.
 export function pickOmen(
   story: Story,
   state: GameState,
@@ -49,29 +46,29 @@ export function pickOmen(
   previous: Omen | null,
   random: () => number = Math.random,
 ): Omen {
-  // Aynı cümle üst üste gelmesin.
+  // The same line must not come twice in a row.
   const fresh = (list: string[]) =>
     list.filter((id) => !(previous && "ending" in previous && previous.ending === id));
-  // Listeden rastgele biri.
+  // A random item from a list.
   const any = (list: string[]) => list[Math.floor(random() * list.length)];
-  // Bazen gerçek: Yaklaşan ölümlerden biri.
+  // Sometimes the truth: one of the deaths that are close.
   const armed = fresh(armedEndings(story, state).filter((id) => known.includes(id)));
   if (armed.length > 0 && random() < TRUTH) return { ending: any(armed) };
-  // Çoğu zaman bölümün herhangi bir ölümü. Doğru da olabilir, yanlış da.
+  // Most of the time any death of the chapter. It may be true or false.
   const all = fresh(known);
   if (all.length > 0) return { ending: any(all) };
-  // Bölümün cümlesi yoksa genel bir cümle.
+  // If the chapter has no lines, a general line.
   return { generic: Math.floor(random() * 1000) };
 }
 
-// Cümlenin seçilen dildeki metni.
+// The line's text in the chosen language.
 export function omenText(story: Story, omen: Omen, language: Language): string {
-  // Bölümün kendi cümlesi.
+  // The chapter's own line.
   if ("ending" in omen) {
     const line = story.endings.find((ending) => ending.id === omen.ending)?.omen;
     if (line) return line[language];
   }
-  // Genel cümle.
+  // A general line.
   const lines = HALLUCINATIONS[language];
   return lines[("generic" in omen ? omen.generic : 0) % lines.length];
 }

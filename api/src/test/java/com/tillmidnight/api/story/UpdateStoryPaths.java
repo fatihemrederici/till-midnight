@@ -1,44 +1,36 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.story;
 
-// Dosya yazmak için.
 import java.nio.file.Files;
 import java.nio.file.Path;
-// Sıralı ve tekrarsız küme.
 import java.util.LinkedHashSet;
-// Liste.
 import java.util.List;
-// Tohumlu rastgele sayı: Her çalıştırmada aynı yollar çıksın.
 import java.util.Random;
-// Küme.
 import java.util.Set;
-// JUnit test etiketi.
 import org.junit.jupiter.api.Test;
-// Sadece istenince çalışsın diye.
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
-// story-paths dosyalarını yeniden üretir. Normal testlerde çalışmaz.
-// Çalıştırmak için: ./mvnw test -Dtest=UpdateStoryPaths -DupdateStoryPaths=true
-// Yol sayısı milyonları bulduğu için hepsi değil, tohumlu rastgele bir örnek yazılır. Her son en az bir kez bulunur.
+// Rebuilds the story-paths files. Does not run with the normal tests.
+// To run it: ./mvnw test -Dtest=UpdateStoryPaths -DupdateStoryPaths=true
+// Paths number in the millions, so a seeded random sample is written, not all of them. Every ending is found at least once.
 class UpdateStoryPaths {
 
-    // Kaç yol yazılacak.
+    // How many paths to write.
     private static final int SAMPLE = 3000;
 
-    // Gerçek motor.
+    // The real engine.
     private final StoryEngine engine = new StoryEngine();
 
     @Test
     @EnabledIfSystemProperty(named = "updateStoryPaths", matches = "true")
     void writePathFiles() throws Exception {
-        // Her bölüm için.
+        // For every chapter.
         for (String id : StoryLoader.chapterIds()) {
             Story story = StoryLoader.loadChapter(id);
-            // Aynı tohum, aynı yollar.
+            // Same seed, same paths.
             Random random = new Random(id.hashCode());
-            // Tekrarsız satırlar.
+            // Lines without repeats.
             Set<String> lines = new LinkedHashSet<>();
-            // Her sonu bulana kadar ve örnek dolana kadar oyna.
+            // Play until every ending is found and the sample is full.
             Set<String> missing = new LinkedHashSet<>(new StoryAnalyzer(engine).analyze(story).endingPercent().entrySet()
                     .stream().filter(entry -> entry.getValue() > 0).map(java.util.Map.Entry::getKey).toList());
             for (int tries = 0; (lines.size() < SAMPLE || !missing.isEmpty()) && tries < 200_000; tries++) {
@@ -50,12 +42,12 @@ class UpdateStoryPaths {
         }
     }
 
-    // Rastgele bir koşu oynar ve "LRL son" satırını döndürür.
+    // Plays a random run and returns its "LRL ending" line.
     private String randomRun(Story story, Random random) {
-        // Baştan başla.
+        // Start from the beginning.
         StoryEngine.State state = engine.start(story);
         StringBuilder choices = new StringBuilder();
-        // Oyun bitene kadar.
+        // Until the game ends.
         while (state.endingId() == null) {
             boolean left = random.nextBoolean();
             choices.append(left ? 'L' : 'R');

@@ -1,4 +1,4 @@
-/* Küçük telefonlar. */
+/* Small phones. */
 @media (max-height: 640px) {
   .time {
     font-size: 44px;
@@ -17,7 +17,7 @@
   .face {
     font-size: 60px;
   }
-  /* Son ekranları da tek ekrana sığsın. */
+  /* The ending screens fit on one screen too. */
   .screen {
     gap: 9px;
   }
@@ -44,7 +44,7 @@
   }
 }
 
-/* Hareket istemeyenler için tüm animasyonları kapat. */
+/* Turn off every animation for people who prefer less motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -56,7 +56,7 @@
     opacity: 1;
     transform: none;
   }
-  /* Işık patlaması animasyonsuz kalırsa ekranı kaplar, hiç çizilmesin. */
+  /* Without animation the light burst would cover the screen, so it is not drawn at all. */
   .vision-flash {
     display: none;
   }

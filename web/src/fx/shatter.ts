@@ -28,12 +28,19 @@ export const HIT = 0.16;
 const FALL = 1.2;
 export const SHATTER_SECONDS = 2.5;
 
+// The slowest average frame (ms) the rehearsal may take. Slower devices get the simple moment.
+const SLOWEST_FRAME_MS = 30;
+
 // Prepared once, early, so the moment of death does not stutter.
 let renderer: WebGLRenderer | null = null;
 let environment: ReturnType<PMREMGenerator["fromScene"]> | null = null;
+let ready: boolean | null = null;
 
+// Sets up the renderer, then plays the break once off screen: this compiles the shaders ahead of
+// time and measures how fast this device draws it. Returns false if the device is too slow.
+// Adding ?glass to the address skips the speed test, for checking the effect on a slow machine.
 export function prepareShatter(): boolean {
-  if (renderer) return true;
+  if (ready !== null) return ready;
   try {
     renderer = new WebGLRenderer({ antialias: true, alpha: false });
     renderer.outputColorSpace = SRGBColorSpace;
@@ -42,11 +49,39 @@ export function prepareShatter(): boolean {
     const pmrem = new PMREMGenerator(renderer);
     environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
     pmrem.dispose();
-    return true;
+    const forced = new URLSearchParams(window.location.search).has("glass");
+    ready = forced || rehearse() <= SLOWEST_FRAME_MS;
   } catch {
-    renderer = null;
-    return false;
+    ready = false;
   }
+  if (!ready) {
+    renderer?.dispose();
+    renderer = null;
+  }
+  return ready;
+}
+
+// Draws a few frames of a break into a blank picture and returns the average time of one frame.
+function rehearse(): number {
+  const blank = document.createElement("canvas");
+  blank.width = 64;
+  blank.height = 64;
+  const scene = build(blank, 1);
+  const gl = renderer!.getContext();
+  const pixel = new Uint8Array(4);
+  // The first frame compiles the shaders and is not counted.
+  scene.render(HIT + 0.3);
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+  const frames = 4;
+  const start = performance.now();
+  for (let i = 0; i < frames; i++) {
+    scene.render(HIT + 0.3 + i * 0.4);
+    // Reading a pixel waits until the frame is really drawn.
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+  }
+  const average = (performance.now() - start) / frames;
+  scene.dispose();
+  return average;
 }
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
@@ -56,7 +91,37 @@ export function shatter(
   picture: HTMLCanvasElement,
   seed: number,
 ): { canvas: HTMLCanvasElement; stop: () => void } | null {
-  if (!prepareShatter() || !renderer || !environment) return null;
+  if (!prepareShatter() || !renderer) return null;
+  const scene = build(picture, seed);
+  let frame = 0;
+  const start = performance.now();
+  const loop = (now: number) => {
+    const t = (now - start) / 1000;
+    scene.render(t);
+    if (t < SHATTER_SECONDS) frame = requestAnimationFrame(loop);
+  };
+  scene.render(0);
+  frame = requestAnimationFrame(loop);
+
+  const canvas = renderer.domElement;
+  return {
+    canvas,
+    stop: () => {
+      cancelAnimationFrame(frame);
+      scene.dispose();
+      canvas.remove();
+    },
+  };
+}
+
+function getRenderer(): WebGLRenderer {
+  if (!renderer) throw new Error("The renderer is not ready.");
+  return renderer;
+}
+
+// Builds the scene of a picture cut into glass. render(t) draws it t seconds after the start.
+function build(picture: HTMLCanvasElement, seed: number) {
+  const renderer = getRenderer();
   const width = window.innerWidth;
   const height = window.innerHeight;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -67,7 +132,7 @@ export function shatter(
   const H = height / width;
   const scene = new Scene();
   scene.background = new Color(0x050202);
-  scene.environment = environment.texture;
+  scene.environment = environment!.texture;
   const fov = 30;
   const camera = new PerspectiveCamera(fov, width / height, 0.01, 50);
   camera.position.set(0, 0, H / 2 / Math.tan(((fov / 2) * Math.PI) / 180));
@@ -190,30 +255,17 @@ export function shatter(
       0.002,
       0.001,
     );
-    renderer!.render(scene, camera);
+    renderer.render(scene, camera);
   };
 
-  let frame = 0;
-  const start = performance.now();
-  const loop = (now: number) => {
-    const t = (now - start) / 1000;
-    render(t);
-    if (t < SHATTER_SECONDS) frame = requestAnimationFrame(loop);
-  };
-  render(0);
-  frame = requestAnimationFrame(loop);
-
-  const canvas = renderer.domElement;
   return {
-    canvas,
-    stop: () => {
-      cancelAnimationFrame(frame);
+    render,
+    dispose: () => {
       scene.traverse((object) => {
         if (object instanceof Mesh) object.geometry.dispose();
       });
       [face, edge].forEach((material) => material.dispose());
       texture.dispose();
-      canvas.remove();
     },
   };
 }

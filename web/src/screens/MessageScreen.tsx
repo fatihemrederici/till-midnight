@@ -1,4 +1,4 @@
-// Yükleniyor ve hata gibi tek cümlelik ekranlar.
+// One-line screens such as loading and errors.
 export function MessageScreen({ message }: { message: string }) {
   return (
     <div className="app">

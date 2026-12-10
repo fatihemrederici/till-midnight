@@ -1,37 +1,37 @@
 #!/usr/bin/env bash
-# Oyunu tek komutla başlatır: veritabanı, sunucu ve oyun. Ctrl + C hepsini kapatır.
+# Starts the game with one command: database, server and game. Ctrl + C stops them all.
 set -e
-# Komut nereden çalıştırılırsa çalıştırılsın proje klasörüne geç.
+# Move to the project folder, wherever the command is run from.
 cd "$(dirname "$0")"
 
-# Docker kapalıysa aç ve hazır olmasını bekle.
+# If Docker is closed, open it and wait until it is ready.
 if ! docker info >/dev/null 2>&1; then
-  echo "Docker Desktop açılıyor..."
+  echo "Opening Docker Desktop..."
   open -a Docker
   until docker info >/dev/null 2>&1; do sleep 2; done
 fi
 
-# Veritabanı arka planda çalışır.
+# The database runs in the background.
 docker compose up -d db
 
-# Çıkarken başlattığımız her şeyi kapat.
+# On exit, stop everything we started.
 trap 'kill 0' EXIT
 
-# Java sunucusu.
+# Java server.
 (cd api && ./mvnw -q spring-boot:run) &
 
-# Web oyunu. Paketler yoksa önce indir.
+# The web game. Install packages first if they are missing.
 (
   cd web
   if [ ! -d node_modules ]; then npm install; fi
   npm run dev
 ) &
 
-# Sunucu cevap verince tarayıcıyı aç.
-echo "Sunucu başlıyor..."
+# Open the browser once the server answers.
+echo "Starting the server..."
 until curl -s -o /dev/null http://localhost:8080/stories; do sleep 2; done
 open http://localhost:5173
-echo "Oyun açık: http://localhost:5173  (kapatmak için Ctrl + C)"
+echo "The game is running: http://localhost:5173  (Ctrl + C to stop)"
 
-# Sunucu ve oyun çalıştığı sürece bekle.
+# Wait while the server and the game run.
 wait

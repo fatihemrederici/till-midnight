@@ -1,68 +1,66 @@
-// Tipler.
 import type { RunStats, Side, Story, StorySummary } from "../game/types";
-// Tarayıcı deposu.
 import { readValue, writeValue } from "./storage";
 
 // Demo build (npm run build:demo) has no server: chapters are static files and results stay in the browser.
 export const DEMO = import.meta.env.MODE === "demo";
 
-// Rastgele kimlik üretir. Telefondan http ile açınca crypto.randomUUID olmayabilir, bu yüzden yedeği var.
+// Makes a random id. Opened over http on a phone, crypto.randomUUID may be missing, so there is a fallback.
 export function newId(): string {
-  // Varsa hazır fonksiyonu kullan.
+  // Use the built-in function if there is one.
   if (crypto.randomUUID) return crypto.randomUUID();
-  // Yoksa 16 rastgele bayttan UUID oluştur.
+  // Otherwise build a UUID from 16 random bytes.
   const bytes = crypto.getRandomValues(new Uint8Array(16));
-  // UUID sürüm ve varyant bitleri.
+  // UUID version and variant bits.
   bytes[6] = (bytes[6] & 0x0f) | 0x40;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  // Baytları onaltılık metne çevir.
+  // Turn the bytes into hex.
   const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-  // Tireleri ekle.
+  // Add the dashes.
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-// Oyuncu kimliği: İlk ziyarette üretilir ve saklanır.
+// Player id: made on the first visit and kept.
 function playerId(): string {
-  // Saklı kimlik.
+  // The saved id.
   const saved = readValue("playerId");
   if (saved) return saved;
-  // Yoksa yeni üret ve sakla.
+  // If missing, make a new one and save it.
   const created = newId();
   writeValue("playerId", created);
   return created;
 }
 
-// Bir adresten JSON okur.
+// Reads JSON from an address.
 async function getJson<T>(path: string): Promise<T> {
-  // İsteği gönder.
+  // Send the request.
   const response = await fetch(path);
-  // Hata kodu geldiyse dur.
+  // Stop on an error code.
   if (!response.ok) throw new Error(`Server returned ${response.status}`);
-  // JSON'u nesneye çevir.
+  // Turn the JSON into an object.
   return response.json();
 }
 
-// Bölüm listesini sunucudan alır.
+// Gets the chapter list from the server.
 export function fetchChapters(): Promise<StorySummary[]> {
-  // Listeyi oku.
+  // Read the list.
   return getJson(DEMO ? "/demo/stories.json" : "/stories");
 }
 
-// Bir bölümün tamamını sunucudan alır.
+// Gets a whole chapter from the server.
 export function fetchStory(id: string): Promise<Story> {
-  // Bölümü oku.
+  // Read the chapter.
   return getJson(DEMO ? `/demo/stories/${id}.json` : `/stories/${id}`);
 }
 
-// Biten koşuyu gönderir. Sunucu seçimleri baştan oynatıp sonucu kendisi hesaplar.
+// Sends a finished run. The server replays the choices and works out the result itself.
 // In the demo there is no server to replay the run, so there are no shared statistics.
 export async function submitRun(story: Story, choices: Side[]): Promise<RunStats | null> {
   if (DEMO) return null;
-  // POST isteği gönder.
+  // Send a POST request.
   const response = await fetch("/runs", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    // Java tarafı yönleri büyük harfle bekliyor. Yeni runId aynı oyunun iki kez sayılmasını önler.
+    // The Java side expects directions in capitals. A new runId keeps the same game from being counted twice.
     body: JSON.stringify({
       storyId: story.id,
       storyVersion: story.version,
@@ -71,8 +69,8 @@ export async function submitRun(story: Story, choices: Side[]): Promise<RunStats
       choices: choices.map((side) => side.toUpperCase()),
     }),
   });
-  // Hata kodu geldiyse dur.
+  // Stop on an error code.
   if (!response.ok) throw new Error(`Server returned ${response.status}`);
-  // İstatistikleri döndür.
+  // Return the stats.
   return (await response.json()).stats;
 }

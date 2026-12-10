@@ -1,62 +1,60 @@
-# Seçeneği sınırlı alanlar için.
 from typing import Literal
 
-# Verinin kalıbını tanımlamak için.
 from pydantic import BaseModel
 
-# Bölüm dosyalarının biçimi. docs/story-format.md'deki sürüm.
+# The chapter file format, the version in docs/story-format.md.
 FORMAT_VERSION = 2
-# Kartın geçebileceği yerler. Gösterge biterse ölüm bu yere göre seçilir.
+# Places a card can happen in. When a meter runs out, the death is chosen by place.
 Place = Literal["street", "home", "work"]
-# Her bölümde aynı iki gösterge var.
+# Every chapter has the same two meters.
 MeterId = Literal["mind", "body"]
 
 
-# Bir işaret koşulu ya da ataması: {"name": "emily", "value": true}.
+# A flag condition or assignment: {"name": "emily", "value": true}.
 class Flag(BaseModel):
     name: str
     value: bool
 
 
-# Bir göstergenin değeri ya da değişimi: {"meter": "mind", "amount": -1}.
+# A meter value or change: {"meter": "mind", "amount": -1}.
 class MeterChange(BaseModel):
     meter: MeterId
     amount: int
 
 
-# Bir seçimin oyuncuyu öldürmesi. when tutarsa oyun biter.
+# A choice that kills the player. If when holds, the game ends.
 class Death(BaseModel):
     when: list[Flag] = []
     ending: str
 
 
-# Duruma göre değişen seçim sonrası metni. Önceki bir seçim, oyuncunun neden kurtulduğunu anlatır.
+# Text after a choice that depends on state. An earlier choice explains why the player survived.
 class AfterVariant(BaseModel):
     when: list[Flag]
     after: str
 
 
-# Kartı bir yöne kaydırmanın sonucu.
+# The result of swiping a card one way.
 class Choice(BaseModel):
     label: str
-    # Bir sonraki kartın üstünde görünen metin.
+    # Text shown on top of the next card.
     after: str = ""
-    # Seçimin geçmiş zamanla anlatımı. Ölüm ekranı zinciri bununla kurar.
+    # The choice told in the past tense. The death screen builds its chain from it.
     past: str
     effects: list[MeterChange] = []
     set_flags: list[Flag] = []
-    # İlk tutan ölüm oyunu bitirir.
+    # The first death that holds ends the game.
     deaths: list[Death] = []
     variants: list[AfterVariant] = []
 
 
-# Duruma göre değişen kart metni.
+# Card text that depends on state.
 class Variant(BaseModel):
     when: list[Flag]
     text: str
 
 
-# Bir kart.
+# A card.
 class Card(BaseModel):
     id: str
     time: str
@@ -64,9 +62,9 @@ class Card(BaseModel):
     emoji: str
     who: str
     text: str
-    # Fotoğraf dosyası. Gemini taslaklarında boş kalır, fotoğraflar sonra eklenir.
+    # Photo file. Empty in Gemini drafts; photos are added later.
     image: str = ""
-    # Ekranda gösterilen saat gerçekten farklıysa, mesela ileri giden bir saat.
+    # When the clock shown really differs, for example a clock that runs fast.
     shown_time: str = ""
     when: list[Flag] = []
     variants: list[Variant] = []
@@ -74,14 +72,14 @@ class Card(BaseModel):
     right: Choice
 
 
-# Bir göstergenin her yerdeki ölümü.
+# A meter's death in each place.
 class PlaceEndings(BaseModel):
     street: str
     home: str
     work: str
 
 
-# Bir gösterge. Sıfıra inerse kartın yerine göre bir ölümle biter.
+# A meter. If it drops to zero, the game ends with a death chosen by the card's place.
 class Meter(BaseModel):
     id: MeterId
     emoji: str
@@ -89,7 +87,7 @@ class Meter(BaseModel):
     endings: PlaceEndings
 
 
-# Bir son.
+# An ending.
 class Ending(BaseModel):
     id: str
     won: bool
@@ -97,53 +95,53 @@ class Ending(BaseModel):
     title: str
     text: str
     hint: str
-    # Akıl düşükken kartta bir anlığına görünen önsezi. Her ölümde olmalı, kazanan sonlarda boş.
+    # Omen shown for a moment on the card when Mind is low. Required for every death, empty for winning endings.
     omen: str = ""
 
 
-# Bir bölümün tamamı. Gemini'den istediğimiz kalıp bu.
+# A whole chapter. This is the shape we ask Gemini for.
 class Chapter(BaseModel):
     id: str
     title: str
-    # Bölüme özel görünüş, mesela flight. Boşsa varsayılan görünüş.
+    # Chapter-specific look, for example flight. Empty means the default look.
     theme: str = ""
     vision: list[str]
     wake: str
     start: list[MeterChange]
     max_meter: int
     meters: list[Meter]
-    # Tuzak olan işaretler. Ayarlanınca hafif bir ses çalar.
+    # Flags that are traps. Setting one plays a soft sound.
     traps: list[str] = []
     cards: list[Card]
     endings: list[Ending]
 
 
-# Listeyi sözlüğe çevirir: [Flag("emily", True)] -> {"emily": True}.
+# Turns a list into a dict: [Flag("emily", True)] -> {"emily": True}.
 def flags_to_dict(flags):
     return {flag.name: flag.value for flag in flags}
 
 
-# Sözlüğü listeye çevirir: {"emily": True} -> [Flag("emily", True)].
+# Turns a dict into a list: {"emily": True} -> [Flag("emily", True)].
 def dict_to_flags(values):
     return [Flag(name=name, value=value) for name, value in (values or {}).items()]
 
 
-# Gösterge değişimlerini sözlüğe çevirir.
+# Turns meter changes into a dict.
 def changes_to_dict(changes):
     return {change.meter: change.amount for change in changes}
 
 
-# Sözlüğü gösterge değişimlerine çevirir.
+# Turns a dict into meter changes.
 def dict_to_changes(values):
     return [MeterChange(meter=meter, amount=amount) for meter, amount in (values or {}).items()]
 
 
-# Dolu olan alanları alır. Java boş alan yerine alanın hiç olmamasını bekliyor.
+# Keeps only filled fields. Java expects a missing field instead of an empty one.
 def without_empty(values):
     return {key: value for key, value in values.items() if value not in ("", {}, [], None)}
 
 
-# Bir seçimin kural kısmı.
+# The rule part of a choice.
 def choice_rules(choice):
     return without_empty(
         {
@@ -158,7 +156,7 @@ def choice_rules(choice):
     )
 
 
-# Bir seçimin metin kısmı.
+# The text part of a choice.
 def choice_text(choice):
     return without_empty(
         {
@@ -170,7 +168,7 @@ def choice_text(choice):
     )
 
 
-# Chapter nesnesini Java'nın beklediği pakete çevirir: {"rules": ..., "texts": {"en": ...}}.
+# Turns a Chapter into the package Java expects: {"rules": ..., "texts": {"en": ...}}.
 def to_pack(chapter):
     rules = without_empty(
         {
@@ -198,11 +196,11 @@ def to_pack(chapter):
                     "variants": [{"when": flags_to_dict(v.when)} for v in card.variants],
                 }
             )
-            # Seçimin hiç etkisi olmasa da left ve right hep olmalı, bu yüzden dışarıda ekleniyor.
+            # left and right must always exist even if the choice has no effect, so they are added outside.
             | {"left": choice_rules(card.left), "right": choice_rules(card.right)}
             for card in chapter.cards
         ],
-        # won false olsa da yazılmalı, bu yüzden dışarıda ekleniyor.
+        # won must be written even when false, so it is added outside.
         "endings": [
             {"id": ending.id, "won": ending.won} | without_empty({"when": flags_to_dict(ending.when)})
             for ending in chapter.endings
@@ -235,7 +233,7 @@ def to_pack(chapter):
     return {"rules": rules, "texts": {"en": english}}
 
 
-# Bir seçimi paketten okur.
+# Reads a choice from the package.
 def choice_from_pack(rules, text):
     variants = zip(rules.get("variants", []), text.get("variants", []))
     return Choice(
@@ -252,7 +250,7 @@ def choice_from_pack(rules, text):
     )
 
 
-# Mevcut bir bölümü Chapter nesnesine çevirir. Gemini'ye örnek göstermek ve test için kullanıyoruz.
+# Turns an existing chapter into a Chapter. Used as an example for Gemini and in tests.
 def from_pack(rules, english):
     cards = []
     for card in rules["cards"]:

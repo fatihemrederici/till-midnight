@@ -1,40 +1,38 @@
-// Depo.
 import { readValue, writeValue } from "../data/storage";
-// Tipler.
 import type { Language, Text } from "../game/types";
 
-// Desteklenen diller ve seçicide görünen adları.
+// Supported languages and their names in the picker.
 export const LANGUAGES: { id: Language; label: string }[] = [
   { id: "en", label: "EN" },
   { id: "tr", label: "TR" },
   { id: "pl", label: "PL" },
 ];
 
-// Değer bizim dillerimizden biri mi?
+// Is the value one of our languages?
 function isLanguage(value: string | null): value is Language {
-  // Listede ara.
+  // Look it up in the list.
   return LANGUAGES.some((language) => language.id === value);
 }
 
-// Açılışta kullanılacak dil: Önce seçilmiş dil, sonra telefonun dili, yoksa İngilizce.
+// The language at start: the chosen one first, then the phone's, otherwise English.
 export function initialLanguage(): Language {
-  // Saklı dil.
+  // The saved language.
   const saved = readValue("language");
   if (isLanguage(saved)) return saved;
-  // Telefonun dilinin ilk iki harfi.
+  // The first two letters of the phone's language.
   const device = (navigator.language || "en").slice(0, 2);
-  // Destekleniyorsa onu seç.
+  // Pick it if supported.
   return isLanguage(device) ? device : "en";
 }
 
-// Seçilen dili saklar.
+// Saves the chosen language.
 export function saveLanguage(language: Language): void {
-  // Depoya yaz.
+  // Write it to storage.
   writeValue("language", language);
 }
 
-// Bir metnin seçili dildeki hali.
+// A text in the chosen language.
 export function say(text: Text, language: Language): string {
-  // Metni döndür.
+  // Return the text.
   return text[language];
 }

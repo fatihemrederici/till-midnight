@@ -1,26 +1,23 @@
-// Hikâye motoru. Java'daki StoryEngine'in birebir kopyası: Tarayıcı anında cevap versin diye burada da var.
-// İki motor aynı test dosyasıyla (story-paths) kontrol edilir; biri değişip öbürü değişmezse test kırılır.
 import type { Card, ChainStep, Choice, Condition, GameState, Side, Story, Text } from "./types";
 
-// Koşul tutuyor mu? Hiç ayarlanmamış işaret false sayılır. Koşul yoksa true.
+// Does the condition hold? A flag never set counts as false. No condition means true.
 export function holds(condition: Condition | undefined, flags: Condition): boolean {
-  // Koşul yok.
+  // No condition.
   if (!condition) return true;
-  // Her işaret beklenen değerde mi?
+  // Is every flag at its expected value?
   return Object.entries(condition).every(([flag, value]) => (flags[flag] ?? false) === value);
 }
 
-// from sırasından başlayarak koşulu tutan ilk kartı bulur. Yoksa -1.
+// Finds the first card from index from whose condition holds. -1 if none.
 function nextCard(story: Story, flags: Condition, from: number): number {
-  // Kartları dön.
   for (let i = from; i < story.cards.length; i++) {
     if (holds(story.cards[i].when, flags)) return i;
   }
-  // Kart kalmadı.
+  // No cards left.
   return -1;
 }
 
-// Yeni bir oyun başlatır.
+// Starts a new game.
 export function newGame(story: Story): GameState {
   return {
     flags: {},
@@ -32,38 +29,38 @@ export function newGame(story: Story): GameState {
   };
 }
 
-// Oyuncunun önündeki kart.
+// The card in front of the player.
 export function currentCard(story: Story, state: GameState): Card {
   return story.cards[state.index];
 }
 
-// Seçimin bu durumda tetiklediği ölüm. Yoksa undefined.
+// The death this choice triggers in this state. undefined if none.
 function deathOf(choice: Choice, flags: Condition) {
-  // İlk tutan ölüm kazanır.
+  // The first death that holds wins.
   return choice.deaths?.find((death) => holds(death.when, flags));
 }
 
-// Bir seçimi uygular ve yeni durumu döndürür. Eski durum değişmez.
+// Applies a choice and returns the new state. The old state does not change.
 export function choose(story: Story, state: GameState, side: Side): GameState {
-  // Şu anki kart ve seçim.
+  // The current card and choice.
   const card = currentCard(story, state);
   const choice = card[side];
-  // Seçimler listesine ekle.
+  // Add to the list of choices.
   const choices = [...state.choices, side];
 
-  // Ölüm koşulu, seçimin işaretleri eklenmeden önceki duruma bakar.
+  // The death condition looks at the state before the choice's flags are added.
   const death = deathOf(choice, state.flags);
   if (death) return { ...state, choices, endingId: death.ending, after: null };
 
-  // İşaretler ve göstergeler.
+  // Flags and meters.
   const flags = { ...state.flags, ...choice.set };
   const meters = { ...state.meters };
   for (const [meter, change] of Object.entries(choice.effects ?? {})) {
-    // 0 ile en yüksek değer arasında tut.
+    // Keep it between 0 and the maximum.
     meters[meter] = Math.min(story.maxMeter, Math.max(0, meters[meter] + change));
   }
 
-  // Sıfıra inen ilk gösterge, bu kartın yerine göre oyunu bitirir.
+  // The first meter that hits zero ends the game based on this card's place.
   const empty = story.meters.find((meter) => meters[meter.id] <= 0);
   if (empty) {
     return {
@@ -75,13 +72,13 @@ export function choose(story: Story, state: GameState, side: Side): GameState {
       after: null,
     };
   }
-  // Sıradaki kart. Yoksa gece yarısına ulaşıldı.
+  // The next card. If none, midnight was reached.
   const index = nextCard(story, flags, state.index + 1);
   if (index < 0) {
     const win = story.endings.find((ending) => ending.won && holds(ending.when, flags));
     return { flags, meters, index, choices, endingId: win ? win.id : null, after: null };
   }
-  // Oyun sürüyor.
+  // The game goes on.
   return { flags, meters, index, choices, endingId: null, after: afterText(choice, state.flags) };
 }
 
@@ -91,29 +88,29 @@ export function replay(story: Story, choices: Side[]): GameState {
   return choices.reduce((state, side) => choose(story, state, side), newGame(story));
 }
 
-// Seçimin sonucu: Seçimden önceki işaretlere uyan ilk varyant, yoksa normal metin.
+// The choice's result: the first variant matching the flags before the choice, otherwise the normal text.
 export function afterText(choice: Choice, flags: Condition): Text | null {
   const variant = choice.variants?.find((item) => holds(item.when, flags));
   return variant ? variant.text : (choice.after ?? null);
 }
 
-// Kartın o anki metni: Koşulu tutan ilk varyant, yoksa normal metin.
+// The card's current text: the first variant whose condition holds, otherwise the normal text.
 export function cardText(card: Card, flags: Condition): Text {
   const variant = card.variants?.find((item) => holds(item.when, flags));
   return variant ? variant.text : card.text;
 }
 
-// Bir seçimin bu koşudaki tek adımı.
+// One step of a choice in this run.
 type Step = { card: Card; choice: Choice; flags: Condition };
 
-// Gösterge ölümünde zincir bu kadar adım gösterir.
+// How many steps the chain shows for a meter death.
 const METER_CHAIN = 4;
 
-// Ölüm ekranındaki zincir. Koşuyu baştan oynatır ve ölüme götüren seçimleri saatleriyle bulur.
-// Tuzak ölümü: Ölümün koşulundaki işaretleri kuran seçimler, onların kartlarının koşullarını kuranlar ve son seçim.
-// Gösterge ölümü: O göstergeyi düşüren son seçimler.
+// The chain on the death screen. Replays the run and finds the choices that led to death, with their times.
+// Trap death: the choices that set the flags in the death's condition, those that set their cards' conditions, and the last choice.
+// Meter death: the last choices that lowered that meter.
 export function deathChain(story: Story, choices: Side[]): ChainStep[] {
-  // Koşuyu baştan oynat, her adımı kaydet.
+  // Replay the run from the start and record each step.
   const steps: Step[] = [];
   let state = newGame(story);
   for (const side of choices) {
@@ -121,11 +118,11 @@ export function deathChain(story: Story, choices: Side[]): ChainStep[] {
     steps.push({ card, choice: card[side], flags: state.flags });
     state = choose(story, state, side);
   }
-  // Ölüm yoksa zincir yok.
+  // No death, no chain.
   const ending = story.endings.find((item) => item.id === state.endingId);
   const last = steps[steps.length - 1];
   if (!ending || ending.won || !last) return [];
-  // Adımı zincir satırına çevirir.
+  // Turns a step into a chain line.
   const line = (step: Step): ChainStep => ({
     time: step.card.time,
     text: step.choice.past,
@@ -133,19 +130,19 @@ export function deathChain(story: Story, choices: Side[]): ChainStep[] {
     flags: step.flags,
   });
 
-  // Gösterge ölümü mü?
+  // Is it a meter death?
   const meter = story.meters.find((item) => Object.values(item.endings).includes(ending.id));
   if (meter) {
-    // Göstergeyi düşüren seçimler, sondan.
+    // The choices that lowered the meter, from the end.
     const lowering = steps.filter((step) => (step.choice.effects?.[meter.id] ?? 0) < 0);
     return lowering.slice(-METER_CHAIN).map(line);
   }
 
-  // Tuzak ölümü: Gereken işaretler, öldüren kuraldan ve kartın koşulundan.
+  // Trap death: the flags needed, from the killing rule and the card's condition.
   const rule = deathOf(last.choice, last.flags);
   const seen = new Set<string>();
   const queue: string[] = [];
-  // Koşuldaki doğru işaretleri sıraya ekler.
+  // Adds the flags that must be true in a condition to the queue.
   const need = (condition?: Condition) =>
     Object.entries(condition ?? {}).forEach(([flag, value]) => {
       if (value && !seen.has(flag)) {
@@ -155,23 +152,23 @@ export function deathChain(story: Story, choices: Side[]): ChainStep[] {
     });
   need(rule?.when);
   need(last.card.when);
-  // Zincire giren adımların sıra numaraları.
+  // Indexes of the steps that go into the chain.
   const picked = new Set<number>();
-  // Sıradaki işaret kalmayana kadar.
+  // Until no flags are left in the queue.
   while (queue.length > 0) {
     const flag = queue.pop()!;
-    // Bu işareti en son doğru yapan adım.
+    // The step that last made this flag true.
     for (let i = steps.length - 2; i >= 0; i--) {
       if (steps[i].choice.set?.[flag] !== true) continue;
       if (!picked.has(i)) {
         picked.add(i);
-        // O kart da bir koşula bağlıysa, onun sebebi de zincire girer.
+        // If that card also depends on a condition, its cause joins the chain too.
         need(steps[i].card.when);
       }
       break;
     }
   }
-  // Saat sırasıyla zincir, en sonda öldüren seçim.
+  // The chain in time order, with the killing choice last.
   return [...picked]
     .sort((a, b) => a - b)
     .map((i) => line(steps[i]))

@@ -1,17 +1,11 @@
-// React durumu.
 import { useState } from "react";
-// Ses ayarı.
 import { isMuted, setMuted, unlockAudio } from "../audio/synth";
-// Efekt ayarı.
 import { isLowEffects, setLowEffects } from "../data/effects";
-// Tip.
 import type { Language } from "../game/types";
-// Dil listesi.
 import { LANGUAGES } from "../i18n/languages";
-// Yazılar.
 import { UI } from "../i18n/ui";
 
-// Dil ve ses düğmeleri. Her ekranda aynı yerde.
+// Language and sound buttons. In the same place on every screen.
 export function Controls({
   language,
   onLanguage,
@@ -19,24 +13,24 @@ export function Controls({
   language: Language;
   onLanguage: (language: Language) => void;
 }) {
-  // Düğmenin görünüşü için sessizlik durumu.
+  // Mute state for the button's look.
   const [muted, setMutedState] = useState(isMuted());
-  // Efektler azaltılmış mı?
+  // Are effects reduced?
   const [low, setLow] = useState(isLowEffects());
 
-  // Sesi açıp kapatır.
+  // Turns sound on and off.
   const toggle = () => {
-    // Ses motorunu başlat.
+    // Start the audio engine.
     unlockAudio();
-    // Yeni değer.
+    // The new value.
     setMuted(!muted);
     setMutedState(!muted);
   };
 
-  // Düğmeleri çiz.
+  // Draw the buttons.
   return (
     <div className="controls">
-      {/* Dil seçici: Dokununca tüm yazılar hemen değişir. */}
+      {/* Language picker: tapping it changes every text at once. */}
       <div className="languages" role="group" aria-label={UI.language[language]}>
         {LANGUAGES.map((item) => (
           <button
@@ -49,7 +43,7 @@ export function Controls({
           </button>
         ))}
       </div>
-      {/* Efekt düğmesi: Göz kapakları ve titremeler rahatsız edenler için. */}
+      {/* Effects button: for people bothered by the eyelids and shaking. */}
       <button
         className="sound"
         onClick={() => {
@@ -62,7 +56,7 @@ export function Controls({
       >
         {low ? "◌" : "✦"}
       </button>
-      {/* Ses düğmesi. */}
+      {/* Sound button. */}
       <button
         className="sound"
         onClick={toggle}

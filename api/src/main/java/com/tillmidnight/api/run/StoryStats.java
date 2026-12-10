@@ -1,13 +1,12 @@
-// Bu dosyanın ait olduğu paket.
 package com.tillmidnight.api.run;
 
-// Bir hikâyenin ve bir sonun istatistikleri.
+// Stats for a story and one ending.
 public record StoryStats(
-        // Toplam koşu.
+        // All runs.
         int runs,
-        // Farklı oyuncu.
+        // Distinct players.
         int players,
-        // Kurtulan koşular.
+        // Runs that survived.
         int survived,
-        // Bu sona ulaşan koşular.
+        // Runs that reached this ending.
         int sameEnding) {}

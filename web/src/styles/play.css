@@ -1,4 +1,4 @@
-/* Oyun ekranının içeriği. Gösterge düşünce ekran bir an sarsılır. */
+/* The play screen's content. When a meter drops, the screen shakes for a moment. */
 .play {
   display: flex;
   flex: 1;
@@ -20,7 +20,7 @@
     transform: translate(-3px, 1px);
   }
 }
-/* Düşen gösterge kırmızı yanıp söner. */
+/* A dropping meter flashes red. */
 .meter[data-hit="true"] .pips {
   animation: hit 0.7s;
 }
@@ -32,7 +32,7 @@
   }
 }
 
-/* Üst satır. */
+/* Top row. */
 .top {
   display: flex;
   align-items: flex-start;
@@ -40,7 +40,7 @@
   gap: 12px;
 }
 
-/* Saat: Her kartta düşerek gelir. */
+/* Clock: drops in on every card. */
 .time {
   font-family: var(--display);
   font-size: 58px;
@@ -56,7 +56,7 @@
   }
 }
 
-/* Günün ilerlemesi. */
+/* Progress of the day. */
 .day {
   position: relative;
   height: 20px;
@@ -81,7 +81,7 @@
   overflow: hidden;
 }
 
-/* Göstergeler. */
+/* Meters. */
 .meters {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -118,13 +118,13 @@
 .meter[data-low="true"] .pip[data-on="true"] {
   background: var(--blood);
 }
-/* Kaydırırken etkilenecek gösterge parlar. */
+/* The meter that will be affected glows while swiping. */
 .meter[data-hint="true"] .pips {
   outline: 2px solid var(--blood);
   outline-offset: 2px;
 }
 
-/* Önceki seçimin sonucu. */
+/* The previous choice's result. */
 .after {
   display: flex;
   align-items: flex-end;
@@ -143,7 +143,7 @@
   }
 }
 
-/* Kart masası. The perspective makes the cards turn like real paper. */
+/* Card table. The perspective makes the cards turn like real paper. */
 .table {
   --pull: 0;
   position: relative;
@@ -153,7 +153,7 @@
   perspective: 1400px;
 }
 
-/* Kart. */
+/* Card. */
 .card {
   position: relative;
   display: flex;
@@ -168,7 +168,7 @@
   cursor: grab;
   clip-path: polygon(0 0, 100% 0, 100% 97%, 96% 100%, 0 100%);
 }
-/* Arkadaki kart. */
+/* The card behind. */
 .card.back {
   position: absolute;
   inset: 0;
@@ -178,7 +178,7 @@
   transition: transform 0.2s ease-out;
   cursor: default;
 }
-/* Üstteki kart: Bırakınca küçük bir yaylanmayla yerine döner. */
+/* The top card: when let go, it springs back with a small bounce. */
 .card.live {
   z-index: 1;
   transform-origin: 50% 60%;
@@ -186,7 +186,7 @@
   animation: deal 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15);
   will-change: transform;
 }
-/* Parmak kartayken gecikmesiz takip eder. */
+/* While a finger is on the card it follows with no delay. */
 /* While held it follows the finger with no transition: a transition restarted on every touch
    report is what made the card shake. */
 .card.live[data-moving="true"] {
@@ -211,7 +211,7 @@
   font-weight: 800;
   line-height: 1;
 }
-/* Emoji, kâğıda basılmış gibi görünsün. */
+/* The emoji looks printed on the paper. */
 .face {
   display: grid;
   flex: 1;
@@ -229,7 +229,7 @@
   line-height: 1.36;
   pointer-events: none;
 }
-/* Sürüklerken görünen seçim yazısı. */
+/* The choice label shown while dragging. */
 .tag {
   position: absolute;
   top: 14px;
@@ -250,7 +250,7 @@
   left: 12px;
 }
 
-/* Seçim düğmeleri. */
+/* Choice buttons. */
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;

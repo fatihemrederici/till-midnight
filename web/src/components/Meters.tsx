@@ -1,9 +1,7 @@
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Tipler.
 import type { GameState, Language, Story } from "../game/types";
 
-// İki gösterge: Akıl ve sağlık.
+// Two meters: Mind and Body.
 export function Meters({
   story,
   state,
@@ -14,15 +12,15 @@ export function Meters({
   story: Story;
   state: GameState;
   language: Language;
-  // Kaydırılan seçimin etkileyeceği göstergeler.
+  // Meters the swiped choice will affect.
   affected: string[];
-  // Az önce düşen göstergeler.
+  // Meters that just dropped.
   hit: string[];
 }) {
   return (
     <div className="meters">
       {story.meters.map((meter) => {
-        // Göstergenin değeri.
+        // The meter's value.
         const value = state.meters[meter.id];
         return (
           <div

@@ -1,7 +1,6 @@
-// Tip.
 import type { Language } from "../game/types";
 
-// Bölümde ölüm cümlesi yoksa akıl düşükken kullanılan genel cümleler.
+// General lines used when Mind is low and the chapter has no death lines.
 export const HALLUCINATIONS: Record<Language, string[]> = {
   en: [
     "You’re going to die.",

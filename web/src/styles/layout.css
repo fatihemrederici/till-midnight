@@ -1,7 +1,7 @@
-/* Ana sütun. */
+/* Main column. */
 .app {
   position: relative;
-  /* Kızarma katmanı içeriğin arkasında kalsın: Kart ve saat hep okunur. */
+  /* The red layer stays behind the content: the card and clock are always readable. */
   isolation: isolate;
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* Tehlike: Ekranın kenarları kızarır. Tıklamaları engellemez. */
+/* Danger: the screen edges turn red. Does not block clicks. */
 .app::after {
   content: "";
   position: fixed;

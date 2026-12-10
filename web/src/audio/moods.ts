@@ -1,18 +1,17 @@
-// Ses üreticileri.
 import { engine } from "./synth";
 
-// Etkinin gücü: 0 yok, 1 hafif, 2 güçlü.
+// Strength of the effect: 0 none, 1 light, 2 strong.
 export type Level = 0 | 1 | 2;
 
-// Kulak çınlamasının kaynağı ve ses seviyesi.
+// The ringing's source and volume.
 let ringing: { oscillator: OscillatorNode; gain: GainNode } | null = null;
 
-// Akıl: Kulak çınlaması. İnce, kesilmeyen bir ton.
+// Mind: ringing in the ears. A thin tone that never stops.
 export function setRinging(level: Level): void {
-  // Motor hazır değilse çık.
+  // Leave if the engine is not ready.
   const audio = engine();
   if (!audio) return;
-  // İlk kez kullanılıyorsa kaynağı oluştur.
+  // Create the source on first use.
   if (!ringing) {
     const oscillator = audio.context.createOscillator();
     oscillator.frequency.value = 5600;
@@ -23,11 +22,11 @@ export function setRinging(level: Level): void {
     oscillator.start();
     ringing = { oscillator, gain };
   }
-  // Sesi yumuşakça ayarla.
+  // Set the volume smoothly.
   ringing.gain.gain.setTargetAtTime([0, 0.004, 0.012][level], audio.context.currentTime, 0.4);
 }
 
-// Tüm sesleri susturur. Ekrandan çıkınca çağrılır.
+// Silences every sound. Called when leaving the screen.
 export function stopMoods(): void {
   setRinging(0);
 }

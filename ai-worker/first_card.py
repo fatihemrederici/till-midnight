@@ -1,14 +1,11 @@
-# .env dosyasını okumak için.
 from dotenv import load_dotenv
-# Gemini'nin Python paketi.
 from google import genai
-# Verinin kalıbını tanımlamak için.
 from pydantic import BaseModel
 
-# Kullanılacak model.
+# The model to use.
 MODEL = "gemini-3.5-flash"
 
-# Gemini'ye verilen görev.
+# The task given to Gemini.
 PROMPT = """
 You write cards for a swipe survival game where death comes back through small everyday choices.
 The player is a night nurse who saw a disaster in a vision.
@@ -17,25 +14,24 @@ Keep the text under 25 words and each choice label under 4 words.
 """
 
 
-# Beklediğimiz kartın kalıbı. Swift'teki Codable struct gibi.
+# The shape of the card we expect. Like a Codable struct in Swift.
 class Card(BaseModel):
-    # Kartta konuşan kişi.
+    # Who speaks on the card.
     who: str
-    # Kartın metni.
+    # The card text.
     text: str
-    # Sola kaydırma seçeneği.
+    # The swipe-left option.
     left_label: str
-    # Sağa kaydırma seçeneği.
+    # The swipe-right option.
     right_label: str
 
 
-# Programın başladığı yer.
 def main():
-    # .env içindeki GEMINI_API_KEY değerini yükle.
+    # Load GEMINI_API_KEY from .env.
     load_dotenv()
-    # Gemini istemcisi, anahtarı kendisi bulur.
+    # The Gemini client finds the key itself.
     client = genai.Client()
-    # İsteği gönder ve cevabın kalıba uymasını iste.
+    # Send the request and require the answer to match the schema.
     interaction = client.interactions.create(
         model=MODEL,
         input=PROMPT,
@@ -45,11 +41,10 @@ def main():
             "schema": Card.model_json_schema(),
         },
     )
-    # Gelen JSON'u kontrol edip Card nesnesine çevir. Kalıba uymazsa burada hata verir.
+    # Check the JSON and turn it into a Card. Raises an error if it does not match.
     card = Card.model_validate_json(interaction.output_text)
-    # Kartı yazdır.
+    # Print the card.
     print(card)
 
 
-# Programı çalıştır.
 main()

@@ -1,24 +1,24 @@
--- Her satır bir denemedir. Dosya adındaki V1 sürüm numarasıdır, Flyway dosyaları sırayla çalıştırır.
+-- Each row is one attempt. V1 in the file name is the version; Flyway runs the files in order.
 CREATE TABLE attempts (
-    -- Denemenin kimliği. Tarayıcı üretir, böylece aynı deneme iki kez kaydedilmez.
+    -- The attempt's id. The browser makes it, so the same attempt is never saved twice.
     attempt_id  UUID PRIMARY KEY,
-    -- Oyuncunun kimliği. Hesap yok, tarayıcıda saklanan rastgele bir değer.
+    -- The player's id. No accounts: a random value kept in the browser.
     player_id   UUID NOT NULL,
-    -- Oynanan sahne.
+    -- The scene played.
     scene_id    TEXT NOT NULL,
-    -- Oynandığı gün. Sahneler döndüğü için istatistikler güne göre ayrılır.
+    -- The day it was played. Scenes rotate, so stats are split by day.
     played_on   DATE NOT NULL,
-    -- Kaç dokunuş kullanıldı.
+    -- How many taps were used.
     touch_count INT NOT NULL,
-    -- Kazanıldı mı?
+    -- Was it won?
     won         BOOLEAN NOT NULL,
-    -- Döngü kaçıncı saniyede bitti.
+    -- At which second the loop ended.
     end_second  INT NOT NULL,
-    -- Hangi felaket oldu. Kazanıldıysa boş.
+    -- Which disaster happened. Empty if won.
     disaster_id TEXT,
-    -- Satırın oluştuğu an.
+    -- When the row was created.
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- İstatistik sorguları hep sahne ve güne göre filtreler. Index bu aramayı hızlandırır.
+-- Stats queries always filter by scene and day. The index speeds that up.
 CREATE INDEX attempts_scene_day_idx ON attempts (scene_id, played_on);

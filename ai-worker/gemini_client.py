@@ -1,17 +1,16 @@
-# Sırayla denenecek modeller. Biri yoğunsa sonrakine geçilir.
+# Models to try in order. If one is busy, the next is used.
 MODELS = ["gemini-3.7-flash", "gemini-3.8-flash", "gemini-3.5-flash"]
-# Bir cevabı en fazla kaç saniye bekleyeceğiz.
+# Most seconds to wait for an answer.
 TIMEOUT_SECONDS = 240
 
 
-# Modelleri sırayla dener ve ilk cevabı döndürür.
+# Tries the models in order and returns the first answer.
 def call_gemini(client, prompt, schema):
-    # Son hata: Hiçbiri cevap vermezse bunu göstereceğiz.
+    # Last error: shown if none of them answers.
     last_error = None
-    # Modelleri dön.
     for model in MODELS:
         try:
-            # İsteği gönder ve cevabın kalıba uymasını iste.
+            # Send the request and require the answer to match the schema.
             return client.interactions.create(
                 model=model,
                 input=prompt,
@@ -19,16 +18,15 @@ def call_gemini(client, prompt, schema):
                 response_format={"type": "text", "mime_type": "application/json", "schema": schema},
             )
         except Exception as error:
-            # Yoğunluk ya da zaman aşımı: Ekrana yaz ve sonraki modele geç.
+            # Busy or timed out: print it and move to the next model.
             print(f"{model} failed: {str(error)[:120]}")
             last_error = error
-    # Hepsi başarısız oldu.
+    # All of them failed.
     raise SystemExit(f"Gemini is not answering right now. Try again later. Last error: {last_error}")
 
 
-# Gemini'ye sorar ve cevabı verilen kalıba çevirir. Kalıba uymazsa hata verir.
+# Asks Gemini and turns the answer into the given schema. Raises an error if it does not match.
 def ask(client, prompt, model_class):
-    # Cevabı al.
     interaction = call_gemini(client, prompt, model_class.model_json_schema())
-    # Cevabı kontrol edip nesneye çevir.
+    # Check the answer and turn it into an object.
     return model_class.model_validate_json(interaction.output_text)

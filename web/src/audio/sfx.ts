@@ -1,58 +1,57 @@
-// Ses üreticileri.
 import { noise, tone } from "./synth";
 
-// Oyundaki tek seferlik sesler.
+// One-shot sounds in the game.
 export const sfx = {
-  // Kart uçarken hışırtı.
+  // A swish as the card flies.
   swipe: () => noise(0.18, 0.22, 2400, "bandpass"),
-  // Kaydırma karar eşiğini geçince küçük tık.
+  // A small tick when the swipe crosses the decision line.
   snap: () => tone(1100, 700, 0.03, 0.05, "square"),
-  // Saatin ilerlemesi.
+  // The clock moving on.
   tick: () => {
     tone(1800, 1200, 0.025, 0.06, "square");
     tone(1400, 900, 0.025, 0.05, "square", 0.14);
   },
-  // Gösterge düştüğünde alçak darbe.
+  // A low hit when a meter drops.
   thud: () => {
     tone(90, 40, 0.22, 0.4);
     noise(0.08, 0.1, 500);
   },
-  // Gösterge yükseldiğinde hafif bir nefes.
+  // A soft breath when a meter rises.
   relief: () => tone(330, 440, 0.25, 0.05, "triangle"),
-  // Gizli tuzak kuruldu: Uzaktan, ne olduğu belli olmayan bir gıcırtı.
+  // A hidden trap was set: a distant creak you cannot place.
   trap: () => {
     tone(210, 150, 0.6, 0.035, "triangle");
     noise(0.4, 0.025, 380, "bandpass");
   },
-  // Televizyon paraziti.
+  // TV static.
   static: () => noise(0.22, 0.09, 4200, "highpass"),
-  // Son saat: Uzaktan tek bir çan.
+  // The last hour: one distant bell.
   bell: () => {
     tone(220, 218, 3, 0.16);
     tone(441, 438, 2.2, 0.06);
     tone(663, 660, 1.4, 0.035, "triangle");
   },
-  // Kehanetteki her görüntü: Darbe ve cızırtı.
+  // Each image in the vision: a hit and a crackle.
   flash: () => {
     tone(70, 30, 0.5, 0.5);
     noise(0.35, 0.22, 3000, "highpass");
   },
-  // Göz kapanınca: Boğuk, yumuşak bir kapanış.
+  // When the eyes close: a muffled, soft close.
   lidClose: () => {
     tone(120, 60, 0.18, 0.14);
     noise(0.16, 0.05, 420);
   },
-  // Göz irkilerek açılınca: Hızlı bir nefes çekiş.
+  // When the eyes snap open: a quick breath in.
   gasp: () => noise(0.32, 0.07, 900, "bandpass", true),
-  // Göz ağırlaşırken: Yavaş bir nefes veriş.
+  // As the eyes grow heavy: a slow breath out.
   exhale: () => noise(1.1, 0.045, 600, "bandpass"),
-  // Kehanetin sonu: Cam ve su.
+  // The end of the vision: glass and water.
   crash: () => {
     noise(1.2, 0.5, 1800, "highpass");
     noise(1.6, 0.5, 300);
     tone(120, 25, 1.4, 0.6, "sawtooth");
   },
-  // Ölüm: Birbirine uyumsuz sesler ve alçak bir düşüş.
+  // Death: clashing sounds and a low fall.
   death: () => {
     [233, 247, 311, 370].forEach((frequency) =>
       tone(frequency, frequency / 2.2, 1.5, 0.14, "sawtooth"),
@@ -60,9 +59,9 @@ export const sfx = {
     tone(80, 22, 1.6, 0.7);
     noise(0.5, 0.35, 800);
   },
-  // Zincirin her adımı.
+  // Each step of the chain.
   chain: () => tone(160, 90, 0.16, 0.25),
-  // Zamanın geri sarılması.
+  // Time rewinding.
   rewind: () => {
     noise(1.1, 0.3, 1600, "bandpass", true);
     tone(200, 1600, 1.1, 0.1, "sawtooth");
@@ -100,7 +99,7 @@ export const sfx = {
   // The low battery warning: one low beep.
   battery: () => tone(660, 520, 0.25, 0.08, "triangle"),
 
-  // Kurtuluş: Yumuşak, geç gelen bir akor.
+  // Survival: a soft, late chord.
   win: () =>
     [196, 293.66, 392, 493.88].forEach((frequency, i) =>
       tone(frequency, frequency, 2.4, 0.13, "triangle", i * 0.18),

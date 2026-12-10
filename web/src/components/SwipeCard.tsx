@@ -1,23 +1,17 @@
-// Tipler.
 import type { Card, Condition, Language } from "../game/types";
-// Televizyon paraziti.
 import { TvStatic } from "./TvStatic";
-// Parazitin tipi.
 import type { StaticBurst } from "../hooks/useMeterEffects";
-// Motor.
 import { cardText } from "../game/engine";
-// Dil yardımcısı.
 import { say } from "../i18n/languages";
-// Kaydırma davranışının tipi.
 import type { useSwipe } from "../hooks/useSwipe";
 
-// Kartın ihtiyacı olan kaydırma bilgileri.
+// Swipe details the card needs.
 type Swipe = Pick<
   ReturnType<typeof useSwipe>,
   "dx" | "side" | "moving" | "leaving" | "pull" | "transform" | "handlers"
 >;
 
-// Parmakla kaydırılan kart ve arkasındaki kart.
+// The card swiped with a finger, and the card behind it.
 export function SwipeCard({
   card,
   images,
@@ -30,21 +24,21 @@ export function SwipeCard({
   swipe,
 }: {
   card: Card;
-  // Bölümün fotoğraf klasörünün adresi.
+  // Address of the chapter's photo folder.
   images: string;
   // The photo of the place, used when the card has no photo of its own.
   scene: string;
   // What the last choice did.
   after: string | null;
-  // Akıl düşünce kart metninin yerine bir anlığına geçen cümle.
+  // The line that briefly replaces the card text when Mind drops.
   hallucination: string | null;
-  // Yazının üstündeki parazit.
+  // Static over the text.
   burst: StaticBurst | null;
   flags: Condition;
   language: Language;
   swipe: Swipe;
 }) {
-  // Kaydırma miktarı.
+  // Swipe amount.
   const { dx } = swipe;
   // How strongly a choice is stamped on the card: by dragging, or by pointing at it on a computer.
   const stamp = (side: "left" | "right") => {
@@ -79,7 +73,7 @@ export function SwipeCard({
         {/* What the last choice did, just above the new card's text. */}
         {after && <p className="recap">{after}</p>}
         <div className="who">{say(card.who, language)}</div>
-        {/* Fotoğraf varsa bantla tutturulmuş bir baskı, yoksa emoji. */}
+        {/* With a photo, a print taped on; without one, an emoji. */}
         <div className="face" aria-hidden="true" data-photo={Boolean(card.image)}>
           {card.image ? (
             <div className="photo">
@@ -89,16 +83,16 @@ export function SwipeCard({
             card.emoji
           )}
         </div>
-        {/* Yazı bir anlığına parazitlenir ve başka bir cümleye dönüşür. */}
+        {/* The text briefly breaks into static and turns into another line. */}
         <div className="text-box">
-          {/* Kartın metni yerini korur, böylece kart boyu değişmez. Cümle onun üstüne yazılır. */}
+          {/* The card text keeps its space so the card does not change height. The line is written over it. */}
           <p className="text" data-hidden={hallucination !== null}>
             {say(cardText(card, flags), language)}
           </p>
           {hallucination !== null && <p className="text omen">{hallucination}</p>}
           {burst && <TvStatic key={burst.id} sound={burst.sound} />}
         </div>
-        {/* Sürüklerken seçimin yazısı. Kart sola kayarken sağ kenarı ekranda kalır, bu yüzden yazı ters kenarda. */}
+        {/* The choice label while dragging. As the card slides left its right edge stays on screen, so the label sits on the opposite edge. */}
         <div className="tag left" style={{ opacity: stamp("left") }}>
           {say(card.left.label, language)}
         </div>

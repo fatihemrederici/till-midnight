@@ -1,24 +1,24 @@
-# Java bir bölümün oynanabilir olup olmadığına bakar.
-# Bu dosya ise iyi bir bölümün kesin kurallarına bakar: Yapay zekâya sormadan, her seferinde aynı sonuçla.
+# Java checks whether a chapter can be played.
+# This file checks the strict rules of a good chapter: without asking an AI, with the same result every time.
 
-# Kart metninin ve seçim yazısının en fazla kelime sayısı. Yayındaki en uzun metinler telefona sığıyor, sınır onlar.
+# Most words in a card text and a choice label. The longest live texts fit on a phone, so they set the limit.
 MAX_TEXT_WORDS = 50
 MAX_LABEL_WORDS = 8
-# Sonradan etkisi olmayan kartların en fazla oranı.
+# Highest share of cards that have no later effect.
 MAX_FILLER_SHARE = 0.33
-# Ölüm, sebebi olan seçimden en az kaç kart sonra gelmeli. 1: Sebep en geç bir önceki kartta.
+# How many cards after its cause a death must come. 1: the cause is at most on the card before.
 MIN_DEATH_DELAY = 1
 
 
-# Bir kartın iki seçimi.
+# The two choices of a card.
 def sides(card):
     return [("left", card.left), ("right", card.right)]
 
 
-# Bölümde okunan tüm işaretleri toplar.
+# Collects every flag the chapter reads.
 def read_flags(chapter):
     flags = set()
-    # Kart koşulları, metin değişkenleri ve ölümler.
+    # Card conditions, text variants and deaths.
     for card in chapter.cards:
         flags.update(flag.name for flag in card.when)
         for variant in card.variants:
@@ -28,13 +28,13 @@ def read_flags(chapter):
                 flags.update(flag.name for flag in death.when)
             for variant in choice.variants:
                 flags.update(flag.name for flag in variant.when)
-    # Sonlar.
+    # Endings.
     for ending in chapter.endings:
         flags.update(flag.name for flag in ending.when)
     return flags
 
 
-# İşaret -> onu ayarlayan ilk kartın sırası.
+# Flag -> position of the first card that sets it.
 def first_set_positions(chapter):
     positions = {}
     for index, card in enumerate(chapter.cards):
@@ -44,12 +44,12 @@ def first_set_positions(chapter):
     return positions
 
 
-# Koşuldaki doğru olması gereken işaretler. Bir ölümün sebebi ancak bunlar olabilir.
+# Flags that must be true in a condition. Only these can cause a death.
 def true_flags(flags):
     return [flag.name for flag in flags if flag.value]
 
 
-# Ölümler önceki bir seçimin sonucu olmalı: Oyunun asıl fikri bu.
+# Deaths must follow from an earlier choice: that is the core idea of the game.
 def check_deaths(chapter):
     errors = []
     positions = first_set_positions(chapter)
@@ -57,26 +57,26 @@ def check_deaths(chapter):
         for side, choice in sides(card):
             for death in choice.deaths:
                 name = f"Card {card.id} {side} ({death.ending})"
-                # Sebep: Ölümün ya da kartın koşulunda doğru olması gereken bir işaret.
-                # "emily: false" gibi bir koşul sebep sayılmaz, çünkü hiçbir şey yapmayan oyuncu için de doğrudur.
+                # Cause: a flag that must be true in the death's or the card's condition.
+                # A condition like "emily: false" is not a cause, because it is also true for a player who does nothing.
                 causes = true_flags(death.when) + true_flags(card.when)
                 if not causes:
                     errors.append(f"{name}: kills the player with no earlier cause. Tie it to a flag set earlier.")
-                # Sebebi hemen önceki karttaysa ölüm gecikmeli sayılmaz.
+                # A death whose cause is on the card right before is not delayed.
                 set_at = [positions[flag] for flag in causes if flag in positions]
                 if set_at and index - min(set_at) < MIN_DEATH_DELAY:
                     errors.append(f"{name}: its cause is set too late. Set it on an earlier card.")
     return errors
 
 
-# Hiçbir şeyi etkilemeyen tuzak, sonucu olmayan tuzak demektir.
-# Diğer işaretler kullanılmasa da olur: Bedelsiz dikkatli seçimler, Java'nın "her seçimin bir bedeli olmalı" kuralı için bir işaret ayarlar.
+# A trap that affects nothing is a trap without consequence.
+# Other flags may go unused: careful choices with no cost set a flag for Java's "every choice has a cost" rule.
 def check_traps(chapter):
     unused = set(chapter.traps) - read_flags(chapter)
     return [f"Trap {flag} is set but nothing ever uses it." for flag in sorted(unused)]
 
 
-# Her ölümün bir önsezisi olmalı: Akıl düşükken kart metni bir anlığına ona dönüşür.
+# Every death needs an omen: when Mind is low, the card text flickers into it.
 def check_omens(chapter):
     return [
         f"Ending {ending.id}: a death needs an omen."
@@ -85,25 +85,25 @@ def check_omens(chapter):
     ]
 
 
-# Sonradan hiçbir etkisi olmayan kartlar oyunu boşaltır.
+# Cards with no later effect make the game hollow.
 def check_filler(chapter):
     used = read_flags(chapter)
     filler = []
     for card in chapter.cards:
-        # Kart bir ölüm taşıyor mu, kullanılan bir işaret ayarlıyor mu?
+        # Does the card carry a death, or set a flag that is used?
         matters = any(
             choice.deaths or any(flag.name in used for flag in choice.set_flags)
             for _, choice in sides(card)
         )
         if not matters:
             filler.append(card.id)
-    # Az sayıda dinlenme kartı normal, çoğu öyleyse sorun var.
+    # A few rest cards are normal; if most are, something is wrong.
     if len(filler) > len(chapter.cards) * MAX_FILLER_SHARE:
         return [f"Too many cards change nothing later: {', '.join(filler)}."]
     return []
 
 
-# Telefon ekranına sığacak kısa metinler.
+# Short texts that fit on a phone screen.
 def check_lengths(chapter):
     errors = []
     for card in chapter.cards:
@@ -116,7 +116,7 @@ def check_lengths(chapter):
     return errors
 
 
-# Her sonun ve bölümün kendi adı olmalı.
+# Every ending and chapter needs its own title.
 def check_titles(chapter):
     errors = []
     titles = [ending.title for ending in chapter.endings]
@@ -127,7 +127,7 @@ def check_titles(chapter):
     return errors
 
 
-# Tüm kuralları çalıştırır ve hataları döndürür. Liste boşsa kurallar tamam.
+# Runs every rule and returns the errors. An empty list means the rules hold.
 def check_chapter(chapter):
     return (
         check_deaths(chapter)

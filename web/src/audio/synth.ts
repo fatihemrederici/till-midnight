@@ -1,66 +1,61 @@
-// Tüm sesler kodla üretiliyor: Dosya indirmek yok, lisans sorunu yok.
-// Web Audio: Ses kaynaklarını (osilatör, gürültü) filtre ve ses seviyesine bağlıyoruz.
+// Most sounds are made in code: nothing to download, no licence issues.
+// Web Audio: sound sources (oscillators, noise) go through filters and volume.
 
-// Tercihi saklamak için depo.
 import { readValue, writeValue } from "../data/storage";
 
-// Ses motoru. Tarayıcı ilk dokunuştan önce başlatmaya izin vermez, bu yüzden boş başlıyor.
+// The audio engine. Browsers do not allow starting it before the first tap, so it starts empty.
 let context: AudioContext | null = null;
-// Tüm seslerin geçtiği ana ses seviyesi.
+// The main volume every sound passes through.
 let master: GainNode | null = null;
-// Sessiz mi?
+// Muted?
 let muted = readValue("muted") === "1";
-// Motor hazır olunca çalışacak işler (ortam sesi gibi).
+// Jobs to run when the engine is ready (like the ambience).
 let onReady: ((context: AudioContext, output: GainNode) => void) | null = null;
 
-// Motor ve ana çıkış hazırsa ikisini döndürür.
+// Returns the engine and main output if they are ready.
 export function engine(): { context: AudioContext; master: GainNode } | null {
-  // Hazır değilse null.
+  // null if not ready.
   return context && master ? { context, master } : null;
 }
 
-// Motor ilk açıldığında çalışacak işi kaydeder.
+// Saves a job to run when the engine first starts.
 export function whenReady(action: (context: AudioContext, output: GainNode) => void): void {
-  // İşi sakla.
   onReady = action;
 }
 
-// Sessiz mi?
 export function isMuted(): boolean {
-  // Değeri döndür.
   return muted;
 }
 
-// Sesi açar ya da kapatır.
+// Turns sound on or off.
 export function setMuted(value: boolean): void {
-  // Değeri kaydet.
   muted = value;
-  // Tercihi sakla.
+  // Remember the choice.
   writeValue("muted", value ? "1" : "0");
-  // Çalan sesi hemen etkile.
+  // Affect the sound playing now.
   if (master && context) master.gain.setTargetAtTime(value ? 0 : 1, context.currentTime, 0.02);
 }
 
-// İlk dokunuşta çağrılır: Ses motorunu başlatır.
+// Called on the first tap: starts the audio engine.
 export function unlockAudio(): void {
-  // Ses desteği yoksa oyun sessiz çalışır.
+  // Without audio support the game runs silent.
   const Engine = window.AudioContext;
   if (!Engine) return;
-  // İlk kez oluştur.
+  // Create it the first time.
   if (!context) {
     context = new Engine();
-    // Ana ses seviyesi.
+    // Main volume.
     master = context.createGain();
     master.gain.value = muted ? 0 : 1;
     master.connect(context.destination);
-    // Bekleyen işi çalıştır.
+    // Run the waiting jobs.
     onReady?.(context, master);
   }
-  // Tarayıcı askıya aldıysa devam ettir.
+  // Resume if the browser suspended it.
   if (context.state === "suspended") void context.resume();
 }
 
-// Kısa bir ton çalar: Frekanstan frekansa kayarak söner.
+// Plays a short tone that slides from one frequency to another and fades.
 export function tone(
   from: number,
   to: number,
@@ -69,28 +64,28 @@ export function tone(
   type: OscillatorType = "sine",
   delay = 0,
 ): void {
-  // Motor yoksa çık.
+  // Leave if there is no engine.
   if (!context || !master) return;
-  // Başlangıç anı.
+  // Start time.
   const at = context.currentTime + delay;
-  // Ton kaynağı.
+  // Tone source.
   const oscillator = context.createOscillator();
   oscillator.type = type;
   oscillator.frequency.setValueAtTime(from, at);
   oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, to), at + duration);
-  // Ses seviyesi eğrisi.
+  // Volume curve.
   const gain = context.createGain();
   gain.gain.setValueAtTime(volume, at);
   gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
-  // Bağla ve çal.
+  // Connect and play.
   oscillator.connect(gain);
   gain.connect(master);
   oscillator.start(at);
   oscillator.stop(at + duration + 0.02);
 }
 
-// Kısa bir gürültü patlaması çalar: Kaydırma, darbe, cam sesi hep bundan.
-// reverse: Yükselerek biter, geri sarma hissi verir.
+// Plays a short burst of noise: swipes, hits and glass all come from this.
+// reverse: ends rising, which feels like rewinding.
 export function noise(
   duration: number,
   volume: number,
@@ -98,11 +93,11 @@ export function noise(
   type: BiquadFilterType = "lowpass",
   reverse = false,
 ): void {
-  // Motor yoksa çık.
+  // Leave if there is no engine.
   if (!context || !master) return;
-  // Başlangıç anı.
+  // Start time.
   const at = context.currentTime;
-  // Rastgele örneklerle dolu ses tamponu.
+  // A sound buffer full of random samples.
   const buffer = context.createBuffer(
     1,
     Math.ceil(context.sampleRate * duration),
@@ -110,18 +105,18 @@ export function noise(
   );
   const data = buffer.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  // Tamponu çalan kaynak.
+  // The source that plays the buffer.
   const source = context.createBufferSource();
   source.buffer = buffer;
-  // Sesin karakterini belirleyen filtre.
+  // A filter that sets the sound's character.
   const filter = context.createBiquadFilter();
   filter.type = type;
   filter.frequency.value = frequency;
-  // Ses seviyesi eğrisi.
+  // Volume curve.
   const gain = context.createGain();
   gain.gain.setValueAtTime(reverse ? 0.0001 : volume, at);
   gain.gain.exponentialRampToValueAtTime(reverse ? volume : 0.0001, at + duration);
-  // Bağla ve çal.
+  // Connect and play.
   source.connect(filter);
   filter.connect(gain);
   gain.connect(master);

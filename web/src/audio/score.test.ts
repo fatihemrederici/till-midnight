@@ -1,10 +1,8 @@
-// Test araçları.
 import { describe, expect, it } from "vitest";
-// Test edilen seçimler.
 import { ambienceFor, musicFor } from "./score";
 
 describe("background score", () => {
-  // Müzik eve gelene kadar gündüz, evde akşam, 22:00'den sonra gece olmalı.
+  // Music must be day until home, evening at home, and night after 22:00.
   it("picks music by place and time", () => {
     expect(musicFor("08:14", "street")).toBe("day");
     expect(musicFor("14:00", "work")).toBe("day");
@@ -14,7 +12,7 @@ describe("background score", () => {
     expect(musicFor("23:55", "home")).toBe("night");
   });
 
-  // Ortam sesi yere göre değişmeli, akşam evde yağmur başlamalı.
+  // Ambience must change with the place, and rain must start at home in the evening.
   it("picks ambience by place and evening rain", () => {
     expect(ambienceFor("street", "08:40")).toBe("street");
     expect(ambienceFor("work", "14:00")).toBe("work");

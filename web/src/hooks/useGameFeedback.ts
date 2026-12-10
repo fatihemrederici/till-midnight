@@ -1,60 +1,57 @@
-// React araçları.
 import { useEffect, useRef, useState } from "react";
-// Sesler.
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
-// Tipler.
 import type { GameState, Story } from "../game/types";
 
-// Tehlike düzeyi: Bir gösterge ne kadar düşükse o kadar yüksek.
+// Danger level: the lower a meter, the higher it is.
 export type Danger = "none" | "low" | "high";
 
-// En düşük göstergeye göre tehlike düzeyi.
+// Danger level from the lowest meter.
 function dangerOf(lowest: number): Danger {
-  // 1 ve altı yüksek, 2 düşük.
+  // 1 and below is high, 2 is low.
   return lowest <= 1 ? "high" : lowest === 2 ? "low" : "none";
 }
 
-// Tuzak sesi, saat tıkırtısından sonra gelir.
+// The trap sound comes after the clock tick.
 const TRAP_DELAY_MS = 650;
-// Tehlikeye göre sesler.
+// Sounds by danger.
 const HEARTBEAT_MS = { none: 0, low: 1150, high: 640 };
 const DRONE_LEVEL = { none: 0.06, low: 0.1, high: 0.16 };
 
-// Oyuncuya durumu hissettiren sesler: Kalp, uğultu, darbe.
-// late: Son saat. Göstergeler iyi olsa da gerilim artar.
+// Sounds that let the player feel the state: heartbeat, hum, hits.
+// late: the last hour. Tension rises even when the meters are fine.
 export function useGameFeedback(story: Story, state: GameState, cardId: string, late: boolean) {
-  // En düşük gösterge.
+  // The lowest meter.
   const lowest = Math.min(...story.meters.map((meter) => state.meters[meter.id]));
-  // Tehlike düzeyi.
+  // Danger level.
   const danger = dangerOf(lowest);
-  // Bir önceki kartın göstergeleri ve işaretleri: Neyin değiştiğini anlamak için.
+  // The previous card's meters and flags, to see what changed.
   const previous = useRef(state.meters);
   const previousFlags = useRef(state.flags);
-  // Az önce düşen göstergeler. Sayaç, aynı göstergenin art arda düşüşünde animasyonu yeniden başlatır.
+  // Meters that just dropped. The counter restarts the animation when the same meter drops twice in a row.
   const [hit, setHit] = useState({ ids: [] as string[], count: 0 });
 
-  // Tehlikeye göre kalp ve uğultu. Son saatte kalp sakin olsa bile atar, uğultu yükselir.
+  // Heartbeat and hum by danger. In the last hour the heart beats even when calm, and the hum rises.
   useEffect(() => {
     setHeartbeat(HEARTBEAT_MS[late && danger === "none" ? "low" : danger]);
     setDrone(DRONE_LEVEL[danger] + (late ? 0.05 : 0));
     return () => setHeartbeat(0);
   }, [danger, late]);
 
-  // Son saate girince uzaktan bir çan.
+  // Entering the last hour: a distant bell.
   useEffect(() => {
     if (late) sfx.bell();
   }, [late]);
 
-  // Her yeni kartta saat sesi ve göstergelerin geri bildirimi.
+  // On every new card: the clock sound and meter feedback.
   useEffect(() => {
     sfx.tick();
-    // Gizli bir tuzak kurulduysa uzaktan hafif bir gıcırtı: Ne olduğu söylenmez.
+    // If a hidden trap was set, a soft distant creak. It never says what.
     const trapped = story.traps.some((trap) => state.flags[trap] && !previousFlags.current[trap]);
     previousFlags.current = state.flags;
     if (trapped) window.setTimeout(sfx.trap, TRAP_DELAY_MS);
-    // Düşen ve yükselen göstergeler.
+    // Meters that dropped and rose.
     const dropped = story.meters
       .filter((meter) => state.meters[meter.id] < previous.current[meter.id])
       .map((meter) => meter.id);
@@ -62,19 +59,19 @@ export function useGameFeedback(story: Story, state: GameState, cardId: string, 
       (meter) => state.meters[meter.id] > previous.current[meter.id],
     );
     previous.current = state.meters;
-    // Düşüş hissedilsin: Darbe, titreşim ve ekran sarsıntısı.
+    // Make the drop felt: a hit, a vibration and a screen shake.
     if (dropped.length > 0) {
       sfx.thud();
       vibrate(50);
       setHit((current) => ({ ids: dropped, count: current.count + 1 }));
     } else if (raised) {
-      // Yükseliş küçük bir nefes gibi.
+      // A rise is like a small breath.
       sfx.relief();
     }
-    // Sadece kart değişince çalışsın.
+    // Run only when the card changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardId]);
 
-  // Ekranın ihtiyacı olanları döndür.
+  // Return what the screen needs.
   return { danger, hit };
 }

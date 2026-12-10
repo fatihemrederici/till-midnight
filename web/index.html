@@ -2,12 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- viewport-fit=cover: oyun telefonun tüm ekranını kullansın. -->
+    <!-- viewport-fit=cover: the game uses the whole phone screen. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <!-- Telefonun üst çubuğu oyunla aynı renkte olsun. -->
+    <!-- The phone's status bar matches the game's colour. -->
     <meta name="theme-color" content="#15100f" />
     <title>Till Midnight</title>
-    <!-- Yazı tipleri Google Fonts'tan geliyor. Hepsi Türkçe ve Lehçe harfleri destekliyor. -->
+    <meta
+      name="description"
+      content="You saw how you die. Swipe to reach midnight. One small choice can kill you hours later. A free survival card game in English, Turkish and Polish."
+    />
+
+    <!-- Link previews on WhatsApp, Instagram, LinkedIn, X and others. Crawlers need absolute addresses. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Till Midnight" />
+    <meta property="og:url" content="https://till-midnight.pages.dev/" />
+    <meta property="og:title" content="Till Midnight: survive until midnight" />
+    <meta
+      property="og:description"
+      content="You saw how you die. Swipe to reach midnight. One small choice can kill you hours later."
+    />
+    <meta property="og:image" content="https://till-midnight.pages.dev/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Till Midnight: a countdown at one second to midnight and three case photos" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://till-midnight.pages.dev/" />
+
+    <!-- Tab icon, home screen icon and install details. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Opened from the iPhone home screen: full screen, no Safari bars. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Till Midnight" />
+    <!-- Fonts come from Google Fonts. All of them support Turkish and Polish letters. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,9 +50,9 @@
     />
   </head>
   <body>
-    <!-- React uygulaması bu kutunun içine çizilir. -->
+    <!-- The React app is drawn inside this box. -->
     <div id="root"></div>
-    <!-- Uygulamanın giriş dosyası. -->
+    <!-- The app's entry file. -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
