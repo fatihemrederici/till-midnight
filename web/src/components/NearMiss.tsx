@@ -1,20 +1,25 @@
-// A narrow escape. The safe side was chosen, but a trap set earlier had made the other side deadly.
-// Time stops on that card for a moment: the death that would have happened is shown, then stamped
-// "Not today", so the player feels how close it was. Tap to go on once it has landed.
+// A narrow escape, seen as a short vision. The safe side was chosen, but a trap set earlier had
+// made the other side deadly. First the player feels it coming: the screen drains, blurs and
+// reddens while the heart races. Then, in the cuts of the opening vision, the day shows what
+// almost happened: the moment the trap was set, the other choice, and the death it led to.
+// The eyes open again on the card, and the death is stamped "Not today".
 import { useEffect, useState } from "react";
 import { heartbeatNow, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
-import { imagesOf } from "../data/images";
+import { cardPhoto } from "../data/images";
 import type { Escape } from "../game/engine";
-import type { Language, Story } from "../game/types";
+import type { Language, Story, Text } from "../game/types";
 import { say } from "../i18n/languages";
 import { UI } from "../i18n/ui";
 
-// How long the moment lasts, when the stamp lands, and from when a tap may end it early.
-export const NEAR_MISS_MS = 3800;
-const STAMP_MS = 1700;
-const SKIP_AFTER_MS = 1300;
+// The feeling before the vision, and the waking up after it.
+const ENTER_MS = 1300;
+const WAKE_MS = 3000;
+// How long a cut stays: long enough to read.
+const cutLength = (line: string) => Math.max(1900, 900 + line.length * 40);
+
+type Cut = { photo: string; line: string; big?: string; last?: boolean };
 
 export function NearMiss({
   story,
@@ -28,52 +33,107 @@ export function NearMiss({
   onDone: () => void;
 }) {
   const ending = story.endings.find((item) => item.id === escape.ending);
-  const [ready, setReady] = useState(false);
+  const other = escape.side === "left" ? "right" : "left";
+  const lower = (text: Text) => say(text, language).replace(/\.$/, "");
 
+  // The cuts: why it was coming, what you nearly chose, and how it would have ended.
+  const cuts: Cut[] = [];
+  if (escape.cause) {
+    cuts.push({
+      photo: cardPhoto(story.id, escape.cause.card),
+      line: `${escape.cause.card.time}. ${lower(escape.cause.card[escape.cause.side].past)}.`,
+    });
+  }
+  cuts.push({
+    photo: cardPhoto(story.id, escape.card),
+    line: UI.ifYouHad[language].replace("{choice}", say(escape.card[other].label, language)),
+  });
+  cuts.push({
+    photo: cardPhoto(story.id, escape.card),
+    line: UI.youWouldDie[language],
+    big: ending ? `${escape.time} · ${say(ending.title, language)}` : undefined,
+    last: true,
+  });
+
+  // -1: the feeling before; 0..n-1: the cuts; n: waking up.
+  const [step, setStep] = useState(-1);
+  const awake = step >= cuts.length;
+  const cut = step >= 0 && !awake ? cuts[step] : null;
+
+  // The heart races from the start and goes back to how it was at the end.
   useEffect(() => {
     const before = heartbeatNow();
-    sfx.nearMiss();
-    vibrate([40, 30, 160]);
-    setHeartbeat(0);
-    const timers = [
-      window.setTimeout(() => {
-        sfx.stamp();
-        vibrate(35);
-      }, STAMP_MS),
-      window.setTimeout(() => setReady(true), SKIP_AFTER_MS),
-      window.setTimeout(() => sfx.exhale(), NEAR_MISS_MS - 900),
-      window.setTimeout(onDone, NEAR_MISS_MS),
-    ];
-    return () => {
-      timers.forEach((timer) => window.clearTimeout(timer));
-      setHeartbeat(before);
-    };
+    setHeartbeat(430);
+    sfx.foresee();
+    vibrate([30, 60, 30]);
+    cuts.forEach((item) => (new Image().src = item.photo));
+    return () => setHeartbeat(before);
     // Only when it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (!ending) return null;
-  const photo = escape.card.image ? `${imagesOf(story.id)}/${escape.card.image}` : null;
+  useEffect(() => {
+    const timers: number[] = [];
+    const later = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
+    if (step < 0) later(ENTER_MS, () => setStep(0));
+    else if (cut) {
+      if (cut.last) {
+        sfx.nearMiss();
+        vibrate([60, 40, 200]);
+      } else {
+        sfx.flash();
+        vibrate(40);
+      }
+      later(cutLength(cut.line + (cut.big ?? "")) + (cut.last ? 600 : 0), () => setStep(step + 1));
+    } else {
+      // Waking up: a gasp, the stamp, a long breath out, and back to the day.
+      sfx.gasp();
+      setHeartbeat(900);
+      later(1100, () => {
+        sfx.stamp();
+        vibrate(35);
+      });
+      later(WAKE_MS - 900, () => sfx.exhale());
+      later(WAKE_MS, onDone);
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    // Each step plays once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+
+  if (step < 0) return <div className="foresee" aria-hidden="true" />;
+
+  if (awake) {
+    return (
+      <div className="vision near-wake" data-awake="true" onClick={onDone}>
+        <img className="vision-morning" src={cardPhoto(story.id, escape.card)} alt="" />
+        <div className="vision-lid top" aria-hidden="true" />
+        <div className="vision-lid bottom" aria-hidden="true" />
+        <div className="near-wake-words" role="status">
+          <p className="near-label">{UI.closeCall[language]}</p>
+          {ending && <p className="near-dead">{say(ending.title, language)}</p>}
+          <p className="near-stamp">{UI.notToday[language]}</p>
+          <p className="near-past">{say(escape.card[escape.side].past, language)}.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div
-      className="near"
-      role="alert"
-      onClick={() => ready && onDone()}
-      style={{ animationDuration: `${NEAR_MISS_MS}ms` }}
-    >
-      {photo && <div className="near-photo" style={{ backgroundImage: `url(${photo})` }} />}
-      <div className="near-flash" aria-hidden="true" />
-      <div className="near-body">
-        <p className="near-label">{UI.closeCall[language]}</p>
-        <p className="near-time">{escape.time}</p>
-        <h2 className="near-title">{say(ending.title, language)}</h2>
-        <p className="near-text">{say(ending.text, language)}</p>
-        <p className="near-stamp" aria-hidden="true">
-          {UI.notToday[language]}
+    <div className="vision near-vision" data-last={cut!.last ?? false} role="alert">
+      <img className="vision-frame" key={`frame-${step}`} src={cut!.photo} alt="" />
+      <div className="vision-flash" key={`flash-${step}`} data-last={cut!.last ?? false} />
+      {cut!.big && (
+        <p className="near-big" key={`big-${step}`}>
+          {cut!.big}
         </p>
-        <p className="near-past">{say(escape.card[escape.side].past, language)}.</p>
-      </div>
+      )}
+      <p className="vision-line" key={step} data-last={cut!.last ?? false}>
+        {cut!.line}
+      </p>
+      <button className="skip" onClick={() => onDone()}>
+        {UI.skip[language]}
+      </button>
     </div>
   );
 }

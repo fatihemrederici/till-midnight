@@ -21,6 +21,16 @@ export const UI = {
   continue: { en: "Open your eyes", tr: "Gözlerini aç", pl: "Otwórz oczy" },
   timeLeft: { en: "Time left", tr: "Kalan süre", pl: "Pozostały czas" },
   closeCall: { en: "That was close.", tr: "Kıl payı.", pl: "O włos." },
+  ifYouHad: {
+    en: "If you had chosen “{choice}”…",
+    tr: "“{choice}” deseydin…",
+    pl: "Gdybyś wybrał „{choice}”…",
+  },
+  youWouldDie: {
+    en: "…you would be dead now.",
+    tr: "…şu an ölmüştün.",
+    pl: "…już byś nie żył.",
+  },
   notToday: { en: "Not today", tr: "Bugün değil", pl: "Nie dziś" },
   clues: { en: "What you remember", tr: "Aklında kalanlar", pl: "Co zapamiętałeś" },
   skip: { en: "Skip", tr: "Geç", pl: "Pomiń" },

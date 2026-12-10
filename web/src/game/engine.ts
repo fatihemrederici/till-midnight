@@ -1,3 +1,4 @@
+import { toMinutes } from "./clock";
 import type { Card, ChainStep, Choice, Condition, GameState, Side, Story, Text } from "./types";
 
 // Does the condition hold? A flag never set counts as false. No condition means true.
@@ -177,7 +178,14 @@ export function deathChain(story: Story, choices: Side[]): ChainStep[] {
 
 // A death the player just escaped: the other side of the card would have killed them right now,
 // because of a trap they had already set. Deaths that kill without any trap do not count.
-export type Escape = { ending: string; time: string; card: Card; side: Side };
+// cause: the earlier choice that set the trap, with its card, so the player sees why.
+export type Escape = {
+  ending: string;
+  time: string;
+  card: Card;
+  side: Side;
+  cause: { card: Card; side: Side } | null;
+};
 
 // The death the other side of this card would have caused now, if a set trap made it possible.
 export function escapeOf(story: Story, state: GameState, side: Side): Escape | null {
@@ -186,7 +194,35 @@ export function escapeOf(story: Story, state: GameState, side: Side): Escape | n
   const death = deathOf(card[other], state.flags);
   const trapped = Object.values(death?.when ?? {}).some((value) => value === true);
   if (!death || !trapped) return null;
-  return { ending: death.ending, time: card.time, card, side };
+  return {
+    ending: death.ending,
+    time: card.time,
+    card,
+    side,
+    cause: causeOf(story, state, death.when!),
+  };
+}
+
+// The most recent earlier choice that made one of the condition's flags true.
+function causeOf(
+  story: Story,
+  state: GameState,
+  when: Condition,
+): { card: Card; side: Side } | null {
+  const setBy = new Map<string, { card: Card; side: Side }>();
+  let run = newGame(story);
+  for (const side of state.choices) {
+    const card = currentCard(story, run);
+    for (const [flag, value] of Object.entries(card[side].set ?? {})) {
+      if (value === true) setBy.set(flag, { card, side });
+    }
+    run = choose(story, run, side);
+  }
+  const causes = Object.entries(when)
+    .filter(([, value]) => value === true)
+    .map(([flag]) => setBy.get(flag))
+    .filter((cause) => cause !== undefined);
+  return causes.sort((a, b) => toMinutes(b.card.time) - toMinutes(a.card.time))[0] ?? null;
 }
 
 // Every death escaped on the way through a run, in order.

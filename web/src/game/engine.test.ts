@@ -128,6 +128,8 @@ describe("engine", () => {
   it("notices a death escaped because of a set trap", () => {
     const trapped = replay(mini, ["left", "left"]);
     expect(escapeOf(mini, trapped, "right")?.ending).toBe("fire");
+    // The cause is the choice that heated the oil.
+    expect(escapeOf(mini, trapped, "right")?.cause?.card.id).toBe("a");
     expect(escapeOf(mini, trapped, "left")).toBeNull();
     // Without the trap, the same card is no escape.
     const safe = replay(mini, ["right", "left"]);

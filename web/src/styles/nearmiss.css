@@ -1,216 +1,169 @@
-/* A narrow escape: time stops on the card where it almost happened. */
-.near {
+/* A narrow escape, seen as a short vision. */
+
+/* Before it: the game drains of colour, blurs and reddens at the edges, as if you feel it coming. */
+.foresee {
   position: fixed;
   inset: 0;
   z-index: 60;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #0b0403;
-  cursor: pointer;
-  animation: near-life linear both;
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 50%, transparent 30%, rgb(120 8 4 / 0.75) 100%);
+  -webkit-backdrop-filter: grayscale(1) blur(5px) contrast(1.3);
+  backdrop-filter: grayscale(1) blur(5px) contrast(1.3);
+  animation: foresee 1.3s ease-in both;
 }
-@keyframes near-life {
+@keyframes foresee {
   0% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
     opacity: 0;
+    transform: none;
   }
-}
-
-/* The card's photo, drained of colour and soaked in red, pushing in slowly as if time stopped. */
-.near-photo {
-  position: absolute;
-  inset: -6%;
-  background-position: center;
-  background-size: cover;
-  filter: grayscale(1) contrast(1.35) brightness(0.42);
-  animation: near-push 4s linear both;
-}
-.near-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 45%, transparent 20%, rgb(8 2 1 / 0.85) 75%),
-    rgb(150 18 10 / 0.38);
-  mix-blend-mode: multiply;
-}
-@keyframes near-push {
-  from {
-    scale: 1;
-  }
-  to {
-    scale: 1.12;
-  }
-}
-
-/* The hit: one white frame, then red. */
-.near-flash {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  pointer-events: none;
-  animation: near-flash 0.45s ease-out both;
-}
-@keyframes near-flash {
-  0% {
-    opacity: 0.95;
-    background: #fff;
-  }
-  25% {
+  40% {
     opacity: 0.7;
-    background: var(--blood);
-  }
-  100% {
-    opacity: 0;
-    background: var(--blood);
-  }
-}
-
-.near-body {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  width: min(620px, calc(100% - 40px));
-  animation: near-jolt 0.42s ease-out both;
-}
-@keyframes near-jolt {
-  0% {
-    transform: translate(-14px, 8px);
-  }
-  30% {
-    transform: translate(10px, -6px);
   }
   60% {
-    transform: translate(-4px, 2px);
+    transform: translate(-3px, 2px);
+  }
+  70% {
+    transform: translate(3px, -2px);
+  }
+  80% {
+    transform: translate(-2px, 1px);
   }
   100% {
+    opacity: 1;
     transform: none;
   }
 }
 
-.near-label {
+/* The cuts use the opening vision's look; this one sits over the game. */
+.near-vision,
+.near-wake {
+  z-index: 60;
+}
+.near-vision .vision-frame {
+  filter: grayscale(0.6) sepia(0.4);
+  animation:
+    frame-in 0.5s ease-out both,
+    frame-push 4s linear both;
+}
+/* The death it would have been: time and name, large, over the red cut. */
+.near-big {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 4;
+  width: min(calc(100% - 40px), 900px);
   margin: 0;
-  color: rgb(236 223 198 / 0.7);
-  font-family: var(--hand);
-  font-size: clamp(24px, 6vw, 32px);
-  line-height: 1;
-}
-.near-time {
-  margin: 0;
-  color: var(--blood);
-  font-family: var(--display);
-  font-size: clamp(72px, 22vw, 150px);
-  font-weight: 900;
-  line-height: 0.85;
-  text-shadow:
-    0 0 32px rgb(194 42 29 / 0.6),
-    3px 0 0 rgb(80 200 255 / 0.25),
-    -3px 0 0 rgb(255 40 40 / 0.35);
-  animation: near-flicker 0.9s steps(1) both;
-}
-@keyframes near-flicker {
-  0%,
-  18%,
-  36% {
-    opacity: 1;
-  }
-  9%,
-  27% {
-    opacity: 0.2;
-  }
-}
-.near-title {
-  position: relative;
-  justify-self: start;
-  margin: 4px 0 0;
   color: var(--paper);
   font-family: var(--display);
-  font-size: clamp(38px, 10vw, 68px);
+  font-size: clamp(44px, 12vw, 96px);
   font-weight: 900;
   line-height: 0.95;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 30px rgb(194 42 29 / 0.8),
+    0 3px 18px #000;
+  translate: -50% -50%;
+  animation: near-big 0.5s 0.15s ease-out both;
 }
-/* The line that crosses the death out when the stamp lands. */
-.near-title::after {
+@keyframes near-big {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+
+/* Waking up on the card: the death, crossed out and stamped. */
+.near-wake {
+  cursor: pointer;
+}
+.near-wake-words {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(calc(100% - 40px), 620px);
+  margin-bottom: max(16vh, 110px);
+  text-align: center;
+  animation: line-in 0.5s 0.9s ease-out both;
+}
+.near-label {
+  margin: 0;
+  color: rgb(236 223 198 / 0.85);
+  font-family: var(--hand);
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 1;
+  text-shadow: 0 2px 12px #000;
+}
+.near-dead {
+  position: relative;
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(40px, 11vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 3px 18px #000;
+}
+/* The red line through the death, drawn just before the stamp. */
+.near-dead::after {
   content: "";
   position: absolute;
-  left: -4px;
-  right: -4px;
+  left: -6px;
+  right: -6px;
   top: 52%;
   height: 0.12em;
   background: var(--blood);
   transform: scaleX(0);
   transform-origin: left;
-  animation: near-strike 0.28s 1.55s ease-in both;
+  animation: near-strike 0.25s 1.15s ease-in both;
 }
 @keyframes near-strike {
   to {
     transform: scaleX(1);
   }
 }
-.near-text {
-  margin: 0;
-  max-width: 34em;
-  color: rgb(236 223 198 / 0.85);
-  font-family: var(--body);
-  font-size: clamp(17px, 4.4vw, 21px);
-  font-style: italic;
-  line-height: 1.45;
-  animation: near-rise 0.6s 0.55s ease-out both;
-}
-.near-past {
-  margin: 8px 0 0;
-  color: var(--paper);
-  font-family: var(--type);
-  font-size: 15px;
-  animation: near-rise 0.5s 2.1s ease-out both;
-}
-@keyframes near-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-/* "Not today", stamped under the death it cancels. */
 .near-stamp {
-  justify-self: end;
-  margin: 6px 4px 0 0;
-  padding: 6px 14px 4px;
+  margin: 4px 0 0;
+  padding: 6px 16px 4px;
   border: 4px solid var(--blood);
   border-radius: 6px;
+  background: rgb(10 4 3 / 0.4);
   color: var(--blood);
   font-family: var(--display);
-  font-size: clamp(30px, 8vw, 52px);
+  font-size: clamp(32px, 8.5vw, 56px);
   font-weight: 900;
   letter-spacing: 0.04em;
   line-height: 1;
   text-transform: uppercase;
-  transform: rotate(-7deg);
-  mix-blend-mode: screen;
-  animation: near-stamp 0.22s 1.7s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  transform: rotate(-6deg);
+  animation: near-stamp 0.22s 1.1s cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
 @keyframes near-stamp {
   from {
     opacity: 0;
-    transform: rotate(-7deg) scale(1.9);
+    transform: rotate(-6deg) scale(1.9);
   }
+}
+.near-past {
+  margin: 10px 0 0;
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: clamp(18px, 4.6vw, 22px);
+  text-shadow: 0 2px 12px #000;
+  animation: line-in 0.5s 1.6s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .near-photo,
-  .near-body,
-  .near-time {
+  .foresee,
+  .near-big,
+  .near-wake-words,
+  .near-dead::after,
+  .near-stamp,
+  .near-past {
     animation: none;
   }
-}
-:root[data-effects="low"] .near-body,
-:root[data-effects="low"] .near-time {
-  animation: none;
 }
 
 /* ---------- The countdown on a critical card ---------- */

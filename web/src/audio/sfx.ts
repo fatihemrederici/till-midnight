@@ -73,6 +73,12 @@ export const sfx = {
     tone(4100, 4060, 2.4, 0.03);
     tone(4130, 4100, 2.2, 0.015);
   },
+  // A vision of a death coming: the sound drains away and a whine rises in the ears.
+  foresee: () => {
+    noise(1.3, 0.2, 1200, "bandpass", true);
+    tone(160, 1300, 1.3, 0.05, "sawtooth");
+    tone(55, 40, 1.3, 0.3);
+  },
   // A narrow escape: the floor drops away, then a thin ringing, like after a near crash.
   nearMiss: () => {
     tone(70, 26, 1.1, 0.75);
