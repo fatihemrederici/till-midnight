@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ambienceFor, musicFor } from "./score";
+import { ambienceChoices } from "./chapterAmbience";
 
 describe("background score", () => {
   // Music must be day until home, evening at home, and night after 22:00.
@@ -17,5 +18,20 @@ describe("background score", () => {
     expect(ambienceFor("street")).toBe("street");
     expect(ambienceFor("work")).toBe("work");
     expect(ambienceFor("home")).toBe("home");
+  });
+});
+
+describe("chapter ambience", () => {
+  it("tries the card's own sound, then the chapter's place, then the shared place", () => {
+    expect(ambienceChoices("last-flight", "alarm", "home")).toEqual([
+      "last-flight/fire",
+      "last-flight/hotel",
+      "home",
+    ]);
+    expect(ambienceChoices("last-flight", "charger", "home")).toEqual([
+      "last-flight/hotel",
+      "home",
+    ]);
+    expect(ambienceChoices("first-day", "bus", "street")).toEqual(["street"]);
   });
 });

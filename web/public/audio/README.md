@@ -13,6 +13,8 @@ The game plays these files in a loop and fades between them. A missing file stay
 
 `street` and `work` are real recordings from Pixabay (Pixabay Content License), cut into seamless loops and levelled with ffmpeg `loudnorm`: street −22 and work −26 LUFS. `home` is still synthesized by `scripts/make-ambience.py` (filtered noise and a fridge hum, −30 LUFS) until a recording replaces it under the same name.
 
+A chapter can have its own ambience in `ambience/<chapter>/`, chosen per place and per card in `src/audio/chapterAmbience.ts`. A missing file falls back to the chapter's place, then to the shared one above. The Last Flight has `airport`, `cabin`, `sirens`, `rain`, `bar`, `rooftop`, `fire` and `outside` (Pixabay, seamless loops, −21 to −26 LUFS); `hotel`, `taxi` and `boiler` are planned and fall back until they exist.
+
 Use MP3 files without vocals. Before adding a track, level it and make its end blend into its start so the loop has no seam (the tracks here were made with ffmpeg `loudnorm` and a 3 second `acrossfade` from the end into the start).
 
 ## Sound effects
@@ -31,7 +33,7 @@ Most short sounds are real recordings from Pixabay (Pixabay Content License). Ea
 | `sfx/clock-tock.mp3`                      | A countdown: the tock                                                                                                                |
 | `sfx/bell.mp3`                            | The last hour starting at 23:00                                                                                                      |
 | `sfx/vision-hit.mp3`                      | Every cut of the visions                                                                                                             |
-| `sfx/vision-fd-1.mp3` … `vision-fd-5.mp3` | The five cuts of The First Day's vision, one sound each, under a softer hit. Other chapters can add `vision-lf-*` and `vision-nye-*` |
+| `sfx/vision-fd-1.mp3` … `vision-fd-5.mp3` | The five cuts of The First Day's vision, one sound each, under a softer hit. The Last Flight has `vision-lf-1` … `vision-lf-4` (engine hum, a cracking pipe, sparks, the explosion) and plays the boom on its last line; `vision-nye-*` can be added the same way |
 | `sfx/vision-end.mp3`                      | The last frame of the opening vision, and of a near miss                                                                             |
 | `sfx/win.mp3`                             | The survival screen                                                                                                                  |
 | `sfx/glass.mp3`                           | The screen breaking at the moment of death (3D glass)                                                                                |

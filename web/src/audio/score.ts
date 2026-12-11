@@ -4,11 +4,12 @@
 import { engine } from "./synth";
 import { toMinutes } from "../game/clock";
 import type { Place } from "../game/types";
+import { ambienceChoices } from "./chapterAmbience";
 
 // Two layers: music and ambience.
 type LayerName = "music" | "ambience";
 // The track playing on a layer.
-type Playing = { name: string; source: AudioBufferSourceNode; gain: GainNode };
+type Playing = { name: string; key: string; source: AudioBufferSourceNode; gain: GainNode };
 
 // Crossfade lengths (seconds): tracks blend slowly. Music changes over a longer time.
 const CROSSFADE: Record<LayerName, number> = { music: 5, ambience: 2.5 };
@@ -64,13 +65,27 @@ function fadeOut(layer: LayerName, seconds: number): void {
 }
 
 // Plays the wanted track on a layer. Does nothing if it is already playing.
-async function play(layer: LayerName, name: string): Promise<void> {
-  wanted[layer] = name;
-  if (playing[layer]?.name === name) return;
-  const buffer = await load(`/audio/${layer}/${name}.mp3`);
+// With several choices, the first one whose file exists is played.
+async function play(layer: LayerName, choices: string | string[]): Promise<void> {
+  const names = typeof choices === "string" ? [choices] : choices;
+  const key = names.join("|");
+  wanted[layer] = key;
+  if (playing[layer]?.key === key) return;
+  let name = names[0];
+  let buffer: AudioBuffer | null = null;
+  for (name of names) {
+    buffer = await load(`/audio/${layer}/${name}.mp3`);
+    if (buffer) break;
+  }
   const audio = engine();
-  // Give up if the player moved on while loading, or the file is missing.
-  if (!audio || wanted[layer] !== name || playing[layer]?.name === name) return;
+  // Give up if the player moved on while loading.
+  if (!audio || wanted[layer] !== key) return;
+  // The same file as before (another card with the same sound): it keeps playing.
+  const current = playing[layer];
+  if (current?.name === name) {
+    current.key = key;
+    return;
+  }
   fadeOut(layer, CROSSFADE[layer]);
   if (!buffer) return;
   // The new track starts silent and rises slowly. It loops.
@@ -85,13 +100,13 @@ async function play(layer: LayerName, name: string): Promise<void> {
   gain.connect(audio.master);
   // Start at a random point, not always the beginning, so each game does not hear the same moment.
   source.start(now, Math.random() * buffer.duration);
-  playing[layer] = { name, source, gain };
+  playing[layer] = { name, key, source, gain };
 }
 
-// Called when the card changes: plays the music and ambience that fit the time and place.
-export function setScore(time: string, place: Place): void {
+// Called when the card changes: plays the music and ambience that fit the time, place and card.
+export function setScore(time: string, place: Place, storyId = "", cardId = ""): void {
   void play("music", musicFor(time, place));
-  void play("ambience", ambienceFor(place));
+  void play("ambience", storyId ? ambienceChoices(storyId, cardId, place) : ambienceFor(place));
 }
 
 // Called when leaving the game. On death the music cuts off, so the fade is short.

@@ -118,10 +118,10 @@ export function PlayScreen({
       if (upcoming.image) new Image().src = `${imagesOf(story.id)}/${upcoming.image}`;
     }
   }, [story, state]);
-  // Background music and ambience change with the card's time and place.
+  // Background music and ambience change with the card's time, place and the card itself.
   useEffect(() => {
-    setScore(card.time, card.place);
-  }, [card.time, card.place]);
+    setScore(card.time, card.place, story.id, card.id);
+  }, [card.time, card.place, story.id, card.id]);
   // When the screen closes (death or midnight), the music cuts off at once.
   useEffect(() => () => stopScore(), []);
   // Meters the swiped choice will affect.

@@ -1,0 +1,43 @@
+// Ambience that belongs to one chapter: its own recordings, by place and by card.
+// Files live in public/audio/ambience/<chapter>/<name>.mp3. A missing file falls back to the next
+// choice, and in the end to the shared ambience of the place, so the game is never silent.
+import type { Place } from "../game/types";
+
+type ChapterAmbience = {
+  // The usual sound of each place in this chapter.
+  places: Partial<Record<Place, string>>;
+  // Cards with a sound of their own.
+  cards: Record<string, string>;
+};
+
+const CHAPTERS: Record<string, ChapterAmbience> = {
+  "last-flight": {
+    places: { work: "airport", street: "rain", home: "hotel" },
+    cards: {
+      cabin: "cabin",
+      escalator: "sirens",
+      ride: "taxi",
+      smell: "boiler",
+      dinner: "bar",
+      bar: "bar",
+      rooftop: "rooftop",
+      "roof-alone": "rooftop",
+      alarm: "fire",
+      "stairs-fire": "fire",
+      "exit-door": "fire",
+      count: "outside",
+    },
+  },
+};
+
+// The ambience to try for a card, best first: the card's own, the chapter's place, the shared place.
+export function ambienceChoices(storyId: string, cardId: string, place: Place): string[] {
+  const chapter = CHAPTERS[storyId];
+  const choices: string[] = [];
+  const own = chapter?.cards[cardId];
+  if (own) choices.push(`${storyId}/${own}`);
+  const usual = chapter?.places[place];
+  if (usual) choices.push(`${storyId}/${usual}`);
+  choices.push(place);
+  return choices;
+}
