@@ -19,7 +19,7 @@
       "left": {
         "label": "Stand up, warn everyone",
         "past": "You warned everyone on the plane",
-        "after": "People shout at you. The crew takes you off the plane. Daniel follows you: “I’m not flying either.”"
+        "after": "People shout at you. The crew takes you off the plane. Daniel and a few others follow you: “I’m not flying either.”"
       },
       "right": {
         "label": "Say you feel sick, get off quietly",
@@ -33,7 +33,7 @@
       "left": {
         "label": "Stop and tie it",
         "past": "You tied your shoelace",
-        "after": "You’re the last one off. Behind you, the plane door closes."
+        "after": "Behind you, the plane door closes. You’re alone on the jet bridge."
       },
       "right": {
         "label": "Keep running",
@@ -60,7 +60,7 @@
     },
     "escalator": {
       "who": "The way out",
-      "text": "Everyone is going down to arrivals. The escalator is packed, and people are coming up the stairs next to it.",
+      "text": "The airport is being cleared. The escalator going down is packed. The stairs right next to it are almost empty.",
       "left": {
         "label": "Take the escalator",
         "past": "You took the crowded escalator",
@@ -69,16 +69,16 @@
       "right": {
         "label": "Take the stairs",
         "past": "You took the stairs against the crowd and fell behind",
-        "after": "You go down slowly against the crowd. Downstairs, the queues are already long."
+        "after": "You take the stairs. Downstairs, the queues at the desks are already long."
       }
     },
     "police": {
       "who": "Inspector Novak",
-      "text": "Two officers take you into a room. “How did you know the plane would burn?”",
+      "text": "Two officers take you into a room. One introduces himself as Inspector Novak: “You were the only passenger who got off before take-off. Why?”",
       "left": {
         "label": "Tell him about the vision",
         "past": "You told the police about the vision",
-        "after": "He doesn’t believe you, but saying it helps. Three hours in a room with no windows. One sandwich."
+        "after": "He doesn’t believe you, but saying it helps. Two hours in a room with no windows. One sandwich."
       },
       "right": {
         "label": "“I had a panic attack”",
@@ -86,8 +86,8 @@
         "after": "Novak stares at you for a long time. He writes your name down and lets you go."
       },
       "variants": [
-        "Two officers take you into a room. Your video plays on the table. “How did you know the plane would burn?”",
-        "Two officers take you into a room. “You told everyone on the plane it would burn. How did you know?”"
+        "Two officers take you into a room. Your video plays on the table. Inspector Novak turns to you: “How did you know the plane would burn?”",
+        "Two officers take you into a room. One introduces himself as Inspector Novak: “You told everyone on the plane it would burn. How did you know?”"
       ]
     },
     "cafe": {
@@ -306,7 +306,7 @@
     },
     "rooftop": {
       "who": "Daniel",
-      "text": "Daniel is by the rooftop pool, drunk, sitting on the glass railing. His feet are swinging over the drop.",
+      "text": "The barman says Daniel went up to the roof. You follow. Daniel is drunk, sitting on the glass railing, his feet swinging over the drop.",
       "left": {
         "label": "Run and pull him back",
         "past": "You ran to pull Daniel off the railing",
@@ -315,12 +315,12 @@
       "right": {
         "label": "Call reception",
         "past": "You called reception instead of pulling Daniel back",
-        "after": "When the staff get there, the railing is empty."
+        "after": "When the staff get there, Daniel has climbed down and passed out on a sun lounger. When he sees you, he looks away."
       }
     },
     "roof-alone": {
       "who": "The roof",
-      "text": "There’s nobody on the roof. One panel of the glass railing is loose and rattles in the wind. The runway is all lights.",
+      "text": "You go up to the roof for some air. Nobody’s there. One panel of the glass railing is loose and rattles in the wind. The runway is all lights.",
       "left": {
         "label": "Watch the runway from the glass",
         "past": "You leaned on the loose glass railing to watch the runway",
@@ -366,7 +366,7 @@
       "left": {
         "label": "Let him in, tell him everything",
         "past": "You told Novak everything and he stayed in your room",
-        "after": "He doesn’t believe you. But he stays, listens and takes notes. An hour goes by."
+        "after": "He doesn’t believe you. But he stays, listens and takes notes. At the door he stops: “I’m staying here tonight too. If anything happens, I’ll knock.”"
       },
       "right": {
         "label": "Don’t open",
@@ -419,12 +419,12 @@
         ]
       },
       "variants": [
-        "The alarm goes off. Novak jumps up: “I’ve done a fire drill in this hotel. Follow me and do what I say.”"
+        "The alarm goes off and someone pounds on your door. Novak: “I’ve done a fire drill in this hotel. Follow me and do what I say.”"
       ]
     },
     "stairs-fire": {
       "who": "The fire stairs",
-      "text": "Someone is lying on the stairs in the smoke: the receptionist. She has twisted her ankle and reaches out when she sees you.",
+      "text": "Someone is lying on the stairs in the smoke: the receptionist, who came up to warn the floors. She has twisted her ankle and reaches out when she sees you.",
       "left": {
         "label": "Lift her up, go down together",
         "past": "You carried the fallen receptionist down the smoky stairs",
@@ -609,7 +609,7 @@
     },
     "two": {
       "title": "Two of Us",
-      "text": "00:00. Daniel is next to you, shaking under a blanket. You saved him twice.",
+      "text": "00:00. Daniel is next to you, shaking under a blanket. You saved him three times today.",
       "hint": "Today, death went home empty-handed twice."
     },
     "one-more": {

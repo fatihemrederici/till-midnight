@@ -19,7 +19,7 @@
       "left": {
         "label": "Ayağa kalk, herkesi uyar",
         "past": "Uçaktaki herkesi uyardın",
-        "after": "Herkes sana bağırmaya başlıyor. Mürettebat seni uçaktan indiriyor. Daniel de peşinden geliyor. “Ben de geliyorum,” diyor."
+        "after": "Herkes sana bağırmaya başlıyor. Mürettebat seni uçaktan indiriyor. Daniel ve birkaç yolcu daha peşinden geliyor. “Ben de geliyorum,” diyor Daniel."
       },
       "right": {
         "label": "Hasta olduğunu söyle, sessizce in",
@@ -33,7 +33,7 @@
       "left": {
         "label": "Dur ve bağcığını bağla",
         "past": "Bağcığını bağlamak için durdun",
-        "after": "Herkes inmiş, bir tek sen kalmışsın. Arkanda uçak kapısı kapanıyor."
+        "after": "Arkanda uçağın kapısı kapanıyor. Körükte bir tek sen kalıyorsun."
       },
       "right": {
         "label": "Koşmaya devam et",
@@ -60,7 +60,7 @@
     },
     "escalator": {
       "who": "Çıkış",
-      "text": "Yolcular gelen yolcu salonuna doğru ilerliyor. Yürüyen merdiven ağzına kadar dolu. Hemen yanındaki normal merdivenden ise insanlar yukarı çıkıyor.",
+      "text": "Havalimanı boşaltılıyor. Aşağı inen yürüyen merdiven ağzına kadar dolu. Hemen yanındaki normal merdiven ise neredeyse boş.",
       "left": {
         "label": "Yürüyen merdivene bin",
         "past": "Kalabalık yürüyen merdivene bindin",
@@ -69,16 +69,16 @@
       "right": {
         "label": "Yan taraftaki merdivenden in",
         "past": "Kalabalığa karşı merdivenden indin ve geç kaldın",
-        "after": "Kalabalığın ters yönünde ilerlemek zorunda kalıyorsun. Aşağı indiğinde danışma masalarının önündeki kuyruk iyice uzamış."
+        "after": "Normal merdivenden iniyorsun. Aşağıda danışma masalarının önündeki kuyruk iyice uzamış."
       }
     },
     "police": {
       "who": "Müfettiş Novak",
-      "text": "İki polis seni küçük bir odaya götürüyor. İçlerinden biri soruyor: “Uçağın yanacağını nereden biliyordun?”",
+      "text": "İki polis seni küçük bir odaya götürüyor. Biri kendini Müfettiş Novak diye tanıtıyor: “Kalkıştan hemen önce uçaktan inen tek yolcu sizsiniz. Neden?”",
       "left": {
         "label": "Gördüğün şeyi anlat",
         "past": "Polise gördüğün şeyi anlattın",
-        "after": "Sana pek inanmıyorlar ama içindekileri anlatmak iyi geliyor. Penceresiz odada üç saat geçiriyorsun. En azından bir sandviç veriyorlar."
+        "after": "Sana pek inanmıyorlar ama içindekileri anlatmak iyi geliyor. Penceresiz odada iki saat geçiriyorsun. En azından bir sandviç veriyorlar."
       },
       "right": {
         "label": "“Panik atak geçirdim” de",
@@ -86,8 +86,8 @@
         "after": "Novak uzun uzun yüzüne bakıyor. Sonunda bir şey söylemeden adını defterine yazıyor ve gitmene izin veriyor."
       },
       "variants": [
-        "Polisler seni odaya alıyor. Masadaki ekranda çektiğin video açık. Novak sana dönüyor: “Bunu nereden biliyordun?”",
-        "İki polis seni sorgulamak için odaya alıyor. “Uçaktaki herkese uçağın yanacağını söylemişsin. Bunu nereden çıkardın?”"
+        "İki polis seni küçük bir odaya götürüyor. Masadaki ekranda çektiğin video açık. Müfettiş Novak sana dönüyor: “Bunu nereden biliyordun?”",
+        "İki polis seni küçük bir odaya götürüyor. Biri kendini Müfettiş Novak diye tanıtıyor: “Uçaktaki herkese uçağın yanacağını söylemişsin. Bunu nereden çıkardın?”"
       ]
     },
     "cafe": {
@@ -306,7 +306,7 @@
     },
     "rooftop": {
       "who": "Daniel",
-      "text": "Daniel’i çatıdaki havuzun yanında görüyorsun. Sarhoş. Cam korkuluğun üzerine oturmuş, ayaklarını boşluğa doğru sallıyor.",
+      "text": "Barmen Daniel’in çatıya çıktığını söylüyor. Peşinden gidiyorsun. Daniel sarhoş, cam korkuluğun üzerine oturmuş, ayaklarını boşluğa doğru sallıyor.",
       "left": {
         "label": "Koşup onu geri çek",
         "past": "Daniel’i korkuluktan çekmek için koştun",
@@ -315,12 +315,12 @@
       "right": {
         "label": "Resepsiyonu ara",
         "past": "Daniel’i kendin kurtarmak yerine resepsiyonu aradın",
-        "after": "Görevliler çatıya çıktığında Daniel çoktan ortadan kaybolmuş. Korkuluğun üzerinde kimse yok."
+        "after": "Görevliler çıktığında Daniel korkuluktan inmiş, şezlongda sızmış. Seni görünce bakışlarını kaçırıyor."
       }
     },
     "roof-alone": {
       "who": "Çatı",
-      "text": "Çatı bomboş. Cam korkuluğun bir paneli gevşemiş. Rüzgar estikçe tıkır tıkır ses çıkarıyor. Uzakta pist ışıkları parlıyor.",
+      "text": "Biraz hava almak için çatıya çıkıyorsun. Çatı bomboş. Cam korkuluğun bir paneli gevşemiş, rüzgar estikçe tıkırdıyor. Uzakta pist ışıkları parlıyor.",
       "left": {
         "label": "Cam korkuluğun yanına gidip pisti izle",
         "past": "Gevşek cam korkuluğa yaslanıp pisti izledin",
@@ -366,7 +366,7 @@
       "left": {
         "label": "İçeri al ve her şeyi anlat",
         "past": "Novak’ı içeri aldın ve her şeyi anlattın",
-        "after": "Sana hala pek inanmıyor. Ama içeri girip oturuyor, söylediklerini dinliyor ve not alıyor. Fark etmeden bir saat geçiyor."
+        "after": "Sana hala pek inanmıyor. Ama oturuyor, söylediklerini dinliyor ve not alıyor. Giderken kapıda duruyor: “Bu gece ben de bu oteldeyim. Bir şey olursa kapını çalarım.”"
       },
       "right": {
         "label": "Kapıyı açma",
@@ -419,12 +419,12 @@
         ]
       },
       "variants": [
-        "Alarm çalınca Novak bir anda ayağa fırlıyor. “Bu otelde daha önce yangın tatbikatına katıldım. Benimle gel. Ne dersem onu yap.”"
+        "Alarm çalar çalmaz kapın yumruklanıyor. Novak: “Bu otelde daha önce yangın tatbikatına katıldım. Benimle gel. Ne dersem onu yap.”"
       ]
     },
     "stairs-fire": {
       "who": "Yangın merdiveni",
-      "text": "Merdivenler dumanla kaplanmış. Birkaç basamak aşağıda yerde yatan birini görüyorsun. Resepsiyon görevlisi. Bileğini incitmiş, seni görünce elini uzatıyor.",
+      "text": "Merdivenler dumanla kaplanmış. Birkaç basamak aşağıda yerde biri yatıyor: katları uyarmaya çıkan resepsiyon görevlisi. Bileğini incitmiş, sana elini uzatıyor.",
       "left": {
         "label": "Onu kaldır, birlikte aşağı inin",
         "past": "Dumanlı merdivende düşen görevliye yardım ettin",
@@ -609,7 +609,7 @@
     },
     "two": {
       "title": "İki Kişi",
-      "text": "00:00. Daniel yanında, battaniyenin altında titriyor. Bugün onu iki kez ölümün elinden aldın. İkiniz de hala buradasınız.",
+      "text": "00:00. Daniel yanında, battaniyenin altında titriyor. Bugün onu üç kez ölümün elinden aldın. İkiniz de hala buradasınız.",
       "hint": "Ölüm bu gece iki kez eli boş döndü."
     },
     "one-more": {

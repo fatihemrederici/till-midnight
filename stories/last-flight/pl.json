@@ -19,7 +19,7 @@
       "left": {
         "label": "Wstań, ostrzeż wszystkich",
         "past": "Ostrzegłeś wszystkich w samolocie",
-        "after": "Ludzie na ciebie krzyczą. Załoga wyprowadza cię z samolotu. Daniel idzie za tobą: „Ja też nie lecę.”"
+        "after": "Ludzie na ciebie krzyczą. Załoga wyprowadza cię z samolotu. Daniel i kilku innych idą za tobą: „Ja też nie lecę.”"
       },
       "right": {
         "label": "Udaj chorego, wysiądź po cichu",
@@ -33,7 +33,7 @@
       "left": {
         "label": "Zatrzymaj się, zawiąż",
         "past": "Zawiązałeś sznurówkę",
-        "after": "Wysiadasz ostatni. Za tobą zamykają się drzwi samolotu."
+        "after": "Za tobą zamykają się drzwi samolotu. W rękawie zostajesz sam."
       },
       "right": {
         "label": "Biegnij dalej",
@@ -60,7 +60,7 @@
     },
     "escalator": {
       "who": "Wyjście",
-      "text": "Wszyscy schodzą do hali przylotów. Ruchome schody są pełne, a zwykłymi schodami obok ludzie idą w górę.",
+      "text": "Lotnisko jest ewakuowane. Ruchome schody w dół są pełne. Zwykłe schody obok są prawie puste.",
       "left": {
         "label": "Ruchome schody",
         "past": "Wjechałeś na zatłoczone ruchome schody",
@@ -69,16 +69,16 @@
       "right": {
         "label": "Schody obok",
         "past": "Zszedłeś schodami pod prąd i się spóźniłeś",
-        "after": "Schodzisz powoli pod prąd tłumu. Na dole kolejki są już długie."
+        "after": "Schodzisz zwykłymi schodami. Na dole kolejki do stanowisk są już długie."
       }
     },
     "police": {
       "who": "Inspektor Novak",
-      "text": "Dwóch policjantów zabiera cię do pokoju. „Skąd wiedziałeś, że samolot spłonie?”",
+      "text": "Dwóch policjantów zabiera cię do pokoju. Jeden przedstawia się jako inspektor Novak: „Był pan jedynym pasażerem, który wysiadł przed startem. Dlaczego?”",
       "left": {
         "label": "Opowiedz o wizji",
         "past": "Opowiedziałeś policji o wizji",
-        "after": "Nie wierzy ci, ale mówienie pomaga. Trzy godziny w pokoju bez okien. Jedna kanapka."
+        "after": "Nie wierzy ci, ale mówienie pomaga. Dwie godziny w pokoju bez okien. Jedna kanapka."
       },
       "right": {
         "label": "„Miałem atak paniki”",
@@ -86,8 +86,8 @@
         "after": "Novak długo patrzy ci w oczy. Zapisuje twoje nazwisko i cię puszcza."
       },
       "variants": [
-        "Dwóch policjantów zabiera cię do pokoju. Na stole leci twój film. „Skąd wiedziałeś, że samolot spłonie?”",
-        "Dwóch policjantów zabiera cię do pokoju. „Mówiłeś wszystkim w samolocie, że spłonie. Skąd wiedziałeś?”"
+        "Dwóch policjantów zabiera cię do pokoju. Na stole leci twój film. Inspektor Novak odwraca się do ciebie: „Skąd wiedziałeś, że samolot spłonie?”",
+        "Dwóch policjantów zabiera cię do pokoju. Jeden przedstawia się jako inspektor Novak: „Mówiłeś wszystkim w samolocie, że spłonie. Skąd wiedziałeś?”"
       ]
     },
     "cafe": {
@@ -306,7 +306,7 @@
     },
     "rooftop": {
       "who": "Daniel",
-      "text": "Daniel siedzi pijany przy basenie na dachu, na szklanej balustradzie. Nogi zwisają mu nad przepaścią.",
+      "text": "Barman mówi, że Daniel poszedł na dach. Idziesz za nim. Daniel jest pijany, siedzi na szklanej balustradzie, nogi zwisają mu nad przepaścią.",
       "left": {
         "label": "Biegnij, ściągnij go",
         "past": "Pobiegłeś ściągnąć Daniela z balustrady",
@@ -315,12 +315,12 @@
       "right": {
         "label": "Zadzwoń do recepcji",
         "past": "Zamiast ściągnąć Daniela, zadzwoniłeś do recepcji",
-        "after": "Kiedy obsługa dociera na górę, balustrada jest pusta."
+        "after": "Kiedy obsługa dociera na górę, Daniel już zszedł z balustrady i śpi na leżaku. Gdy cię widzi, odwraca wzrok."
       }
     },
     "roof-alone": {
       "who": "Dach",
-      "text": "Na dachu nikogo nie ma. Jeden panel szklanej balustrady jest luźny i stuka na wietrze. Pas startowy cały w światłach.",
+      "text": "Wychodzisz na dach zaczerpnąć powietrza. Nikogo tu nie ma. Jeden panel szklanej balustrady jest luźny i stuka na wietrze. Pas startowy cały w światłach.",
       "left": {
         "label": "Patrz na pas przy szybie",
         "past": "Oparłeś się o luźną szklaną balustradę, żeby patrzeć na pas",
@@ -366,7 +366,7 @@
       "left": {
         "label": "Wpuść go, opowiedz wszystko",
         "past": "Opowiedziałeś Novakowi wszystko, został w twoim pokoju",
-        "after": "Nie wierzy ci. Ale zostaje, słucha i notuje. Mija godzina."
+        "after": "Nie wierzy ci. Ale zostaje, słucha i notuje. W drzwiach się zatrzymuje: „Też tu dziś nocuję. Gdyby coś się działo, zapukam.”"
       },
       "right": {
         "label": "Nie otwieraj",
@@ -419,12 +419,12 @@
         ]
       },
       "variants": [
-        "Wyje alarm. Novak zrywa się: „Byłem tu na ćwiczeniach pożarowych. Chodź za mną i rób, co mówię.”"
+        "Wyje alarm, ktoś wali w twoje drzwi. Novak: „Byłem tu na ćwiczeniach pożarowych. Chodź za mną i rób, co mówię.”"
       ]
     },
     "stairs-fire": {
       "who": "Schody pożarowe",
-      "text": "Na schodach, w dymie, ktoś leży: recepcjonistka. Skręciła kostkę i wyciąga do ciebie rękę.",
+      "text": "Na schodach, w dymie, ktoś leży: recepcjonistka, która przyszła ostrzec piętra. Skręciła kostkę i wyciąga do ciebie rękę.",
       "left": {
         "label": "Podnieś ją, schodźcie razem",
         "past": "Zniosłeś recepcjonistkę po zadymionych schodach",
@@ -609,7 +609,7 @@
     },
     "two": {
       "title": "Nas dwóch",
-      "text": "00:00. Daniel siedzi obok, drży pod kocem. Uratowałeś go dwa razy.",
+      "text": "00:00. Daniel siedzi obok, drży pod kocem. Uratowałeś go dziś trzy razy.",
       "hint": "Dziś śmierć dwa razy wróciła z niczym."
     },
     "one-more": {

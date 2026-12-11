@@ -126,9 +126,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "People shout at you. The crew takes you off the plane. Daniel follows you: “I’m not flying either.”",
-          "tr": "Herkes sana bağırmaya başlıyor. Mürettebat seni uçaktan indiriyor. Daniel de peşinden geliyor. “Ben de geliyorum,” diyor.",
-          "pl": "Ludzie na ciebie krzyczą. Załoga wyprowadza cię z samolotu. Daniel idzie za tobą: „Ja też nie lecę.”"
+          "en": "People shout at you. The crew takes you off the plane. Daniel and a few others follow you: “I’m not flying either.”",
+          "tr": "Herkes sana bağırmaya başlıyor. Mürettebat seni uçaktan indiriyor. Daniel ve birkaç yolcu daha peşinden geliyor. “Ben de geliyorum,” diyor Daniel.",
+          "pl": "Ludzie na ciebie krzyczą. Załoga wyprowadza cię z samolotu. Daniel i kilku innych idą za tobą: „Ja też nie lecę.”"
         },
         "variants": null,
         "past": {
@@ -192,9 +192,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "You’re the last one off. Behind you, the plane door closes.",
-          "tr": "Herkes inmiş, bir tek sen kalmışsın. Arkanda uçak kapısı kapanıyor.",
-          "pl": "Wysiadasz ostatni. Za tobą zamykają się drzwi samolotu."
+          "en": "Behind you, the plane door closes. You’re alone on the jet bridge.",
+          "tr": "Arkanda uçağın kapısı kapanıyor. Körükte bir tek sen kalıyorsun.",
+          "pl": "Za tobą zamykają się drzwi samolotu. W rękawie zostajesz sam."
         },
         "variants": null,
         "past": {
@@ -321,9 +321,9 @@
         "pl": "Wyjście"
       },
       "text": {
-        "en": "Everyone is going down to arrivals. The escalator is packed, and people are coming up the stairs next to it.",
-        "tr": "Yolcular gelen yolcu salonuna doğru ilerliyor. Yürüyen merdiven ağzına kadar dolu. Hemen yanındaki normal merdivenden ise insanlar yukarı çıkıyor.",
-        "pl": "Wszyscy schodzą do hali przylotów. Ruchome schody są pełne, a zwykłymi schodami obok ludzie idą w górę."
+        "en": "The airport is being cleared. The escalator going down is packed. The stairs right next to it are almost empty.",
+        "tr": "Havalimanı boşaltılıyor. Aşağı inen yürüyen merdiven ağzına kadar dolu. Hemen yanındaki normal merdiven ise neredeyse boş.",
+        "pl": "Lotnisko jest ewakuowane. Ruchome schody w dół są pełne. Zwykłe schody obok są prawie puste."
       },
       "variants": null,
       "when": null,
@@ -369,9 +369,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "You go down slowly against the crowd. Downstairs, the queues are already long.",
-          "tr": "Kalabalığın ters yönünde ilerlemek zorunda kalıyorsun. Aşağı indiğinde danışma masalarının önündeki kuyruk iyice uzamış.",
-          "pl": "Schodzisz powoli pod prąd tłumu. Na dole kolejki są już długie."
+          "en": "You take the stairs. Downstairs, the queues at the desks are already long.",
+          "tr": "Normal merdivenden iniyorsun. Aşağıda danışma masalarının önündeki kuyruk iyice uzamış.",
+          "pl": "Schodzisz zwykłymi schodami. Na dole kolejki do stanowisk są już długie."
         },
         "variants": null,
         "past": {
@@ -394,9 +394,9 @@
         "pl": "Inspektor Novak"
       },
       "text": {
-        "en": "Two officers take you into a room. “How did you know the plane would burn?”",
-        "tr": "İki polis seni küçük bir odaya götürüyor. İçlerinden biri soruyor: “Uçağın yanacağını nereden biliyordun?”",
-        "pl": "Dwóch policjantów zabiera cię do pokoju. „Skąd wiedziałeś, że samolot spłonie?”"
+        "en": "Two officers take you into a room. One introduces himself as Inspector Novak: “You were the only passenger who got off before take-off. Why?”",
+        "tr": "İki polis seni küçük bir odaya götürüyor. Biri kendini Müfettiş Novak diye tanıtıyor: “Kalkıştan hemen önce uçaktan inen tek yolcu sizsiniz. Neden?”",
+        "pl": "Dwóch policjantów zabiera cię do pokoju. Jeden przedstawia się jako inspektor Novak: „Był pan jedynym pasażerem, który wysiadł przed startem. Dlaczego?”"
       },
       "variants": [
         {
@@ -404,9 +404,9 @@
             "video": true
           },
           "text": {
-            "en": "Two officers take you into a room. Your video plays on the table. “How did you know the plane would burn?”",
-            "tr": "Polisler seni odaya alıyor. Masadaki ekranda çektiğin video açık. Novak sana dönüyor: “Bunu nereden biliyordun?”",
-            "pl": "Dwóch policjantów zabiera cię do pokoju. Na stole leci twój film. „Skąd wiedziałeś, że samolot spłonie?”"
+            "en": "Two officers take you into a room. Your video plays on the table. Inspector Novak turns to you: “How did you know the plane would burn?”",
+            "tr": "İki polis seni küçük bir odaya götürüyor. Masadaki ekranda çektiğin video açık. Müfettiş Novak sana dönüyor: “Bunu nereden biliyordun?”",
+            "pl": "Dwóch policjantów zabiera cię do pokoju. Na stole leci twój film. Inspektor Novak odwraca się do ciebie: „Skąd wiedziałeś, że samolot spłonie?”"
           }
         },
         {
@@ -414,9 +414,9 @@
             "warned": true
           },
           "text": {
-            "en": "Two officers take you into a room. “You told everyone on the plane it would burn. How did you know?”",
-            "tr": "İki polis seni sorgulamak için odaya alıyor. “Uçaktaki herkese uçağın yanacağını söylemişsin. Bunu nereden çıkardın?”",
-            "pl": "Dwóch policjantów zabiera cię do pokoju. „Mówiłeś wszystkim w samolocie, że spłonie. Skąd wiedziałeś?”"
+            "en": "Two officers take you into a room. One introduces himself as Inspector Novak: “You told everyone on the plane it would burn. How did you know?”",
+            "tr": "İki polis seni küçük bir odaya götürüyor. Biri kendini Müfettiş Novak diye tanıtıyor: “Uçaktaki herkese uçağın yanacağını söylemişsin. Bunu nereden çıkardın?”",
+            "pl": "Dwóch policjantów zabiera cię do pokoju. Jeden przedstawia się jako inspektor Novak: „Mówiłeś wszystkim w samolocie, że spłonie. Skąd wiedziałeś?”"
           }
         }
       ],
@@ -435,9 +435,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "He doesn’t believe you, but saying it helps. Three hours in a room with no windows. One sandwich.",
-          "tr": "Sana pek inanmıyorlar ama içindekileri anlatmak iyi geliyor. Penceresiz odada üç saat geçiriyorsun. En azından bir sandviç veriyorlar.",
-          "pl": "Nie wierzy ci, ale mówienie pomaga. Trzy godziny w pokoju bez okien. Jedna kanapka."
+          "en": "He doesn’t believe you, but saying it helps. Two hours in a room with no windows. One sandwich.",
+          "tr": "Sana pek inanmıyorlar ama içindekileri anlatmak iyi geliyor. Penceresiz odada iki saat geçiriyorsun. En azından bir sandviç veriyorlar.",
+          "pl": "Nie wierzy ci, ale mówienie pomaga. Dwie godziny w pokoju bez okien. Jedna kanapka."
         },
         "variants": null,
         "past": {
@@ -1521,9 +1521,9 @@
         "pl": "Daniel"
       },
       "text": {
-        "en": "Daniel is by the rooftop pool, drunk, sitting on the glass railing. His feet are swinging over the drop.",
-        "tr": "Daniel’i çatıdaki havuzun yanında görüyorsun. Sarhoş. Cam korkuluğun üzerine oturmuş, ayaklarını boşluğa doğru sallıyor.",
-        "pl": "Daniel siedzi pijany przy basenie na dachu, na szklanej balustradzie. Nogi zwisają mu nad przepaścią."
+        "en": "The barman says Daniel went up to the roof. You follow. Daniel is drunk, sitting on the glass railing, his feet swinging over the drop.",
+        "tr": "Barmen Daniel’in çatıya çıktığını söylüyor. Peşinden gidiyorsun. Daniel sarhoş, cam korkuluğun üzerine oturmuş, ayaklarını boşluğa doğru sallıyor.",
+        "pl": "Barman mówi, że Daniel poszedł na dach. Idziesz za nim. Daniel jest pijany, siedzi na szklanej balustradzie, nogi zwisają mu nad przepaścią."
       },
       "variants": null,
       "when": {
@@ -1575,9 +1575,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "When the staff get there, the railing is empty.",
-          "tr": "Görevliler çatıya çıktığında Daniel çoktan ortadan kaybolmuş. Korkuluğun üzerinde kimse yok.",
-          "pl": "Kiedy obsługa dociera na górę, balustrada jest pusta."
+          "en": "When the staff get there, Daniel has climbed down and passed out on a sun lounger. When he sees you, he looks away.",
+          "tr": "Görevliler çıktığında Daniel korkuluktan inmiş, şezlongda sızmış. Seni görünce bakışlarını kaçırıyor.",
+          "pl": "Kiedy obsługa dociera na górę, Daniel już zszedł z balustrady i śpi na leżaku. Gdy cię widzi, odwraca wzrok."
         },
         "variants": null,
         "past": {
@@ -1600,9 +1600,9 @@
         "pl": "Dach"
       },
       "text": {
-        "en": "There’s nobody on the roof. One panel of the glass railing is loose and rattles in the wind. The runway is all lights.",
-        "tr": "Çatı bomboş. Cam korkuluğun bir paneli gevşemiş. Rüzgar estikçe tıkır tıkır ses çıkarıyor. Uzakta pist ışıkları parlıyor.",
-        "pl": "Na dachu nikogo nie ma. Jeden panel szklanej balustrady jest luźny i stuka na wietrze. Pas startowy cały w światłach."
+        "en": "You go up to the roof for some air. Nobody’s there. One panel of the glass railing is loose and rattles in the wind. The runway is all lights.",
+        "tr": "Biraz hava almak için çatıya çıkıyorsun. Çatı bomboş. Cam korkuluğun bir paneli gevşemiş, rüzgar estikçe tıkırdıyor. Uzakta pist ışıkları parlıyor.",
+        "pl": "Wychodzisz na dach zaczerpnąć powietrza. Nikogo tu nie ma. Jeden panel szklanej balustrady jest luźny i stuka na wietrze. Pas startowy cały w światłach."
       },
       "variants": null,
       "when": {
@@ -1839,9 +1839,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "He doesn’t believe you. But he stays, listens and takes notes. An hour goes by.",
-          "tr": "Sana hala pek inanmıyor. Ama içeri girip oturuyor, söylediklerini dinliyor ve not alıyor. Fark etmeden bir saat geçiyor.",
-          "pl": "Nie wierzy ci. Ale zostaje, słucha i notuje. Mija godzina."
+          "en": "He doesn’t believe you. But he stays, listens and takes notes. At the door he stops: “I’m staying here tonight too. If anything happens, I’ll knock.”",
+          "tr": "Sana hala pek inanmıyor. Ama oturuyor, söylediklerini dinliyor ve not alıyor. Giderken kapıda duruyor: “Bu gece ben de bu oteldeyim. Bir şey olursa kapını çalarım.”",
+          "pl": "Nie wierzy ci. Ale zostaje, słucha i notuje. W drzwiach się zatrzymuje: „Też tu dziś nocuję. Gdyby coś się działo, zapukam.”"
         },
         "variants": null,
         "past": {
@@ -2063,9 +2063,9 @@
             "novakIn": true
           },
           "text": {
-            "en": "The alarm goes off. Novak jumps up: “I’ve done a fire drill in this hotel. Follow me and do what I say.”",
-            "tr": "Alarm çalınca Novak bir anda ayağa fırlıyor. “Bu otelde daha önce yangın tatbikatına katıldım. Benimle gel. Ne dersem onu yap.”",
-            "pl": "Wyje alarm. Novak zrywa się: „Byłem tu na ćwiczeniach pożarowych. Chodź za mną i rób, co mówię.”"
+            "en": "The alarm goes off and someone pounds on your door. Novak: “I’ve done a fire drill in this hotel. Follow me and do what I say.”",
+            "tr": "Alarm çalar çalmaz kapın yumruklanıyor. Novak: “Bu otelde daha önce yangın tatbikatına katıldım. Benimle gel. Ne dersem onu yap.”",
+            "pl": "Wyje alarm, ktoś wali w twoje drzwi. Novak: „Byłem tu na ćwiczeniach pożarowych. Chodź za mną i rób, co mówię.”"
           }
         }
       ],
@@ -2169,9 +2169,9 @@
         "pl": "Schody pożarowe"
       },
       "text": {
-        "en": "Someone is lying on the stairs in the smoke: the receptionist. She has twisted her ankle and reaches out when she sees you.",
-        "tr": "Merdivenler dumanla kaplanmış. Birkaç basamak aşağıda yerde yatan birini görüyorsun. Resepsiyon görevlisi. Bileğini incitmiş, seni görünce elini uzatıyor.",
-        "pl": "Na schodach, w dymie, ktoś leży: recepcjonistka. Skręciła kostkę i wyciąga do ciebie rękę."
+        "en": "Someone is lying on the stairs in the smoke: the receptionist, who came up to warn the floors. She has twisted her ankle and reaches out when she sees you.",
+        "tr": "Merdivenler dumanla kaplanmış. Birkaç basamak aşağıda yerde biri yatıyor: katları uyarmaya çıkan resepsiyon görevlisi. Bileğini incitmiş, sana elini uzatıyor.",
+        "pl": "Na schodach, w dymie, ktoś leży: recepcjonistka, która przyszła ostrzec piętra. Skręciła kostkę i wyciąga do ciebie rękę."
       },
       "variants": null,
       "when": {
@@ -3003,9 +3003,9 @@
         "pl": "Nas dwóch"
       },
       "text": {
-        "en": "00:00. Daniel is next to you, shaking under a blanket. You saved him twice.",
-        "tr": "00:00. Daniel yanında, battaniyenin altında titriyor. Bugün onu iki kez ölümün elinden aldın. İkiniz de hala buradasınız.",
-        "pl": "00:00. Daniel siedzi obok, drży pod kocem. Uratowałeś go dwa razy."
+        "en": "00:00. Daniel is next to you, shaking under a blanket. You saved him three times today.",
+        "tr": "00:00. Daniel yanında, battaniyenin altında titriyor. Bugün onu üç kez ölümün elinden aldın. İkiniz de hala buradasınız.",
+        "pl": "00:00. Daniel siedzi obok, drży pod kocem. Uratowałeś go dziś trzy razy."
       },
       "hint": {
         "en": "Today, death went home empty-handed twice.",
