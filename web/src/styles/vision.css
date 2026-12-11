@@ -338,3 +338,11 @@
     animation: none;
   }
 }
+/* On a tall phone screen a wide film would lose two thirds of its picture. It plays in a wide
+   band across the middle instead, cropped only a little at the sides, with black above and below. */
+@media (max-aspect-ratio: 1/1) {
+  .cinema video.vision-frame {
+    top: calc(50% - 45vw);
+    height: 90vw;
+  }
+}

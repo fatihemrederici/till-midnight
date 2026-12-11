@@ -32,6 +32,15 @@ export const PRELAP_MS: Record<ShotRole, number> = {
   end: 0,
 };
 
+// Shots that are short films instead of photos (vision-1.mp4 and so on), counted from 0.
+// Each one is cut to its shot's length; the photo of the same shot shows until it plays.
+export const VIDEO_SHOTS: Record<string, number[]> = {
+  "first-day": [0, 1, 2],
+};
+export function hasVideo(storyId: string, shot: number): boolean {
+  return VIDEO_SHOTS[storyId]?.includes(shot) ?? false;
+}
+
 // The roles of a chapter's vision. A chapter without a plan gets calm shots and a red end.
 export function shotsOf(storyId: string, count: number): ShotRole[] {
   const plan = SHOTS[storyId];

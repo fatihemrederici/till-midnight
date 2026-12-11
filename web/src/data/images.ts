@@ -12,3 +12,6 @@ export const cardPhoto = (storyId: string, card: Card) =>
 // The frames of the vision, one for each of its lines.
 export const visionPhoto = (storyId: string, line: number) =>
   `${imagesOf(storyId)}/vision-${line + 1}.jpg`;
+// A moving shot of the vision, where a chapter has one. Its photo stays as the poster and fallback.
+export const visionVideo = (storyId: string, line: number) =>
+  `${imagesOf(storyId)}/vision-${line + 1}.mp4`;

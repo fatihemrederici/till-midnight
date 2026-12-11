@@ -6,9 +6,16 @@ import { useEffect, useMemo, useState } from "react";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx, soundsReady, visionCutUrl } from "../audio/sfx";
-import { cardPhoto, visionPhoto } from "../data/images";
+import { cardPhoto, visionPhoto, visionVideo } from "../data/images";
 import type { Language, Story } from "../game/types";
-import { PRELAP_MS, SHOT_MS, SILENCE_MS, shotsOf, type ShotRole } from "../game/visionShots";
+import {
+  hasVideo,
+  PRELAP_MS,
+  SHOT_MS,
+  SILENCE_MS,
+  shotsOf,
+  type ShotRole,
+} from "../game/visionShots";
 import { say } from "../i18n/languages";
 import { CLUES } from "../i18n/clues";
 import { UI } from "../i18n/ui";
@@ -53,7 +60,11 @@ export function VisionScreen({
   useEffect(() => {
     setDrone(0.1);
     setHeartbeat(0);
-    story.vision.forEach((_, i) => (new Image().src = visionPhoto(story.id, i)));
+    story.vision.forEach((_, i) => {
+      new Image().src = visionPhoto(story.id, i);
+      // Moving shots are fetched ahead too, so they start the moment they are cut to.
+      if (hasVideo(story.id, i)) void fetch(visionVideo(story.id, i)).catch(() => undefined);
+    });
     new Image().src = cardPhoto(story.id, story.cards[0]);
     let open = true;
     const cuts = story.vision
@@ -144,15 +155,29 @@ export function VisionScreen({
 
   return (
     <div className="vision cinema" data-role={beat.role} data-last={beat.role === "end"}>
-      {/* The photo of this shot, arriving the way its role asks, then slowly pushing in. */}
-      <img
-        className="vision-frame"
-        key={`frame-${step}`}
-        src={visionPhoto(story.id, beat.shot)}
-        alt=""
-        style={{ animationDuration: `var(--enter), ${beat.ms + 600}ms` }}
-        onError={(event) => (event.currentTarget.style.visibility = "hidden")}
-      />
+      {/* The shot, a short film or a photo, arriving the way its role asks, then slowly pushing in. */}
+      {hasVideo(story.id, beat.shot) ? (
+        <video
+          className="vision-frame"
+          key={`frame-${step}`}
+          src={visionVideo(story.id, beat.shot)}
+          poster={visionPhoto(story.id, beat.shot)}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          style={{ animationDuration: `var(--enter), ${beat.ms + 600}ms` }}
+        />
+      ) : (
+        <img
+          className="vision-frame"
+          key={`frame-${step}`}
+          src={visionPhoto(story.id, beat.shot)}
+          alt=""
+          style={{ animationDuration: `var(--enter), ${beat.ms + 600}ms` }}
+          onError={(event) => (event.currentTarget.style.visibility = "hidden")}
+        />
+      )}
       {beat.role === "chaos" && <div className="vision-flash" key={`flash-${step}`} />}
       <div className="vision-bars" aria-hidden="true" />
       <p className="vision-line" key={step} style={{ animationDelay: `${LINE_DELAY_MS}ms` }}>
