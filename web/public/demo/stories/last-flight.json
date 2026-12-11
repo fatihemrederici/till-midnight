@@ -216,7 +216,7 @@
         "deaths": null,
         "after": {
           "en": "You reach the terminal. The lace is still dragging on the floor.",
-          "tr": "Terminale çıkıyorsun. Bağcık hâlâ yerde sürünüyor.",
+          "tr": "Terminale çıkıyorsun. Bağcık hala yerde sürünüyor.",
           "pl": "Docierasz do terminalu. Sznurówka wciąż ciągnie się po ziemi."
         },
         "variants": null,
@@ -1016,7 +1016,7 @@
         "deaths": null,
         "after": {
           "en": "Two hours of nightmares. You wake up with a rested body, but not a rested mind.",
-          "tr": "Kâbuslarla iki saat. Uyandığında bedenin dinlenmiş, kafan değil.",
+          "tr": "Kabuslarla iki saat. Uyandığında bedenin dinlenmiş, kafan değil.",
           "pl": "Dwie godziny koszmarów. Ciało odpoczęło, głowa nie."
         },
         "variants": null,
@@ -1590,7 +1590,7 @@
       },
       "text": {
         "en": "There’s nobody on the roof. One panel of the glass railing is loose and rattles in the wind. The runway is all lights.",
-        "tr": "Çatıda kimse yok. Cam korkuluğun bir paneli gevşek, rüzgârda tıkırdıyor. Pist ışıl ışıl.",
+        "tr": "Çatıda kimse yok. Cam korkuluğun bir paneli gevşek, rüzgarda tıkırdıyor. Pist ışıl ışıl.",
         "pl": "Na dachu nikogo nie ma. Jeden panel szklanej balustrady jest luźny i stuka na wietrze. Pas startowy cały w światłach."
       },
       "variants": null,
@@ -1739,7 +1739,7 @@
       },
       "text": {
         "en": "The interview is over. The charger is very hot and smells of plastic. The laptop battery is still at 5%.",
-        "tr": "Görüşme bitti. Şarj aleti çok ısınmış, plastik kokuyor. Laptopun pili hâlâ %5.",
+        "tr": "Görüşme bitti. Şarj aleti çok ısınmış, plastik kokuyor. Laptopun pili hala %5.",
         "pl": "Rozmowa skończona. Ładowarka jest bardzo gorąca i czuć od niej plastik. Bateria laptopa wciąż ma 5%."
       },
       "variants": null,

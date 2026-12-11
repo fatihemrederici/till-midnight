@@ -15,7 +15,7 @@
   "cards": {
     "wake": {
       "who": "Telefonun",
-      "text": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hâlâ kalabalığa uçuyor. İş 08:30’da.",
+      "text": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hala kalabalığa uçuyor. İş 08:30’da.",
       "left": {
         "label": "Maya’ya hemen yaz",
         "past": "Sabah Maya’ya vizyonu yazdın",
@@ -24,7 +24,7 @@
       "right": {
         "label": "Rüyaydı, kalk",
         "past": "Kendine bunun bir rüya olduğunu söyledin",
-        "after": "Telefonu bırakıyorsun. Ellerin hâlâ titriyor."
+        "after": "Telefonu bırakıyorsun. Ellerin hala titriyor."
       }
     },
     "lights": {
@@ -116,7 +116,7 @@
     },
     "break": {
       "who": "Mola odası",
-      "text": "On beş dakikalık molan. Masada müdürün bıraktığı çikolatalar var. Ayakların hâlâ soğuk.",
+      "text": "On beş dakikalık molan. Masada müdürün bıraktığı çikolatalar var. Ayakların hala soğuk.",
       "left": {
         "label": "Otur, sıcak kahve iç",
         "past": "Molada oturup kahve içtin",
@@ -170,7 +170,7 @@
         "past": "Buz torbalarını soğuk odaya taşıdın",
         "after": "Kasa kapıyı tutuyor. Bir dakikada dışarıdasın.",
         "variants": [
-          "Kapı arkandan kapanıyor. Nina vuruşlarını duyup açıyor. “Kasayı sen kaldırdın, dâhi.”"
+          "Kapı arkandan kapanıyor. Nina vuruşlarını duyup açıyor. “Kasayı sen kaldırdın, dahi.”"
         ]
       },
       "right": {
@@ -202,7 +202,7 @@
       "left": {
         "label": "Yürü",
         "past": "Buzlu yollarda yürüdün",
-        "after": "Rüzgâr suratına vuruyor. Burnunu hissetmiyorsun."
+        "after": "Rüzgar suratına vuruyor. Burnunu hissetmiyorsun."
       },
       "right": {
         "label": "Tramvayı bekle",
@@ -226,15 +226,15 @@
     },
     "van": {
       "who": "Bir minibüs",
-      "text": "Minibüsten roket, dükkânın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
+      "text": "Minibüsten roket, dükkanın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
       "left": {
         "label": "Minibüsten al",
         "past": "Roketleri etiketsiz satan bir minibüsten aldın",
         "after": "Ağır bir koli. Adam parayı iki kez sayıp hızla uzaklaşıyor."
       },
       "right": {
-        "label": "Uzun kuyruklu dükkân",
-        "past": "Roketleri dükkândan, kuyrukta bekleyerek aldın",
+        "label": "Uzun kuyruklu dükkan",
+        "past": "Roketleri dükkandan, kuyrukta bekleyerek aldın",
         "after": "Kırk dakika kuyruk. Ama bunlar gerçek roketler, gerçek etiketli."
       }
     },
@@ -375,7 +375,7 @@
     },
     "lanterns": {
       "who": "Maya",
-      "text": "Maya çantasını açıyor: kâğıt dilek fenerleri. “Her dilek için bir tane! Balkondan mı?”",
+      "text": "Maya çantasını açıyor: kağıt dilek fenerleri. “Her dilek için bir tane! Balkondan mı?”",
       "left": {
         "label": "Balkondan yak",
         "past": "Dilek fenerini balkondan yaktın",
@@ -432,7 +432,7 @@
         "after": "Manzara mükemmel. Maya sana sıcak şarap uzatıyor."
       },
       "variants": [
-        "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hâlâ duruyor."
+        "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hala duruyor."
       ]
     },
     "biscuit": {
@@ -540,9 +540,9 @@
     },
     "lantern": {
       "title": "Dilek Feneri",
-      "text": "Rüzgâr döndü ve fener balkona geri indi. Tam roketlerin üstündeki battaniyeye.",
+      "text": "Rüzgar döndü ve fener balkona geri indi. Tam roketlerin üstündeki battaniyeye.",
       "hint": "Her dilek yukarı gider. Bu geri döndü.",
-      "omen": "Rüzgâr binaya doğru esiyor."
+      "omen": "Rüzgar binaya doğru esiyor."
     },
     "frozen": {
       "title": "Buz Gibi",
@@ -582,7 +582,7 @@
     },
     "draught": {
       "title": "Cereyan",
-      "text": "Balkon kapısını açtın. Rüzgâr perdeyi tam mumların üstüne attı. Birkaç saniyede bütün pencere yanıyordu.",
+      "text": "Balkon kapısını açtın. Rüzgar perdeyi tam mumların üstüne attı. Birkaç saniyede bütün pencere yanıyordu.",
       "hint": "Romantikti. Kısa sürdü.",
       "omen": "Perde kıpırdıyor."
     },

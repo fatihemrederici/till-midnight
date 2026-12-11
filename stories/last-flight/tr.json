@@ -38,7 +38,7 @@
       "right": {
         "label": "Koşmaya devam et",
         "past": "Bağcığın çözük koşmaya devam ettin",
-        "after": "Terminale çıkıyorsun. Bağcık hâlâ yerde sürünüyor."
+        "after": "Terminale çıkıyorsun. Bağcık hala yerde sürünüyor."
       }
     },
     "window": {
@@ -200,7 +200,7 @@
       "left": {
         "label": "Biraz uyu",
         "past": "Öğleden sonra uyudun",
-        "after": "Kâbuslarla iki saat. Uyandığında bedenin dinlenmiş, kafan değil."
+        "after": "Kabuslarla iki saat. Uyandığında bedenin dinlenmiş, kafan değil."
       },
       "right": {
         "label": "Oteli dolaş",
@@ -317,7 +317,7 @@
     },
     "roof-alone": {
       "who": "Çatı",
-      "text": "Çatıda kimse yok. Cam korkuluğun bir paneli gevşek, rüzgârda tıkırdıyor. Pist ışıl ışıl.",
+      "text": "Çatıda kimse yok. Cam korkuluğun bir paneli gevşek, rüzgarda tıkırdıyor. Pist ışıl ışıl.",
       "left": {
         "label": "Camın kenarından pisti izle",
         "past": "Gevşek cam korkuluğa yaslanıp pisti izledin",
@@ -345,7 +345,7 @@
     },
     "hotplug": {
       "who": "Şarj aleti",
-      "text": "Görüşme bitti. Şarj aleti çok ısınmış, plastik kokuyor. Laptopun pili hâlâ %5.",
+      "text": "Görüşme bitti. Şarj aleti çok ısınmış, plastik kokuyor. Laptopun pili hala %5.",
       "left": {
         "label": "Gece boyu şarjda kalsın",
         "past": "Isınan şarj aletini gece boyu prizde bıraktın",

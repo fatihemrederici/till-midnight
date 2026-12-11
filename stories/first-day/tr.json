@@ -3,11 +3,11 @@
   "vision": [
     "Otobüs köprüye giriyor.",
     "Bir halat kopuyor.",
-    "Cam. Su. Çığlık.",
-    "Kimse çıkamıyor.",
+    "Camlar kırılıyor. Su doluyor. Çığlıklar yükseliyor.",
+    "Kimse dışarı çıkamıyor.",
     "Sen de."
   ],
-  "wake": "Gözlerini açıyorsun. Duraktasın. Bugün yeni işinin ilk günü ve otobüs daha yeni geliyor.",
+  "wake": "Gözlerini açıyorsun. Otobüs durağındasın. Bugün yeni işindeki ilk günün. Tam o sırada, az önce rüyanda gördüğün otobüs durağa yanaşıyor.",
   "meters": {
     "mind": "Akıl",
     "body": "Sağlık"
@@ -15,674 +15,675 @@
   "cards": {
     "bus": {
       "who": "Şoför",
-      "text": "“Binmiyor musun?” Bu otobüsün köprüden düştüğünü az önce gördün. Henüz düşmedi.",
+      "text": "“Binmiyor musun?” Şoför sana bakıyor. Az önce bu otobüsün köprüden uçup gittiğini gördün. Ama henüz hiçbir şey olmadı.",
       "left": {
         "label": "Herkesi uyar",
-        "past": "Herkesi uyardın, Emily seninle indi",
-        "after": "Çoğu sana gülüyor. Sarı montlu bir kız inip yanına geliyor: Emily."
+        "past": "Herkesi uyardın. Emily de seninle otobüsten indi.",
+        "after": "Çoğu sana gülüp geçiyor. Ama sarı montlu bir kız seni ciddiye alıyor. Otobüsten inip yanına geliyor. Adı Emily."
       },
       "right": {
-        "label": "Sessizce uzaklaş",
-        "past": "Kimseyi uyarmadan uzaklaştın",
-        "after": "Kapılar kapanıyor. Durağın kamerası arkandan seni izliyor."
+        "label": "Hiçbir şey söylemeden uzaklaş",
+        "past": "Kimseyi uyarmadan duraktan ayrıldın.",
+        "after": "Kapılar kapanıyor. Otobüs hareket ederken durağın güvenlik kamerasının doğrudan sana baktığını fark ediyorsun."
       }
     },
     "sirens": {
-      "who": "Köprü",
-      "text": "Köprü tarafından siren sesleri geliyor. Ellerin titriyor.",
+      "who": "Köprü sirenleri",
+      "text": "Köprü tarafından siren sesleri geliyor. Ellerinin titremesine engel olamıyorsun. Gördüklerin gerçek miydi?",
       "left": {
-        "label": "Kulaklığı tak",
-        "past": "Kulaklığı taktın, sesi sonuna kadar açtın",
-        "after": "Sesler kesiliyor. Müziği sonuna kadar açıyorsun."
+        "label": "Kulaklığını tak",
+        "past": "Kulaklığını taktın, müziğin sesini sonuna kadar açtın.",
+        "after": "Kulaklığını takıp sesi sonuna kadar açıyorsun. Bir süre sonra sirenleri duyamaz oluyorsun."
       },
       "right": {
         "label": "Haberlere bak",
-        "past": "Haberleri izledin",
-        "after": "Ekranda köprü var. Otobüs suda."
+        "past": "Otobüs kazasıyla ilgili haberleri izledin.",
+        "after": "Telefonunun ekranında köprü görünüyor. Bir belediye otobüsü suyun içinde."
       }
     },
     "red-light": {
       "who": "Kırmızı ışık",
-      "text": "Kafeye karşıdan geçeceksin. Işık kırmızı, yol boş. Arkandan biri sana doğru koşuyor.",
+      "text": "Karşı kaldırımdaki kafeye gitmek istiyorsun. Yaya ışığı kırmızı. Yol bomboş. Tam beklerken arkandan birinin koştuğunu duyuyorsun.",
       "left": {
-        "label": "Bekle, bak",
-        "past": "Kırmızıda bekledin",
-        "after": "Adam düşürdüğün anahtarlığı uzatıyor. Korkudan gülemiyorsun."
+        "label": "Bekle, etrafına bak",
+        "past": "Kırmızı ışıkta bekledin.",
+        "after": "Koşarak gelen adam sana bir anahtarlık uzatıyor. Meğer düşürdüğün anahtarlığı getirmek için peşinden koşmuş. Korkudan teşekkür bile edemiyorsun."
       },
       "right": {
-        "label": "Koşarak geç",
-        "past": "Kırmızıda koşarak geçtin",
-        "after": "Bir kamyon kornaya basıp kıl payı geçiyor. Arkandaki adam bağırıyor. Dönüp bakmıyorsun.",
+        "label": "Koşarak karşıya geç",
+        "past": "Kırmızı ışıkta karşıya koştun.",
+        "after": "Bir kamyon kornaya basarak önünden geçiyor. Arkandaki adam bir şeyler bağırıyor ama dönüp bakmıyorsun.",
         "variants": [
-          "Emily seni geri çekiyor. Kulaklığın düşüyor, kamyon burnunun dibinden geçiyor. Kornayı hiç duymadın.",
-          "Emily seni geri çekiyor, kamyon kornayla geçiyor. “Delirdin mi?” Arkandaki adam bağırıyor."
+          "Emily seni kolundan geri çekiyor. Kulaklığın yere düşüyor. Kamyon burnunun dibinden geçiyor. Kornayı hiç duymadın.",
+          "Emily seni kolundan geri çekiyor. Kamyon kornaya basarak geçiyor. “Delirdin mi sen?” Arkandaki adam da bir şeyler bağırıyor."
         ]
       }
     },
     "cafe": {
       "who": "Kafe",
-      "text": "Ellerin titriyor, kahve ayakkabına dökülüyor. Garson bir bez uzatıyor.",
+      "text": "Ellerin hala titriyor. Kahveni alırken birazı ayakkabına dökülüyor. Garson sana bir bez uzatıyor.",
       "left": {
-        "label": "Otur, kurusun",
-        "past": "Kafede oyalandın, ilk gününe geç kaldın",
-        "after": "Yarım saat oturuyorsun. Nefesin yerine geliyor. Saat çoktan dokuzu geçti."
+        "label": "Otur, biraz kurusun",
+        "past": "Kafede oyalanıp ilk iş gününe geç kaldın.",
+        "after": "Bir süre oturup kendine gelmeye çalışıyorsun. Nefesin düzene giriyor. Saate baktığında dokuzu çoktan geçmiş."
       },
       "right": {
-        "label": "Hemen çık",
-        "past": "Kahve ayakkabına işledi, kurumasını beklemedin",
-        "after": "Burası da güvenli değil. Islak çorabınla çıkıyorsun."
+        "label": "Boş ver, hemen çık",
+        "past": "Kahve ayakkabına döküldü, kurumasını beklemeden çıktın.",
+        "after": "Ayakkabındaki kahve lekesiyle dışarı çıkıyorsun. Çorabın da sırılsıklam."
       }
     },
     "work-call": {
       "who": "Yeni patronun",
-      "text": "“Bugün ilk günün. Neredesin?”",
+      "text": "Telefonun çalıyor. Arayan yeni patronun. “Bugün ilk günün. Nerede kaldın?”",
       "left": {
-        "label": "İşe git",
-        "past": "İşe gittin",
-        "after": "“Dördüncü kat. Seni bekliyoruz.” Normal bir gün. Belki iyi gelir."
+        "label": "Hemen işe git",
+        "past": "İşe gitmeye karar verdin.",
+        "after": "“Tamam, dördüncü kattayız. Seni bekliyoruz.” En azından her şey normalmiş gibi davranabilirsin."
       },
       "right": {
-        "label": "“Hastayım”",
-        "past": "İşe gitmedin",
-        "after": "Sessizlik. “Peki. Yarın konuşuruz.” Sesi soğuk."
+        "label": "“Kendimi iyi hissetmiyorum.”",
+        "past": "İşe gitmeyip hasta olduğunu söyledin.",
+        "after": "Kısa bir sessizlik oluyor. “Peki, yarın konuşuruz.” Sesi pek de memnun görünmüyor."
       }
     },
     "emily-asks": {
       "who": "Emily",
-      "text": "“Bunu nereden bildin? Bugün başka bir şey olacak mı?”",
+      "text": "Emily yanına geliyor. “Az önce söylediklerin... Nereden bildin? Bugün başka bir şey mi olacak?”",
       "left": {
-        "label": "Gördüğünü anlat",
-        "past": "Emily’ye kehaneti anlattın",
-        "after": "Gülmüyor. Numaranı istiyor. Söyleyince her şey daha gerçek."
+        "label": "Her şeyi anlat",
+        "past": "Emily'ye gördüğün kehaneti anlattın.",
+        "after": "Bu kez gülmüyor. Bir süre yüzüne bakıyor, sonra telefon numaranı istiyor. Numaralarını paylaştığınızda olayların gerçekliği biraz daha ağır basıyor."
       },
       "right": {
-        "label": "“İçime doğdu”",
-        "past": "Emily’ye “içime doğdu” dedin, sana inanmadı ve bir daha aramadı",
-        "after": "İnanmıyor. Yine de numaranı alıyor."
+        "label": "“Bilmem, içime doğdu.”",
+        "past": "Emily'ye sadece içine doğduğunu söyledin. Sana inanmadı ve bir daha aramadı.",
+        "after": "Pek ikna olmuş görünmüyor. Yine de numaranı alıyor. Sonra vedalaşıp gidiyor."
       }
     },
     "office": {
       "who": "Gri takımlı adam",
-      "text": "Otobüsten inen öbür adam, yan masadaki yeni arkadaşın. “Dördüncü kat, asansör?” Kapıda yırtık bir “bakımda” kâğıdı. Merdivenler mermer.",
+      "text": "Otobüsten seninle birlikte inen adamı ofiste tekrar görüyorsun. Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle çıkalım mı?” Asansör kapısında yırtılmış bir “Bakımda” ilanı duruyor. Yan tarafta mermer merdivenler var.",
       "left": {
         "label": "Onunla asansöre bin",
-        "past": "Bakımdaki asansöre bindin",
-        "after": "Kapılar kapanıyor. Gıcırtı. Sonra dördüncü kat. Gülüyor: “Gördün mü?”"
+        "past": "Bakımda yazan asansöre bindin.",
+        "after": "Kapılar kapanıyor. Asansör hafifçe sarsılıyor. Birkaç saniyelik gıcırtının ardından dördüncü kata ulaşıyorsunuz. Adam gülerek sana dönüyor: “Gördün mü? Hiçbir şey yokmuş.”"
       },
       "right": {
-        "label": "Merdivenden çık",
-        "past": "Ofisin mermer merdiveninden çıktın",
-        "after": "Dört kat. Seni yukarıda gülerek bekliyor."
+        "label": "Merdivenlerden çık",
+        "past": "Ofisin mermer merdivenlerinden çıktın.",
+        "after": "Dört katı yürüyerek çıkıyorsun. Yukarı vardığında adam seni çoktan bekliyor. Yüzünde alaycı bir gülümseme var."
       }
     },
     "badge": {
-      "who": "Yeni patronun",
-      "text": "“Hoş geldin. Bu giriş kartın, her kapıda lazım.” Kartın uzun bir ipi var.",
+      "who": "Giriş kartı",
+      "text": "Patronun sana bir giriş kartı uzatıyor. “Hoş geldin. Bu kartı kaybetme, binadaki çoğu kapı bununla açılıyor.” Kartın ucunda uzun bir ip var.",
       "left": {
         "label": "Boynuna as",
-        "past": "Giriş kartını boynuna astın",
-        "after": "Kart göğsünde sallanıyor. İlk kez buraya ait hissediyorsun."
+        "past": "Giriş kartını boynuna astın.",
+        "after": "Kart göğsünde sallanıyor. Artık gerçekten bu ofisin bir parçasıymışsın gibi hissediyorsun."
       },
       "right": {
         "label": "Cebine koy",
-        "past": "Kartı cebine koydun",
-        "after": "Sonra kartı bulamıyorsun. Kapıda yirmi dakika bekliyorsun, patron kaşlarını çatıyor."
+        "past": "Giriş kartını cebine koydun.",
+        "after": "Bir süre sonra kartı bulamıyorsun. Kapının önünde yirmi dakika beklemek zorunda kalıyorsun. Patronun bu duruma pek sevinmiyor."
       }
     },
     "pharmacy": {
       "who": "Eczacı",
-      "text": "Ellerin hâlâ titriyor. “Hafif bir sakinleştirici. Alkolle almayın, başınız döner.”",
+      "text": "Eczaneye uğruyorsun. Ellerindeki titremeyi gören eczacı sana hafif bir sakinleştirici öneriyor. “Alkolle birlikte kullanmayın. Baş dönmesi yapabilir.”",
       "left": {
-        "label": "Al",
-        "past": "Sakinleştiriciyi aldın",
-        "after": "Yarım saat sonra ellerin duruyor. Her şey biraz yavaş."
+        "label": "İlacı al",
+        "past": "Sakinleştiricini aldın.",
+        "after": "Yarım saat kadar sonra ellerin sakinleşiyor. Sanki etrafındaki her şey biraz yavaşlamış gibi."
       },
       "right": {
-        "label": "Alma",
-        "past": "Sakinleştiriciyi almadın",
-        "after": "Titreyen ellerle eve yürüyorsun."
+        "label": "İlacı alma",
+        "past": "Sakinleştiriciyi almadın.",
+        "after": "Teşekkür edip eczaneden çıkıyorsun. Eve kadar ellerin titremeye devam ediyor."
       }
     },
     "lunch": {
       "who": "Gri takımlı adam",
-      "text": "“Yemekten sonra arşive birkaç koli indirmeme yardım eder misin? Bodrum katta.”",
+      "text": "Öğle arasında gri takımlı iş arkadaşın yanına oturuyor. “Yemekten sonra arşive birkaç koli indirmem gerekiyor. Bodrum kata kadar yardım edebilir misin?”",
       "left": {
-        "label": "“Tabii”",
-        "past": "Gri takımlı adama koli taşımayı söz verdin",
-        "after": "“Harika. Bu arada asansörü tamir etmişler.”"
+        "label": "“Tabii, yardım ederim.”",
+        "past": "Gri takımlı iş arkadaşına yardım etmeyi kabul ettin.",
+        "after": "“Süper, sağ ol.” Biraz sohbet ediyorsunuz. “Bu arada asansörü tamir etmişler galiba.”"
       },
       "right": {
-        "label": "“Kusura bakma, işim var”",
-        "past": "Gri takımlı adama yardım etmedin",
-        "after": "Yüzü düşüyor. Masasına tek başına dönüyor."
+        "label": "“Kusura bakma, biraz işim var.”",
+        "past": "Gri takımlı iş arkadaşına yardım etmeyi reddettin.",
+        "after": "Yüzündeki gülümseme kayboluyor. Tek kelime etmeden kalkıp kendi masasına dönüyor."
       }
     },
     "stairs": {
-      "who": "Apartman",
-      "text": "On iki kat. Asansör gıcırdıyor. Merdivenler yeni yıkanmış, mermer parlıyor.",
+      "who": "Apartman merdivenleri",
+      "text": "Eve dönüyorsun. On iki kat çıkman gerekiyor. Asansörden yine tuhaf sesler geliyor. Mermer merdivenler ise daha yeni yıkanmış.",
       "left": {
-        "label": "Merdiven",
-        "past": "Yıkanmış merdivenden çıktın",
-        "after": "On iki kat. Bacakların titriyor ama çıktın."
+        "label": "Merdivenlerden çık",
+        "past": "Yeni yıkanmış merdivenlerden çıktın.",
+        "after": "On iki kat boyunca çıkıyorsun. Bacakların titriyor ama sonunda evdesin."
       },
       "right": {
-        "label": "Asansör",
-        "past": "Asansöre bindin",
-        "after": "Kapılar kapanıyor, ışık bir gidip geliyor. Bir şey olmuyor."
+        "label": "Asansöre bin",
+        "past": "Asansöre bindin.",
+        "after": "Kapılar kapanıyor. Işık bir anlığına gidip geliyor. Kalbin hızlanıyor ama sonunda sorunsuzca evine ulaşıyorsun."
       }
     },
     "locked": {
       "who": "Komşu",
-      "text": "Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
+      "text": "Cebini karıştırıyorsun. Anahtarların yok. Tam ne yapacağını düşünürken komşun kapısını açıyor. “Yine mi anahtarını unuttun? Balkonlar yan yana zaten. İstersen benim balkondan geç.”",
       "left": {
         "label": "Balkondan geç",
-        "past": "On ikinci katta balkondan balkona geçtin",
-        "after": "Bir adım, boşluk, öbür balkon. Başın dönüyor ama geçtin."
+        "past": "On ikinci katta bir balkondan diğerine geçtin.",
+        "after": "Bir ayağını uzatıyorsun. Aşağı bakmamaya çalışarak diğer balkona geçiyorsun. Başın dönüyor ama başardın."
       },
       "right": {
-        "label": "Çilingiri bekle",
-        "past": "Çilingiri bekledin",
-        "after": "İki saat merdivende. Sonra çilingir gelip kilidi değiştiriyor."
+        "label": "Çilingir çağır",
+        "past": "Çilingirin gelmesini bekledin.",
+        "after": "Merdivenlerde oturup bekliyorsun. İki saat sonra çilingir geliyor ve kapının kilidini değiştiriyor."
       },
       "variants": [
-        "On ikinci kat. Cebin boş, anahtar yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”"
+        "On ikinci kattasın. Cebini karıştırıyorsun. Anahtarların yok. Komşun kapısını açıyor. “Yine mi anahtarını unuttun? Balkonlar yan yana zaten. İstersen benim balkondan geç.”"
       ]
     },
     "railing-first": {
-      "who": "Balkon",
-      "text": "Nefes almak için balkona çıkıyorsun. Korkuluk elinin altında sallanıyor.",
+      "who": "Balkon korkuluğu",
+      "text": "Biraz hava almak için balkona çıkıyorsun. Elini korkuluğa koyduğunda yerinden oynadığını fark ediyorsun. Oldukça gevşek.",
       "left": {
-        "label": "Sonra bakarım",
-        "past": "Sallanan korkuluğu öylece bıraktın",
-        "after": "Bugün bundan büyük dertlerin var."
+        "label": "Sonra ilgilenirim",
+        "past": "Gevşek balkon korkuluğunu tamir etmeden bıraktın.",
+        "after": "Bugün zaten yeterince şey yaşadın. Şimdi bununla uğraşacak halin yok."
       },
       "right": {
         "label": "Bantla, sağlamlaştır",
-        "past": "Korkuluğu bantladın ve sağlam sandın",
-        "after": "Koli bandı, üç tur. Artık sağlam. Öyle görünüyor."
+        "past": "Korkuluğu bantladın ve sağlam olduğunu sandın.",
+        "after": "Birkaç tur koli bandı sarıyorsun. Artık yerinden oynamıyor gibi. En azından öyle görünüyor."
       }
     },
     "archive": {
       "who": "Gri takımlı adam",
-      "text": "Kolileri asansörün önüne dizmiş. “Bakımda” kâğıdı yok. “Gel, ikimiz de sığarız.”",
+      "text": "İş arkadaşın kolileri asansörün önüne dizmiş. Sabahki bakım ilanı artık kapıda değil. “Gel, ikimiz de sığarız. Bodrum kata kadar indirip çıkacağız.”",
       "left": {
         "label": "Asansöre bin",
-        "past": "Kolilerle birlikte asansöre bindin"
+        "past": "Kolilerle birlikte asansöre bindin.",
+        "after": "Kolileri içeri yerleştiriyorsunuz. Kapılar kapanıyor. Asansör aşağı inmeye başlıyor."
       },
       "right": {
         "label": "Kolileri merdivenden taşı",
-        "past": "Kolileri merdivenden taşıdın",
-        "after": "“Sen bilirsin.” Kapılar kapanıyor. İkinci kattayken yukarıda bir şey kopuyor."
+        "past": "Kolileri merdivenlerden taşımayı seçtin.",
+        "after": "“Sen bilirsin.” Adam omuz silkip asansöre biniyor. Sen kolileri taşımaya başlıyorsun. İkinci kata geldiğinde yukarıdan sert bir kopma sesi duyuluyor."
       }
     },
     "food": {
       "who": "Mutfak",
-      "text": "Sabahtan beri bir şey yemedin. Mutfak saati yine beş dakika ileri. Annen hep öyle kurardı.",
+      "text": "Sabahtan beri doğru düzgün bir şey yemedin. Mutfaktaki saat yine beş dakika ileri. Annenin eski alışkanlığı. Saatleri hep böyle kurardı.",
       "left": {
-        "label": "Yağı ısıt, yumurta kır",
-        "past": "Yumurta için yağı ısıttın",
-        "after": "Ocağı yakıyorsun. Yağ ısınmaya başlıyor."
+        "label": "Yağı ısıt, yumurta yap",
+        "past": "Yumurta yapmak için yağı ocağa koydun.",
+        "after": "Tavayı ocağa koyup yağı ısıtmaya başlıyorsun. Karnın sonunda yemek görecek."
       },
       "right": {
-        "label": "Su iç, geç",
-        "past": "Bütün gün bir şey yemedin",
-        "after": "Midene kramp giriyor ama ocak kapalı."
+        "label": "Bir bardak su iç, geç",
+        "past": "Bütün gün aç kaldın.",
+        "after": "Bir bardak su içiyorsun. Açlıktan miden burkuluyor ama yemek hazırlayacak halin yok."
       }
     },
     "crash": {
-      "who": "Asansör boşluğu",
-      "text": "Metal bir çığlık, sonra büyük bir gürültü. Asansör dibe düştü. Gri takımlı adam içindeydi.",
+      "who": "Asansör kazası",
+      "text": "Önce metalin korkunç bir gıcırtısı duyuluyor. Ardından bütün binayı sarsan bir gürültü. Asansör aşağı düşmüş. Gri takımlı iş arkadaşın içindeydi.",
       "left": {
-        "label": "Aşağı koş, yardım et",
-        "past": "Düşen asansöre koştun",
-        "after": "Çok geç. Gördüğünü hiç unutmayacaksın."
+        "label": "Yardım etmek için aşağı koş",
+        "past": "Asansör kazasının olduğu yere koşup yardım etmeye çalıştın.",
+        "after": "Olanları gördüğünde olduğun yerde kalıyorsun. Artık yapabileceğin hiçbir şey yok. Bu görüntü hayatın boyunca aklından çıkmayacak."
       },
       "right": {
-        "label": "Geri çekil, 112’yi ara",
-        "past": "Uzaktan 112’yi aradın",
-        "after": "Sesin titriyor. Ellerin buz gibi, miden bulanıyor."
+        "label": "Uzaklaş, 112'yi ara",
+        "past": "Kazaya yaklaşmadan 112'yi aradın.",
+        "after": "Telefonu kulağına götürüyorsun. Adresi anlatırken sesin titriyor. Ellerini hissetmiyorsun bile."
       },
       "variants": [
-        "Elindeki koliler merdivene saçılıyor. Asansör dibe düştü. Gri takımlı adam içindeydi."
+        "Elindeki koliler merdivene saçılıyor. Ardından bütün binayı sarsan bir gürültü. Asansör aşağı düşmüş. Gri takımlı iş arkadaşın içindeydi."
       ]
     },
     "mom": {
       "who": "Annen",
-      "text": "Haberleri görmüş. “İyi misin? Ne olur aç şu telefonu!”",
+      "text": "Telefonun çalıyor. Annen haberleri görmüş. “İyi misin? Ne olur aç şu telefonu! Çok korktum.”",
       "left": {
-        "label": "Aç, sakinleştir",
-        "past": "Annenle konuşurken ocağı unuttun",
-        "after": "Yirmi dakika konuşuyorsunuz. İkiniz de ağlıyorsunuz."
+        "label": "Telefonu aç, onu sakinleştir",
+        "past": "Annenle konuşurken ocağı açık unuttun.",
+        "after": "Uzun uzun konuşuyorsunuz. Annen ağlamaya başlıyor. Bir süre sonra sen de kendini tutamıyorsun."
       },
       "right": {
-        "label": "Önce ocağı kapat",
-        "past": "Annenin telefonunu beklettin",
-        "after": "Ocağı kapatıyorsun. Geri aradığında sesi titriyor."
+        "label": "Önce ocağı kapat, sonra ara",
+        "past": "Annenin telefonunu açmadan önce ocağı kapatmaya gittin.",
+        "after": "Hemen mutfağa gidip ocağı kapatıyorsun. Anneni geri aradığında sesindeki endişe hala geçmemiş."
       }
     },
     "pan-fire": {
-      "who": "Mutfak",
-      "text": "Yanık kokusu. Tava alev almış, alev aspiratöre uzanıyor.",
+      "who": "Mutfak yangını",
+      "text": "Burnuna keskin bir yanık kokusu geliyor. Tavadan yükselen alevler aspiratöre kadar ulaşmış.",
       "left": {
-        "label": "Üstüne su dök",
-        "past": "Yanan yağa su döktün"
+        "label": "Üzerine su dök",
+        "past": "Yanan yağın üzerine su döktün."
       },
       "right": {
-        "label": "Kapağı kapat, ocağı söndür",
-        "past": "Tavayı kapakla söndürdün",
-        "after": "Alev boğuluyor. Elin yandı ama ev duruyor."
+        "label": "Tavayı kapat, ocağı söndür",
+        "past": "Tavadaki yangını kapakla söndürdün.",
+        "after": "Tavayı bir kapakla kapatıp ocağı kapatıyorsun. Alevler kısa sürede sönüyor. Elin yanmış ama en azından yangın büyümedi."
       }
     },
     "shredder": {
-      "who": "Yeni patronun",
-      "text": "“Ofisi kapatıyoruz, herkes eve. Çıkmadan şu dosyaları kâğıt öğütücüye at.”",
+      "who": "Patronun isteği",
+      "text": "Patronun masana geliyor. “Ofisi bugün erken kapatıyoruz. Çıkmadan şu dosyaları kağıt öğütücüye atabilir misin?”",
       "left": {
-        "label": "Hepsini hızlıca at",
-        "past": "Öğütücünün üstüne eğilip kâğıtları hızla ittin",
-        "after": "Makine homurdanarak kâğıtları yutuyor. Bitti, eve gidiyorsun."
+        "label": "Hepsini hızlıca hallet",
+        "past": "Kağıtları hızlıca öğütücüye verdin.",
+        "after": "Dosyaları makineye tek tek veriyorsun. Öğütücü homurdanarak çalışıyor. İş bitince montunu alıp eve gidiyorsun."
       },
       "right": {
-        "label": "Bırak, hemen eve git",
-        "past": "Patronun istediğini yapmadan çıktın",
-        "after": "Patron arkandan bir şey söylüyor. Duymazdan geliyorsun."
+        "label": "“Kusura bakmayın, çıkmam gerekiyor.”",
+        "past": "Patronun verdiği işi yapmadan ofisten ayrıldın.",
+        "after": "Patronun arkandan bir şeyler söylüyor. Ama artık dinleyecek halin yok. Kapıdan çıkıp gidiyorsun."
       }
     },
     "sleep": {
       "who": "Yatak",
-      "text": "Dünden beri uyumadın. Gözlerin kapanıyor.",
+      "text": "Dünden beri doğru düzgün uyumadın. Gözlerini açık tutmakta zorlanıyorsun.",
       "left": {
         "label": "Biraz uyu",
-        "past": "Uyudun, rüyanda yine köprüyü gördün",
-        "after": "Rüyanda yine köprü. Ter içinde uyanıyorsun ama bedenin dinlendi."
+        "past": "Uyudun ve rüyanda yine köprüyü gördün.",
+        "after": "Rüyanda yine o köprüyü görüyorsun. Ter içinde uyanıyorsun. Ama en azından biraz dinlenmişsin."
       },
       "right": {
-        "label": "Uyanık kal",
-        "past": "Bütün gün uyumadın",
-        "after": "Kahve yapıyorsun. Tavana bakıp duruyorsun."
+        "label": "Uyumamaya çalış",
+        "past": "Bütün gün uyanık kaldın.",
+        "after": "Kendine bir kahve yapıyorsun. Kanepeye oturup dakikalarca tavana bakıyorsun."
       }
     },
     "stairs-late": {
-      "who": "Apartman",
-      "text": "Erken döndün. On iki kat. Bugün bir asansörün düştüğünü gördün.",
+      "who": "Apartman merdivenleri",
+      "text": "Eve dönmüşsün. Önünde yine on iki kat var. Bugün bir asansörün düştüğünü kendi gözlerinle gördün.",
       "left": {
-        "label": "Merdiven",
-        "past": "Yorgun bacaklarla on iki kat çıktın",
-        "after": "On iki kat. Bacakların titriyor ama çıktın."
+        "label": "Merdivenlerden çık",
+        "past": "Yorgun bacaklarınla on iki kat merdiven çıktın.",
+        "after": "Yorgun bacaklarınla basamakları tek tek çıkıyorsun. Sonunda kapının önündesin."
       },
       "right": {
-        "label": "Asansör",
-        "past": "Bir asansörün düştüğünü gördükten sonra yine asansöre bindin",
-        "after": "Kapılar kapanırken nefesini tutuyorsun. Her gıcırtıda gözlerini kapatıyorsun."
+        "label": "Asansöre bin",
+        "past": "Bir asansörün düştüğünü gördükten sonra tekrar asansöre bindin.",
+        "after": "Kapılar kapanıyor. Nefesini tutuyorsun. Her gıcırtıda gözlerini sıkıca kapatıyorsun. Bir an önce bu yolculuğun bitmesini istiyorsun."
       }
     },
     "locked-late": {
       "who": "Komşu",
-      "text": "Cebin boş, anahtarın yok. Komşu kapıyı açıyor: “Balkonlar bitişik, geçebilirsin.”",
+      "text": "Cebinde yine anahtar yok. Komşun kapıyı açıp seni görünce şaşırıyor. “Yine mi? Balkonlar yan yana, istersen benim balkondan geç.”",
       "left": {
         "label": "Balkondan geç",
-        "past": "On ikinci katta balkondan balkona geçtin",
-        "after": "Bir adım, aradaki boşluk, öbür balkon. Dizin sıyrılıyor ama geçtin."
+        "past": "On ikinci katta balkondan balkona geçtin.",
+        "after": "Aradaki boşluğa bakmadan diğer balkona geçmeye çalışıyorsun. Dizin sıyrılıyor ama sonunda karşıya ulaşıyorsun."
       },
       "right": {
         "label": "Çilingiri bekle",
-        "past": "Çilingiri bekledin",
-        "after": "İki saat merdivende. Sonra çilingir gelip kilidi değiştiriyor."
+        "past": "Çilingirin gelmesini bekledin.",
+        "after": "Merdivenlerde beklemekten başka çaren yok. İki saat sonra çilingir gelip kilidi değiştiriyor."
       }
     },
     "railing-late": {
-      "who": "Balkon",
-      "text": "Nefes almak için balkona çıkıyorsun. Korkuluk elinin altında sallanıyor.",
+      "who": "Balkon korkuluğu",
+      "text": "Biraz hava almak için balkona çıkıyorsun. Korkuluk yine elinin altında sallanıyor.",
       "left": {
-        "label": "Sonra bakarım",
-        "past": "Sallanan korkuluğu öylece bıraktın",
-        "after": "Bugün bundan büyük dertlerin var."
+        "label": "Sonra ilgilenirim",
+        "past": "Gevşek balkon korkuluğunu yine olduğu gibi bıraktın.",
+        "after": "Bugün başına gelenlerden sonra bununla uğraşacak halin kalmamış."
       },
       "right": {
         "label": "Bantla, sağlamlaştır",
-        "past": "Korkuluğu bantladın ve sağlam sandın",
-        "after": "Koli bandı, üç tur. Artık sağlam. Öyle görünüyor."
+        "past": "Korkuluğu bantladın ve sağlam olduğunu sandın.",
+        "after": "Koli bandını alıp korkuluğa birkaç tur daha sarıyorsun. Artık daha sağlam duruyor. En azından öyle sanıyorsun."
       }
     },
     "lock-up": {
-      "who": "Ev",
-      "text": "Her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun.",
+      "who": "Evi kilitle",
+      "text": "Artık evdeki her şey gözüne tehlikeli görünüyor. Kapıları, pencereleri, ne varsa kapatıp kilitlemek istiyorsun.",
       "left": {
-        "label": "Hepsini kilitle",
-        "past": "Bütün pencereleri kapatıp kilitledin",
-        "after": "Son pencere de kapandı. İlk kez güvende hissediyorsun."
+        "label": "Her yeri kilitle",
+        "past": "Bütün kapı ve pencereleri kapatıp kilitledin.",
+        "after": "Son pencereyi de kapatıyorsun. Kapıyı kontrol edip kilidi çeviriyorsun. İlk kez biraz olsun güvende hissediyorsun."
       },
       "right": {
-        "label": "Açık bırak",
-        "past": "Fırtına gelirken pencereleri açık bıraktın",
-        "after": "Perdeler uçuşuyor. Uzaktan gök gürlüyor."
+        "label": "Birkaçını açık bırak",
+        "past": "Fırtına yaklaşırken pencereleri açık bıraktın.",
+        "after": "Perdeler hafifçe hareket ediyor. Dışarıda gök gürlüyor. Hava giderek kötüleşiyor."
       },
       "variants": [
-        "Mutfak saati yine beş dakika ileri, annen hep öyle kurardı. Her şey tehlikeli görünüyor. Bütün pencereleri kilitlemek istiyorsun.",
-        "Kapında yeni, parlak bir kilit var. Yine de her şey tehlikeli görünüyor. Bütün pencereleri ve kapıları kapatıp kilitlemek istiyorsun."
+        "Mutfaktaki saat yine beş dakika ileri. Annen saatleri hep böyle kurardı. Artık evdeki her şey gözüne tehlikeli görünüyor. Her yeri kapatıp kilitlemek istiyorsun.",
+        "Kapında yeni, parlak bir kilit var. Yine de evdeki her şey gözüne tehlikeli görünüyor. Kapıları, pencereleri, ne varsa kapatıp kilitlemek istiyorsun."
       ]
     },
     "shower": {
       "who": "Banyo",
-      "text": "Titriyorsun. Banyoda eski bir şofben var, mavi alevi tıslıyor.",
+      "text": "Hala kendine gelebilmiş değilsin. Sıcak bir duş belki iyi gelir. Banyodaki eski şofben çalışırken mavi alevi hafifçe tıslıyor.",
       "left": {
-        "label": "Uzun, sıcak bir duş",
-        "past": "Şofbenin yanında uzun bir duş aldın",
-        "after": "Sıcak su iyi geliyor. Buhar her yeri kaplıyor."
+        "label": "Uzun, sıcak bir duş al",
+        "past": "Şofben çalışırken uzun bir duş aldın.",
+        "after": "Sıcak suyun altında biraz rahatlıyorsun. Banyonun içi buharla doluyor."
       },
       "right": {
-        "label": "Kısa, soğuk bir duş",
-        "past": "Isıtıcıyı kanepenin yanına çektin",
-        "after": "Dişlerin takırdıyor. Elektrikli ısıtıcıyı kanepenin yanına çekiyorsun."
+        "label": "Kısa bir duş al, sonra çık",
+        "past": "Elektrikli ısıtıcıyı kanepenin yanına çektin.",
+        "after": "Suyun altında fazla kalmıyorsun. Üşüyerek salona geçip elektrikli ısıtıcıyı kanepenin yanına çekiyorsun."
       }
     },
     "emily-news": {
-      "who": "Emily",
-      "text": "“Otobüsten inen öbür adam ölmüş. Asansörde. Yanına geliyorum.”",
+      "who": "Emily'den haber",
+      "text": "Emily arıyor. “Otobüsten inen diğer adamı hatırlıyor musun? Asansörde ölmüş. Yanına gelebilir miyim?”",
       "left": {
-        "label": "“Gel”",
-        "past": "Emily’yi yanına çağırdın",
-        "after": "Yarım saat sonra kapında."
+        "label": "“Gel, burada konuşuruz.”",
+        "past": "Emily'yi yanına çağırdın.",
+        "after": "Yarım saat sonra kapın çalıyor. Emily gelmiş."
       },
       "right": {
-        "label": "“Gelme, tehlikeli”",
-        "past": "Emily’yi uzak tuttun",
-        "after": "Görüldü. Cevap yok."
+        "label": "“Gelme, bugün burada da tehlikeli şeyler oluyor.”",
+        "past": "Emily'yi yanından uzak tuttun.",
+        "after": "Bir şey demeden telefonu kapatıyor. Bir daha aramıyor."
       },
       "variants": [
-        "“Haberlerde senin ofisini gösteriyorlar. Asansör düşmüş, gri takımlı adam ölmüş. İyi misin? Yanına geliyorum.”"
+        "Emily arıyor. “Haberlerde senin ofisini gösteriyorlar. Asansör düşmüş, gri takımlı adam ölmüş. İyi misin? Yanına gelebilir miyim?”"
       ]
     },
     "police": {
       "who": "Polis",
-      "text": "“Duraktan uzaklaşırken kameraya takıldınız. İfadenizi almamız lazım.”",
+      "text": "Telefonun tekrar çalıyor. Bu kez polis arıyor. “Sabah otobüs durağından ayrılırken güvenlik kamerasına yakalanmışsınız. İfadenizi almamız gerekiyor.”",
       "left": {
-        "label": "“Yarın gelirim”",
-        "past": "Polise yarın gideceğini söyledin",
-        "after": "Not alıyorlar. Kapattığında elin terlemiş."
+        "label": "“Yarın gelebilirim.”",
+        "past": "Polise ertesi gün ifade vereceğini söyledin.",
+        "after": "Polis not alıyor. Telefonu kapattığında avuçlarının terlediğini fark ediyorsun."
       },
       "right": {
         "label": "Telefonu kapat",
-        "past": "Polisin telefonunu yüzüne kapattın",
-        "after": "Telefon susuyor. Sessizlik daha beter."
+        "past": "Polisin telefonunu yüzüne kapattın.",
+        "after": "Telefon susuyor. Ama bu sessizlik, konuşmaktan daha çok huzursuz ediyor."
       }
     },
     "blackout": {
-      "who": "Koridor",
-      "text": "Elektrikler gitti. Sigorta kutusu koridorda, her yer karanlık.",
+      "who": "Elektrik kesintisi",
+      "text": "Bir anda bütün ışıklar sönüyor. Elektrik kesilmiş. Sigorta kutusu koridorda ama etraf zifiri karanlık.",
       "left": {
-        "label": "Sigortayı elinle kaldır",
-        "past": "Karanlıkta sigortaya uzandın",
-        "after": "Bir kıvılcım, hafif bir yanık kokusu. Sonra ışıklar yanıyor."
+        "label": "Sigortayı kaldırmaya çalış",
+        "past": "Karanlıkta sigorta kutusuna elini uzattın.",
+        "after": "Elini kutuya uzatıyorsun. Bir kıvılcım çakıyor. Hafif bir yanık kokusu geliyor. Ardından ışıklar geri geliyor."
       },
       "right": {
-        "label": "Mum yak, bekle",
-        "past": "Mum yaktın",
-        "after": "Mumun ışığı duvarlarda titriyor. Bunda sakinleştirici bir şey var."
+        "label": "Mum yakıp bekle",
+        "past": "Elektrikler kesilince mum yaktın.",
+        "after": "Bir mum bulup yakıyorsun. Alevin duvarda oluşturduğu gölgeleri izliyorsun. Garip bir şekilde biraz rahatlıyorsun."
       },
       "variants": [
-        "Elektrikler gitti. Sigorta kutusu koridorda. Yağmur açık pencereden girmiş, zemin sırılsıklam."
+        "Bir anda bütün ışıklar sönüyor. Elektrik kesilmiş. Sigorta kutusu koridorda. Açık pencereden giren yağmur zemini sırılsıklam etmiş."
       ]
     },
     "news-list": {
       "who": "Haberler",
-      "text": "Yolcu listesi okunuyor. Senin adın da var. “Kurtulan” değil, “kayıp” olarak.",
+      "text": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okumaya başlıyor. Bir anda kendi adını duyuyorsun. Seni kurtulanlar arasında değil, kayıplar arasında sayıyorlar.",
       "left": {
         "label": "Sonuna kadar dinle",
-        "past": "Yolcu listesini sonuna kadar dinledin",
-        "after": "Kırk iki isim. Sonra reklamlar."
+        "past": "Yolcu listesinin tamamını dinledin.",
+        "after": "İsimler tek tek okunuyor. Kırk iki kişi. Ardından reklamlar başlıyor. Televizyonun karşısında öylece kalıyorsun."
       },
       "right": {
-        "label": "Kapat, bir kadeh koy",
-        "past": "Kendine bir kadeh şarap koydun",
-        "after": "Şarap boğazını yakıyor. Biraz geçiyor."
+        "label": "Televizyonu kapat, kendine bir kadeh koy",
+        "past": "Kendine bir kadeh şarap doldurdun.",
+        "after": "Bir kadeh şarap dolduruyorsun. İlk yudum boğazını yakıyor. Biraz olsun rahatladığını hissediyorsun."
       },
       "variants": [
-        "Yolcu listesi okunuyor. Senin adın da var, Emily’ninki de. “Kurtulan” değil, “kayıp” olarak."
+        "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Önce kendi adını, sonra Emily'ninkini duyuyorsun. İkinizi de kayıplar arasında sayıyorlar."
       ]
     },
     "emily-air": {
       "who": "Emily",
-      "text": "“Burada boğuluyorum. Biraz hava alalım mı?”",
+      "text": "Emily etrafına bakınıyor. “İçerisi çok bunaltıcı oldu. Biraz hava alsak mı?”",
       "left": {
-        "label": "Balkona çıkalım",
-        "past": "Emily’yle balkona çıktınız",
-        "after": "Gece serin. Şehir hâlâ sirenlerle dolu."
+        "label": "“Hadi balkona çıkalım.”",
+        "past": "Emily'yle balkona çıktınız.",
+        "after": "Gece serin. Şehirde hala ambulans ve polis sirenleri duyuluyor. Emily sessizce yanına geliyor."
       },
       "right": {
-        "label": "İçeride kalalım, şarap açalım",
-        "past": "Emily’yle şarap açtınız",
-        "after": "İki kadeh. Emily bugün ilk kez gülüyor."
+        "label": "“Boş ver, içeride kalalım. Biraz şarap açalım.”",
+        "past": "Emily'yle birlikte şarap içtiniz.",
+        "after": "İki kadeh dolduruyorsunuz. Emily gün boyunca ilk kez gülümsüyor."
       }
     },
     "mom-night": {
       "who": "Annen",
-      "text": "“Yanına geleyim mi? Bu gece yalnız kalma.”",
+      "text": "Annen tekrar arıyor. “İstersen yanına geleyim. Bu gece yalnız kalmanı istemiyorum.”",
       "left": {
-        "label": "“Gel”",
-        "past": "Anneni yanına çağırdın",
-        "after": "“Yarım saate oradayım.” Gece yarısı yola çıkmasından korkuyorsun."
+        "label": "“Gel anne.”",
+        "past": "Anneni gece yanına çağırdın.",
+        "after": "“Tamam, yarım saate oradayım.” Telefonu kapatıyorsun ama bu saatte yola çıkacak olması seni endişelendiriyor."
       },
       "right": {
-        "label": "“Gelme, iyiyim”",
-        "past": "Annene iyi olduğunu söyledin",
-        "after": "Sesindeki yalanı duyuyor ama bir şey demiyor."
+        "label": "“Gelme anne, iyiyim ben.”",
+        "past": "Annene iyi olduğunu söyleyip gelmemesini istedin.",
+        "after": "Sesindeki yorgunluğu fark ediyor. Söylediklerine pek inanmamış gibi ama üstelemiyor."
       }
     },
     "night-pill": {
       "who": "İlaç kutusu",
-      "text": "Uyuyamıyorsun. Kutuda bir hap daha var. “Gerekirse akşam bir tane daha.”",
+      "text": "Uyumaya çalışıyorsun ama bir türlü olmuyor. İlaç kutusuna bakıyorsun. Üzerinde gerekirse akşam bir tane daha alınabileceği yazıyor.",
       "left": {
         "label": "Bir tane daha al",
-        "past": "Akşam ikinci sakinleştiriciyi aldın",
-        "after": "Yutkunuyorsun. Birazdan omuzların gevşiyor."
+        "past": "Akşam ikinci sakinleştiricini de aldın.",
+        "after": "Hapı yutuyorsun. Bir süre sonra omuzlarının gevşediğini hissediyorsun."
       },
       "right": {
         "label": "Alma",
-        "past": "İkinci hapı almadın",
-        "after": "Kutuyu çekmeceye atıyorsun. Kalbin hâlâ hızlı."
+        "past": "İkinci hapı almadın.",
+        "after": "Kutuyu çekmeceye koyuyorsun. Kalbin hala hızlı atıyor ama en azından başka bir ilaç almıyorsun."
       }
     },
     "drowsy": {
       "who": "Kanepe",
-      "text": "Gözlerin kapanıyor. Kanepe hiç bu kadar rahat görünmemişti.",
+      "text": "Gözlerin kapanıp duruyor. Kanepe her zamankinden daha rahat görünüyor.",
       "left": {
-        "label": "Kanepeye uzan",
-        "past": "Kanepeye uzandın",
-        "after": "Gözlerini açtığında saat ilerlemiş. Boynun tutulmuş."
+        "label": "Biraz uzan",
+        "past": "Kanepede uyuyakaldın.",
+        "after": "Gözlerini tekrar açtığında saat ilerlemiş. Boynun tutulmuş, nerede olduğunu anlaman birkaç saniye sürüyor."
       },
       "right": {
         "label": "Ayakta kal, yüzünü yıka",
-        "past": "Uyumamak için yüzünü yıkadın",
-        "after": "Soğuk su. Aynada tanımadığın biri."
+        "past": "Uyumamak için yüzünü yıkadın.",
+        "after": "Banyoya gidip yüzüne soğuk su çarpıyorsun. Aynadaki yorgun yüzüne bakıyorsun. Kendini tanımakta zorlanıyorsun."
       }
     },
     "railing": {
-      "who": "Emily",
-      "text": "Emily korkuluğa yaslanmış, aşağı bakıyor. “Bu sağlam mı?”",
+      "who": "Emily ve korkuluk",
+      "text": "Emily balkonda korkuluğa yaslanmış, aşağıyı seyrediyor. “Bu korkuluk sağlam mı sence?”",
       "left": {
         "label": "“İçeri gel, hemen!”",
-        "past": "Emily’yi içeri çağırdın",
-        "after": "Kızıyor ama giriyor. O anda korkuluk boşluğa düşüyor."
+        "past": "Emily'yi korkuluktan uzaklaştırıp içeri çağırdın.",
+        "after": "Emily önce şaşırıyor, sonra biraz kızarak içeri giriyor. Tam o sırada korkuluk yerinden kopup aşağı düşüyor."
       },
       "right": {
-        "label": "Yanına git, sarıl",
-        "past": "Emily’ye sarılmak için korkuluğa yaslandın"
+        "label": "Yanına git, ona sarıl",
+        "past": "Emily'ye sarılmak için korkuluğa yaslandın."
       },
       "variants": [
-        "Emily korkuluğa yaslanmış. Bantlara bakıyor. “Bunu sen mi yaptın? Sağlam mı?”"
+        "Emily balkonda korkuluğa yaslanmış. Bantlara bakıyor. “Bunu sen mi yaptın? Sağlam mı sence?”"
       ]
     },
     "door": {
       "who": "Kapı",
-      "text": "Kapı çalınıyor. Gözetleme deliğinde kimse yok. Yanında ağır gardırop duruyor.",
+      "text": "Kapı çalınıyor. Gözetleme deliğinden baktığında kimseyi göremiyorsun. Hemen yanında ağır gardırop duruyor.",
       "left": {
-        "label": "Aç, bak",
-        "past": "Kapıyı açtın",
-        "after": "Kimse yok. Paspasın üstünde sabahki otobüsün bileti."
+        "label": "Kapıyı açıp bak",
+        "past": "Kapıyı açtın.",
+        "after": "Koridor bomboş. Kimse yok. Yerde, paspasın üzerinde sabahki otobüsün bileti duruyor."
       },
       "right": {
-        "label": "Gardırobu kapıya daya",
-        "past": "Gardırobu kapıya dayadın",
-        "after": "Gardırop yerinde. Kapı bir daha çalınmıyor."
+        "label": "Gardırobu kapının önüne çek",
+        "past": "Gardırobu kapının önüne dayadın.",
+        "after": "Gardırobu kapıya dayıyorsun. Bir süre bekliyorsun. Kapı bir daha çalmıyor."
       }
     },
     "midnight": {
       "who": "Mutfak saati",
-      "text": "00:00. Bitti mi?",
+      "text": "Saat gece yarısına yaklaşıyor. Bugün yaşadığın onca şeyden sonra tek istediğin bu günü geride bırakmak. 00:00. Her şey bitti mi?",
       "left": {
-        "label": "“Bitti!” Pencereleri aç, kutla",
-        "past": "Gece yarısı sanıp kutlamaya başladın",
-        "after": "Serin hava yüzüne çarpıyor. Gülmeye başlıyorsun."
+        "label": "“Bitti! Başardık!” Pencereleri açıp kutla",
+        "past": "Gece yarısının geldiğini sanıp kutlamaya başladın.",
+        "after": "Pencereleri açıyorsun. Serin hava yüzüne vuruyor. Bir anda gülmeye başlıyorsun. Sonunda bu gün de bitti."
       },
       "right": {
-        "label": "Telefona bak",
-        "past": "Son beş dakikayı saniye saniye saydın",
-        "after": "23:55. Beş dakika daha. Her saniyesini sayıyorsun."
+        "label": "Telefonuna bak",
+        "past": "Son beş dakikayı saniye saniye saydın.",
+        "after": "Saat 23:55. Daha beş dakika var. Telefonu elinden bırakmıyorsun. Her saniyeyi saymaya başlıyorsun."
       }
     }
   },
   "endings": {
     "fourth-floor": {
       "title": "Dördüncü Kat",
-      "text": "Kablo üçüncü katta koptu. Görevli “Binmeyin!” diye bağırmıştı. Geç kalmıştın, durmadın.",
-      "hint": "İlk günden hızlı bir iniş.",
-      "omen": "Asansör gıcırdıyor."
+      "text": "Üçüncü kata geldiğinizde kablo kopuyor. Bir görevli arkanızdan “Binmeyin, asansör bozuk!” diye bağırmıştı. Ama sen onu dinlemedin. Şimdi çok geç.",
+      "hint": "İlk iş gününde hızlı bir yolculuk.",
+      "omen": "Asansör tuhaf bir ses çıkarıyor."
     },
     "archive": {
       "title": "Arşiv",
-      "text": "“Tamir ettiler” demişti. Etmemişlerdi. Sabah o kâğıdı görmüştün ama kibar olmak istedin.",
-      "hint": "Yardım etmek güzeldir. Merdiven daha güzel.",
-      "omen": "Asansörün üstünde bir şey kopuyor."
+      "text": "“Tamir ettiler” demişti. Ama etmemişlerdi. Sabah kapıdaki bakım ilanını görmüştün. Yine de arkadaşını kırmamak için onunla asansöre bindin.",
+      "hint": "Yardım etmek güzeldir. Ama bazen merdivenleri seçmek daha iyidir.",
+      "omen": "Yukarıdan korkunç bir kopma sesi geliyor."
     },
     "shredder": {
-      "title": "Kâğıt Öğütücü",
-      "text": "Eğildiğin an kartın ipi makineye takıldı. Makine durmadı. O kartı sabahtan beri boynunda taşıyordun.",
+      "title": "Kağıt Öğütücü",
+      "text": "Eğildiğin sırada giriş kartının ipi makineye takılıyor. Makine çalışmaya devam ediyor. Sabah boynuna astığın o kart, şimdi seni kendine çekiyor.",
       "hint": "Kart cebinde de çalışıyordu.",
-      "omen": "Bir şey seni çekiyor."
+      "omen": "Bir şey boynunu çekiştiriyor."
     },
     "horn": {
       "title": "Korna",
-      "text": "Kamyonu duymadın bile. Müzik sonuna kadar açıktı ve seni kolundan çekecek kimse yoktu.",
-      "hint": "Müzik güzeldi en azından.",
-      "omen": "Bir korna. Çok yakın."
+      "text": "Kamyonun geldiğini fark etmedin bile. Kulaklığındaki müzik o kadar yüksekti ki dışarıdaki hiçbir sesi duyamadın. Seni kolundan çekip kurtaracak kimse de yoktu.",
+      "hint": "En azından çalan şarkı güzeldi.",
+      "omen": "Bir korna sesi. Çok yakın."
     },
     "office-stairs": {
       "title": "Islak Taban",
-      "text": "Kırmızıda koşmaktan bacakların hâlâ titriyordu, kahve hâlâ ayakkabındaydı. Ofisin mermer basamağında ayağın kaydı.",
-      "hint": "Beş dakika oturmak bu kadar zor değildi.",
-      "omen": "Ayakkabın vıcık vıcık."
+      "text": "Kırmızı ışıkta koşarken başlayan talihsizlik, ofiste de peşini bırakmadı. Ayakkabın hala ıslak. Mermer basamağa bastığın anda ayağın kayıyor.",
+      "hint": "Bir kahve için acele etmeye değmezdi.",
+      "omen": "Ayakkabından hala kahve kokusu geliyor."
     },
     "stairs": {
       "title": "Yıkanmış Merdiven",
-      "text": "Yedinci katta ayağın kaydı. Sakinleştirici bacaklarını ağırlaştırmıştı, mermer yeni yıkanmıştı.",
-      "hint": "Merdiven sağlığa iyidir, derler.",
-      "omen": "Basamaklar ıslak."
+      "text": "Yedinci kata geldiğinde bacakların artık seni taşımıyor. Aldığın sakinleştirici yüzünden dengen de pek iyi değil. Mermer zeminde ayağın kayıyor.",
+      "hint": "Merdiven çıkmak sağlıklıdır. Ama her merdiven değil.",
+      "omen": "Basamaklar sırılsıklam."
     },
     "balcony": {
       "title": "Bitişik Balkon",
-      "text": "Aradaki boşluk göründüğünden genişti. Sakinleştirici başını tam ortada döndürdü.",
-      "hint": "Komşu iyi niyetliydi. Bu bir şey değiştirmiyor.",
-      "omen": "Aşağısı çok uzak."
+      "text": "İki balkon arasındaki boşluğu geçmeye çalışıyorsun. Tam ortadayken başın dönüyor. Aldığın ilaç yüzünden dengen bozuluyor. Bir an tutunacak yer arıyorsun ama bulamıyorsun.",
+      "hint": "Komşun sadece yardım etmek istemişti. Keşke başka bir yol bulsaydın.",
+      "omen": "Aşağısı düşündüğünden çok daha uzak."
     },
     "kitchen": {
       "title": "Bir Bardak Su",
-      "text": "Su yağa değdiği an alev tavana vurdu.",
-      "hint": "Annen haklıydı: Ocağı açık bırakma.",
-      "omen": "Yağ cızırdıyor."
+      "text": "Alevleri görünce panikliyorsun. Elindeki suyu tavaya döktüğün anda alevler bir anda yükseliyor. Mutfak birkaç saniye içinde alevler içinde kalıyor.",
+      "hint": "Annen boşuna söylememişti. Yanan yağa su dökülmez.",
+      "omen": "Yağ tavada cızırdıyor."
     },
     "heater-gas": {
       "title": "Şofben",
-      "text": "Pencereler kapalıydı. Sakinleştirici başını ağırlaştırdı, kokusuz gazı fark etmedin.",
-      "hint": "Her yeri kilitledin. Ölümü de içeri.",
-      "omen": "Başın ağırlaşıyor."
+      "text": "Bütün kapıları ve pencereleri kapatmıştın. Banyoda uzun süre kaldın. Şofbenin çıkardığı gazı fark edemedin. Önce başın döndü, sonra gözlerin kararmaya başladı.",
+      "hint": "Her yeri kilitledin. Ama içeri giren tehlikeyi fark etmedin.",
+      "omen": "Başın giderek ağırlaşıyor."
     },
     "fuse": {
       "title": "Çıplak Kablo",
-      "text": "Yağmur koridoru doldurmuştu. Karanlıkta ıslak zemine bastın ve sigortaya uzandın.",
-      "hint": "Elektrikçi çağırmak bu kadar zor değildi.",
-      "omen": "Kablo çıplak."
+      "text": "Yağmurdan sonra koridorun zemini ıslanmıştı. Karanlıkta sigorta kutusuna uzanırken bunu fark etmedin. Bir anlık temas yeterli oldu.",
+      "hint": "Bir elektrikçi çağırmak, bütün bunlardan daha kolaydı.",
+      "omen": "Bir şey eline değiyor. Kablo çıplak."
     },
     "last-glass": {
       "title": "Son Kadeh",
-      "text": "Eczacı söylemişti: Alkolle almayın. Akşamki hap ve şarap. Nefesin yavaşladı, sonra durdu.",
-      "hint": "Etiketi okumak üç saniye sürer.",
-      "omen": "Alkolle almayın."
+      "text": "Eczacının söyledikleri aklına geliyor. Ama artık çok geç. Akşam aldığın ikinci hapın üzerine bir de şarap içtin. Bir süre sonra nefesin yavaşlıyor. Sonra her şey sessizleşiyor.",
+      "hint": "Etiketi okumak birkaç saniyeni alırdı.",
+      "omen": "“Alkolle birlikte kullanmayın.”"
     },
     "fell-asleep": {
       "title": "Uyuyakaldın",
-      "text": "Kanepede gözlerin kapandı. Battaniye ısıtıcıya ya da muma değdi. Seni uyandıracak kimse yoktu.",
-      "hint": "Bütün gün uyanık kaldın. Yanlış anda uyudun.",
-      "omen": "Bir yanık kokusu."
+      "text": "Kanepede gözlerini kapatmıştın. Elektrikli ısıtıcıya ya da yanan muma çok yakındın. Yangın başladığında uyanamadın. Seni uyandıracak kimse de yoktu.",
+      "hint": "Bütün gün uyumadın. Ama dinlenmek için yanlış zamanı seçtin.",
+      "omen": "Burnuna yanık kokusu geliyor."
     },
     "railing": {
       "title": "Korkuluk",
-      "text": "Sarıldın. Korkuluk ikinizi birden taşımadı.",
-      "hint": "“Sonra bakarım” demiştin.",
+      "text": "Emily'ye sarılmak için yanına gittin. İkiniz de korkuluğa yaslandınız. Ama o korkuluk tek bir kişiyi bile taşıyacak durumda değildi. İkinizin ağırlığına dayanamadı.",
+      "hint": "“Sonra tamir ederim” demiştin.",
       "omen": "Korkuluk gıcırdıyor."
     },
     "wardrobe": {
       "title": "Gardırop",
-      "text": "Kapıdaki polisti. Telefonu kapattığın için gelmişlerdi. Kapıyı zorladılar, gardırop üstüne devrildi.",
-      "hint": "İfade vermek on dakika sürecekti.",
-      "omen": "Kapı çalınıyor."
+      "text": "Gelen polismiş. Sabahki kazayla ilgili ifadeni almak için kapına kadar gelmişler. Telefonlarını yüzlerine kapattığın için seni bulmak zorunda kalmışlar. Kapıyı açamayınca zorlamaya başlıyorlar. Gardırop devriliyor.",
+      "hint": "İfade vermek on dakikanı bile almazdı.",
+      "omen": "Kapı yeniden çalınıyor."
     },
     "curtain": {
       "title": "Perde",
-      "text": "Mutfak saati beş dakika ileriydi. Kutlamak için pencereleri sonuna kadar açtın, içeri dolan rüzgâr mumu perdeye savurdu.",
-      "hint": "Annen saatleri hep ileri kurardı. Hep.",
+      "text": "Mutfaktaki saat beş dakika ilerideydi. Gece yarısı geldi sanıp pencereleri açtın. Dışarıdaki sert rüzgar, mumun alevini perdeye taşıdı. Birkaç saniye içinde oda alev aldı.",
+      "hint": "Annen o saati hep beş dakika ileri kurardı. Hep.",
       "omen": "Saat yanlış."
     },
     "short-circuit": {
       "title": "Kısa Devre",
-      "text": "Mutfak saati beş dakika ileriydi. Sigortayı karanlıkta elle kaldırmıştın, kablo o an yanmıştı. Kutlamak için pencereleri açınca yağmur prizin üstüne savruldu. Bir patlama, sonra alevler.",
-      "hint": "O kıvılcımı görmüştün. Unutmamalıydın.",
-      "omen": "Prizden bir cızırtı geliyor."
+      "text": "Elektrikler kesildiğinde sigortaya uzanmış, bir kıvılcım görmüştün. Ama üzerinde durmadın. Gece yarısı geldi sanıp pencereleri açınca yağmur içeri doldu. Islanan prizden bir patlama sesi yükseldi. Ardından alevler her yere yayıldı.",
+      "hint": "O kıvılcımı görmüştün. Keşke ciddiye alsaydın.",
+      "omen": "Prizden tuhaf bir cızırtı geliyor."
     },
     "panic-street": {
       "title": "Donakaldın",
-      "text": "Karşıdan karşıya geçerken donup kaldın. Bisikletliyi görmedin.",
-      "hint": "Korkun her şeyden büyüktü. Bisikletliden bile.",
-      "omen": "Nefesin daralıyor."
+      "text": "Karşıdan karşıya geçerken bir anda olduğun yerde kalıyorsun. Gözlerin etrafta bir tehlike arıyor ama yaklaşan bisikletliyi fark etmiyorsun. Korkudan hareket edemiyorsun.",
+      "hint": "Bazen tehlike, sen onu ararken yanından geçer.",
+      "omen": "Nefes alamıyorsun."
     },
     "panic-home": {
       "title": "Panik",
-      "text": "Nefesin daraldı, kapıya koştun. Merdivenin başında ayağın takıldı.",
-      "hint": "Ölümden kaçtın. Kendinden kaçamadın.",
-      "omen": "Kalbin göğsünü yumrukluyor."
+      "text": "Nefes alamadığını hissedince kapıya doğru koşuyorsun. Bir an önce dışarı çıkmak istiyorsun. Ama merdivenlerin başında ayağın takılıyor. Korkudan kaçarken kendine engel oldun.",
+      "hint": "Ölümden kaçmaya çalıştın. Ama korkun hep seninleydi.",
+      "omen": "Kalbin göğsünden çıkacak gibi atıyor."
     },
     "panic-work": {
       "title": "Cam Kapı",
-      "text": "Nefesin daraldı. Ofisin cam kapısını görmeden koştun.",
-      "hint": "İlk gün, ilk izlenim.",
-      "omen": "Duvarlar yaklaşıyor."
+      "text": "Nefesin daralıyor. Bir an önce dışarı çıkmak için ofisten koşarak uzaklaşıyorsun. Önündeki cam kapıyı fark ettiğinde artık çok geç.",
+      "hint": "İlk günün. Son izlenimin.",
+      "omen": "Duvarlar üzerine geliyor."
     },
     "collapse-street": {
       "title": "Kaldırım",
-      "text": "Kaldırımda yığıldın. İnsanlar sarhoş sandı, kimse durmadı.",
-      "hint": "Kendine biraz iyi bakmalıydın.",
-      "omen": "Dizlerin titriyor."
+      "text": "Bütün gün doğru düzgün yemek yemedin. Uykusuzluk ve yorgunluk sonunda seni yere seriyor. Kaldırımda yere yığılıyorsun. Yanından geçenler seni sarhoş sanıyor. Kimse durup bakmıyor.",
+      "hint": "Biraz dinlenmek, biraz yemek yemek... Kendine bunları bile çok gördün.",
+      "omen": "Dizlerinin bağı çözülüyor."
     },
     "collapse-home": {
-      "title": "Tezgâhın Köşesi",
-      "text": "Mutfakta başın döndü. Tezgâhın köşesi çok yakındı.",
-      "hint": "Yemedin, uyumadın, dinlenmedin.",
+      "title": "Tezgahın Köşesi",
+      "text": "Mutfakta ayakta durmakta zorlanıyorsun. Açlık ve uykusuzluk sonunda seni bitirmiş. Bir anda gözlerin kararıyor. Tezgahın köşesi tam önünde.",
+      "hint": "Ne yedin ne uyudun ne de dinlendin.",
       "omen": "Başın dönüyor."
     },
     "collapse-work": {
       "title": "Ofis Merdiveni",
-      "text": "Ofis merdiveninde dizlerin bıraktı.",
-      "hint": "İlk gün, son gün.",
-      "omen": "Bacakların seni taşımıyor."
+      "text": "Ofisin merdivenlerinden çıkarken bir anda gücün tükeniyor. Basamaklara tutunmaya çalışıyorsun ama dizlerin çoktan seni bırakmış.",
+      "hint": "İlk iş günü. Son iş günü.",
+      "omen": "Bacakların artık seni taşımıyor."
     },
     "together": {
       "title": "İkiniz de Hayattasınız",
-      "text": "00:00. Emily konuşmuyor, sen de. Ölüm bugün iki kişiyi kaçırdı.",
-      "hint": "Yarın yine uyanacaksınız. Bu kadar."
+      "text": "00:00. Emily sessizce yanında oturuyor. Sen de tek kelime etmiyorsun. Bütün gün boyunca ölümün peşinizde olduğunu hissettiniz. Ama bu gece ikinizi de alamadı.",
+      "hint": "Yarın yine uyanacaksınız. Şimdilik bu yeter."
     },
     "alone": {
       "title": "Gece Yarısı, Tek Başına",
-      "text": "00:00. Hayattasın. Kimseyi kurtaramadın ama buradasın. Ölüm yanıldı.",
-      "hint": "Bu sefer."
+      "text": "00:00. Hayattasın. Emily'yi kurtaramadın. Bugün yaşananların hiçbirini değiştiremedin. Ama sabahı göreceksin. Ölüm bu kez istediğini alamadı.",
+      "hint": "En azından bu gece."
     }
   }
 }

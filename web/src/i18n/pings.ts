@@ -28,7 +28,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Breaking news", tr: "Son dakika", pl: "Pilne" },
       text: {
         en: "City bus falls from the bridge in the morning rush. Rescue teams on site.",
-        tr: "Sabah trafiğinde belediye otobüsü köprüden düştü. Kurtarma ekipleri bölgede.",
+        tr: "Sabah saatlerinde bir belediye otobüsü köprüden düşerek nehre uçtu. Ekiplerin kurtarma çalışmaları sürüyor.",
         pl: "Autobus miejski spadł z mostu w porannym szczycie. Na miejscu są ratownicy.",
       },
     },
@@ -40,7 +40,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Unknown number", tr: "Bilinmeyen numara", pl: "Nieznany numer" },
       text: {
         en: "hi, you dropped your keys at the crossing. I tried to run after you",
-        tr: "merhaba, anahtarlarınızı karşıda düşürdünüz. arkanızdan koştum ama yetişemedim",
+        tr: "Merhaba, anahtarlarınızı karşı kaldırımda düşürdünüz. Arkadan seslendim ama yetişemedim.",
         pl: "hej, na przejściu wypadły ci klucze. próbowałem cię dogonić",
       },
     },
@@ -51,7 +51,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Emily", tr: "Emily", pl: "Emily" },
       text: {
         en: "still shaking. text me if anything weird happens today ok?",
-        tr: "hâlâ titriyorum. bugün tuhaf bir şey olursa yaz bana olur mu?",
+        tr: "Ben hala kendime gelemedim. Bugün garip bir şey olursa bana yazar mısın?",
         pl: "dalej się trzęsę. napisz, jak coś dziwnego się dziś stanie, ok?",
       },
     },
@@ -62,7 +62,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Building manager", tr: "Apartman yönetimi", pl: "Administracja" },
       text: {
         en: "Reminder: balcony railings will be repaired in January. Please don't lean on them.",
-        tr: "Hatırlatma: Balkon korkulukları ocakta tamir edilecek. Lütfen yaslanmayın.",
+        tr: "Hatırlatma: Balkon korkuluklarının tamiri ocak ayında yapılacaktır. Lütfen korkuluklara yaslanmayınız.",
         pl: "Przypominamy: balustrady balkonów naprawimy w styczniu. Prosimy się o nie nie opierać.",
       },
     },
@@ -73,7 +73,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Building manager", tr: "Apartman yönetimi", pl: "Administracja" },
       text: {
         en: "Reminder: balcony railings will be repaired in January. Please don't lean on them.",
-        tr: "Hatırlatma: Balkon korkulukları ocakta tamir edilecek. Lütfen yaslanmayın.",
+        tr: "Hatırlatma: Balkon korkuluklarının tamiri ocak ayında yapılacaktır. Lütfen korkuluklara yaslanmayınız.",
         pl: "Przypominamy: balustrady balkonów naprawimy w styczniu. Prosimy się o nie nie opierać.",
       },
     },
@@ -89,7 +89,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Weather", tr: "Hava durumu", pl: "Pogoda" },
       text: {
         en: "Storm warning: strong winds from 22:00. Secure loose objects near open windows.",
-        tr: "Fırtına uyarısı: 22:00'den itibaren kuvvetli rüzgâr. Açık pencerelerin yanındaki eşyaları sabitleyin.",
+        tr: "Bu akşam saat 22.00'den itibaren kuvvetli rüzgar ve fırtına bekleniyor. Açık pencerelerin yakınındaki eşyaları sabitleyin.",
         pl: "Ostrzeżenie: silny wiatr od 22:00. Zabezpiecz rzeczy przy otwartych oknach.",
       },
     },
@@ -101,7 +101,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "City Pharmacy", tr: "Şehir Eczanesi", pl: "Apteka Miejska" },
       text: {
         en: "Your medication: do not combine with alcohol. Get well soon!",
-        tr: "İlacınız: Alkolle birlikte kullanmayın. Geçmiş olsun!",
+        tr: "İlacınız hazır. Hatırlatma: Alkolle birlikte kullanmayınız. Geçmiş olsun.",
         pl: "Twój lek: nie łącz z alkoholem. Wracaj do zdrowia!",
       },
     },

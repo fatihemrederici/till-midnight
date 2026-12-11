@@ -6,17 +6,17 @@ export const CLUES: Record<string, Text[]> = {
   "first-day": [
     {
       en: "Music so loud you miss a horn",
-      tr: "Korna sesini bastıran yüksek müzik",
+      tr: "Kornayı bastıran son ses müzik",
       pl: "Muzyka tak głośna, że nie słychać klaksonu",
     },
     {
       en: "A torn note on a lift door",
-      tr: "Asansör kapısında yırtık bir kâğıt",
+      tr: "Asansör kapısında yırtık bir “Bakımda” kağıdı",
       pl: "Podarta kartka na drzwiach windy",
     },
     {
       en: "Wet shoes on marble stairs",
-      tr: "Mermer merdivende ıslak ayakkabı",
+      tr: "Mermer merdivenlerdeki ıslak ayakkabı izleri",
       pl: "Mokre buty na marmurowych schodach",
     },
   ],

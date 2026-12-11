@@ -106,7 +106,7 @@
       },
       "text": {
         "en": "December 31. Midnight at the square, like every year: you, Leo and Maya. In your head, rockets still fly into the crowd. Work at 08:30.",
-        "tr": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hâlâ kalabalığa uçuyor. İş 08:30’da.",
+        "tr": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hala kalabalığa uçuyor. İş 08:30’da.",
         "pl": "31 grudnia. Jak co roku północ na rynku: ty, Leo i Maya. W głowie rakiety wciąż lecą w tłum. Praca o 8:30."
       },
       "variants": null,
@@ -149,7 +149,7 @@
         "deaths": null,
         "after": {
           "en": "You put the phone down. Your hands are still shaking.",
-          "tr": "Telefonu bırakıyorsun. Ellerin hâlâ titriyor.",
+          "tr": "Telefonu bırakıyorsun. Ellerin hala titriyor.",
           "pl": "Odkładasz telefon. Ręce wciąż ci drżą."
         },
         "variants": null,
@@ -597,7 +597,7 @@
       },
       "text": {
         "en": "Your fifteen-minute break. There are chocolates from the manager on the table. Your feet are still cold.",
-        "tr": "On beş dakikalık molan. Masada müdürün bıraktığı çikolatalar var. Ayakların hâlâ soğuk.",
+        "tr": "On beş dakikalık molan. Masada müdürün bıraktığı çikolatalar var. Ayakların hala soğuk.",
         "pl": "Piętnaście minut przerwy. Na stole czekoladki od kierownika. Nogi wciąż masz zimne."
       },
       "variants": null,
@@ -863,7 +863,7 @@
             },
             "text": {
               "en": "The door shuts behind you. Nina hears you banging and opens it. “You took the crate out, genius.”",
-              "tr": "Kapı arkandan kapanıyor. Nina vuruşlarını duyup açıyor. “Kasayı sen kaldırdın, dâhi.”",
+              "tr": "Kapı arkandan kapanıyor. Nina vuruşlarını duyup açıyor. “Kasayı sen kaldırdın, dahi.”",
               "pl": "Drzwi zamykają się za tobą. Nina słyszy walenie i otwiera. „Sam wyjąłeś skrzynkę, geniuszu.”"
             }
           }
@@ -1013,7 +1013,7 @@
         "deaths": null,
         "after": {
           "en": "The wind hits your face. You can’t feel your nose.",
-          "tr": "Rüzgâr suratına vuruyor. Burnunu hissetmiyorsun.",
+          "tr": "Rüzgar suratına vuruyor. Burnunu hissetmiyorsun.",
           "pl": "Wiatr wieje ci w twarz. Nie czujesz nosa."
         },
         "variants": null,
@@ -1129,7 +1129,7 @@
       },
       "text": {
         "en": "Rockets from a van, half the shop price. No labels, no instructions. Leo on the phone: “Get the big ones for the square!”",
-        "tr": "Minibüsten roket, dükkânın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
+        "tr": "Minibüsten roket, dükkanın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
         "pl": "Rakiety z busa, za pół ceny. Bez etykiet i instrukcji. Leo przez telefon: „Bierz duże, na rynek!”"
       },
       "variants": null,
@@ -1162,7 +1162,7 @@
       "right": {
         "label": {
           "en": "The shop with the long queue",
-          "tr": "Uzun kuyruklu dükkân",
+          "tr": "Uzun kuyruklu dükkan",
           "pl": "Sklep z długą kolejką"
         },
         "effects": {
@@ -1178,7 +1178,7 @@
         "variants": null,
         "past": {
           "en": "You queued in the cold for rockets from a shop",
-          "tr": "Roketleri dükkândan, kuyrukta bekleyerek aldın",
+          "tr": "Roketleri dükkandan, kuyrukta bekleyerek aldın",
           "pl": "Stałeś w kolejce na mrozie po rakiety ze sklepu"
         }
       }
@@ -1852,7 +1852,7 @@
       },
       "text": {
         "en": "Maya opens her bag: paper sky lanterns. “One for every wish! From the balcony?”",
-        "tr": "Maya çantasını açıyor: kâğıt dilek fenerleri. “Her dilek için bir tane! Balkondan mı?”",
+        "tr": "Maya çantasını açıyor: kağıt dilek fenerleri. “Her dilek için bir tane! Balkondan mı?”",
         "pl": "Maya otwiera torbę: papierowe lampiony. „Jeden na każde życzenie! Z balkonu?”"
       },
       "variants": null,
@@ -2080,7 +2080,7 @@
           },
           "text": {
             "en": "The square is packed. Maya is at the front, right by the rack. Under one leg, the bag of sand is still there.",
-            "tr": "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hâlâ duruyor.",
+            "tr": "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hala duruyor.",
             "pl": "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą wciąż leży worek piasku."
           }
         }
@@ -2656,7 +2656,7 @@
       },
       "text": {
         "en": "The wind turned, and the lantern came back down onto the balcony. Right onto the blanket over the rockets.",
-        "tr": "Rüzgâr döndü ve fener balkona geri indi. Tam roketlerin üstündeki battaniyeye.",
+        "tr": "Rüzgar döndü ve fener balkona geri indi. Tam roketlerin üstündeki battaniyeye.",
         "pl": "Wiatr się odwrócił i lampion opadł z powrotem na balkon. Prosto na koc nad rakietami."
       },
       "hint": {
@@ -2666,7 +2666,7 @@
       },
       "omen": {
         "en": "The wind is blowing toward the building.",
-        "tr": "Rüzgâr binaya doğru esiyor.",
+        "tr": "Rüzgar binaya doğru esiyor.",
         "pl": "Wiatr wieje w stronę budynku."
       }
     },
@@ -2831,7 +2831,7 @@
       },
       "text": {
         "en": "You opened the balcony door. The wind threw the curtain right onto the candles. In a few seconds, the whole window was on fire.",
-        "tr": "Balkon kapısını açtın. Rüzgâr perdeyi tam mumların üstüne attı. Birkaç saniyede bütün pencere yanıyordu.",
+        "tr": "Balkon kapısını açtın. Rüzgar perdeyi tam mumların üstüne attı. Birkaç saniyede bütün pencere yanıyordu.",
         "pl": "Otworzyłeś drzwi balkonu. Wiatr rzucił firankę prosto na świeczki. W kilka sekund całe okno stało w ogniu."
       },
       "hint": {
