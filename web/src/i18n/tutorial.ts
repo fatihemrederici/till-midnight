@@ -2,7 +2,7 @@
 import type { Language } from "../game/types";
 
 // A meter as the player sees it: its emoji and its name in the current language.
-export type MeterName = { emoji: string; label: string };
+export type MeterName = { id: string; label: string };
 
 type Line = Record<Language, string>;
 
@@ -40,10 +40,10 @@ export const TUTORIAL = {
   } satisfies Line,
 };
 
-// "Most choices cost 🧠 Mind or ❤️ Body..." with the chapter's own meter names.
+// "Most choices cost Mind or Body..." with the chapter's own meter names.
 export function metersText(language: Language, mind: MeterName, body: MeterName): string {
-  const a = `${mind.emoji} ${mind.label}`;
-  const b = `${body.emoji} ${body.label}`;
+  const a = mind.label;
+  const b = body.label;
   return {
     en: `Most choices cost ${a} or ${b}. If one reaches zero, you die. Rest, food and calm choices fill them up again.`,
     tr: `Çoğu seçim ${a} ya da ${b} götürür. Biri sıfıra inerse ölürsün. Dinlenmek, yemek ve sakin seçimler onları geri doldurur.`,
@@ -53,7 +53,7 @@ export function metersText(language: Language, mind: MeterName, body: MeterName)
 
 // Shown once, the first time a meter drops to 1.
 export function lowMeterText(language: Language, meter: MeterName): string {
-  const name = `${meter.emoji} ${meter.label}`;
+  const name = meter.label;
   return {
     en: `${name}: almost gone. One more drop and you die.`,
     tr: `${name}: neredeyse bitti. Bir düşüş daha olursa ölürsün.`,
@@ -64,16 +64,16 @@ export function lowMeterText(language: Language, meter: MeterName): string {
 // The meter names on the title screen, where no chapter is loaded yet.
 export const DEFAULT_METERS: Record<Language, [MeterName, MeterName]> = {
   en: [
-    { emoji: "🧠", label: "Mind" },
-    { emoji: "❤️", label: "Body" },
+    { id: "mind", label: "Mind" },
+    { id: "body", label: "Body" },
   ],
   tr: [
-    { emoji: "🧠", label: "Akıl" },
-    { emoji: "❤️", label: "Sağlık" },
+    { id: "mind", label: "Akıl" },
+    { id: "body", label: "Sağlık" },
   ],
   pl: [
-    { emoji: "🧠", label: "Rozum" },
-    { emoji: "❤️", label: "Zdrowie" },
+    { id: "mind", label: "Rozum" },
+    { id: "body", label: "Zdrowie" },
   ],
 };
 

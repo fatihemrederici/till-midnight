@@ -1,6 +1,7 @@
 // "How to play" on the title screen: the same four ideas as the first-game tutorial,
 // each with a small picture, without starting a game.
 import { useEffect, useState } from "react";
+import { MeterIcon } from "./MeterIcon";
 import type { Language } from "../game/types";
 import { DEFAULT_METERS, EXAMPLE_CHAIN, metersText, TUTORIAL } from "../i18n/tutorial";
 import { Clock } from "./Clock";
@@ -45,7 +46,7 @@ export function HowToPlay({ language, onClose }: { language: Language; onClose: 
           {[mind, body].map((meter, i) => (
             <div className="howto-meter" key={meter.label} data-low={EXAMPLE_VALUES[i] <= 1}>
               <span>
-                {meter.emoji} {meter.label}
+                <MeterIcon id={meter.id} /> {meter.label}
               </span>
               <span className="howto-pips">
                 {Array.from({ length: 5 }, (_, pip) => (

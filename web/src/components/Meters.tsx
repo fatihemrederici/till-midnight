@@ -1,4 +1,5 @@
 import { say } from "../i18n/languages";
+import { MeterIcon } from "./MeterIcon";
 import type { GameState, Language, Story } from "../game/types";
 
 // Two meters: Mind and Body.
@@ -31,7 +32,7 @@ export function Meters({
             data-hit={hit.includes(meter.id)}
           >
             <span className="meter-name">
-              {meter.emoji} {say(meter.label, language)}
+              <MeterIcon id={meter.id} /> {say(meter.label, language)}
             </span>
             <span
               className="pips"

@@ -130,7 +130,7 @@ export function PlayScreen({
   // A meter as the player sees it.
   const meterName = (id: string): MeterName => {
     const meter = story.meters.find((item) => item.id === id) ?? story.meters[0];
-    return { emoji: meter.emoji, label: say(meter.label, language) };
+    return { id: meter.id, label: say(meter.label, language) };
   };
 
   // The first time a meter drops to 1, say what that means.
