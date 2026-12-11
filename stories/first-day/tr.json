@@ -19,7 +19,7 @@
       "left": {
         "label": "Herkesi uyar",
         "past": "Herkesi uyardın. Emily de seninle otobüsten indi",
-        "after": "Çoğu sana gülüp geçiyor. Ama sarı montlu bir kız seni ciddiye alıyor. Otobüsten inip yanına geliyor. Adı Emily."
+        "after": "Çoğu sana gülüp geçiyor. Ama sarı montlu bir kız seni ciddiye alıyor ve otobüsten iniyor. Adı Emily. Gri takımlı bir adam da söylenerek arkasından iniyor."
       },
       "right": {
         "label": "Hiçbir şey söylemeden uzaklaş",
@@ -103,7 +103,7 @@
     },
     "office": {
       "who": "Gri takımlı adam",
-      "text": "Otobüsten seninle birlikte inen adamı ofiste tekrar görüyorsun. Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle çıkalım mı?” Asansör kapısında yırtılmış bir “Bakımda” ilanı duruyor. Yan tarafta mermer merdivenler var.",
+      "text": "Otobüsten seninle birlikte inen gri takımlı adamı ofiste tekrar görüyorsun. Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle çıkalım mı?” Asansörde yırtık bir “Bakımda” ilanı var. Yanda mermer merdivenler.",
       "left": {
         "label": "Onunla asansöre bin",
         "past": "Bakımda yazan asansöre bindin",
@@ -113,7 +113,11 @@
         "label": "Merdivenlerden çık",
         "past": "Ofisin mermer merdivenlerinden çıktın",
         "after": "Dört katı yürüyerek çıkıyorsun. Yukarı vardığında adam seni çoktan bekliyor. Yüzünde alaycı bir gülümseme var."
-      }
+      },
+      "variants": [
+        "Saat ona geliyor. Sabah duraktaki gri takımlı adam meğer yeni iş arkadaşınmış. Asansörü tutuyor: “Dördüncü kat, gel!” İçeride bir bakımcı kabloları kurcalıyor: “Biraz bekleyin.” Yanda mermer merdivenler.",
+        "Sabah durakta otobüsü kaçıran gri takımlı adam ofiste. “Şanslı günümdeyim!” Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle mi?” Asansörde yırtık bir “Bakımda” ilanı var. Yanda mermer merdivenler."
+      ]
     },
     "badge": {
       "who": "Giriş kartı",
@@ -249,7 +253,7 @@
     },
     "mom": {
       "who": "Annen",
-      "text": "Telefonun çalıyor. Annen haberleri görmüş. “İyi misin? Ne olur aç şu telefonu! Çok korktum.”",
+      "text": "Telefonun çalıyor. Annen haberlerde köprüdeki otobüsü görmüş. Her sabah o otobüse bindiğini biliyor. “İyi misin? Ne olur aç şu telefonu!”",
       "left": {
         "label": "Telefonu aç, onu sakinleştir",
         "past": "Annenle konuşurken ocağı açık unuttun",
@@ -276,7 +280,7 @@
     },
     "shredder": {
       "who": "Patronun isteği",
-      "text": "Patronun masana geliyor. “Ofisi bugün erken kapatıyoruz. Çıkmadan şu dosyaları kağıt öğütücüye atabilir misin?”",
+      "text": "Patronun masana geliyor. Yüzü bembeyaz. “Ofisi kapatıyoruz, polis birazdan gelecek. Çıkmadan şu dosyaları kağıt öğütücüye atar mısın?”",
       "left": {
         "label": "Hepsini hızlıca hallet",
         "past": "Kağıtları hızlıca öğütücüye verdin",
@@ -421,12 +425,13 @@
         "after": "Bir mum bulup yakıyorsun. Alevin duvarda oluşturduğu gölgeleri izliyorsun. Garip bir şekilde biraz rahatlıyorsun."
       },
       "variants": [
+        "Bir anda bütün ışıklar sönüyor. Sigorta kutusu koridorda. Emily telefonunun ışığını yakıyor: “Dur, ben tutarım.”",
         "Bir anda bütün ışıklar sönüyor. Elektrik kesilmiş. Sigorta kutusu koridorda. Açık pencereden giren yağmur zemini sırılsıklam etmiş."
       ]
     },
     "news-list": {
       "who": "Haberler",
-      "text": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okumaya başlıyor. Bir anda kendi adını duyuyorsun. Seni kurtulanlar arasında değil, kayıplar arasında sayıyorlar.",
+      "text": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Bir isim seninkine çok benziyor. Bir an kendi adını duyduğunu sanıyorsun.",
       "left": {
         "label": "Sonuna kadar dinle",
         "past": "Yolcu listesinin tamamını dinledin",
@@ -438,7 +443,7 @@
         "after": "Bir kadeh şarap dolduruyorsun. İlk yudum boğazını yakıyor. Biraz olsun rahatladığını hissediyorsun."
       },
       "variants": [
-        "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Önce kendi adını, sonra Emily'ninkini duyuyorsun. İkinizi de kayıplar arasında sayıyorlar."
+        "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Emily yanına sokuluyor: “Az kalsın biz de o listedeydik.”"
       ]
     },
     "emily-air": {
@@ -483,6 +488,20 @@
         "after": "Kutuyu çekmeceye koyuyorsun. Kalbin hala hızlı atıyor ama en azından başka bir ilaç almıyorsun."
       }
     },
+    "mom-arrives": {
+      "who": "Annen",
+      "text": "Kapı çalınıyor. Annen gelmiş, elinde havluya sarılı bir tencere çorba. Seni görünce hiçbir şey sormadan sımsıkı sarılıyor.",
+      "left": {
+        "label": "Her şeyi anlat",
+        "past": "Annene bütün günü anlattın",
+        "after": "Kehaneti, otobüsü, asansörü... Hepsini anlatıyorsun. Sana inanıyor mu bilmiyorsun ama elini hiç bırakmıyor."
+      },
+      "right": {
+        "label": "Sadece yorgun olduğunu söyle",
+        "past": "Annene sadece yorgun olduğunu söyledin",
+        "after": "“Sadece yorgunum anne.” Çorbayı ısıtıyor. Bir şey sakladığını anlıyor ama sormuyor."
+      }
+    },
     "drowsy": {
       "who": "Kanepe",
       "text": "Gözlerin kapanıp duruyor. Kanepe her zamankinden daha rahat görünüyor.",
@@ -519,17 +538,20 @@
       "left": {
         "label": "Kapıyı açıp bak",
         "past": "Kapıyı açtın",
-        "after": "Koridor bomboş. Kimse yok. Yerde, paspasın üzerinde sabahki otobüsün bileti duruyor."
+        "after": "Koridor bomboş. Kimse yok. Paspasın üstünde, sabah cebine koyduğun ama hiç kullanmadığın otobüs bileti duruyor."
       },
       "right": {
         "label": "Gardırobu kapının önüne çek",
         "past": "Gardırobu kapının önüne dayadın",
         "after": "Gardırobu kapıya dayıyorsun. Bir süre bekliyorsun. Kapı bir daha çalmıyor."
-      }
+      },
+      "variants": [
+        "Kapı çalınıyor. Annen mutfaktan sesleniyor: “Bu saatte kim?” Gözetleme deliğinden bakıyorsun, kimse yok. Hemen yanında ağır gardırop duruyor."
+      ]
     },
     "midnight": {
       "who": "Mutfak saati",
-      "text": "Saat gece yarısına yaklaşıyor. Bugün yaşadığın onca şeyden sonra tek istediğin bu günü geride bırakmak. 00:00. Her şey bitti mi?",
+      "text": "Bugün yaşadığın onca şeyden sonra tek istediğin bu günü geride bırakmak. Mutfaktaki saat 00:00’ı gösteriyor. Her şey bitti mi?",
       "left": {
         "label": "“Bitti! Başardık!” Pencereleri açıp kutla",
         "past": "Gece yarısının geldiğini sanıp kutlamaya başladın",
@@ -593,7 +615,7 @@
     },
     "heater-gas": {
       "title": "Şofben",
-      "text": "Bütün kapıları ve pencereleri kapatmıştın. Banyoda uzun süre kaldın. Şofbenin çıkardığı gazı fark edemedin. Önce başın döndü, sonra gözlerin kararmaya başladı.",
+      "text": "Bütün kapıları ve pencereleri kapatmıştın. Aldığın sakinleştirici yüzünden banyoda gözlerin kapanmıştı. Şofbenin çıkardığı gazı fark edemedin. Önce başın döndü, sonra her şey karardı.",
       "hint": "Her yeri kilitledin. Ama içeri giren tehlikeyi fark etmedin.",
       "omen": "Başın giderek ağırlaşıyor."
     },
@@ -680,9 +702,14 @@
       "text": "00:00. Emily sessizce yanında oturuyor. Sen de tek kelime etmiyorsun. Bütün gün boyunca ölümün peşinizde olduğunu hissettiniz. Ama bu gece ikinizi de alamadı.",
       "hint": "Yarın yine uyanacaksınız. Şimdilik bu yeter."
     },
+    "mother": {
+      "title": "Annenle Birlikte",
+      "text": "00:00. Annen kanepede, omzunda uyuyakalmış. Mutfaktaki saat hala beş dakika ileri. Bu gece onu düzeltmeye hiç niyetin yok.",
+      "hint": "Bazı şeyler hiç değişmesin."
+    },
     "alone": {
       "title": "Gece Yarısı, Tek Başına",
-      "text": "00:00. Hayattasın. Emily'yi kurtaramadın. Bugün yaşananların hiçbirini değiştiremedin. Ama sabahı göreceksin. Ölüm bu kez istediğini alamadı.",
+      "text": "00:00. Hayattasın. Kimseyi kurtaramadın. Bugün yaşananların hiçbirini değiştiremedin. Ama sabahı göreceksin. Ölüm bu kez istediğini alamadı.",
       "hint": "En azından bu gece."
     }
   }

@@ -42,7 +42,7 @@ The death screen then shows the case file: the time of death, what happened and 
 
 | Chapter | Setting | Endings | Random player survives |
 | --- | --- | ---: | ---: |
-| **The First Day** | A new job, a bridge, a broken lift | 24 | 8.5% |
+| **The First Day** | A new job, a bridge, a broken lift | 25 | 8.6% |
 | **The Last Flight** | A plane that burns on the runway, a night in an airport hotel | 24 | 10.8% |
 | **The Countdown** | New Year's Eve, a supermarket shift and a fireworks rack on the ice | 25 | 17.5% |
 

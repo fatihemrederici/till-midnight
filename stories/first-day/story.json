@@ -221,7 +221,19 @@
             }
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "when": {
+            "late": true
+          }
+        },
+        {
+          "when": {
+            "fled": true
+          }
+        }
+      ]
     },
     {
       "id": "badge",
@@ -734,6 +746,11 @@
       "variants": [
         {
           "when": {
+            "together": true
+          }
+        },
+        {
+          "when": {
             "rain": true
           }
         }
@@ -770,7 +787,7 @@
       "variants": [
         {
           "when": {
-            "emily": true
+            "together": true
           }
         }
       ],
@@ -853,6 +870,30 @@
       },
       "right": {
         "effects": {
+          "mind": -1
+        }
+      }
+    },
+    {
+      "id": "mom-arrives",
+      "time": "22:35",
+      "place": "home",
+      "emoji": "🍲",
+      "image": "mom-arrives.jpg",
+      "when": {
+        "momComing": true
+      },
+      "left": {
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "toldMum": true
+        }
+      },
+      "right": {
+        "effects": {
+          "body": 1,
           "mind": -1
         }
       }
@@ -956,7 +997,14 @@
             }
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "when": {
+            "momComing": true
+          }
+        }
+      ]
     },
     {
       "id": "midnight",
@@ -1089,6 +1137,13 @@
       "won": true,
       "when": {
         "together": true
+      }
+    },
+    {
+      "id": "mother",
+      "won": true,
+      "when": {
+        "momComing": true
       }
     },
     {

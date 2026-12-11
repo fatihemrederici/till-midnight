@@ -1,7 +1,7 @@
 {
   "formatVersion": 2,
   "id": "first-day",
-  "version": "e5c7f9448ce7",
+  "version": "2f716660585e",
   "title": {
     "en": "The First Day",
     "tr": "İlk Gün",
@@ -128,9 +128,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "Most of them laugh at you. A girl in a yellow coat gets off and walks over: Emily.",
-          "tr": "Çoğu sana gülüp geçiyor. Ama sarı montlu bir kız seni ciddiye alıyor. Otobüsten inip yanına geliyor. Adı Emily.",
-          "pl": "Większość się z ciebie śmieje. Dziewczyna w żółtej kurtce wysiada i podchodzi: Emily."
+          "en": "Most of them laugh at you. A girl in a yellow coat gets off and walks over: Emily. A man in a grey suit gets off after her, muttering.",
+          "tr": "Çoğu sana gülüp geçiyor. Ama sarı montlu bir kız seni ciddiye alıyor ve otobüsten iniyor. Adı Emily. Gri takımlı bir adam da söylenerek arkasından iniyor.",
+          "pl": "Większość się z ciebie śmieje. Dziewczyna w żółtej kurtce wysiada i podchodzi: Emily. Za nią, mrucząc pod nosem, wysiada mężczyzna w szarym garniturze."
         },
         "variants": null,
         "past": {
@@ -545,11 +545,32 @@
         "pl": "Mężczyzna w szarym garniturze"
       },
       "text": {
-        "en": "The other man from the bus sits at the desk next to yours. “Fourth floor, lift?” A torn “out of order” note hangs on the lift. The stairs are marble.",
-        "tr": "Otobüsten seninle birlikte inen adamı ofiste tekrar görüyorsun. Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle çıkalım mı?” Asansör kapısında yırtılmış bir “Bakımda” ilanı duruyor. Yan tarafta mermer merdivenler var.",
-        "pl": "Drugi mężczyzna z autobusu siedzi przy biurku obok. „Czwarte piętro, windą?” Na windzie podarta kartka „awaria”. Schody są marmurowe."
+        "en": "The grey-suited man who got off the bus with you is your new colleague. “Fourth floor, lift?” A torn “out of order” note on the lift. Marble stairs beside it.",
+        "tr": "Otobüsten seninle birlikte inen gri takımlı adamı ofiste tekrar görüyorsun. Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle çıkalım mı?” Asansörde yırtık bir “Bakımda” ilanı var. Yanda mermer merdivenler.",
+        "pl": "Mężczyzna w szarym garniturze, który wysiadł z tobą z autobusu, to twój nowy kolega. „Czwarte piętro, windą?” Na windzie podarta kartka „awaria”. Obok marmurowe schody."
       },
-      "variants": null,
+      "variants": [
+        {
+          "when": {
+            "late": true
+          },
+          "text": {
+            "en": "Nearly ten. The grey-suited man from this morning is your new colleague. He holds the lift: “Fourth floor, come on!” Inside, a repairman fiddles with cables: “Give me a minute.”",
+            "tr": "Saat ona geliyor. Sabah duraktaki gri takımlı adam meğer yeni iş arkadaşınmış. Asansörü tutuyor: “Dördüncü kat, gel!” İçeride bir bakımcı kabloları kurcalıyor: “Biraz bekleyin.” Yanda mermer merdivenler.",
+            "pl": "Prawie dziesiąta. Mężczyzna w szarym garniturze z rana to twój nowy kolega. Trzyma windę: „Czwarte piętro, chodź!” W środku konserwator grzebie w kablach: „Chwileczkę.”"
+          }
+        },
+        {
+          "when": {
+            "fled": true
+          },
+          "text": {
+            "en": "The grey-suited man from the bus stop is your new colleague. “Missed that bus. Lucky day!” A torn “out of order” note on the lift. Marble stairs beside it.",
+            "tr": "Sabah durakta otobüsü kaçıran gri takımlı adam ofiste. “Şanslı günümdeyim!” Meğer yeni iş arkadaşınmış. “Dördüncü kat? Asansörle mi?” Asansörde yırtık bir “Bakımda” ilanı var. Yanda mermer merdivenler.",
+            "pl": "Mężczyzna w szarym garniturze z przystanku to twój nowy kolega. „Uciekł mi ten autobus. Szczęśliwy dzień!” Na windzie podarta kartka „awaria”. Obok marmurowe schody."
+          }
+        }
+      ],
       "when": {
         "work": true
       },
@@ -1290,9 +1311,9 @@
         "pl": "Mama"
       },
       "text": {
-        "en": "She saw the news. “Are you all right? Please pick up!”",
-        "tr": "Telefonun çalıyor. Annen haberleri görmüş. “İyi misin? Ne olur aç şu telefonu! Çok korktum.”",
-        "pl": "Widziała wiadomości. „Wszystko w porządku? Proszę, odbierz!”"
+        "en": "Your mum is calling. She saw the bus on the bridge on the news. She knows you take it every morning. “Are you all right? Please pick up!”",
+        "tr": "Telefonun çalıyor. Annen haberlerde köprüdeki otobüsü görmüş. Her sabah o otobüse bindiğini biliyor. “İyi misin? Ne olur aç şu telefonu!”",
+        "pl": "Dzwoni mama. Widziała w wiadomościach autobus na moście. Wie, że jeździsz nim co rano. „Wszystko w porządku? Proszę, odbierz!”"
       },
       "variants": null,
       "when": {
@@ -1427,9 +1448,9 @@
         "pl": "Twój nowy szef"
       },
       "text": {
-        "en": "“We’re closing the office. Everyone go home. Before you leave, put these papers through the shredder.”",
-        "tr": "Patronun masana geliyor. “Ofisi bugün erken kapatıyoruz. Çıkmadan şu dosyaları kağıt öğütücüye atabilir misin?”",
-        "pl": "„Zamykamy biuro, wszyscy do domu. Zanim wyjdziesz, wrzuć te papiery do niszczarki.”"
+        "en": "Your boss comes to your desk, white as a sheet. “We’re closing the office, the police are on their way. Before you leave, put these papers through the shredder.”",
+        "tr": "Patronun masana geliyor. Yüzü bembeyaz. “Ofisi kapatıyoruz, polis birazdan gelecek. Çıkmadan şu dosyaları kağıt öğütücüye atar mısın?”",
+        "pl": "Szef podchodzi do twojego biurka, blady jak ściana. „Zamykamy biuro, zaraz będzie policja. Zanim wyjdziesz, wrzuć te papiery do niszczarki.”"
       },
       "variants": null,
       "when": {
@@ -2103,6 +2124,16 @@
       "variants": [
         {
           "when": {
+            "together": true
+          },
+          "text": {
+            "en": "The power is out. The fuse box is in the hallway. Emily switches on her phone light: “Wait, I’ll hold it.”",
+            "tr": "Bir anda bütün ışıklar sönüyor. Sigorta kutusu koridorda. Emily telefonunun ışığını yakıyor: “Dur, ben tutarım.”",
+            "pl": "Nie ma prądu. Skrzynka z bezpiecznikami jest w korytarzu. Emily włącza latarkę w telefonie: „Czekaj, poświecę ci.”"
+          }
+        },
+        {
+          "when": {
             "rain": true
           },
           "text": {
@@ -2183,19 +2214,19 @@
         "pl": "Wiadomości"
       },
       "text": {
-        "en": "They read the passenger list. Your name is on it. Not as a survivor, as missing.",
-        "tr": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okumaya başlıyor. Bir anda kendi adını duyuyorsun. Seni kurtulanlar arasında değil, kayıplar arasında sayıyorlar.",
-        "pl": "Czytają listę pasażerów. Jest na niej twoje nazwisko. Nie jako ocalałego, jako zaginionego."
+        "en": "They read the passenger list. One name sounds almost like yours. For a second you think you heard yourself.",
+        "tr": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Bir isim seninkine çok benziyor. Bir an kendi adını duyduğunu sanıyorsun.",
+        "pl": "Czytają listę pasażerów. Jedno nazwisko brzmi prawie jak twoje. Przez chwilę myślisz, że usłyszałeś siebie."
       },
       "variants": [
         {
           "when": {
-            "emily": true
+            "together": true
           },
           "text": {
-            "en": "They read the passenger list. Your name is on it, and so is Emily’s. Not as survivors, as missing.",
-            "tr": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Önce kendi adını, sonra Emily'ninkini duyuyorsun. İkinizi de kayıplar arasında sayıyorlar.",
-            "pl": "Czytają listę pasażerów. Jest na niej twoje nazwisko i nazwisko Emily. Nie jako ocalałych, jako zaginionych."
+            "en": "They read the passenger list. Emily moves closer: “We were almost on that list.”",
+            "tr": "Televizyonda sabahki kazayla ilgili yeni bir haber var. Sunucu yolcuların isimlerini okuyor. Emily yanına sokuluyor: “Az kalsın biz de o listedeydik.”",
+            "pl": "Czytają listę pasażerów. Emily przysuwa się bliżej: „Prawie byliśmy na tej liście.”"
           }
         }
       ],
@@ -2460,6 +2491,77 @@
       }
     },
     {
+      "id": "mom-arrives",
+      "time": "22:35",
+      "shownTime": null,
+      "place": "home",
+      "emoji": "🍲",
+      "image": "mom-arrives.jpg",
+      "who": {
+        "en": "Your mum",
+        "tr": "Annen",
+        "pl": "Mama"
+      },
+      "text": {
+        "en": "A knock. Your mum, with a pot of soup wrapped in a towel. She hugs you hard before she asks anything.",
+        "tr": "Kapı çalınıyor. Annen gelmiş, elinde havluya sarılı bir tencere çorba. Seni görünce hiçbir şey sormadan sımsıkı sarılıyor.",
+        "pl": "Pukanie. Mama, z garnkiem zupy owiniętym w ręcznik. Przytula cię mocno, zanim o cokolwiek zapyta."
+      },
+      "variants": null,
+      "when": {
+        "momComing": true
+      },
+      "left": {
+        "label": {
+          "en": "Tell her everything",
+          "tr": "Her şeyi anlat",
+          "pl": "Opowiedz jej wszystko"
+        },
+        "effects": {
+          "mind": 1
+        },
+        "set": {
+          "toldMum": true
+        },
+        "deaths": null,
+        "after": {
+          "en": "The vision, the bus, the lift... you tell her all of it. You can’t tell if she believes you, but she never lets go of your hand.",
+          "tr": "Kehaneti, otobüsü, asansörü... Hepsini anlatıyorsun. Sana inanıyor mu bilmiyorsun ama elini hiç bırakmıyor.",
+          "pl": "Wizja, autobus, winda... opowiadasz jej wszystko. Nie wiesz, czy ci wierzy, ale nie puszcza twojej ręki."
+        },
+        "variants": null,
+        "past": {
+          "en": "You told your mum about the whole day",
+          "tr": "Annene bütün günü anlattın",
+          "pl": "Opowiedziałeś mamie o całym dniu"
+        }
+      },
+      "right": {
+        "label": {
+          "en": "Just say you’re tired",
+          "tr": "Sadece yorgun olduğunu söyle",
+          "pl": "Powiedz, że jesteś zmęczony"
+        },
+        "effects": {
+          "body": 1,
+          "mind": -1
+        },
+        "set": null,
+        "deaths": null,
+        "after": {
+          "en": "“I’m just tired, Mum.” She warms up the soup. She can tell you’re hiding something, but she doesn’t ask.",
+          "tr": "“Sadece yorgunum anne.” Çorbayı ısıtıyor. Bir şey sakladığını anlıyor ama sormuyor.",
+          "pl": "„Jestem tylko zmęczony, mamo.” Podgrzewa zupę. Widzi, że coś ukrywasz, ale nie pyta."
+        },
+        "variants": null,
+        "past": {
+          "en": "You told your mum you were just tired",
+          "tr": "Annene sadece yorgun olduğunu söyledin",
+          "pl": "Powiedziałeś mamie, że jesteś tylko zmęczony"
+        }
+      }
+    },
+    {
       "id": "drowsy",
       "time": "23:00",
       "shownTime": null,
@@ -2646,7 +2748,18 @@
         "tr": "Kapı çalınıyor. Gözetleme deliğinden baktığında kimseyi göremiyorsun. Hemen yanında ağır gardırop duruyor.",
         "pl": "Ktoś puka. W wizjerze nikogo nie ma. Obok drzwi stoi ciężka szafa."
       },
-      "variants": null,
+      "variants": [
+        {
+          "when": {
+            "momComing": true
+          },
+          "text": {
+            "en": "Someone knocks. Your mum calls from the kitchen: “Who is it at this hour?” Through the peephole: nobody. The heavy wardrobe stands next to the door.",
+            "tr": "Kapı çalınıyor. Annen mutfaktan sesleniyor: “Bu saatte kim?” Gözetleme deliğinden bakıyorsun, kimse yok. Hemen yanında ağır gardırop duruyor.",
+            "pl": "Ktoś puka. Mama woła z kuchni: „Kto to o tej porze?” W wizjerze nikogo. Obok drzwi stoi ciężka szafa."
+          }
+        }
+      ],
       "when": {
         "together": false
       },
@@ -2662,9 +2775,9 @@
         "set": null,
         "deaths": null,
         "after": {
-          "en": "Nobody. There’s a ticket for this morning’s bus on the doormat.",
-          "tr": "Koridor bomboş. Kimse yok. Yerde, paspasın üzerinde sabahki otobüsün bileti duruyor.",
-          "pl": "Nikogo. Na wycieraczce leży bilet na poranny autobus."
+          "en": "Nobody. On the doormat lies the bus ticket you put in your pocket this morning and never used.",
+          "tr": "Koridor bomboş. Kimse yok. Paspasın üstünde, sabah cebine koyduğun ama hiç kullanmadığın otobüs bileti duruyor.",
+          "pl": "Nikogo. Na wycieraczce leży bilet autobusowy, który rano schowałeś do kieszeni i nigdy go nie użyłeś."
         },
         "variants": null,
         "past": {
@@ -2717,9 +2830,9 @@
         "pl": "Zegar w kuchni"
       },
       "text": {
-        "en": "00:00. Is it over?",
-        "tr": "Saat gece yarısına yaklaşıyor. Bugün yaşadığın onca şeyden sonra tek istediğin bu günü geride bırakmak. 00:00. Her şey bitti mi?",
-        "pl": "00:00. Czy to koniec?"
+        "en": "The kitchen clock says 00:00. Is it over?",
+        "tr": "Bugün yaşadığın onca şeyden sonra tek istediğin bu günü geride bırakmak. Mutfaktaki saat 00:00’ı gösteriyor. Her şey bitti mi?",
+        "pl": "Zegar w kuchni pokazuje 00:00. Czy to koniec?"
       },
       "variants": null,
       "when": null,
@@ -3001,7 +3114,7 @@
       },
       "text": {
         "en": "All the windows were closed. The pills made you sleepy, and the gas had no smell.",
-        "tr": "Bütün kapıları ve pencereleri kapatmıştın. Banyoda uzun süre kaldın. Şofbenin çıkardığı gazı fark edemedin. Önce başın döndü, sonra gözlerin kararmaya başladı.",
+        "tr": "Bütün kapıları ve pencereleri kapatmıştın. Aldığın sakinleştirici yüzünden banyoda gözlerin kapanmıştı. Şofbenin çıkardığı gazı fark edemedin. Önce başın döndü, sonra her şey karardı.",
         "pl": "Wszystkie okna były zamknięte. Po środku uspokajającym głowa ci ciążyła i nie zauważyłeś bezwonnego gazu."
       },
       "hint": {
@@ -3364,6 +3477,29 @@
       "omen": null
     },
     {
+      "id": "mother",
+      "won": true,
+      "when": {
+        "momComing": true
+      },
+      "title": {
+        "en": "With Your Mum",
+        "tr": "Annenle Birlikte",
+        "pl": "Z mamą"
+      },
+      "text": {
+        "en": "00:00. Your mum has fallen asleep on the sofa, on your shoulder. The kitchen clock is still five minutes fast. Tonight you won’t fix it.",
+        "tr": "00:00. Annen kanepede, omzunda uyuyakalmış. Mutfaktaki saat hala beş dakika ileri. Bu gece onu düzeltmeye hiç niyetin yok.",
+        "pl": "00:00. Mama zasnęła na kanapie, na twoim ramieniu. Zegar w kuchni wciąż spieszy się pięć minut. Dziś go nie poprawisz."
+      },
+      "hint": {
+        "en": "Some things should never change.",
+        "tr": "Bazı şeyler hiç değişmesin.",
+        "pl": "Niektóre rzeczy niech się nie zmieniają."
+      },
+      "omen": null
+    },
+    {
       "id": "alone",
       "won": true,
       "when": null,
@@ -3374,7 +3510,7 @@
       },
       "text": {
         "en": "00:00. You’re alive. You saved no one, but you’re here. Death was wrong.",
-        "tr": "00:00. Hayattasın. Emily'yi kurtaramadın. Bugün yaşananların hiçbirini değiştiremedin. Ama sabahı göreceksin. Ölüm bu kez istediğini alamadı.",
+        "tr": "00:00. Hayattasın. Kimseyi kurtaramadın. Bugün yaşananların hiçbirini değiştiremedin. Ama sabahı göreceksin. Ölüm bu kez istediğini alamadı.",
         "pl": "00:00. Żyjesz. Nikogo nie uratowałeś, ale jesteś tutaj. Śmierć się pomyliła."
       },
       "hint": {

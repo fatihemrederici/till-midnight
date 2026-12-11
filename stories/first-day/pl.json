@@ -19,7 +19,7 @@
       "left": {
         "label": "Ostrzeż wszystkich",
         "past": "Ostrzegłeś wszystkich i Emily wysiadła z tobą",
-        "after": "Większość się z ciebie śmieje. Dziewczyna w żółtej kurtce wysiada i podchodzi: Emily."
+        "after": "Większość się z ciebie śmieje. Dziewczyna w żółtej kurtce wysiada i podchodzi: Emily. Za nią, mrucząc pod nosem, wysiada mężczyzna w szarym garniturze."
       },
       "right": {
         "label": "Odejdź po cichu",
@@ -103,7 +103,7 @@
     },
     "office": {
       "who": "Mężczyzna w szarym garniturze",
-      "text": "Drugi mężczyzna z autobusu siedzi przy biurku obok. „Czwarte piętro, windą?” Na windzie podarta kartka „awaria”. Schody są marmurowe.",
+      "text": "Mężczyzna w szarym garniturze, który wysiadł z tobą z autobusu, to twój nowy kolega. „Czwarte piętro, windą?” Na windzie podarta kartka „awaria”. Obok marmurowe schody.",
       "left": {
         "label": "Jedź z nim windą",
         "past": "Wsiadłeś do zepsutej windy",
@@ -113,7 +113,11 @@
         "label": "Idź schodami",
         "past": "Wszedłeś po marmurowych schodach biura",
         "after": "Cztery piętra. Czeka na górze z uśmiechem."
-      }
+      },
+      "variants": [
+        "Prawie dziesiąta. Mężczyzna w szarym garniturze z rana to twój nowy kolega. Trzyma windę: „Czwarte piętro, chodź!” W środku konserwator grzebie w kablach: „Chwileczkę.”",
+        "Mężczyzna w szarym garniturze z przystanku to twój nowy kolega. „Uciekł mi ten autobus. Szczęśliwy dzień!” Na windzie podarta kartka „awaria”. Obok marmurowe schody."
+      ]
     },
     "badge": {
       "who": "Twój nowy szef",
@@ -248,7 +252,7 @@
     },
     "mom": {
       "who": "Mama",
-      "text": "Widziała wiadomości. „Wszystko w porządku? Proszę, odbierz!”",
+      "text": "Dzwoni mama. Widziała w wiadomościach autobus na moście. Wie, że jeździsz nim co rano. „Wszystko w porządku? Proszę, odbierz!”",
       "left": {
         "label": "Odbierz i uspokój ją",
         "past": "Rozmawiając z mamą, zapomniałeś o kuchence",
@@ -275,7 +279,7 @@
     },
     "shredder": {
       "who": "Twój nowy szef",
-      "text": "„Zamykamy biuro, wszyscy do domu. Zanim wyjdziesz, wrzuć te papiery do niszczarki.”",
+      "text": "Szef podchodzi do twojego biurka, blady jak ściana. „Zamykamy biuro, zaraz będzie policja. Zanim wyjdziesz, wrzuć te papiery do niszczarki.”",
       "left": {
         "label": "Szybko, wszystko naraz",
         "past": "Pochyliłeś się nad niszczarką i szybko wpychałeś papiery",
@@ -420,12 +424,13 @@
         "after": "Światło świecy drga na ścianach. Jest w tym coś kojącego."
       },
       "variants": [
+        "Nie ma prądu. Skrzynka z bezpiecznikami jest w korytarzu. Emily włącza latarkę w telefonie: „Czekaj, poświecę ci.”",
         "Nie ma prądu. Skrzynka jest w korytarzu. Deszcz wpadł przez otwarte okno i podłoga jest przemoczona."
       ]
     },
     "news-list": {
       "who": "Wiadomości",
-      "text": "Czytają listę pasażerów. Jest na niej twoje nazwisko. Nie jako ocalałego, jako zaginionego.",
+      "text": "Czytają listę pasażerów. Jedno nazwisko brzmi prawie jak twoje. Przez chwilę myślisz, że usłyszałeś siebie.",
       "left": {
         "label": "Słuchaj do końca",
         "past": "Wysłuchałeś całej listy pasażerów",
@@ -437,7 +442,7 @@
         "after": "Wino pali w gardle. Trochę pomaga."
       },
       "variants": [
-        "Czytają listę pasażerów. Jest na niej twoje nazwisko i nazwisko Emily. Nie jako ocalałych, jako zaginionych."
+        "Czytają listę pasażerów. Emily przysuwa się bliżej: „Prawie byliśmy na tej liście.”"
       ]
     },
     "emily-air": {
@@ -482,6 +487,20 @@
         "after": "Wrzucasz pudełko do szuflady. Serce wciąż ci wali."
       }
     },
+    "mom-arrives": {
+      "who": "Mama",
+      "text": "Pukanie. Mama, z garnkiem zupy owiniętym w ręcznik. Przytula cię mocno, zanim o cokolwiek zapyta.",
+      "left": {
+        "label": "Opowiedz jej wszystko",
+        "past": "Opowiedziałeś mamie o całym dniu",
+        "after": "Wizja, autobus, winda... opowiadasz jej wszystko. Nie wiesz, czy ci wierzy, ale nie puszcza twojej ręki."
+      },
+      "right": {
+        "label": "Powiedz, że jesteś zmęczony",
+        "past": "Powiedziałeś mamie, że jesteś tylko zmęczony",
+        "after": "„Jestem tylko zmęczony, mamo.” Podgrzewa zupę. Widzi, że coś ukrywasz, ale nie pyta."
+      }
+    },
     "drowsy": {
       "who": "Kanapa",
       "text": "Oczy ci się kleją. Kanapa nigdy nie wyglądała tak wygodnie.",
@@ -518,17 +537,20 @@
       "left": {
         "label": "Otwórz i zobacz",
         "past": "Otworzyłeś drzwi",
-        "after": "Nikogo. Na wycieraczce leży bilet na poranny autobus."
+        "after": "Nikogo. Na wycieraczce leży bilet autobusowy, który rano schowałeś do kieszeni i nigdy go nie użyłeś."
       },
       "right": {
         "label": "Zastaw drzwi szafą",
         "past": "Zastawiłeś drzwi szafą",
         "after": "Szafa stoi na miejscu. Nikt już nie puka."
-      }
+      },
+      "variants": [
+        "Ktoś puka. Mama woła z kuchni: „Kto to o tej porze?” W wizjerze nikogo. Obok drzwi stoi ciężka szafa."
+      ]
     },
     "midnight": {
       "who": "Zegar w kuchni",
-      "text": "00:00. Czy to koniec?",
+      "text": "Zegar w kuchni pokazuje 00:00. Czy to koniec?",
       "left": {
         "label": "„Koniec!” Otwórz okna, świętuj",
         "past": "Myśląc, że jest północ, zacząłeś świętować",
@@ -678,6 +700,11 @@
       "title": "Oboje żyjecie",
       "text": "00:00. Emily milczy, ty też. Dziś śmierć chybiła dwa razy.",
       "hint": "Jutro oboje się obudzicie. To wszystko."
+    },
+    "mother": {
+      "title": "Z mamą",
+      "text": "00:00. Mama zasnęła na kanapie, na twoim ramieniu. Zegar w kuchni wciąż spieszy się pięć minut. Dziś go nie poprawisz.",
+      "hint": "Niektóre rzeczy niech się nie zmieniają."
     },
     "alone": {
       "title": "Północ, w samotności",

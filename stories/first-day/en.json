@@ -19,7 +19,7 @@
       "left": {
         "label": "Warn everyone",
         "past": "You warned everyone and Emily got off with you",
-        "after": "Most of them laugh at you. A girl in a yellow coat gets off and walks over: Emily."
+        "after": "Most of them laugh at you. A girl in a yellow coat gets off and walks over: Emily. A man in a grey suit gets off after her, muttering."
       },
       "right": {
         "label": "Walk away quietly",
@@ -103,7 +103,7 @@
     },
     "office": {
       "who": "The man in the grey suit",
-      "text": "The other man from the bus sits at the desk next to yours. “Fourth floor, lift?” A torn “out of order” note hangs on the lift. The stairs are marble.",
+      "text": "The grey-suited man who got off the bus with you is your new colleague. “Fourth floor, lift?” A torn “out of order” note on the lift. Marble stairs beside it.",
       "left": {
         "label": "Take the lift with him",
         "past": "You took the broken lift",
@@ -113,7 +113,11 @@
         "label": "Take the stairs",
         "past": "You took the office’s marble stairs",
         "after": "Four floors. He’s waiting at the top with a smile."
-      }
+      },
+      "variants": [
+        "Nearly ten. The grey-suited man from this morning is your new colleague. He holds the lift: “Fourth floor, come on!” Inside, a repairman fiddles with cables: “Give me a minute.”",
+        "The grey-suited man from the bus stop is your new colleague. “Missed that bus. Lucky day!” A torn “out of order” note on the lift. Marble stairs beside it."
+      ]
     },
     "badge": {
       "who": "Your new boss",
@@ -248,7 +252,7 @@
     },
     "mom": {
       "who": "Your mum",
-      "text": "She saw the news. “Are you all right? Please pick up!”",
+      "text": "Your mum is calling. She saw the bus on the bridge on the news. She knows you take it every morning. “Are you all right? Please pick up!”",
       "left": {
         "label": "Answer and calm her down",
         "past": "You forgot the stove while talking to your mum",
@@ -275,7 +279,7 @@
     },
     "shredder": {
       "who": "Your new boss",
-      "text": "“We’re closing the office. Everyone go home. Before you leave, put these papers through the shredder.”",
+      "text": "Your boss comes to your desk, white as a sheet. “We’re closing the office, the police are on their way. Before you leave, put these papers through the shredder.”",
       "left": {
         "label": "Do it fast, all at once",
         "past": "You leaned over the shredder and pushed the papers in fast",
@@ -420,12 +424,13 @@
         "after": "The candle light moves on the walls. It feels calming."
       },
       "variants": [
+        "The power is out. The fuse box is in the hallway. Emily switches on her phone light: “Wait, I’ll hold it.”",
         "The power is out. The fuse box is in the hallway. Rain came in through the open window and the floor is all wet."
       ]
     },
     "news-list": {
       "who": "The news",
-      "text": "They read the passenger list. Your name is on it. Not as a survivor, as missing.",
+      "text": "They read the passenger list. One name sounds almost like yours. For a second you think you heard yourself.",
       "left": {
         "label": "Listen to the end",
         "past": "You listened to the whole passenger list",
@@ -437,7 +442,7 @@
         "after": "The wine burns your throat. It helps a little."
       },
       "variants": [
-        "They read the passenger list. Your name is on it, and so is Emily’s. Not as survivors, as missing."
+        "They read the passenger list. Emily moves closer: “We were almost on that list.”"
       ]
     },
     "emily-air": {
@@ -482,6 +487,20 @@
         "after": "You put the box in a drawer. Your heart is still beating fast."
       }
     },
+    "mom-arrives": {
+      "who": "Your mum",
+      "text": "A knock. Your mum, with a pot of soup wrapped in a towel. She hugs you hard before she asks anything.",
+      "left": {
+        "label": "Tell her everything",
+        "past": "You told your mum about the whole day",
+        "after": "The vision, the bus, the lift... you tell her all of it. You can’t tell if she believes you, but she never lets go of your hand."
+      },
+      "right": {
+        "label": "Just say you’re tired",
+        "past": "You told your mum you were just tired",
+        "after": "“I’m just tired, Mum.” She warms up the soup. She can tell you’re hiding something, but she doesn’t ask."
+      }
+    },
     "drowsy": {
       "who": "The sofa",
       "text": "Your eyes are closing. The sofa has never looked this soft.",
@@ -518,17 +537,20 @@
       "left": {
         "label": "Open and look",
         "past": "You opened the door",
-        "after": "Nobody. There’s a ticket for this morning’s bus on the doormat."
+        "after": "Nobody. On the doormat lies the bus ticket you put in your pocket this morning and never used."
       },
       "right": {
         "label": "Push the wardrobe against it",
         "past": "You pushed the wardrobe against the door",
         "after": "The wardrobe blocks the door. Nobody knocks again."
-      }
+      },
+      "variants": [
+        "Someone knocks. Your mum calls from the kitchen: “Who is it at this hour?” Through the peephole: nobody. The heavy wardrobe stands next to the door."
+      ]
     },
     "midnight": {
       "who": "The kitchen clock",
-      "text": "00:00. Is it over?",
+      "text": "The kitchen clock says 00:00. Is it over?",
       "left": {
         "label": "“It’s over!” Open the windows, celebrate",
         "past": "You thought it was midnight and started celebrating",
@@ -678,6 +700,11 @@
       "title": "You Both Made It",
       "text": "00:00. Emily says nothing, and neither do you. Today death missed two people.",
       "hint": "Tomorrow you’ll both wake up. That’s all."
+    },
+    "mother": {
+      "title": "With Your Mum",
+      "text": "00:00. Your mum has fallen asleep on the sofa, on your shoulder. The kitchen clock is still five minutes fast. Tonight you won’t fix it.",
+      "hint": "Some things should never change."
     },
     "alone": {
       "title": "Midnight, Alone",
