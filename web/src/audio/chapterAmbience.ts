@@ -30,11 +30,39 @@ const CHAPTERS: Record<string, ChapterAmbience> = {
       count: "outside",
     },
   },
+  "new-years-eve": {
+    // Home keeps the shared quiet in the morning; the evening cards have their own sound below.
+    places: { work: "supermarket", street: "winter-street" },
+    cards: {
+      "freezer-door": "cold-room",
+      "ice-bags": "cold-room",
+      tram: "tram",
+      maya: "evening",
+      rockets: "evening",
+      dinner: "evening",
+      alarm: "smoke-alarm",
+      chill: "evening",
+      tacos: "party",
+      lanterns: "party",
+      candles: "party",
+      "square-call": "evening",
+      "square-night": "square",
+      biscuit: "dog-night",
+      "ice-drinks": "evening",
+      "midnight-home": "evening",
+      "midnight-square": "square",
+    },
+  },
 };
 
 // Recordings that tell a moment rather than fill the room: they start from the beginning, not
 // from a random point, so what the card says is heard at once.
-const FROM_START = new Set(["last-flight/room-planes"]);
+const FROM_START = new Set([
+  "last-flight/room-planes",
+  "new-years-eve/smoke-alarm",
+  "new-years-eve/tram",
+  "new-years-eve/dog-night",
+]);
 export function startsFromBeginning(name: string): boolean {
   return FROM_START.has(name);
 }

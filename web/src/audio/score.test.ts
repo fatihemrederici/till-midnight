@@ -33,6 +33,11 @@ describe("chapter ambience", () => {
       "home",
     ]);
     expect(ambienceChoices("first-day", "bus", "street")).toEqual(["street"]);
+    expect(ambienceChoices("new-years-eve", "wake", "home")).toEqual(["home"]);
+    expect(ambienceChoices("new-years-eve", "alarm", "home")).toEqual([
+      "new-years-eve/smoke-alarm",
+      "home",
+    ]);
   });
 });
 
