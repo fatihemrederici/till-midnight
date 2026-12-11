@@ -61,7 +61,8 @@
 }
 .won-escape-title {
   position: relative;
-  justify-self: start;
+  /* As wide as the name, so the line crosses out only the words. */
+  width: fit-content;
   margin: 0;
   color: var(--paper);
   font-family: var(--display);
