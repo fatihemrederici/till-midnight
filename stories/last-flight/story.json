@@ -88,6 +88,13 @@
       "place": "work",
       "emoji": "🔥",
       "image": "window.jpg",
+      "variants": [
+        {
+          "when": {
+            "quiet": true
+          }
+        }
+      ],
       "left": {
         "effects": {
           "mind": -1

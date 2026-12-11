@@ -135,7 +135,7 @@
         "variants": null,
         "past": {
           "en": "You warned everyone and Emily got off with you",
-          "tr": "Herkesi uyardın. Emily de seninle otobüsten indi.",
+          "tr": "Herkesi uyardın. Emily de seninle otobüsten indi",
           "pl": "Ostrzegłeś wszystkich i Emily wysiadła z tobą"
         }
       },
@@ -158,7 +158,7 @@
         "variants": null,
         "past": {
           "en": "You walked away without warning anyone",
-          "tr": "Kimseyi uyarmadan duraktan ayrıldın.",
+          "tr": "Kimseyi uyarmadan duraktan ayrıldın",
           "pl": "Odszedłeś, nikogo nie ostrzegając"
         }
       }
@@ -203,7 +203,7 @@
         "variants": null,
         "past": {
           "en": "You put your earbuds in and turned the music up loud",
-          "tr": "Kulaklığını taktın, müziğin sesini sonuna kadar açtın.",
+          "tr": "Kulaklığını taktın, müziğin sesini sonuna kadar açtın",
           "pl": "Założyłeś słuchawki i podkręciłeś na maksimum"
         }
       },
@@ -226,7 +226,7 @@
         "variants": null,
         "past": {
           "en": "You watched the news",
-          "tr": "Otobüs kazasıyla ilgili haberleri izledin.",
+          "tr": "Otobüs kazasıyla ilgili haberleri izledin",
           "pl": "Oglądałeś wiadomości"
         }
       }
@@ -269,7 +269,7 @@
         "variants": null,
         "past": {
           "en": "You waited at the red light",
-          "tr": "Kırmızı ışıkta bekledin.",
+          "tr": "Kırmızı ışıkta bekledin",
           "pl": "Zaczekałeś na czerwonym"
         }
       },
@@ -321,7 +321,7 @@
         ],
         "past": {
           "en": "You ran the red light",
-          "tr": "Kırmızı ışıkta karşıya koştun.",
+          "tr": "Kırmızı ışıkta karşıya koştun",
           "pl": "Przebiegłeś na czerwonym"
         }
       }
@@ -366,7 +366,7 @@
         "variants": null,
         "past": {
           "en": "You stayed too long in the café and were late for your first day",
-          "tr": "Kafede oyalanıp ilk iş gününe geç kaldın.",
+          "tr": "Kafede oyalanıp ilk iş gününe geç kaldın",
           "pl": "Zasiedziałeś się w kawiarni i spóźniłeś się pierwszego dnia"
         }
       },
@@ -389,7 +389,7 @@
         "variants": null,
         "past": {
           "en": "Coffee soaked your shoe and you didn’t wait for it to dry",
-          "tr": "Kahve ayakkabına döküldü, kurumasını beklemeden çıktın.",
+          "tr": "Kahve ayakkabına döküldü, kurumasını beklemeden çıktın",
           "pl": "Kawa przemoczyła ci but, a ty nie czekałeś, aż wyschnie"
         }
       }
@@ -434,7 +434,7 @@
         "variants": null,
         "past": {
           "en": "You went to work",
-          "tr": "İşe gitmeye karar verdin.",
+          "tr": "İşe gitmeye karar verdin",
           "pl": "Poszedłeś do pracy"
         }
       },
@@ -457,7 +457,7 @@
         "variants": null,
         "past": {
           "en": "You skipped work",
-          "tr": "İşe gitmeyip hasta olduğunu söyledin.",
+          "tr": "İşe gitmeyip hasta olduğunu söyledin",
           "pl": "Nie poszedłeś do pracy"
         }
       }
@@ -502,7 +502,7 @@
         "variants": null,
         "past": {
           "en": "You told Emily about the vision",
-          "tr": "Emily'ye gördüğün kehaneti anlattın.",
+          "tr": "Emily'ye gördüğün kehaneti anlattın",
           "pl": "Opowiedziałeś Emily o wizji"
         }
       },
@@ -527,7 +527,7 @@
         "variants": null,
         "past": {
           "en": "You told Emily it was just a feeling, she didn’t believe you and never called",
-          "tr": "Emily'ye sadece içine doğduğunu söyledin. Sana inanmadı ve bir daha aramadı.",
+          "tr": "Emily'ye sadece içine doğduğunu söyledin. Sana inanmadı ve bir daha aramadı",
           "pl": "Powiedziałeś Emily, że to przeczucie, nie uwierzyła ci i nie zadzwoniła"
         }
       }
@@ -581,7 +581,7 @@
         "variants": null,
         "past": {
           "en": "You took the broken lift",
-          "tr": "Bakımda yazan asansöre bindin.",
+          "tr": "Bakımda yazan asansöre bindin",
           "pl": "Wsiadłeś do zepsutej windy"
         }
       },
@@ -610,7 +610,7 @@
         "variants": null,
         "past": {
           "en": "You took the office’s marble stairs",
-          "tr": "Ofisin mermer merdivenlerinden çıktın.",
+          "tr": "Ofisin mermer merdivenlerinden çıktın",
           "pl": "Wszedłeś po marmurowych schodach biura"
         }
       }
@@ -657,7 +657,7 @@
         "variants": null,
         "past": {
           "en": "You wore your ID card round your neck",
-          "tr": "Giriş kartını boynuna astın.",
+          "tr": "Giriş kartını boynuna astın",
           "pl": "Założyłeś kartę na szyję"
         }
       },
@@ -680,7 +680,7 @@
         "variants": null,
         "past": {
           "en": "You put the card in your pocket",
-          "tr": "Giriş kartını cebine koydun.",
+          "tr": "Giriş kartını cebine koydun",
           "pl": "Schowałeś kartę do kieszeni"
         }
       }
@@ -727,7 +727,7 @@
         "variants": null,
         "past": {
           "en": "You took the calming pills",
-          "tr": "Sakinleştiricini aldın.",
+          "tr": "Sakinleştiricini aldın",
           "pl": "Wziąłeś środek uspokajający"
         }
       },
@@ -750,7 +750,7 @@
         "variants": null,
         "past": {
           "en": "You didn’t take the pills",
-          "tr": "Sakinleştiriciyi almadın.",
+          "tr": "Sakinleştiriciyi almadın",
           "pl": "Nie wziąłeś środka uspokajającego"
         }
       }
@@ -799,7 +799,7 @@
         "variants": null,
         "past": {
           "en": "You promised to help the man in the grey suit with the boxes",
-          "tr": "Gri takımlı iş arkadaşına yardım etmeyi kabul ettin.",
+          "tr": "Gri takımlı iş arkadaşına yardım etmeyi kabul ettin",
           "pl": "Obiecałeś pomóc mężczyźnie w szarym garniturze z pudłami"
         }
       },
@@ -823,7 +823,7 @@
         "variants": null,
         "past": {
           "en": "You didn’t help the man in the grey suit",
-          "tr": "Gri takımlı iş arkadaşına yardım etmeyi reddettin.",
+          "tr": "Gri takımlı iş arkadaşına yardım etmeyi reddettin",
           "pl": "Nie pomogłeś mężczyźnie w szarym garniturze"
         }
       }
@@ -873,7 +873,7 @@
         "variants": null,
         "past": {
           "en": "You walked up the freshly washed stairs",
-          "tr": "Yeni yıkanmış merdivenlerden çıktın.",
+          "tr": "Yeni yıkanmış merdivenlerden çıktın",
           "pl": "Wszedłeś po świeżo umytych schodach"
         }
       },
@@ -896,7 +896,7 @@
         "variants": null,
         "past": {
           "en": "You took the lift",
-          "tr": "Asansöre bindin.",
+          "tr": "Asansöre bindin",
           "pl": "Wsiadłeś do windy"
         }
       }
@@ -960,7 +960,7 @@
         "variants": null,
         "past": {
           "en": "You climbed between balconies on the twelfth floor",
-          "tr": "On ikinci katta bir balkondan diğerine geçtin.",
+          "tr": "On ikinci katta bir balkondan diğerine geçtin",
           "pl": "Przeszedłeś między balkonami na dwunastym piętrze"
         }
       },
@@ -983,7 +983,7 @@
         "variants": null,
         "past": {
           "en": "You waited for the locksmith",
-          "tr": "Çilingirin gelmesini bekledin.",
+          "tr": "Çilingirin gelmesini bekledin",
           "pl": "Czekałeś na ślusarza"
         }
       }
@@ -1030,7 +1030,7 @@
         "variants": null,
         "past": {
           "en": "You left the loose railing as it was",
-          "tr": "Gevşek balkon korkuluğunu tamir etmeden bıraktın.",
+          "tr": "Gevşek balkon korkuluğunu tamir etmeden bıraktın",
           "pl": "Zostawiłeś chwiejną barierkę"
         }
       },
@@ -1054,7 +1054,7 @@
         "variants": null,
         "past": {
           "en": "You taped the railing and thought it was fixed",
-          "tr": "Korkuluğu bantladın ve sağlam olduğunu sandın.",
+          "tr": "Korkuluğu bantladın ve sağlam olduğunu sandın",
           "pl": "Okleiłeś barierkę i uznałeś, że jest naprawiona"
         }
       }
@@ -1100,7 +1100,7 @@
         "variants": null,
         "past": {
           "en": "You got in the lift with the boxes",
-          "tr": "Kolilerle birlikte asansöre bindin.",
+          "tr": "Kolilerle birlikte asansöre bindin",
           "pl": "Wsiadłeś z pudłami do windy"
         }
       },
@@ -1123,7 +1123,7 @@
         "variants": null,
         "past": {
           "en": "You carried the boxes down the stairs",
-          "tr": "Kolileri merdivenlerden taşımayı seçtin.",
+          "tr": "Kolileri merdivenlerden taşımayı seçtin",
           "pl": "Zniosłeś pudła schodami"
         }
       }
@@ -1170,7 +1170,7 @@
         "variants": null,
         "past": {
           "en": "You heated oil for an egg",
-          "tr": "Yumurta yapmak için yağı ocağa koydun.",
+          "tr": "Yumurta yapmak için yağı ocağa koydun",
           "pl": "Rozgrzałeś olej na jajko"
         }
       },
@@ -1193,7 +1193,7 @@
         "variants": null,
         "past": {
           "en": "You didn’t eat all day",
-          "tr": "Bütün gün aç kaldın.",
+          "tr": "Bütün gün aç kaldın",
           "pl": "Cały dzień nic nie jadłeś"
         }
       }
@@ -1249,7 +1249,7 @@
         "variants": null,
         "past": {
           "en": "You ran down to the fallen lift",
-          "tr": "Asansör kazasının olduğu yere koşup yardım etmeye çalıştın.",
+          "tr": "Asansör kazasının olduğu yere koşup yardım etmeye çalıştın",
           "pl": "Zbiegłeś do rozbitej windy"
         }
       },
@@ -1272,7 +1272,7 @@
         "variants": null,
         "past": {
           "en": "You called 112 from a distance",
-          "tr": "Kazaya yaklaşmadan 112'yi aradın.",
+          "tr": "Kazaya yaklaşmadan 112'yi aradın",
           "pl": "Zadzwoniłeś na 112 z daleka"
         }
       }
@@ -1319,7 +1319,7 @@
         "variants": null,
         "past": {
           "en": "You forgot the stove while talking to your mum",
-          "tr": "Annenle konuşurken ocağı açık unuttun.",
+          "tr": "Annenle konuşurken ocağı açık unuttun",
           "pl": "Rozmawiając z mamą, zapomniałeś o kuchence"
         }
       },
@@ -1342,7 +1342,7 @@
         "variants": null,
         "past": {
           "en": "You didn’t answer your mum’s call",
-          "tr": "Annenin telefonunu açmadan önce ocağı kapatmaya gittin.",
+          "tr": "Annenin telefonunu açmadan önce ocağı kapatmaya gittin",
           "pl": "Nie odebrałeś telefonu od mamy"
         }
       }
@@ -1386,7 +1386,7 @@
         "variants": null,
         "past": {
           "en": "You threw water on burning oil",
-          "tr": "Yanan yağın üzerine su döktün.",
+          "tr": "Yanan yağın üzerine su döktün",
           "pl": "Wylałeś wodę na płonący olej"
         }
       },
@@ -1409,7 +1409,7 @@
         "variants": null,
         "past": {
           "en": "You put a lid on the burning pan",
-          "tr": "Tavadaki yangını kapakla söndürdün.",
+          "tr": "Tavadaki yangını kapakla söndürdün",
           "pl": "Zdusiłeś ogień pokrywką"
         }
       }
@@ -1462,7 +1462,7 @@
         "variants": null,
         "past": {
           "en": "You leaned over the shredder and pushed the papers in fast",
-          "tr": "Kağıtları hızlıca öğütücüye verdin.",
+          "tr": "Kağıtları hızlıca öğütücüye verdin",
           "pl": "Pochyliłeś się nad niszczarką i szybko wpychałeś papiery"
         }
       },
@@ -1485,7 +1485,7 @@
         "variants": null,
         "past": {
           "en": "You left without doing what your boss asked",
-          "tr": "Patronun verdiği işi yapmadan ofisten ayrıldın.",
+          "tr": "Patronun verdiği işi yapmadan ofisten ayrıldın",
           "pl": "Wyszedłeś, nie robiąc tego, o co prosił szef"
         }
       }
@@ -1531,7 +1531,7 @@
         "variants": null,
         "past": {
           "en": "You slept and dreamed of the bridge",
-          "tr": "Uyudun ve rüyanda yine köprüyü gördün.",
+          "tr": "Uyudun ve rüyanda yine köprüyü gördün",
           "pl": "Spałeś i śnił ci się most"
         }
       },
@@ -1554,7 +1554,7 @@
         "variants": null,
         "past": {
           "en": "You didn’t sleep all day",
-          "tr": "Bütün gün uyanık kaldın.",
+          "tr": "Bütün gün uyanık kaldın",
           "pl": "Cały dzień nie spałeś"
         }
       }
@@ -1599,7 +1599,7 @@
         "variants": null,
         "past": {
           "en": "You climbed twelve floors on tired legs",
-          "tr": "Yorgun bacaklarınla on iki kat merdiven çıktın.",
+          "tr": "Yorgun bacaklarınla on iki kat merdiven çıktın",
           "pl": "Wszedłeś na dwunaste piętro na zmęczonych nogach"
         }
       },
@@ -1622,7 +1622,7 @@
         "variants": null,
         "past": {
           "en": "You took a lift again after seeing one fall",
-          "tr": "Bir asansörün düştüğünü gördükten sonra tekrar asansöre bindin.",
+          "tr": "Bir asansörün düştüğünü gördükten sonra tekrar asansöre bindin",
           "pl": "Po tym, co widziałeś, znowu wsiadłeś do windy"
         }
       }
@@ -1669,7 +1669,7 @@
         "variants": null,
         "past": {
           "en": "You climbed between balconies on the twelfth floor",
-          "tr": "On ikinci katta balkondan balkona geçtin.",
+          "tr": "On ikinci katta balkondan balkona geçtin",
           "pl": "Przeszedłeś między balkonami na dwunastym piętrze"
         }
       },
@@ -1692,7 +1692,7 @@
         "variants": null,
         "past": {
           "en": "You waited for the locksmith",
-          "tr": "Çilingirin gelmesini bekledin.",
+          "tr": "Çilingirin gelmesini bekledin",
           "pl": "Czekałeś na ślusarza"
         }
       }
@@ -1739,7 +1739,7 @@
         "variants": null,
         "past": {
           "en": "You left the loose railing as it was",
-          "tr": "Gevşek balkon korkuluğunu yine olduğu gibi bıraktın.",
+          "tr": "Gevşek balkon korkuluğunu yine olduğu gibi bıraktın",
           "pl": "Zostawiłeś chwiejną barierkę"
         }
       },
@@ -1763,7 +1763,7 @@
         "variants": null,
         "past": {
           "en": "You taped the railing and thought it was fixed",
-          "tr": "Korkuluğu bantladın ve sağlam olduğunu sandın.",
+          "tr": "Korkuluğu bantladın ve sağlam olduğunu sandın",
           "pl": "Okleiłeś barierkę i uznałeś, że jest naprawiona"
         }
       }
@@ -1829,7 +1829,7 @@
         "variants": null,
         "past": {
           "en": "You shut and locked every window",
-          "tr": "Bütün kapı ve pencereleri kapatıp kilitledin.",
+          "tr": "Bütün kapı ve pencereleri kapatıp kilitledin",
           "pl": "Zamknąłeś i zaryglowałeś wszystkie okna"
         }
       },
@@ -1852,7 +1852,7 @@
         "variants": null,
         "past": {
           "en": "You left the windows open with a storm coming",
-          "tr": "Fırtına yaklaşırken pencereleri açık bıraktın.",
+          "tr": "Fırtına yaklaşırken pencereleri açık bıraktın",
           "pl": "Zostawiłeś otwarte okna przed burzą"
         }
       }
@@ -1903,7 +1903,7 @@
         "variants": null,
         "past": {
           "en": "You took a long shower next to the gas heater",
-          "tr": "Şofben çalışırken uzun bir duş aldın.",
+          "tr": "Şofben çalışırken uzun bir duş aldın",
           "pl": "Wziąłeś długi prysznic przy piecyku gazowym"
         }
       },
@@ -1926,7 +1926,7 @@
         "variants": null,
         "past": {
           "en": "You put the heater right next to the sofa",
-          "tr": "Elektrikli ısıtıcıyı kanepenin yanına çektin.",
+          "tr": "Elektrikli ısıtıcıyı kanepenin yanına çektin",
           "pl": "Postawiłeś grzejnik tuż przy kanapie"
         }
       }
@@ -1985,7 +1985,7 @@
         "variants": null,
         "past": {
           "en": "You asked Emily to come over",
-          "tr": "Emily'yi yanına çağırdın.",
+          "tr": "Emily'yi yanına çağırdın",
           "pl": "Poprosiłeś Emily, żeby przyjechała"
         }
       },
@@ -2008,7 +2008,7 @@
         "variants": null,
         "past": {
           "en": "You kept Emily away",
-          "tr": "Emily'yi yanından uzak tuttun.",
+          "tr": "Emily'yi yanından uzak tuttun",
           "pl": "Trzymałeś Emily z daleka"
         }
       }
@@ -2053,7 +2053,7 @@
         "variants": null,
         "past": {
           "en": "You promised the police you’d come tomorrow",
-          "tr": "Polise ertesi gün ifade vereceğini söyledin.",
+          "tr": "Polise ertesi gün ifade vereceğini söyledin",
           "pl": "Obiecałeś policji, że przyjdziesz jutro"
         }
       },
@@ -2078,7 +2078,7 @@
         "variants": null,
         "past": {
           "en": "You hung up on the police",
-          "tr": "Polisin telefonunu yüzüne kapattın.",
+          "tr": "Polisin telefonunu yüzüne kapattın",
           "pl": "Rozłączyłeś się z policją"
         }
       }
@@ -2140,7 +2140,7 @@
         "variants": null,
         "past": {
           "en": "You reached for the fuse box in the dark",
-          "tr": "Karanlıkta sigorta kutusuna elini uzattın.",
+          "tr": "Karanlıkta sigorta kutusuna elini uzattın",
           "pl": "Sięgnąłeś po bezpiecznik w ciemności"
         }
       },
@@ -2165,7 +2165,7 @@
         "variants": null,
         "past": {
           "en": "You lit a candle",
-          "tr": "Elektrikler kesilince mum yaktın.",
+          "tr": "Elektrikler kesilince mum yaktın",
           "pl": "Zapaliłeś świeczkę"
         }
       }
@@ -2219,7 +2219,7 @@
         "variants": null,
         "past": {
           "en": "You listened to the whole passenger list",
-          "tr": "Yolcu listesinin tamamını dinledin.",
+          "tr": "Yolcu listesinin tamamını dinledin",
           "pl": "Wysłuchałeś całej listy pasażerów"
         }
       },
@@ -2244,7 +2244,7 @@
         "variants": null,
         "past": {
           "en": "You poured yourself a glass of wine",
-          "tr": "Kendine bir kadeh şarap doldurdun.",
+          "tr": "Kendine bir kadeh şarap doldurdun",
           "pl": "Nalałeś sobie kieliszek wina"
         }
       }
@@ -2291,7 +2291,7 @@
         "variants": null,
         "past": {
           "en": "You went out on the balcony with Emily",
-          "tr": "Emily'yle balkona çıktınız.",
+          "tr": "Emily'yle balkona çıktınız",
           "pl": "Wyszliście z Emily na balkon"
         }
       },
@@ -2316,7 +2316,7 @@
         "variants": null,
         "past": {
           "en": "You opened a bottle of wine with Emily",
-          "tr": "Emily'yle birlikte şarap içtiniz.",
+          "tr": "Emily'yle birlikte şarap içtiniz",
           "pl": "Otworzyliście z Emily wino"
         }
       }
@@ -2361,7 +2361,7 @@
         "variants": null,
         "past": {
           "en": "You asked your mum to come",
-          "tr": "Anneni gece yanına çağırdın.",
+          "tr": "Anneni gece yanına çağırdın",
           "pl": "Poprosiłeś mamę, żeby przyjechała"
         }
       },
@@ -2384,7 +2384,7 @@
         "variants": null,
         "past": {
           "en": "You told your mum you were fine",
-          "tr": "Annene iyi olduğunu söyleyip gelmemesini istedin.",
+          "tr": "Annene iyi olduğunu söyleyip gelmemesini istedin",
           "pl": "Powiedziałeś mamie, że wszystko dobrze"
         }
       }
@@ -2431,7 +2431,7 @@
         "variants": null,
         "past": {
           "en": "You took a second pill in the evening",
-          "tr": "Akşam ikinci sakinleştiricini de aldın.",
+          "tr": "Akşam ikinci sakinleştiricini de aldın",
           "pl": "Wieczorem wziąłeś drugą tabletkę"
         }
       },
@@ -2454,7 +2454,7 @@
         "variants": null,
         "past": {
           "en": "You skipped the second pill",
-          "tr": "İkinci hapı almadın.",
+          "tr": "İkinci hapı almadın",
           "pl": "Nie wziąłeś drugiej tabletki"
         }
       }
@@ -2521,7 +2521,7 @@
         "variants": null,
         "past": {
           "en": "You lay down on the sofa",
-          "tr": "Kanepede uyuyakaldın.",
+          "tr": "Kanepede uyuyakaldın",
           "pl": "Położyłeś się na kanapie"
         }
       },
@@ -2544,7 +2544,7 @@
         "variants": null,
         "past": {
           "en": "You washed your face to stay awake",
-          "tr": "Uyumamak için yüzünü yıkadın.",
+          "tr": "Uyumamak için yüzünü yıkadın",
           "pl": "Przemyłeś twarz, żeby nie zasnąć"
         }
       }
@@ -2602,7 +2602,7 @@
         "variants": null,
         "past": {
           "en": "You called Emily inside",
-          "tr": "Emily'yi korkuluktan uzaklaştırıp içeri çağırdın.",
+          "tr": "Emily'yi korkuluktan uzaklaştırıp içeri çağırdın",
           "pl": "Zawołałeś Emily do środka"
         }
       },
@@ -2624,7 +2624,7 @@
         "variants": null,
         "past": {
           "en": "You leaned on the railing to hug Emily",
-          "tr": "Emily'ye sarılmak için korkuluğa yaslandın.",
+          "tr": "Emily'ye sarılmak için korkuluğa yaslandın",
           "pl": "Oparłeś się o barierkę, żeby przytulić Emily"
         }
       }
@@ -2669,7 +2669,7 @@
         "variants": null,
         "past": {
           "en": "You opened the door",
-          "tr": "Kapıyı açtın.",
+          "tr": "Kapıyı açtın",
           "pl": "Otworzyłeś drzwi"
         }
       },
@@ -2699,7 +2699,7 @@
         "variants": null,
         "past": {
           "en": "You pushed the wardrobe against the door",
-          "tr": "Gardırobu kapının önüne dayadın.",
+          "tr": "Gardırobu kapının önüne dayadın",
           "pl": "Zastawiłeś drzwi szafą"
         }
       }
@@ -2760,7 +2760,7 @@
         "variants": null,
         "past": {
           "en": "You thought it was midnight and started celebrating",
-          "tr": "Gece yarısının geldiğini sanıp kutlamaya başladın.",
+          "tr": "Gece yarısının geldiğini sanıp kutlamaya başladın",
           "pl": "Myśląc, że jest północ, zacząłeś świętować"
         }
       },
@@ -2783,7 +2783,7 @@
         "variants": null,
         "past": {
           "en": "You counted the last five minutes second by second",
-          "tr": "Son beş dakikayı saniye saniye saydın.",
+          "tr": "Son beş dakikayı saniye saniye saydın",
           "pl": "Liczyłeś ostatnie pięć minut sekunda po sekundzie"
         }
       }

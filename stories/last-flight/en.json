@@ -24,7 +24,7 @@
       "right": {
         "label": "Say you feel sick, get off quietly",
         "past": "You got off the plane without telling anyone",
-        "after": "A flight attendant walks you to the door. Behind you, nobody moves."
+        "after": "A flight attendant walks you to the door. Behind you, nobody moves. At the door you look back. Daniel is still in 14B, biting his nails."
       }
     },
     "jetbridge": {
@@ -44,6 +44,9 @@
     "window": {
       "who": "The terminal window",
       "text": "The plane takes off. At the end of the runway, a flash, then fire. Everyone runs to the window.",
+      "variants": [
+        "The plane takes off. A flash at the end of the runway, then fire. Everyone runs to the window. Daniel is on that plane. You never warned him."
+      ],
       "left": {
         "label": "Film it on your phone",
         "past": "You filmed the burning plane and the video spread",

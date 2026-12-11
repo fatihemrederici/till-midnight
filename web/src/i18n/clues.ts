@@ -23,29 +23,29 @@ export const CLUES: Record<string, Text[]> = {
   "last-flight": [
     {
       en: "A shoelace dragging on the floor",
-      tr: "Yerde sürünen bir ayakkabı bağcığı",
+      tr: "Yerde sürüklenen bir ayakkabı bağcığı",
       pl: "Sznurowadło ciągnące się po podłodze",
     },
     {
       en: "A seatbelt that will not click",
-      tr: "Bir türlü takılmayan emniyet kemeri",
+      tr: "Bir türlü kapanmayan emniyet kemeri",
       pl: "Pas, który nie chce się zapiąć",
     },
     {
       en: "A warm room next to a boiler",
-      tr: "Kazan dairesinin yanında sıcak bir oda",
+      tr: "Kazan dairesinin yanındaki sıcak oda",
       pl: "Ciepły pokój obok kotłowni",
     },
   ],
   "new-years-eve": [
     {
       en: "Front steps with no salt",
-      tr: "Tuz dökülmemiş ön merdiven",
+      tr: "Ön merdivenlerde henüz tuz dökülmemiş olması",
       pl: "Schody bez soli",
     },
     {
       en: "Bottles stacked too high",
-      tr: "Fazla yükseğe dizilmiş şişeler",
+      tr: "Şampanya şişelerinin tehlikeli biçimde üst üste dizilmesi",
       pl: "Butelki ułożone za wysoko",
     },
     {

@@ -1,13 +1,13 @@
 {
   "title": "Geri Sayım",
   "vision": [
-    "Gece yarısı. Eski meydan tıklım tıklım.",
-    "Leo telefonuyla çekiyor. Maya elini tutuyor.",
+    "Gece yarısı. Eski şehir meydanı insanlarla dolup taşmış.",
+    "Leo telefonuyla video çekiyor. Maya elini tutuyor.",
     "“Üç! İki! Bir!”",
-    "Rampanın altında buz çatlıyor. Rampa devriliyor.",
-    "Roketler kalabalığa uçuyor. Maya’nın eli elinden kayıyor."
+    "Rampanın altındaki buz çatlıyor. Rampa devriliyor.",
+    "Roketler kalabalığa doğru savruluyor. Maya’nın eli elinden kayıp gidiyor."
   ],
-  "wake": "Gözlerini açıyorsun. 31 Aralık, 07:55. Alarm çalıyor, mutfakta Leo şarkı söylüyor. Bir şeyi biliyorsun: Maya gece yarısı o meydanda olmamalı.",
+  "wake": "Gözlerini açıyorsun. 31 Aralık, saat 07:55. Alarm çalıyor. Mutfaktan Leo’nun şarkı söylediği duyuluyor. Bir şeyi çok iyi biliyorsun: Maya bu gece yarısı o meydanda olmamalı.",
   "meters": {
     "mind": "Akıl",
     "body": "Sağlık"
@@ -15,642 +15,642 @@
   "cards": {
     "wake": {
       "who": "Telefonun",
-      "text": "31 Aralık. Her yılki gibi gece yarısı meydanda: sen, Leo ve Maya. Kafanda roketler hala kalabalığa uçuyor. İş 08:30’da.",
+      "text": "31 Aralık. Her yıl olduğu gibi bu geceyi de meydanda geçireceksiniz: sen, Leo ve Maya. Aklından o görüntüler gitmiyor. Roketler kalabalığın üzerine uçuyor. Saat 08:30’da işte olman gerekiyor.",
       "left": {
         "label": "Maya’ya hemen yaz",
-        "past": "Sabah Maya’ya vizyonu yazdın",
-        "after": "“Haha, şarabı erken mi açtın?” Sonra: “18:00’e kadar nöbetteyim. Gece meydanda görüşürüz!”"
+        "past": "Sabah Maya’ya gördüğün kehaneti anlattın",
+        "after": "“Hahaha, şarabı erkenden mi açtın?” diye cevap veriyor. Ardından bir mesaj daha geliyor: “Akşam 18:00’e kadar nöbetteyim. Gece meydanda görüşürüz!”"
       },
       "right": {
-        "label": "Rüyaydı, kalk",
-        "past": "Kendine bunun bir rüya olduğunu söyledin",
-        "after": "Telefonu bırakıyorsun. Ellerin hala titriyor."
+        "label": "Rüyaydı deyip yataktan kalk",
+        "past": "Kendini bunun sadece bir rüya olduğuna inandırmaya çalıştın",
+        "after": "Telefonu bırakıyorsun. Kendine bunun sadece bir rüya olduğunu söylüyorsun. Ama ellerin hala titriyor."
       }
     },
     "lights": {
       "who": "Leo",
-      "text": "Leo bir sandalyenin üstünde, balkon kapısına yılbaşı ışıkları asıyor. “Bodrumda eski bir uzatma kablosu buldum. Gayet çalışıyor!”",
+      "text": "Leo, bir sandalyenin üzerine çıkmış, balkon kapısının çevresine yılbaşı ışıkları asıyor. “Bodrumda eski bir uzatma kablosu buldum. Taş gibi çalışıyor!”",
       "left": {
-        "label": "Kullan, bedava",
+        "label": "Eski kabloyu kullan, bedavaya geldi",
         "past": "Leo’nun bodrumdan bulduğu eski kabloyu kullanmasına izin verdin",
-        "after": "Işıklar yanıyor. Mavi, kırmızı, mavi. Leo kendiyle gurur duyuyor."
+        "after": "Işıklar yanıyor. Mavi, kırmızı, mavi... Leo yaptığı işle gurur duyuyor."
       },
       "right": {
-        "label": "Televizyonun kablosunu al",
-        "past": "Işıklar için televizyonun kablosunu verdin",
-        "after": "“Akşama kadar televizyon yok mu? Çok sıkıcısın.” Ama ışıklar yanıyor."
+        "label": "Televizyonun kablosunu kullan",
+        "past": "Yılbaşı ışıkları için televizyonun kablosunu kullandın",
+        "after": "“Akşama kadar televizyon izleyemeyecek miyiz? Ne kadar sıkıcısın!” diye söyleniyor. Ama ışıklar yanıyor."
       }
     },
     "boots": {
       "who": "Kapının önü",
-      "text": "Kışlık botların dünden beri ıslak. Spor ayakkabıların ise kaloriferin yanında, kuru ve sıcak.",
+      "text": "Kışlık botların dünden beri ıslak. Spor ayakkabıların ise kaloriferin yanında, kupkuru duruyor.",
       "left": {
-        "label": "Islak botlar",
-        "past": "Islak botlarla çıktın",
-        "after": "Çorapların bir dakikada buz kesiyor."
+        "label": "Islak botlarını giy",
+        "past": "Islak botlarınla dışarı çıktın",
+        "after": "Daha kapıdan çıkar çıkmaz çorapların buz gibi oluyor. Ayak parmaklarını şimdiden hissetmemeye başladın."
       },
       "right": {
-        "label": "Kuru spor ayakkabılar",
-        "past": "Karda spor ayakkabıyla çıktın",
-        "after": "Sıcak ve kuru. İş yeri zaten beş dakika."
+        "label": "Kuru spor ayakkabılarını giy",
+        "past": "Karlı havada spor ayakkabıyla dışarı çıktın",
+        "after": "Ayakların sıcacık. Zaten iş yeri sadece beş dakika uzaklıkta."
       }
     },
     "salt": {
       "who": "Müdür Bay Grant",
-      "text": "“Bütün gece kar yağdı. Açmadan ön merdivene tuz dök.” Tuz üç kat aşağıda, bodrumda. Süpürge hemen yanında.",
+      "text": "Bay Grant seni yanına çağırıyor. “Bütün gece kar yağdı. Ön merdivenlere tuz dökmeden kapıları açmayalım. Tuz bodrumda, üç kat aşağıda. Süpürge de hemen yanında.”",
       "left": {
-        "label": "Bodrumdan tuz getir",
-        "past": "Bodrumdan tuz taşıyıp merdivene döktün",
-        "after": "Üç kat aşağı, sırtında 20 kiloluk çuvalla üç kat yukarı. Merdiven bembeyaz."
+        "label": "Bodrumdan tuzu getir",
+        "past": "Bodrumdan tuz getirip ön merdivenlere döktün",
+        "after": "Üç kat aşağı inip yirmi kiloluk çuvalı sırtlanıyorsun. Üç kat tekrar yukarı çıkıyorsun. Merdivenlere güzelce tuz serpiyorsun."
       },
       "right": {
-        "label": "Süpür, yeter",
-        "past": "Merdivene tuz dökmeyip sadece süpürdün",
-        "after": "Kar gidiyor. Basamaklar temiz ve simsiyah görünüyor."
+        "label": "Karı süpür, yeter",
+        "past": "Merdivenlere tuz dökmek yerine sadece süpürdün",
+        "after": "Karı temizliyorsun. Basamaklar artık tertemiz ve simsiyah görünüyor."
       }
     },
     "first-customer": {
       "who": "Ön kapı",
-      "text": "Kapılar açılıyor. Alışveriş arabalı yaşlı bir kadın ön merdivenin dibinde kalmış.",
+      "text": "Kapılar açılıyor. Alışveriş arabasını iten yaşlı bir kadın, ön merdivenlerin dibinde kalmış. Basamakları çıkmakta zorlanıyor.",
       "left": {
-        "label": "Koş, yardım et",
-        "past": "Bir müşteriye yardım için ön merdivenden koşarak indin",
-        "after": "Arabasını yukarı taşıyorsun. “Melek gibisin,” diyor.",
+        "label": "Koşup yardım et",
+        "past": "Bir müşteriye yardım etmek için ön merdivenlerden koştun",
+        "after": "Kadının arabasını alıp basamaklardan yukarı taşıyorsun. “Allah razı olsun, melek gibisin!” diyor.",
         "variants": [
-          "Ayağın süpürülmüş basamakta kayıyor. Botların son anda tutuyor."
+          "Süpürülmüş basamağa bastığın anda ayağın kayıyor. Son anda botların yere tutunuyor."
         ]
       },
       "right": {
-        "label": "Kapıdan el salla",
-        "past": "Kapıdan el salladın, merdiveni tek başına çıktı",
-        "after": "Yavaş yavaş çıkıyor. Arkasındaki kuyruk uzuyor. Bay Grant iç çekiyor."
+        "label": "Kapıdan el sallayarak yardım et",
+        "past": "Kapıdan el salladın, müşteriyi merdivenlerden tek başına çıkmaya bıraktın",
+        "after": "Kadın yavaş yavaş kendi başına çıkıyor. Arkasında bekleyen müşteri kuyruğu uzamaya başlıyor. Bay Grant derin bir iç çekiyor."
       }
     },
     "freezer-door": {
       "who": "Nina",
-      "text": "Nina: “Soğuk odanın kolu yine bozuk, içeriden açılmıyor. Kapıya bir kasa koydum.” Müdür açık kapılardan nefret eder.",
+      "text": "Nina yanına gelip şikayet etmeye başlıyor. “Soğuk odanın kapı kolu yine bozuldu. İçeriden açılmıyor. Kapının kapanmaması için önüne bir kasa koydum.” Bay Grant’in açık bırakılan kapılardan hiç hoşlanmadığını biliyorsun.",
       "left": {
-        "label": "Kasa kalsın",
-        "past": "Soğuk odanın kapısını kasayla açık tuttun",
-        "after": "Bay Grant beş dakika boyunca elektrik faturasından bahsediyor."
+        "label": "Kasayı kapının önünde bırak",
+        "past": "Soğuk odanın kapısını bir kasayla açık tuttun",
+        "after": "Bay Grant beş dakika boyunca sana elektrik faturasının ne kadar yüksek olduğundan bahsediyor."
       },
       "right": {
-        "label": "Kasayı kaldır",
-        "past": "Soğuk odanın kapısındaki kasayı kaldırdın",
-        "after": "Kapı ağır bir tıkla kapanıyor. Bay Grant sana başını sallıyor."
+        "label": "Kasayı kapının önünden kaldır",
+        "past": "Soğuk oda kapısının önündeki kasayı kaldırdın",
+        "after": "Kasa kalkar kalkmaz kapı ağır bir sesle kapanıyor. Bay Grant sana memnuniyetle başını sallıyor."
       }
     },
     "stack": {
       "who": "Şampanya reyonu",
-      "text": "Şampanya en üst rafa. Yüksek bir kule on dakika. Merdivenle sıra sıra bir saat.",
+      "text": "Şampanyalar en üst rafa dizilecek. Şişeleri üst üste koyup on dakikada dev bir kule yapabilirsin. Ya da merdivenle tek tek yerleştirirsin; bu yaklaşık bir saat sürer.",
       "left": {
-        "label": "Yüksek kule",
-        "past": "Şampanyaları en üst rafa kule gibi dizdin",
-        "after": "On dakikada iki yüz şişe. Altın rengi bir kule. Bay Grant fotoğrafını çekiyor."
+        "label": "Şişeleri üst üste diz, kule yap",
+        "past": "Şampanya şişelerini üst üste dizip yüksek bir kule yaptın",
+        "after": "On dakikada iki yüz şişeyi diziyorsun. Altın renginde dev bir kule ortaya çıkıyor. Bay Grant telefonuyla fotoğrafını çekiyor."
       },
       "right": {
-        "label": "Merdiven, sıra sıra",
-        "past": "Şampanyaları merdivenle sıra sıra dizdin",
-        "after": "Bir saat sürüyor. Bay Grant iki kez gelip “Daha bitmedi mi?” diye soruyor."
+        "label": "Merdiven kullan, tek tek yerleştir",
+        "past": "Şampanyaları merdiven kullanarak tek tek yerleştirdin",
+        "after": "İş neredeyse bir saat sürüyor. Bay Grant iki kez yanına gelip “Daha bitmedi mi?” diye soruyor."
       }
     },
     "break": {
       "who": "Mola odası",
-      "text": "On beş dakikalık molan. Masada müdürün bıraktığı çikolatalar var. Ayakların hala soğuk.",
+      "text": "On beş dakikalık molan başladı. Masada Bay Grant’in bıraktığı çikolatalar var. Ayakların hala soğuk.",
       "left": {
-        "label": "Otur, sıcak kahve iç",
+        "label": "Oturup sıcak bir kahve iç",
         "past": "Molada oturup kahve içtin",
-        "after": "Kahve ve üç çikolata. Parmaklarına kan geri geliyor."
+        "after": "Bir kahve ve üç çikolata... Parmakların yavaş yavaş ısınıyor. Sonunda kendine geliyorsun."
       },
       "right": {
-        "label": "Annenle konuş",
+        "label": "Anneni ara",
         "past": "Molada annenle konuştun",
-        "after": "Annen yeni yıl planlarını soruyor. Sesini duymak iyi geliyor."
+        "after": "Annen yeni yıl planlarını soruyor. Biraz sohbet ediyorsunuz. Sesini duymak iyi geliyor."
       }
     },
     "nina": {
       "who": "Nina",
-      "text": "“Çocuklar evde yalnız. Erken çıkabilir miyim? Soğuk odayı sen tek başına halledersin, değil mi?”",
+      "text": "Nina yanına geliyor. “Çocuklar evde yalnız. Bugün biraz erken çıksam olur mu? Soğuk oda işlerini tek başına halledersin, değil mi?”",
       "left": {
-        "label": "“Git, ben hallederim”",
-        "past": "Nina’yı erken eve gönderdin",
-        "after": "Sana sarılıyor. “Sana bir borcum var.” Bir dakika sonra montu askıda yok."
+        "label": "“Tabii, git. Ben hallederim.”",
+        "past": "Nina’yı işten erken çıkardın",
+        "after": "Nina sana sarılıyor. “Gerçekten çok sağ ol. Bunu unutmayacağım.” Bir dakika sonra montunun askıda olmadığını fark ediyorsun."
       },
       "right": {
-        "label": "“Kusura bakma, lazımsın”",
-        "past": "Nina’yı işte tuttun",
-        "after": "Kalıyor. Bir saat seninle konuşmuyor."
+        "label": "“Kusura bakma ama bugün sana ihtiyacımız var.”",
+        "past": "Nina’nın işte kalmasını istedin",
+        "after": "Nina gitmekten vazgeçiyor. Ama bütün gün seninle doğru düzgün konuşmuyor."
       }
     },
     "aisle": {
       "who": "Şampanya reyonu",
-      "text": "Küçük bir çocuk şampanya reyonunda koşuyor. Annesinin arabası rafa sertçe çarpıyor.",
+      "text": "Şampanya reyonunda küçük bir çocuk koşturuyor. Annesi alışveriş arabasını kontrol edemiyor ve araba hızla rafa çarpıyor.",
       "left": {
-        "label": "Koş, çocuğu tut",
-        "past": "Çocuğu tutmak için şampanya reyonuna koştun",
-        "after": "Çocuğu geri çekiyorsun. Hiçbir şey düşmüyor. Annesi teşekkür bile etmeden onu alıyor.",
+        "label": "Koşup çocuğu yakala",
+        "past": "Çocuğu kurtarmak için şampanya reyonuna koştun",
+        "after": "Çocuğu tam zamanında geri çekiyorsun. Hiçbir şişe düşmüyor. Annesi çocuğunu alıp teşekkür bile etmeden uzaklaşıyor.",
         "variants": [
-          "Nina montundan seni geri çekiyor. En üstteki şişe tam durduğun yerde parçalanıyor. “Bunu kim yaptı?”"
+          "Nina seni montundan tutup geriye çekiyor. Tam o sırada en üstteki şişe bulunduğun yere düşüp paramparça oluyor. “Bunları kim böyle dizdi?”"
         ]
       },
       "right": {
         "label": "“Dur!” diye bağır",
-        "past": "Reyonda çocuğa bağırdın",
-        "after": "Çocuk duruyor. Bütün market sana bakıyor.",
+        "past": "Reyondaki çocuğa bağırdın",
+        "after": "Çocuk olduğu yerde duruyor. Annesi şaşkınlıkla sana bakıyor. Reyondaki herkes de dönüp sana bakıyor.",
         "variants": [
-          "Çocuk duruyor. Araba duruyor. En tepede bir şişe sallanıyor, sonra duruyor."
+          "Çocuk duruyor. Alışveriş arabası da duruyor. En üstteki şişe bir an sallanıyor ama sonra yerinde kalıyor."
         ]
       }
     },
     "ice-bags": {
       "who": "Müdür Bay Grant",
-      "text": "“Son iş: bu buz torbaları soğuk odaya. Sonra 2 Ocak’a kadar kilitliyoruz.”",
+      "text": "Bay Grant son bir iş daha veriyor. “Şu buz torbalarını soğuk odaya taşı. Sonra 2 Ocak’a kadar kepenkleri kapatıyoruz.”",
       "left": {
-        "label": "İçeri taşı",
+        "label": "Buz torbalarını içeri taşı",
         "past": "Buz torbalarını soğuk odaya taşıdın",
-        "after": "Kasa kapıyı tutuyor. Bir dakikada dışarıdasın.",
+        "after": "Kapının önündeki kasa kapıyı açık tutuyor. Torbaları bırakıp bir dakika içinde dışarı çıkıyorsun.",
         "variants": [
-          "Kapı arkandan kapanıyor. Nina vuruşlarını duyup açıyor. “Kasayı sen kaldırdın, dahi.”"
+          "Kapı arkandan kapanıyor. İçeriden kapıya vurmaya başlıyorsun. Nina sesini duyup kapıyı açıyor. “Kasayı kaldıran sendin, değil mi? Dahi!”"
         ]
       },
       "right": {
-        "label": "Kapının önüne bırak",
-        "past": "Buz torbalarını soğuk odanın önüne bıraktın",
-        "after": "Bay Grant torbaları söylenerek kendisi taşıyor."
+        "label": "Torbaları kapının önüne bırak",
+        "past": "Buz torbalarını soğuk odanın önünde bıraktın",
+        "after": "Bay Grant homurdanarak torbaları kendisi taşımaya başlıyor."
       }
     },
     "gift": {
       "who": "Müdür Bay Grant",
-      "text": "Her çalışana altı şişe şampanyalık bir koli. “Mutlu yıllar. Ön kapıdan çıkın, arkayı kilitledim.”",
+      "text": "Bay Grant bütün çalışanları topluyor. Herkese altı şişe şampanya bulunan bir koli veriyor. “Mutlu yıllar! Kolilerinizi ön kapıdan çıkarın. Arka kapıyı çoktan kilitledim.”",
       "left": {
-        "label": "Koliyi taşı",
-        "past": "Şampanya kolisiyle ön merdivenden indin",
-        "after": "Ön merdivenden dikkatle iniyorsun. Altı şişe, eve doğru.",
+        "label": "Koliyi alıp eve götür",
+        "past": "Şampanya kolisini alıp ön merdivenlerden indin",
+        "after": "Ön merdivenlerden dikkatlice iniyorsun. Altı şişe şampanyayla eve doğru yola koyuluyorsun.",
         "variants": [
-          "İlk basamakta ayağın kayıyor. Botların tutunuyor, son anda."
+          "İlk basamakta ayağın kayıyor. Botların son anda yere tutunmanı sağlıyor."
         ]
       },
       "right": {
-        "label": "Çantana iki şişe koy",
-        "past": "Kolinin sadece iki şişesini aldın",
-        "after": "Hafif. Leo sana aptal diyecek."
+        "label": "Koliden iki şişe alıp çantana koy",
+        "past": "Şampanya kolisinden sadece iki şişe aldın",
+        "after": "Çok daha hafif. Leo eve geldiğinde sana cimri diye takılacak ama olsun."
       }
     },
     "tram": {
       "who": "Tramvay durağı",
-      "text": "Tramvay gecikmeli ve dolu. Yürürsen otuz dakika, yollar buz.",
+      "text": "Tramvay gecikmiş ve gelen araç ağzına kadar dolu. Eve yürümek yaklaşık otuz dakika sürer. Üstelik yollar buz tutmuş.",
       "left": {
-        "label": "Yürü",
-        "past": "Buzlu yollarda yürüdün",
-        "after": "Rüzgar suratına vuruyor. Burnunu hissetmiyorsun."
+        "label": "Yürüyerek git",
+        "past": "Buz tutmuş yollarda yürüdün",
+        "after": "Soğuk rüzgar yüzüne çarpıyor. Bir süre sonra burnunu bile hissetmemeye başlıyorsun."
       },
       "right": {
         "label": "Tramvayı bekle",
         "past": "Kalabalık tramvayı bekledin",
-        "after": "Yirmi dakika sonra tıklım tıklım bir tramvay. Biri kulağına bağırarak telefonla konuşuyor."
+        "after": "Yirmi dakika sonra nihayet bir tramvay geliyor. İçerisi tıklım tıklım. Yanındaki adam telefonda bağıra bağıra konuşuyor."
       }
     },
     "grapes": {
       "who": "Pazar",
-      "text": "Maya yazıyor: “Gece için üzüm!! Herkese 12, aile kuralı.” Büyük yeşiller yarı fiyatına. Küçük çekirdeksizler iki katı.",
+      "text": "Maya’dan mesaj: “Gece için üzüm almayı unutmayın!! Herkese 12 tane. Bizde aile geleneği 😄” Tezgahta iri yeşil üzümler yarı fiyatına. Küçük çekirdeksizler iki kat pahalı.",
       "left": {
-        "label": "Büyükler, yarı fiyat",
+        "label": "Büyük olanlardan al, hem ucuz",
         "past": "Gece yarısı için iri üzümler aldın",
-        "after": "Kocaman bir torba. Leo gece yarısından önce yarısını zaten yer."
+        "after": "Kocaman bir torba dolduruyorsun. Leo’nun yarısını gece yarısı gelmeden yiyeceğine eminsin."
       },
       "right": {
-        "label": "Küçük çekirdeksizler",
-        "past": "Pahalı, küçük üzümler aldın",
-        "after": "Kişi başı on iki minik üzüm. Satıcı sana deliymişsin gibi bakıyor."
+        "label": "Küçük, çekirdeksiz üzümleri al",
+        "past": "Daha pahalı olan küçük üzümleri aldın",
+        "after": "Herkes için on iki tane küçük üzüm seçiyorsun. Satıcı sana biraz tuhaf tuhaf bakıyor."
       }
     },
     "van": {
       "who": "Bir minibüs",
-      "text": "Minibüsten roket, dükkanın yarı fiyatına. Etiket yok, talimat yok. Leo telefonda: “Meydan için büyüklerden al!”",
+      "text": "Bir minibüsün arkasında roket satılıyor. Fiyatlar dükkanın yarısı ama kutularda marka da talimat da yok. Leo telefonda heyecanlı: “Meydana büyüklerinden al! Bu sene şöyle güzel bir gösteri yapalım!”",
       "left": {
         "label": "Minibüsten al",
-        "past": "Roketleri etiketsiz satan bir minibüsten aldın",
-        "after": "Ağır bir koli. Adam parayı iki kez sayıp hızla uzaklaşıyor."
+        "past": "Roketleri etiketsiz ürünler satan bir minibüsten aldın",
+        "after": "Ağır bir koli alıyorsun. Satıcı parayı iki kez sayıyor ve hemen ardından minibüse binip uzaklaşıyor."
       },
       "right": {
-        "label": "Uzun kuyruklu dükkan",
+        "label": "Kuyruktaki dükkana git",
         "past": "Roketleri dükkandan, kuyrukta bekleyerek aldın",
-        "after": "Kırk dakika kuyruk. Ama bunlar gerçek roketler, gerçek etiketli."
+        "after": "Neredeyse kırk dakika kuyrukta bekliyorsun. En azından aldığın roketlerin üzerinde marka ve kullanım talimatları var."
       }
     },
     "square-day": {
       "who": "Meydan",
-      "text": "Eve dönerken meydandan geçiyorsun. İşçiler havai fişek rampasını eski taşlara kuruyor. Taşlar buz tutmuş.",
+      "text": "Eve dönerken eski şehir meydanından geçiyorsun. İşçiler havai fişek gösterisi için rampayı kuruyor. Ancak rampanın ayakları buz tutmuş eski taşların üzerine yerleştirilmiş.",
       "left": {
-        "label": "Buzu söyle",
-        "past": "Meydandaki işçileri rampanın altındaki buz için uyardın",
-        "after": "Sana gülüyorlar. Ama biri yine de rampanın bir ayağının altına bir kum torbası koyuyor."
+        "label": "İşçileri buz konusunda uyar",
+        "past": "Meydandaki işçileri rampanın altındaki buz konusunda uyardın",
+        "after": "İşçiler sana gülüp geçiyor. Ama içlerinden biri yine de rampanın bir ayağının altına kum torbası koyuyor."
       },
       "right": {
-        "label": "Fotoğraf çek, yürü",
-        "past": "Rampanın fotoğrafını çekip yürüdün",
-        "after": "Güzel bir fotoğraf. Rampa, kar ve gri gökyüzü."
+        "label": "Bir fotoğraf çekip yoluna devam et",
+        "past": "Havai fişek rampasının fotoğrafını çekip yoluna devam ettin",
+        "after": "Güzel bir kare yakalıyorsun. Rampa, karla kaplı meydan ve gri gökyüzü..."
       }
     },
     "rest": {
-      "who": "Evin",
-      "text": "Evdesin. Leo gece için bira almaya çıkmış. Her şey başlamadan önce bir saatin var.",
+      "who": "Ev",
+      "text": "Eve dönüyorsun. Leo yılbaşı için bira almaya çıkmış. Gece başlamadan önce kendine ayırabileceğin bir saat var.",
       "left": {
         "label": "Bir saat uyu",
         "past": "Akşamüstü bir saat uyudun",
-        "after": "Kanepede, montunla uyuyakalıyorsun. Rüya yok."
+        "after": "Montunu bile çıkarmadan kanepede uyuyakalıyorsun. Bu kez rüyanda ne meydan var ne de roketler."
       },
       "right": {
-        "label": "Sıcak bir duş",
+        "label": "Sıcak bir duş al",
         "past": "Akşamüstü sıcak bir duş aldın",
-        "after": "Sıcak su sırtından akıyor. Bütün gün ilk defa kafan sessiz."
+        "after": "Sıcak su sırtından akıp gidiyor. Bütün gün ilk kez kafanın içi biraz olsun sessizleşiyor."
       }
     },
     "neighbor": {
       "who": "Bayan Moss",
-      "text": "Komşun ve köpeği Bisküvi: “Bu gece yokum. 23:30’da onu çıkarır mısın? Havai fişekten çok korkar.”",
+      "text": "Kapı komşun Bayan Moss, köpeği Bisküvi’yle birlikte kapında beliriyor. “Bu gece evde olmayacağım. Saat 23:30 gibi Bisküvi’yi dışarı çıkarabilir misin? Havai fişeklerden çok korkuyor zavallı.”",
       "left": {
-        "label": "“Tabii ki”",
-        "past": "Gece yarısından önce komşunun köpeğini çıkarmaya söz verdin",
-        "after": "“Bir meleksin.” Sana anahtarı ve bir paket köpek ödülü veriyor."
+        "label": "“Tabii, hiç sorun değil.”",
+        "past": "Gece yarısından önce komşunun köpeğini dışarı çıkarmaya söz verdin",
+        "after": "“Gerçekten melek gibisin!” Sana evin anahtarını ve bir paket köpek ödülünü veriyor."
       },
       "right": {
-        "label": "“Kusura bakmayın, planımız var”",
-        "past": "Komşuya köpeği çıkaramayacağını söyledin",
-        "after": "Köpeğe bakıyor. Köpek sana bakıyor."
+        "label": "“Kusura bakmayın, bu akşam planımız var.”",
+        "past": "Komşuna köpeğini dışarı çıkaramayacağını söyledin",
+        "after": "Bayan Moss önce sana, sonra Bisküvi’ye bakıyor. Bisküvi de gözlerini senden ayırmıyor."
       }
     },
     "maya": {
       "who": "Maya",
-      "text": "Maya hastaneden arıyor. “Meydan planı geçerli, değil mi? Ben saat onda hemşirelerle gidiyorum. Orada buluşuruz!”",
+      "text": "Maya hastaneden arıyor. “Bu akşamki plan hala geçerli, değil mi? Saat onda hemşirelerle birlikte çıkacağım. Meydanda buluşuruz!”",
       "left": {
-        "label": "Vizyonu anlat",
-        "past": "Maya’ya vizyonu anlattın, sana inanmadı",
-        "after": "Sessizlik. Sonra: “Biraz uyu sen. Ben yine de gidiyorum.”",
+        "label": "Gördüğün şeyi anlat",
+        "past": "Maya’ya kehaneti anlattın ama sana inanmadı",
+        "after": "Telefonun diğer ucunda sessizlik oluyor. Sonra Maya konuşuyor: “Sen biraz dinlen. Ama ben yine de gideceğim.”",
         "variants": [
-          "“Yine mi o rüya? Bak, bunu konuştuk. Ben gidiyorum.”"
+          "“Yine mi aynı rüya? Bak, bunu daha önce de konuştuk. Ben gidiyorum.”"
         ]
       },
       "right": {
-        "label": "“Plan değişti: bizde taco”",
-        "past": "Maya’yı meydan yerine taco için size çağırdın",
-        "after": "“Taco mu? ...Tamam, varım. Büyük ızgaramı getiririm. Bir de dilek fenerlerimi!”"
+        "label": "“Plan değişti. Bu akşam bizde taco yapıyoruz.”",
+        "past": "Maya’yı meydan yerine taco yemeye evinize çağırdın",
+        "after": "“Taco mu? Hmmm... Tamam, geliyorum! Büyük elektrikli ızgaramı da getiririm. Bir de dilek fenerlerimi!”"
       }
     },
     "rockets": {
       "who": "Leo",
-      "text": "Leo biralarla geliyor ve roket kolisine bakıyor. “Bunlar kaloriferin yanında duramaz. Balkona koyalım mı?”",
+      "text": "Leo elinde biralarla eve geliyor. Roket kolisini görünce durup sana bakıyor. “Bunları kaloriferin yanında bırakamayız. Balkona koysak mı?”",
       "left": {
-        "label": "Balkona, battaniyenin altına",
-        "past": "Roketleri balkonda battaniyenin altına koydun",
-        "after": "Leo koliyi eski bir battaniyeyle örtüyor. “Bebek gibi.”"
+        "label": "Balkona koy, üzerini battaniyeyle ört",
+        "past": "Roketleri balkona koyup üzerlerini battaniyeyle örttün",
+        "after": "Leo roket kolisini balkona taşıyıp eski bir battaniyeyle güzelce örtüyor. “Tamamdır. Bebekler gibi sıcacıklar.”"
       },
       "right": {
-        "label": "Küvete",
+        "label": "Küvete koy",
         "past": "Roketleri küvete koydun",
-        "after": "Leo bir dakika boyunca gülüyor. Sonra koliyi küvete koyuyor. Bu gece duş yok."
+        "after": "Leo bir dakika boyunca kahkahalarla gülüyor. Sonunda koliyi küvete yerleştiriyor. “Tamam, bu gece duş yok.”"
       }
     },
     "dinner": {
       "who": "Leo",
-      "text": "Bütün gün bir şey yemedin. Leo sosis kızartıyor. Ev ise misafir gelecek bir ev gibi değil.",
+      "text": "Bütün gün doğru düzgün bir şey yemedin. Leo mutfakta sosis kızartıyor. Ev ise birazdan misafir gelecekmiş gibi görünmüyor.",
       "left": {
-        "label": "Leo’yla ye",
-        "past": "Leo’yla sosis yedin",
-        "after": "Sosisler harika. Leo bir saat boyunca eski sevgilisini anlatıyor, sen sadece başını sallıyorsun."
+        "label": "Leo’yla oturup yemek ye",
+        "past": "Leo’yla birlikte sosis yedin",
+        "after": "Sosisler gerçekten güzel olmuş. Leo bir saat boyunca eski sevgilisini anlatıyor. Sen de arada başını sallayıp dinliyorsun."
       },
       "right": {
-        "label": "Evi topla",
-        "past": "Yemek yemeden evi topladın",
-        "after": "Bir saat temizlik. Ev pırıl pırıl ve kafan sakin."
+        "label": "Evi toparla",
+        "past": "Yemek yemeden evi temizledin",
+        "after": "Bir saat boyunca temizlik yapıyorsun. Evin her yeri pırıl pırıl oluyor. Kafanın da biraz toparlandığını hissediyorsun."
       }
     },
     "alarm": {
       "who": "Duman dedektörü",
-      "text": "Koridordaki duman dedektörü her dakika ötüyor: pil bitiyor. Leo elinde çatalla sandalyeye çıkmış.",
+      "text": "Koridordaki duman dedektörü dakikada bir ötüyor. Pili bitmek üzere. Leo elinde çatal, sandalyenin üzerine çıkmış durumda. “Şu ses insanı deli eder. Bir şey yapmamız lazım.”",
       "left": {
-        "label": "Pili çıkarsın",
+        "label": "Pili çıkarmasına izin ver",
         "past": "Leo’nun duman dedektörünün pilini çıkarmasına izin verdin",
-        "after": "Sessizlik. Leo pili televizyon kumandasına takıyor."
+        "after": "Sonunda sessizlik. Leo çıkardığı pili televizyon kumandasına takıyor."
       },
       "right": {
-        "label": "Pil almaya çık",
+        "label": "Yeni pil almaya git",
         "past": "Duman dedektörüne yeni pil aldın",
-        "after": "Gece marketi karda on dakika uzaklıkta. Bip sesi kesiliyor."
+        "after": "Gece açık olan markete gitmek için karlı havada on dakika yürümen gerekiyor. Ama en azından o sinir bozucu bip sesi kesiliyor."
       }
     },
     "chill": {
       "who": "Leo",
-      "text": "İşten getirdiğin şampanya sıcak. Leo: “Bir saat dondurucuda kalsın, mükemmel olur.”",
+      "text": "İşten getirdiğin şampanyalar hala sıcak. Leo bir süre şişelere bakıyor. “Bir saat dondurucuda bırakalım. Tam kıvamında soğurlar.”",
       "left": {
-        "label": "Dondurucu, alarm kur",
+        "label": "Dondurucuya koy, alarm kur",
         "past": "Şampanyaları dondurucuya koydun",
-        "after": "Leo şişeleri koyuyor. Sen telefonda alarm kuruyorsun. Leo müziği açıyor."
+        "after": "Leo şişeleri dondurucuya yerleştiriyor. Sen de bir saat sonrasına alarm kuruyorsun. Leo müziği açıp dans etmeye başlıyor."
       },
       "right": {
-        "label": "Balkonda kar kovası",
-        "past": "Şampanyayı balkonda kar kovasında soğuttun",
-        "after": "Kardan parmakların yanıyor. Şişeler beyaz bir kovada duruyor."
+        "label": "Balkonda kar dolu bir kovada soğut",
+        "past": "Şampanyaları balkonda kar dolu bir kovada soğuttun",
+        "after": "Kovayı karla doldururken parmakların uyuşuyor. Ama şişeler en azından güvenli bir şekilde soğumaya bırakılıyor."
       }
     },
     "tacos": {
       "who": "Maya",
-      "text": "Maya tortillalar için büyük elektrikli ızgarasını getirdi. Tek boş priz kanepenin arkasında: Leo’nun bodrumdan çıkardığı eski, ince kabloda.",
+      "text": "Maya elinde büyük elektrikli ızgarasıyla geliyor. Taco yapmak için hazırlıklara başlıyorsunuz. Ama mutfakta boşta olan tek priz, kanepenin arkasındaki eski uzatma kablosuna bağlı. Leo’nun bodrumdan bulduğu kablo.",
       "left": {
-        "label": "Oraya tak",
+        "label": "Izgarayı o prize tak",
         "past": "Maya’nın taco ızgarasını kanepenin arkasındaki eski kabloya taktın",
-        "after": "Tortillalar kabarıyor. Herkes mutlu.",
+        "after": "Tortillalar ızgarada pişmeye başlıyor. Herkes mutlu. Ev mis gibi yemek kokuyor.",
         "variants": [
-          "Eski kablo duman çıkarıyor. Alarm çığlık atıyor, Leo fişi çekiyor. Tacolar kurtuluyor."
+          "Eski kablodan duman çıkmaya başlıyor. Duman dedektörü çığlık atar gibi ötmeye başlıyor. Leo hemen fişi çekiyor. Neyse ki tacolar kurtuldu."
         ]
       },
       "right": {
-        "label": "Işıkları sök, ızgarayı oraya tak",
-        "past": "Taco ızgarası için yılbaşı ışıklarını söktün",
-        "after": "Balkon kararıyor. Leo’ya göre ev artık hastane gibi."
+        "label": "Yılbaşı ışıklarını çıkar, ızgarayı oraya tak",
+        "past": "Taco ızgarasını çalıştırmak için yılbaşı ışıklarını söktün",
+        "after": "Işıkları prizden çıkarınca balkon karanlığa gömülüyor. Leo etrafına bakıp “Ev artık hastane odasına döndü,” diye söyleniyor."
       },
       "variants": [
-        "Maya tortillalar için büyük elektrikli ızgarasını getirdi. Tek boş priz, televizyondan aldığın sağlam kabloda."
+        "Maya büyük elektrikli ızgarasını hazırlıyor. Kullanabileceğiniz tek boş priz, televizyonun kablosunu çıkardığın sağlam kabloya bağlı."
       ]
     },
     "lanterns": {
       "who": "Maya",
-      "text": "Maya çantasını açıyor: kağıt dilek fenerleri. “Her dilek için bir tane! Balkondan mı?”",
+      "text": "Maya çantasını açıp içinden kağıttan yapılmış dilek fenerlerini çıkarıyor. “Her dilek için bir tane! Ne dersiniz, balkondan mı uçuralım?”",
       "left": {
         "label": "Balkondan yak",
-        "past": "Dilek fenerini balkondan yaktın",
-        "after": "Fener çatıların üstüne yükseliyor. Maya bir dilek tutuyor ve sana söylemiyor."
+        "past": "Dilek fenerini balkondan uçurdun",
+        "after": "Fener yavaşça yükselip çatıların üzerinden süzülüyor. Maya gözlerini kapatıp bir dilek tutuyor. Ne dilediğini soruyorsun ama söylemiyor."
       },
       "right": {
-        "label": "Aşağıda, sokakta",
-        "past": "Dilek fenerini sokakta, terlikle yaktın",
-        "after": "Hepiniz terlikle aşağı iniyorsunuz. Fener binaların arasından yükseliyor."
+        "label": "Aşağı inip sokakta yak",
+        "past": "Dilek fenerini sokakta, terliklerle yaktın",
+        "after": "Hepiniz terliklerinizi giyip aşağı iniyorsunuz. Feneri yaktığınızda binaların arasından gökyüzüne doğru yükseliyor."
       }
     },
     "candles": {
       "who": "Leo",
-      "text": "Leo pencerenin önüne bir sıra mum dizmiş. Perdelerle çok güzel görünüyor. “Romantik, değil mi?”",
+      "text": "Leo pencerenin önüne bir sıra mum dizmiş. Perdelerin hemen yanında duruyorlar. Ortam gerçekten güzel görünüyor. “Romantik olmuş, değil mi?”",
       "left": {
-        "label": "Kalsın, çok güzel",
-        "past": "Mumları perdenin dibinde, pencerede bıraktın",
-        "after": "Oda sıcak ve altın rengi. Leo kendi fotoğrafını çekiyor."
+        "label": "Bırak, çok güzel görünüyor",
+        "past": "Mumları pencerenin önünde, perdelerin dibinde bıraktın",
+        "after": "Oda sıcacık ve mumların ışığı her yeri altın rengine boyuyor. Leo hemen telefonunu çıkarıp birkaç fotoğraf çekiyor."
       },
       "right": {
-        "label": "Masaya taşı",
-        "past": "Mumları pencereden masaya taşıdın",
-        "after": "“Sen tam bir ihtiyarsın,” diyor Leo. Mumlar masada da güzel."
+        "label": "Mumları masaya taşı",
+        "past": "Mumları pencerenin önünden alıp masaya taşıdın",
+        "after": "“Sen de tam bir ihtiyarsın,” diye gülüyor Leo. Mumları masaya koyuyorsunuz. Orada da gayet güzel görünüyorlar."
       }
     },
     "square-call": {
       "who": "Maya",
-      "text": "Maya meydandan bir fotoğraf atıyor, tam havai fişek rampasının dibinden: “Geeel!!!”",
+      "text": "Maya meydandan bir fotoğraf gönderiyor. Havai fişek rampasının hemen yanında durmuş. “Geç kaldınız, GEEEL!!!”",
       "left": {
         "label": "Meydana git",
         "past": "Gece yarısından önce meydana gittin",
-        "after": "Montunu alıyorsun. Leo roket kolisini kapıp peşinden koşuyor."
+        "after": "Montunu giyip kapıya yöneliyorsun. Leo da roket kolisini kaptığı gibi arkandan koşuyor."
       },
       "right": {
         "label": "Evde kal",
-        "past": "Evde kaldın",
-        "after": "Kapıyı kilitliyorsun. Telefonun ekranında Maya gülüyor."
+        "past": "Meydana gitmeyip evde kaldın",
+        "after": "Kapıyı kilitliyorsun. Telefonunun ekranında Maya’nın meydandan gönderdiği fotoğraf açık. Gülümseyerek sana bakıyor."
       },
       "variants": [
-        "Leo montunu giyiyor. “Hadi hepimiz meydana gidelim! Maya, gel!” Maya çoktan botlarını bağlıyor."
+        "Leo montunu giyiyor. “Hadi, hepimiz meydana gidelim! Maya, sen de gel!” Maya çoktan botlarını bağlamaya başlamış."
       ]
     },
     "square-night": {
       "who": "Meydan",
-      "text": "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Rampa buzun üstünde, tıpkı gördüğün gibi.",
+      "text": "Meydan insanlarla dolup taşmış. Maya en önde, havai fişek rampasının hemen yanında duruyor. Rampa buzun üzerine kurulmuş. Tıpkı rüyanda gördüğün gibi.",
       "left": {
-        "label": "Maya’yı kenara çek",
+        "label": "Maya’yı kalabalığın kenarına çek",
         "past": "Maya’yı kalabalığın kenarına çektin",
-        "after": "Kalabalığı dirseklerinle yarıyorsun. Maya söyleniyor ama geliyor."
+        "after": "İnsanların arasından dirseklerinle kendine yol açıyorsun. Maya biraz söyleniyor ama sonunda seninle geliyor."
       },
       "right": {
-        "label": "Önde, onunla kal",
-        "past": "Rampanın dibinde, en önde kaldın",
-        "after": "Manzara mükemmel. Maya sana sıcak şarap uzatıyor."
+        "label": "Ön tarafta kal, gösteriyi onunla izle",
+        "past": "Havai fişek rampasının dibinde, en önde kaldın",
+        "after": "Manzara gerçekten harika. Maya sana sıcak şarap uzatıyor. Gözleriniz gökyüzüne çevriliyor."
       },
       "variants": [
-        "Meydan tıklım tıklım. Maya en önde, rampanın dibinde. Bir ayağının altında kum torbası hala duruyor."
+        "Meydan yine kalabalık. Maya rampanın hemen yanında, en önde duruyor. Rampanın ayaklarından birinin altında ise hala o kum torbası var."
       ]
     },
     "biscuit": {
       "who": "Bisküvi",
-      "text": "Bisküvi’yi çıkardın. Biri erkenden bir roket patlatıyor. Bisküvi deli gibi tasmayı çekiyor.",
+      "text": "Komşunun köpeği Bisküvi’yi dışarı çıkardın. Tam o sırada birisi erkenden roket patlatıyor. Bisküvi korkuyla havlamaya başlıyor ve tasmasını çekiştiriyor.",
       "left": {
-        "label": "Sıkı tut",
-        "past": "Korkan köpeğin tasmasını sıkı tuttun",
-        "after": "Bisküvi seni buzun üstünde sürüklüyor, sonra bir arabanın altına saklanıyor. İkiniz de titriyorsunuz."
+        "label": "Tasmayı sıkıca tut",
+        "past": "Korkan köpeğin tasmasını sıkıca tuttun",
+        "after": "Bisküvi seni buzun üzerinde sürüklemeye başlıyor. Bir süre sonra yakındaki bir arabanın altına saklanıyor. İkiniz de korkudan titriyorsunuz."
       },
       "right": {
         "label": "Tasmayı bırak",
         "past": "Komşunun köpeğinin tasmasını bıraktın",
-        "after": "Bisküvi gökyüzüne havlayarak karanlığa koşuyor. Bayan Moss’a ne diyeceksin?"
+        "after": "Bisküvi bir anda fırlayıp karanlığa doğru koşuyor. Arkasından bakakalıyorsun. Bayan Moss’a şimdi ne diyeceksin?"
       }
     },
     "ice-drinks": {
       "who": "Leo",
-      "text": "Leo: “İçkiler için buz lazım! Dondurucuda.” Telefonunun alarmı üç saattir bir yastığın altında çalıyor.",
+      "text": "Leo mutfaktan sesleniyor: “İçecekler için buz lazım! Dondurucudaydı, değil mi?” Telefonunda kurduğun alarm üç saattir bir yastığın altında çalıyor.",
       "left": {
         "label": "Dondurucuyu aç",
         "past": "Gece yarısından önce dondurucuyu açtın",
-        "after": "Buz küpleri ve donmuş bezelye. Başka bir şey yok."
+        "after": "Dondurucuda birkaç buz küpü ve donmuş bezelyeden başka bir şey bulamıyorsun."
       },
       "right": {
-        "label": "Balkondan kar yeter",
-        "past": "İçkiler için balkondan kar aldın",
-        "after": "Kar biraz is tadında. Ama içkiler soğuk."
+        "label": "Balkondan biraz kar al",
+        "past": "İçecekleri soğutmak için balkondan kar aldın",
+        "after": "Balkondan bir avuç kar getiriyorsun. Biraz is kokusu geliyor ama içecekler en azından soğuk olacak."
       },
       "variants": [
-        "Leo: “İçkiler için buz lazım! Dondurucuda.” Leo bütün gece çok susamış."
+        "Leo yine mutfaktan sesleniyor: “İçecekler için buz lazım!” Bir süredir susamış, buz bulmak için etrafa bakınıyor."
       ]
     },
     "midnight-home": {
       "who": "Geri sayım",
-      "text": "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya indi. Üzümler elinde.",
+      "text": "Televizyonda geri sayım başlamış. “On! Dokuz!” Leo elinde roketlerle avluya iniyor. Üzümler senin elinde.",
       "left": {
-        "label": "Her saniyeye bir üzüm",
-        "past": "Gece yarısı üzümleri hızla yedin",
-        "after": "On iki üzüm, on iki dilek. Leo’nun ilk roketi yükseliyor.",
+        "label": "Her saniye bir üzüm ye",
+        "past": "Gece yarısı üzümlerini aceleyle yedin",
+        "after": "On iki üzüm, on iki dilek. Leo’nun ilk roketi gökyüzüne yükseliyor.",
         "variants": [
-          "Bir üzüm yanlış yere kaçıyor. Maya sırtına sertçe vuruyor, üzüm odanın öbür ucuna uçuyor. “Mutlu yıllar.”"
+          "Üzüm boğazına takılıyor. Maya hemen arkandan vuruyor. Üzüm odanın öbür ucuna fırlıyor. “Mutlu yıllar!” diye bağırıyor."
         ]
       },
       "right": {
         "label": "Pencereden Leo’yu izle",
-        "past": "Gece yarısı pencereden Leo’nun roketlerini izledin",
-        "after": "Yeşil, altın, kırmızı. Leo aşağıda sevinçten bağırıyor."
+        "past": "Gece yarısı pencereden Leo’nun havai fişeklerini izledin",
+        "after": "Yeşil, altın, kırmızı... Roketler gökyüzünü aydınlatıyor. Leo aşağıda sevinçten bağırıyor."
       },
       "variants": [
-        "Televizyonda geri sayım: “On! Dokuz!” Leo roketlerle avluya indi. Maya üzüm dağıtıyor: her saniyeye bir tane."
+        "Televizyonda geri sayım başlamış. “On! Dokuz!” Leo roketlerle avluya iniyor. Maya ise herkese üzüm dağıtıyor. Her saniye için bir tane."
       ]
     },
     "midnight-square": {
       "who": "Geri sayım",
-      "text": "“On! Dokuz!” Herkes kadehini kaldırıyor. Rampa buzun üstünde hafifçe sallanıyor.",
+      "text": "“On! Dokuz!” Herkes kadehini kaldırıyor. Meydanın ortasındaki rampa buzun üzerinde hafifçe sallanıyor.",
       "left": {
-        "label": "Kalabalıkla say",
-        "past": "Gece yarısı meydanda kalabalıkla saydın",
-        "after": "“Üç! İki! Bir!” Gökyüzü altın rengine dönüyor.",
+        "label": "Kalabalıkla birlikte geri say",
+        "past": "Gece yarısı meydanda kalabalıkla birlikte geri saydın",
+        "after": "“Üç! İki! Bir!” Gökyüzü bir anda altın rengine bürünüyor.",
         "variants": [
-          "Rampa kum torbasının üstünde sarsılıyor. Sonra duruyor. Başının üstünde gökyüzü altın rengine dönüyor."
+          "Rampa kum torbasının üzerinde bir kez daha sallanıyor. Birkaç saniye sonra duruyor. Başının üzerinde gökyüzü altın rengine dönüşüyor."
         ]
       },
       "right": {
-        "label": "Maya’yı al, yan sokağa koş",
-        "past": "Gece yarısı Maya’yı meydandan kaçırdın",
-        "after": "Maya sana bağırıyor. Botların buzu tutuyor. Arkanızda kalabalık “Bir!” diye bağırıyor."
+        "label": "Maya’yı alıp yan sokağa koş",
+        "past": "Gece yarısı Maya’yı meydandan uzaklaştırdın",
+        "after": "Maya sana ne olduğunu anlamaya çalışarak bağırıyor. Botların buzda kaymadan ilerliyor. Arkanızdaki kalabalık hep bir ağızdan “Bir!” diye bağırıyor."
       },
       "variants": [
-        "“On! Dokuz!” Kenarda herkes kendi roketini yakıyor. Leo minibüsten aldığınız koliyi banka koyup çakmağını çıkarıyor."
+        "“On! Dokuz!” Meydanın kenarında herkes kendi roketini yakmaya hazırlanıyor. Leo, minibüsten aldığınız roket kolisini bir bankın üzerine koyuyor ve çakmağını çıkarıyor."
       ]
     }
   },
   "endings": {
     "tower": {
       "title": "Şampanya Kulesi",
-      "text": "Araba rafa çarptı ve en tepedeki iki yüz şişe aşağı indi. Sen tam altındaydın. Seni geri çekecek Nina çoktan evdeydi.",
-      "hint": "Hızlı dizdin. Daha hızlı düştü.",
-      "omen": "En üst raf sallanıyor."
+      "text": "Bir alışveriş arabası rafa çarptı. En üstteki iki yüz şişe bir anda aşağı döküldü. Tam altlarında duruyordun. Seni son anda geri çekebilecek Nina ise çoktan eve gitmişti.",
+      "hint": "Hızlıca dizmiştin. Daha hızlı düştüler.",
+      "omen": "En üst raftaki şişeler sallanmaya başlıyor."
     },
     "closing": {
       "title": "Kapanış Saati",
-      "text": "Soğuk odanın kapısı arkandan tıkladı. Nina çoktan evde, çocuklarının yanındaydı. Market 2 Ocak’ta açılıyor.",
+      "text": "Kapı ağır bir sesle kapandı. İçeriden açılmıyordu. Nina çoktan eve gitmişti. Üstelik market 2 Ocak’a kadar kapalı kalacaktı. Dışarıda kimse yoktu.",
       "hint": "En azından buz torbaları doğru yerdeydi.",
-      "omen": "Soğuk odanın kapısı ağır."
+      "omen": "Soğuk odanın kapısı arkandan kapanıyor."
     },
     "steps": {
       "title": "Ön Merdiven",
-      "text": "Spor ayakkabıların, sadece süpürdüğün basamakta kaydı. Altı şişe ve sen birlikte düştünüz.",
-      "hint": "Tuz bütün gün bodrumdaydı.",
-      "omen": "Basamaklar ıslak görünüyor."
+      "text": "Sadece süpürdüğün merdivenlerde biriken ince buz tabakasını fark etmedin. Spor ayakkabıların zeminde kaydı. Elindeki altı şişelik koliyle birlikte basamaklardan aşağı yuvarlandın.",
+      "hint": "Tuz bütün gün bodrumda bekledi.",
+      "omen": "Basamaklar düşündüğünden daha kaygan."
     },
     "first-step": {
       "title": "İlk Müşteri",
-      "text": "Ayağında spor ayakkabı, basamaklar sadece süpürülmüş. Ona yardıma koştun. Ambulansı arayan o oldu.",
-      "hint": "Tuz üç kat aşağıdaydı. Botlar kapının yanındaydı.",
-      "omen": "Biri ön merdivende düşüyor."
+      "text": "Spor ayakkabılarınla, sadece süpürülmüş basamaklardan aşağı koşuyorsun. Kadına yardım etmek istiyorsun ama ayağın kayıyor. Ambulansı, yardımına koştuğun kadın arıyor.",
+      "hint": "Tuz üç kat aşağıdaydı. Kuru botların da kapının yanındaydı.",
+      "omen": "Biri ön merdivenlerde düşüyor."
     },
     "tacos": {
       "title": "Taco Gecesi",
-      "text": "Bodrumdan çıkan eski kablo, Maya’nın büyük ızgarasını kaldıramadı. Kanepenin arkasında ısındı, eridi ve kanepe tutuştu. Duman dedektörünün pili yoktu. Fark ettiğinizde oda dumanla dolmuştu.",
-      "hint": "Tacolar mükemmeldi.",
-      "omen": "Bir yerden sıcak plastik kokusu geliyor."
+      "text": "Bodrumdan çıkardığınız eski kablo, Maya’nın büyük elektrikli ızgarasını çalıştırmaya yetmedi. Kanepenin arkasında aşırı ısındı. Önce eridi, sonra kanepe tutuştu. Duman dedektörünün pili de yoktu. Yangını fark ettiğinizde oda çoktan dumanla dolmuştu.",
+      "hint": "Tacolar gerçekten çok güzeldi.",
+      "omen": "Bir yerlerden yanık plastik kokusu geliyor."
     },
     "lantern": {
       "title": "Dilek Feneri",
-      "text": "Rüzgar döndü ve fener balkona geri indi. Tam roketlerin üstündeki battaniyeye.",
-      "hint": "Her dilek yukarı gider. Bu geri döndü.",
-      "omen": "Rüzgar binaya doğru esiyor."
+      "text": "Biraz önce gökyüzüne yükselen dilek feneri geri dönüyor. Rüzgar onu doğrudan balkona taşıyor. Fener, roketlerin üzerindeki eski battaniyenin üzerine düşüyor.",
+      "hint": "Her dilek gökyüzüne yükselmez. Bazıları geri döner.",
+      "omen": "Rüzgar bir anda yön değiştiriyor."
     },
     "frozen": {
       "title": "Buz Gibi",
-      "text": "Dondurucuda dört saat. Şişe buz ve cam olmuştu. Kapıyı açınca üstüne düştü ve patladı.",
-      "hint": "“Bir saat,” demişti Leo.",
-      "omen": "Mutfakta bir şey çatırdıyor."
+      "text": "Şampanyaları dondurucuda dört saat unutmuştun. Şişeler buz gibi olmuş, içlerindeki sıvı donarak camı zorlamıştı. Dondurucuyu açtığında şişeler üzerine doğru devrildi ve paramparça oldu.",
+      "hint": "Leo sadece bir saat demişti.",
+      "omen": "Mutfaktan sert bir çatlama sesi geliyor."
     },
     "grapes": {
       "title": "On İki Üzüm",
-      "text": "Dördüncü üzüm yanlış yere kaçtı. Leo avludaydı ve televizyon çok yüksekti.",
-      "hint": "Sekiz dilek kullanılmadan kaldı.",
-      "omen": "Üzümler kocaman."
+      "text": "Dördüncü üzüm boğazına takılıyor. O sırada Leo avluda roketlerle uğraşıyor. Televizyonun sesi o kadar yüksek ki seni duymuyor.",
+      "hint": "Daha sekiz dileğin vardı.",
+      "omen": "Üzümler ağzına sığmayacak kadar büyük."
     },
     "courtyard": {
       "title": "Avlu",
-      "text": "Minibüsten alınan roketlerin talimatı yoktu. Leo’nun küçük rampası devrildi, tıpkı vizyonundaki gibi. Bir roket camdan içeri girdi.",
-      "hint": "Ölüm de yarı fiyatına geldi.",
-      "omen": "Roketlerin etiketi yok."
+      "text": "Minibüsten aldığın roketlerin ne kutusunda bir marka vardı ne de kullanma talimatı. Leo küçük rampayı hazırlamaya çalışırken her şey ters gidiyor. Rampa devriliyor. Tıpkı sabah gördüğün gibi. Bir roket savrulup camdan içeri giriyor.",
+      "hint": "Ölüm de yarı fiyatına gelmişti.",
+      "omen": "Roketlerin üzerinde hiçbir etiket yok."
     },
     "biscuit": {
       "title": "Bisküvi",
-      "text": "Bisküvi kaçtı. Spor ayakkabıların buzda tutmadı ve yol boş değildi.",
-      "hint": "Bisküvi iyi, sorduğun için teşekkürler.",
-      "omen": "Köpek titriyor."
+      "text": "Bisküvi elinden kurtulup kaçıyor. Peşinden koşmaya çalışıyorsun ama spor ayakkabıların buzda tutunamıyor. Tam o sırada yoldan bir araba geçiyor.",
+      "hint": "Bisküvi iyi. Sorduğun için teşekkürler.",
+      "omen": "Köpek korkudan titriyor."
     },
     "square": {
       "title": "Meydan",
-      "text": "Rampa buzun üstündeydi, tıpkı gördüğün gibi. İlk roketle birlikte devrildi.",
-      "hint": "Bu filmi zaten izlemiştin.",
-      "omen": "Rampa buzun üstünde duruyor."
+      "text": "Her şey sabah gördüğün gibi. Meydan kalabalık, Maya en önde ve rampa buzun üzerine kurulmuş. İlk roket ateşlendiğinde rampa yana doğru devriliyor. Kalabalık ne olduğunu anlamadan her şey birbirine giriyor.",
+      "hint": "Bu sahneyi daha önce izlemiştin.",
+      "omen": "Rampa buzun üzerinde sallanıyor."
     },
     "bench": {
       "title": "Bank",
-      "text": "Rampadan kaçtın, ama kenarda herkes kendi roketini yakıyordu. Minibüsten alınan roketin talimatı yoktu ve banktan yana devrildi.",
+      "text": "Rampadan uzaklaşmayı başardın. Ama meydanın kenarında herkes kendi roketini yakmaya başlamıştı. Leo da minibüsten aldığınız koliyi bankın üzerine koymuştu. Üzerinde hiçbir talimat olmayan roketlerden biri ateşleniyor. Koli bankın üzerinden yana doğru devriliyor.",
       "hint": "Kalabalıktan kaçtın. Leo’dan kaçamadın.",
-      "omen": "Leo’nun çakmağı yanıyor."
+      "omen": "Leo çakmağını yakıyor."
     },
     "draught": {
       "title": "Cereyan",
-      "text": "Balkon kapısını açtın. Rüzgar perdeyi tam mumların üstüne attı. Birkaç saniyede bütün pencere yanıyordu.",
-      "hint": "Romantikti. Kısa sürdü.",
-      "omen": "Perde kıpırdıyor."
+      "text": "Balkon kapısını açmıştın. İçeri dolan rüzgar perdeyi savurup mumların üzerine taşıyor. Birkaç saniye içinde pencerenin önü alev alıyor.",
+      "hint": "Romantik bir akşamdı. Pek uzun sürmedi.",
+      "omen": "Perde hafifçe hareket ediyor."
     },
     "crush": {
       "title": "Yan Sokak",
-      "text": "Buzda koşmaya başladın. Spor ayakkabıların kaydı ve kalabalık “Bir!” diye bağırırken üstünden geçti.",
-      "hint": "Kaçmak doğruydu. Ayakkabılar değildi.",
+      "text": "Maya’yı alıp yan sokağa koşmaya başladın. Ama spor ayakkabıların buzlu zeminde tutunamadı. Ayağın kaydı ve yere düştün. Arkandaki kalabalık gece yarısını kutlamak için bağırırken üzerinden geçmeye başladı.",
+      "hint": "Kaçmak doğru karardı. Ayakkabı seçimin değildi.",
       "omen": "Ayakların buzda kayıyor."
     },
     "panic-work": {
       "title": "Kasa Kuyruğu",
-      "text": "Kalabalık üstüne geldi, nefesin daraldı. Kasaya çarpıp yere yığıldın.",
-      "hint": "Yılbaşında herkes acelecidir. Sen en çok.",
-      "omen": "Kalbin çok hızlı atıyor."
+      "text": "Kalabalık giderek üzerine geliyor. Nefesin daralıyor, etrafındaki sesler birbirine karışıyor. Bir anda kontrolünü kaybedip kasanın üzerine çarpıyorsun. Ardından yere yığılıyorsun.",
+      "hint": "Yılbaşında herkes acele eder. Sen biraz fazla.",
+      "omen": "Kalbin göğsünü yumrukluyor."
     },
     "panic-street": {
       "title": "Kırmızı Işık",
-      "text": "Nefesin daraldı ve yola koştun. Tramvayın zilini duymadın.",
-      "hint": "Bazen en büyük tehlike kendi kafandır.",
+      "text": "Bir anda nefesin daralıyor. Kalabalıktan uzaklaşmak için kendini yola atıyorsun. Ama yaklaşan tramvayın zilini duyamıyorsun.",
+      "hint": "Bazen en büyük tehlike kendi korkularındır.",
       "omen": "Kalbin çok hızlı atıyor."
     },
     "panic-home": {
       "title": "Apartman Merdiveni",
-      "text": "Nefesin daraldı ve hava almak için merdivenlere koştun. Bir basamağı kaçırdın.",
-      "hint": "Yeni yıla bir basamak kalmıştı.",
-      "omen": "Kalbin çok hızlı atıyor."
+      "text": "Nefes alamadığını hissedince biraz hava almak için merdivenlere koşuyorsun. Basamakları hızla çıkarken bir tanesini kaçırıyorsun. Ayağın boşa basıyor.",
+      "hint": "Yeni yıla sadece bir basamak kalmıştı.",
+      "omen": "Kalbin göğsünü sıkıştırıyor."
     },
     "collapse-work": {
       "title": "Depo",
-      "text": "Başın döndü ve paletlerin arasına düştün. Bulduklarında market kapanmıştı.",
-      "hint": "Beden de bir yerde pes eder.",
+      "text": "Bir anda başın dönüyor. Dengen kayboluyor ve paletlerin arasına yığılıyorsun. Seni bulduklarında market çoktan kapanmıştı.",
+      "hint": "Bedenin de bir yere kadar dayanır.",
       "omen": "Bacakların titriyor."
     },
     "collapse-street": {
       "title": "Kar",
-      "text": "Bacakların artık seni taşımadı. Bir bankın yanına oturdun ve bir daha kalkmadın.",
-      "hint": "Kar yumuşaktı. Soğuk değildi.",
-      "omen": "Parmaklarını hissetmiyorsun."
+      "text": "Bacakların seni daha fazla taşıyamıyor. Bir bankın yanına oturup biraz dinlenmek istiyorsun. Ama soğuk giderek ağır basıyor. Bir daha ayağa kalkamıyorsun.",
+      "hint": "Kar yumuşaktı. Ama hava hiç de öyle değildi.",
+      "omen": "Parmaklarını artık hissetmiyorsun."
     },
     "collapse-home": {
       "title": "Banyo Zemini",
-      "text": "Başın döndü ve banyonun fayansına düştün.",
-      "hint": "Beden de bir yerde pes eder.",
+      "text": "Başın dönüyor. Ayakta kalmaya çalışıyorsun ama gücün tükenmiş. Dengen bozuluyor ve banyonun fayanslarına düşüyorsun.",
+      "hint": "Bedenin de bir yere kadar dayanır.",
       "omen": "Bacakların titriyor."
     },
     "sandbag": {
       "title": "Kum Torbası",
-      "text": "00:00. Rampa kum torbasının üstünde sarsılıyor ve duruyor. Maya yanağından öpüyor: “Mutlu yıllar, deli.” Kimse senin ne yaptığını bilmiyor.",
-      "hint": "Ölüm bu yıl bir torba kuma takıldı."
+      "text": "00:00. Rampa bir kez daha sallanıyor. Kum torbasının üzerine doğru eğiliyor ama sonra duruyor. Maya sana dönüp yanağından öpüyor. “Mutlu yıllar, deli!” Kimse ne yaptığını bilmiyor. Ama bu gece meydandaki herkes hayatta.",
+      "hint": "Ölüm bu yıl bir kum torbasına takıldı."
     },
     "edge": {
       "title": "Kalabalığın Kenarı",
-      "text": "00:00. Arkanızda rampa devriliyor ve meydan çığlık atıyor. Maya koluna sarılmış. O da gördü.",
-      "hint": "Bu sefer ikiniz."
+      "text": "00:00. Arkanızda rampa devriliyor. Meydan bir anda çığlıklarla doluyor. Maya koluna sımsıkı sarılıyor. Birbirinize bakıyorsunuz. O da ne olduğunu gördü. Bu gece ikiniz de kurtuldunuz.",
+      "hint": "Bu kez ikiniz birden."
     },
     "together": {
       "title": "On İki Dilek",
-      "text": "00:00. Maya yanında, ağzı üzüm dolu gülüyor. Televizyonda meydan duman ve siren içinde. O orada olacaktı.",
-      "hint": "Tacolar bir hayat kurtardı."
+      "text": "00:00. Maya yanında, ağzı üzümlerle dolu halde gülüyor. Televizyonda meydan görüntüleri var. Duman, sirenler, panik içindeki insanlar... Maya normalde tam da orada olacaktı. Bu gece evde kaldı. Şimdi ikiniz de hayattasınız.",
+      "hint": "Bu gece tacolar bir hayat kurtardı."
     },
     "video": {
       "title": "Video",
-      "text": "00:00. Maya meydandan bir video atıyor: Rampa bir kum torbasının üstünde sarsıldı ve durdu. Bunu sen yaptın. Asla bilmeyecek.",
-      "hint": "Kahramanlar genelde evde oturur."
+      "text": "00:00. Maya sana meydandan bir video gönderiyor. Görüntüde rampa bir kum torbasının üzerinde sallanıyor, sonra yerinde kalıyor. Bir felaketin eşiğinden dönmüşler. Bunu senin yaptığını asla öğrenmeyecek.",
+      "hint": "Kahramanlar bazen evde oturur."
     },
     "alone": {
       "title": "Yalnız",
-      "text": "00:00. Hayattasın. Televizyonda meydan duman içinde. Maya’yı arıyorsun, tekrar tekrar.",
+      "text": "00:00. Hayattasın. Televizyonda meydanın görüntüleri var. Her yer duman içinde. Siren sesleri birbirine karışıyor. Maya’yı arıyorsun. Cevap yok. Bir kez daha arıyorsun. Yine yok.",
       "hint": "Ölüm bu gece başka birini seçti."
     }
   }

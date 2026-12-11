@@ -24,7 +24,7 @@
       "right": {
         "label": "Udaj chorego, wysiądź po cichu",
         "past": "Wysiadłeś, nikomu nic nie mówiąc",
-        "after": "Stewardesa odprowadza cię do drzwi. Za tobą nikt się nie rusza."
+        "after": "Stewardesa odprowadza cię do drzwi. Za tobą nikt się nie rusza. W drzwiach odwracasz się. Daniel wciąż siedzi na 14B i obgryza paznokcie."
       }
     },
     "jetbridge": {
@@ -44,6 +44,9 @@
     "window": {
       "who": "Okno terminalu",
       "text": "Samolot startuje. Na końcu pasa błysk, potem ogień. Wszyscy biegną do szyby.",
+      "variants": [
+        "Samolot startuje. Na końcu pasa błysk, potem ogień. Wszyscy biegną do szyby. Daniel jest w tym samolocie. Nie powiedziałeś mu ani słowa."
+      ],
       "left": {
         "label": "Nagraj telefonem",
         "past": "Nagrałeś płonący samolot i film się rozszedł",

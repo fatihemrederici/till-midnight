@@ -118,7 +118,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Breaking news", tr: "Son dakika", pl: "Pilne" },
       text: {
         en: "Flight TM 214 on fire at the end of the runway. Airport closed.",
-        tr: "TM 214 seferi pistin sonunda alev aldı. Havalimanı kapatıldı.",
+        tr: "TM 214 sefer sayılı uçak pistin sonunda alev aldı. Havalimanında uçuşlar durduruldu.",
         pl: "Lot TM 214 płonie na końcu pasa. Lotnisko zamknięte.",
       },
     },
@@ -129,8 +129,19 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Airport", tr: "Havalimanı", pl: "Lotnisko" },
       text: {
         en: "Please stay calm. Escalators are overcrowded, use the stairs where possible.",
-        tr: "Lütfen sakin olun. Yürüyen merdivenler çok kalabalık, mümkünse merdiveni kullanın.",
+        tr: "Lütfen sakin olun. Yürüyen merdivenler çok kalabalık. Mümkünse normal merdivenleri kullanın.",
         pl: "Prosimy o spokój. Ruchome schody są przepełnione, korzystaj ze zwykłych schodów.",
+      },
+    },
+    {
+      card: "cafe",
+      when: { quiet: true },
+      kind: "message",
+      from: { en: "Unknown number", tr: "Bilinmeyen numara", pl: "Nieznany numer" },
+      text: {
+        en: "Hi, I'm Daniel's sister. You sat next to him on the plane. Did he say anything?",
+        tr: "Merhaba, ben Daniel’in kız kardeşi. Uçakta onun yanında oturuyormuşsunuz. Size bir şey söyledi mi?",
+        pl: "Dzień dobry, jestem siostrą Daniela. Siedzieliście obok siebie w samolocie. Czy coś mówił?",
       },
     },
     {
@@ -147,7 +158,7 @@ export const PINGS: Record<string, Ping[]> = {
     {
       card: "reception",
       kind: "missed",
-      from: { en: "Sister (14)", tr: "Kardeşim (14)", pl: "Siostra (14)" },
+      from: { en: "Sister (14)", tr: "Kız kardeşim (14)", pl: "Siostra (14)" },
     },
     {
       card: "charger",
@@ -155,7 +166,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Ms Lang", tr: "Bayan Lang", pl: "Pani Lang" },
       text: {
         en: "See you at 21:00! Please make sure your laptop is charged 🙂",
-        tr: "21:00'de görüşürüz! Lütfen bilgisayarınızın şarjlı olduğundan emin olun 🙂",
+        tr: "Bu akşam 21:00’de görüşürüz! Bilgisayarınızın şarjının dolu olduğundan emin olun lütfen 🙂",
         pl: "Do zobaczenia o 21:00! Prosimy, żeby laptop był naładowany 🙂",
       },
     },
@@ -166,7 +177,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Airport Hotel", tr: "Havalimanı Oteli", pl: "Hotel Lotniskowy" },
       text: {
         en: "Dear guest, boiler maintenance tonight. You may notice a smell. Thank you for your patience.",
-        tr: "Sayın misafirimiz, bu gece kazan bakımı var. Hafif bir koku olabilir. Anlayışınız için teşekkürler.",
+        tr: "Değerli misafirimiz, bu gece kazan dairesinde bakım çalışması yapılacaktır. Hafif bir koku hissedebilirsiniz. Anlayışınız için teşekkür ederiz.",
         pl: "Szanowny gościu, dziś w nocy serwis kotła. Możliwy zapach. Dziękujemy za cierpliwość.",
       },
     },
@@ -174,7 +185,7 @@ export const PINGS: Record<string, Ping[]> = {
       card: "dinner",
       when: { lied: true },
       kind: "missed",
-      from: { en: "Inspector Novak", tr: "Komiser Novak", pl: "Inspektor Novak" },
+      from: { en: "Inspector Novak", tr: "Müfettiş Novak", pl: "Inspektor Novak" },
     },
     {
       card: "bath",
@@ -182,7 +193,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Battery", tr: "Pil", pl: "Bateria" },
       text: {
         en: "8% battery left. Connect to a charger.",
-        tr: "%8 pil kaldı. Şarja takın.",
+        tr: "Telefonunun şarjı yüzde 8. Şarja takman gerekiyor.",
         pl: "Zostało 8% baterii. Podłącz ładowarkę.",
       },
     },
@@ -190,10 +201,10 @@ export const PINGS: Record<string, Ping[]> = {
       card: "sleep",
       when: { called: true },
       kind: "message",
-      from: { en: "Sister", tr: "Kardeşim", pl: "Siostra" },
+      from: { en: "Sister", tr: "Kız kardeşim", pl: "Siostra" },
       text: {
         en: "sleep well. please take the train tomorrow ❤️",
-        tr: "iyi uykular. yarın lütfen trenle gel ❤️",
+        tr: "iyi geceler. yarın lütfen trenle gel ❤️",
         pl: "śpij dobrze. jutro proszę, wróć pociągiem ❤️",
       },
     },
@@ -205,7 +216,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Maya", tr: "Maya", pl: "Maya" },
       text: {
         en: "SQUARE AT MIDNIGHT 🎆🎆 don't be late this year",
-        tr: "GECE YARISI MEYDANDA 🎆🎆 bu sene geç kalma",
+        tr: "GECE YARISI MEYDANDA 🎆🎆 Bu sene sakın geç kalma!",
         pl: "O PÓŁNOCY NA RYNKU 🎆🎆 w tym roku się nie spóźnij",
       },
     },
@@ -216,7 +227,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Weather", tr: "Hava durumu", pl: "Pogoda" },
       text: {
         en: "−12°C tonight. Black ice on roads, stairs and squares. Walk carefully.",
-        tr: "Bu gece −12°C. Yollarda, merdivenlerde ve meydanlarda gizli buzlanma. Dikkatli yürüyün.",
+        tr: "Bu gece hava -12°C’ye kadar düşecek. Yollarda, merdivenlerde ve meydanlarda gizli buzlanma bekleniyor. Dikkatli olun.",
         pl: "Dziś w nocy −12°C. Gołoledź na drogach, schodach i placach. Uważaj.",
       },
     },
@@ -228,7 +239,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Nina", tr: "Nina", pl: "Nina" },
       text: {
         en: "thank you!!! remember the handle is broken, keep the crate in the door 🙏",
-        tr: "teşekkürler!!! kolu bozuk unutma, kasa kapıda kalsın 🙏",
+        tr: "Çok teşekkürler!!! Kapı kolunun bozuk olduğunu unutma, kasa kapının önünde kalsın 🙏",
         pl: "dziękuję!!! pamiętaj, klamka jest zepsuta, zostaw skrzynkę w drzwiach 🙏",
       },
     },
@@ -238,7 +249,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "City news", tr: "Şehir haberleri", pl: "Wiadomości miejskie" },
       text: {
         en: "Fireworks rack goes up on the Old Town square. The show starts at midnight.",
-        tr: "Eski şehir meydanına havai fişek rampası kuruluyor. Gösteri gece yarısı başlıyor.",
+        tr: "Eski şehir meydanında yılbaşı gösterisi için hazırlıklar sürüyor. Havai fişek gösterisi gece yarısı başlayacak.",
         pl: "Na Rynku Starego Miasta stawiają wyrzutnię fajerwerków. Pokaz o północy.",
       },
     },
@@ -255,7 +266,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Mrs Moss", tr: "Bayan Moss", pl: "Pani Moss" },
       text: {
         en: "Biscuit's lead is on the hook. Hold it tight, he pulls when he's scared! 🐶",
-        tr: "Biscuit'in tasması askıda. Sıkı tutun, korkunca çekiyor! 🐶",
+        tr: "Bisküvi’nin tasması askıda. Korkunca çok sert çekiyor, sıkıca tutmayı unutma! 🐶",
         pl: "Smycz Biscuita wisi na haczyku. Trzymaj mocno, ciągnie, kiedy się boi! 🐶",
       },
     },
@@ -266,7 +277,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Fire service", tr: "İtfaiye", pl: "Straż pożarna" },
       text: {
         en: "Most New Year's Eve house fires start with candles near curtains.",
-        tr: "Yılbaşı gecesi ev yangınlarının çoğu perdeye yakın mumlarla başlıyor.",
+        tr: "Yılbaşı gecesi evlerde çıkan yangınların önemli bir kısmı, perdelerin yakınında bırakılan mumlardan kaynaklanıyor.",
         pl: "Większość sylwestrowych pożarów zaczyna się od świec przy zasłonach.",
       },
     },
@@ -278,7 +289,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "Leo", tr: "Leo", pl: "Leo" },
       text: {
         en: "the rockets are fine on the balcony right? 😅",
-        tr: "roketler balkonda sorun olmaz di mi? 😅",
+        tr: "Roketler balkonda dursa bir şey olmaz, değil mi? 😅",
         pl: "rakiety mogą zostać na balkonie, nie? 😅",
       },
     },
@@ -289,7 +300,7 @@ export const PINGS: Record<string, Ping[]> = {
       from: { en: "City police", tr: "Emniyet", pl: "Policja" },
       text: {
         en: "Old Town square: please keep away from the fireworks rack.",
-        tr: "Eski şehir meydanı: Lütfen havai fişek rampasından uzak durun.",
+        tr: "Eski şehir meydanındaki havai fişek gösterisini izleyen vatandaşlarımızın rampadan uzak durmaları önemle rica olunur.",
         pl: "Rynek: prosimy trzymać się z dala od wyrzutni fajerwerków.",
       },
     },
