@@ -1,7 +1,6 @@
 // The countdown on a critical card: a red line burns down along the bottom of the screen while a
 // clock ticks, faster at the end. When it runs out, the card goes the way panic would take it.
 import { useEffect, useState } from "react";
-import { heartbeatNow, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
 import type { Timer } from "../game/timers";
@@ -26,13 +25,9 @@ export function Countdown({
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
-    const before = heartbeatNow();
     const timers: number[] = [];
     const at = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
-    at(GRACE_MS, () => {
-      setRunning(true);
-      setHeartbeat(620);
-    });
+    at(GRACE_MS, () => setRunning(true));
     for (let second = 0; second < timer.seconds; second++) {
       const start = GRACE_MS + second * 1000;
       const remaining = timer.seconds - second;
@@ -43,7 +38,6 @@ export function Countdown({
       });
       // In the last seconds the clock ticks twice as fast.
       if (remaining <= HURRY_S) at(start + 500, () => sfx.clockTick(second % 2 !== 0, true));
-      if (remaining === HURRY_S) at(start, () => setHeartbeat(380));
     }
     at(GRACE_MS + timer.seconds * 1000, () => {
       setLeft(0);
@@ -52,7 +46,6 @@ export function Countdown({
     });
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
-      setHeartbeat(before);
     };
     // A new countdown for every card; onTimeout belongs to that card.
     // eslint-disable-next-line react-hooks/exhaustive-deps

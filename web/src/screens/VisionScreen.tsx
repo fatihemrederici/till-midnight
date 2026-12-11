@@ -32,10 +32,10 @@ export function VisionScreen({
   const clues = CLUES[story.id] ?? [];
   const duration = lineDuration(line);
 
-  // Loud drone and a racing heart; every frame of the vision is loaded before it is needed.
+  // A loud drone; every frame of the vision is loaded before it is needed.
   useEffect(() => {
     setDrone(0.28);
-    setHeartbeat(620);
+    setHeartbeat(0);
     story.vision.forEach((_, i) => (new Image().src = visionPhoto(story.id, i)));
     new Image().src = cardPhoto(story.id, story.cards[0]);
     return () => setHeartbeat(0);

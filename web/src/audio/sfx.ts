@@ -26,9 +26,15 @@ function warm() {
 
 // A recording played the way a person would: never twice exactly the same. Each time it is a
 // little faster or slower and a little louder or softer.
-function real(name: (typeof RECORDED)[number], volume: number, made: () => void, spread = 0.06) {
+function real(
+  name: (typeof RECORDED)[number],
+  volume: number,
+  made: () => void,
+  spread = 0.06,
+  base = 1,
+) {
   warm();
-  const rate = 1 + (Math.random() * 2 - 1) * spread;
+  const rate = base * (1 + (Math.random() * 2 - 1) * spread);
   const loudness = volume * (0.88 + Math.random() * 0.24);
   if (!playNow(recordedUrl(name), loudness, rate)) made();
 }
@@ -145,6 +151,15 @@ export const sfx = {
     tone(180, 45, 0.35, 0.5, "sawtooth");
     noise(0.2, 0.25, 600);
   },
+  // Time slowing down in a vision: the clock, deeper and further away with every tick.
+  slowTick: (beat: number) =>
+    real(
+      beat % 2 === 0 ? "clock-tick" : "clock-tock",
+      Math.max(0.25, 0.7 - beat * 0.05),
+      () => tone(900 - beat * 40, 500, 0.06, 0.06, "triangle"),
+      0,
+      Math.max(0.42, 0.75 - beat * 0.04),
+    ),
   // A rubber stamp hitting paper.
   stamp: () => {
     tone(150, 60, 0.12, 0.55);

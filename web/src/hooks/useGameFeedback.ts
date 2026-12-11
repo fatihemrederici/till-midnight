@@ -15,12 +15,12 @@ function dangerOf(lowest: number): Danger {
 
 // The trap sound comes after the clock tick.
 const TRAP_DELAY_MS = 650;
-// Sounds by danger.
-const HEARTBEAT_MS = { none: 0, low: 1150, high: 640 };
+// Sounds by danger. The heart is heard only when a meter is at its last point, so it means something.
+const HEARTBEAT_MS = { none: 0, low: 0, high: 680 };
 const DRONE_LEVEL = { none: 0.06, low: 0.1, high: 0.16 };
 
 // Sounds that let the player feel the state: heartbeat, hum, hits.
-// late: the last hour. Tension rises even when the meters are fine.
+// late: the last hour. The hum rises even when the meters are fine.
 export function useGameFeedback(story: Story, state: GameState, cardId: string, late: boolean) {
   // The lowest meter.
   const lowest = Math.min(...story.meters.map((meter) => state.meters[meter.id]));
@@ -32,9 +32,9 @@ export function useGameFeedback(story: Story, state: GameState, cardId: string, 
   // Meters that just dropped. The counter restarts the animation when the same meter drops twice in a row.
   const [hit, setHit] = useState({ ids: [] as string[], count: 0 });
 
-  // Heartbeat and hum by danger. In the last hour the heart beats even when calm, and the hum rises.
+  // Heartbeat and hum by danger. In the last hour the hum rises.
   useEffect(() => {
-    setHeartbeat(HEARTBEAT_MS[late && danger === "none" ? "low" : danger]);
+    setHeartbeat(HEARTBEAT_MS[danger]);
     setDrone(DRONE_LEVEL[danger] + (late ? 0.05 : 0));
     return () => setHeartbeat(0);
   }, [danger, late]);

@@ -60,14 +60,26 @@ export function NearMiss({
   const awake = step >= cuts.length;
   const cut = step >= 0 && !awake ? cuts[step] : null;
 
-  // The heart races from the start and goes back to how it was at the end.
+  // Time slows down: the heart goes quiet, and a clock ticks slower and deeper until the vision
+  // ends. At the end everything goes back to how it was.
   useEffect(() => {
     const before = heartbeatNow();
-    setHeartbeat(430);
+    setHeartbeat(0);
     sfx.foresee();
     vibrate([30, 60, 30]);
     cuts.forEach((item) => (new Image().src = item.photo));
-    return () => setHeartbeat(before);
+    let beat = 0;
+    let timer = 0;
+    const tick = () => {
+      sfx.slowTick(beat);
+      beat += 1;
+      timer = window.setTimeout(tick, Math.min(1800, 700 + beat * 160));
+    };
+    timer = window.setTimeout(tick, 500);
+    return () => {
+      window.clearTimeout(timer);
+      setHeartbeat(before);
+    };
     // Only when it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -88,7 +100,6 @@ export function NearMiss({
     } else {
       // Waking up: a gasp, the stamp, a long breath out, and back to the day.
       sfx.gasp();
-      setHeartbeat(900);
       later(1100, () => {
         sfx.stamp();
         vibrate(35);
