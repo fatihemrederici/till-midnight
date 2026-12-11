@@ -1,4 +1,9 @@
+import { loadSample, loopInto, playNow } from "./samples";
 import { engine, tone, whenReady } from "./synth";
+
+// The recorded heartbeat and drone. Until they load, the ones made in code play.
+const HEARTBEAT = "/audio/sfx/heartbeat.mp3";
+const DRONE = "/audio/sfx/drone.mp3";
 
 // Ambient sound volume.
 let droneGain: GainNode | null = null;
@@ -27,12 +32,22 @@ whenReady((context, output) => {
   filter.connect(droneGain);
   droneGain.connect(output);
   // Two close frequencies make a slow beat.
-  [55, 55.7].forEach((frequency) => {
+  const oscillators = [55, 55.7].map((frequency) => {
     const oscillator = context.createOscillator();
     oscillator.type = "sawtooth";
     oscillator.frequency.value = frequency;
     oscillator.connect(filter);
     oscillator.start();
+    return oscillator;
+  });
+  // When the recorded drone has loaded, it takes over from the one made in code.
+  void loadSample(HEARTBEAT);
+  void loadSample(DRONE).then((buffer) => {
+    if (!buffer || !droneGain) return;
+    const recorded = context.createGain();
+    recorded.gain.value = 0.6;
+    recorded.connect(droneGain);
+    if (loopInto(DRONE, recorded)) oscillators.forEach((oscillator) => oscillator.stop());
   });
 });
 
@@ -61,8 +76,12 @@ export function setHeartbeat(interval: number): void {
   if (interval <= 0) return;
   // Double beat: lub-dub.
   const beat = () => {
-    tone(60, 38, 0.13, 0.55);
-    tone(52, 34, 0.15, 0.4, "sine", 0.18);
+    // A racing heart has no time for the whole beat: it is cut to fit before the next one.
+    const length = Math.min(0.74, (interval / 1000) * 0.9);
+    if (!playNow(HEARTBEAT, 0.75, 0.97 + Math.random() * 0.06, length)) {
+      tone(60, 38, 0.13, 0.55);
+      tone(52, 34, 0.15, 0.4, "sine", 0.18);
+    }
     // The screen pulses even when sound is off.
     beatListeners.forEach((listener) => listener());
   };

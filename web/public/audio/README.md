@@ -12,16 +12,28 @@ The game plays these files in a loop and fades between them. A missing file stay
 | `ambience/home.mp3`      | Cards at home until 19:00                        |
 | `ambience/home-rain.mp3` | Cards at home after 19:00, when the storm starts |
 
-The four ambience loops are synthesized by `scripts/make-ambience.py` (NumPy and SciPy: filtered noise, hum, passing cars, rain and one far thunder), then levelled with ffmpeg `loudnorm`: street −22, work −26, home −30 and home-rain −21 LUFS. A real recording can replace any of them under the same name.
+`street`, `work` and `home-rain` are real recordings from Pixabay (Pixabay Content License), cut into seamless loops and levelled with ffmpeg `loudnorm`: street −22, work −26 and home-rain −21 LUFS. `home` is still synthesized by `scripts/make-ambience.py` (filtered noise and a fridge hum, −30 LUFS) until a recording replaces it under the same name.
 
 Use MP3 files without vocals. Before adding a track, level it and make its end blend into its start so the loop has no seam (the tracks here were made with ffmpeg `loudnorm` and a 3 second `acrossfade` from the end into the start).
 
 ## Sound effects
 
-These play once, not in a loop.
+Most short sounds are real recordings from Pixabay (Pixabay Content License). Each one is cut from its first hit, peaked at −1 dBFS and played a little faster or slower and louder or softer every time, so no sound repeats exactly. The code sets each one's volume. If a file is missing, or has not loaded yet, the game plays the sound it makes in code instead, so it is never silent.
 
-| File            | When it plays                                       | Source                                     |
-| --------------- | --------------------------------------------------- | ------------------------------------------ |
-| `sfx/glass.mp3` | The screen breaks at the moment of death (3D glass) | Pixabay, under the Pixabay Content License |
+| File                 | When it plays                                                |
+| -------------------- | ------------------------------------------------------------ |
+| `sfx/swipe.mp3`      | The card flying away                                         |
+| `sfx/tick.mp3`       | The clock moving on with every card                          |
+| `sfx/thud.mp3`       | Mind or Body dropping                                        |
+| `sfx/heartbeat.mp3`  | The heartbeat when a meter is low, in countdowns and visions |
+| `sfx/drone.mp3`      | The low hum under danger (a seamless loop)                   |
+| `sfx/message.mp3`    | A text message on the phone                                  |
+| `sfx/clock-tick.mp3` | A countdown: the tick                                        |
+| `sfx/clock-tock.mp3` | A countdown: the tock                                        |
+| `sfx/bell.mp3`       | The last hour starting at 23:00                              |
+| `sfx/win.mp3`        | The survival screen                                          |
+| `sfx/glass.mp3`      | The screen breaking at the moment of death (3D glass)        |
 
 `glass.mp3` was cut to its first 2.3 seconds, with a 110 Hz high-pass, a fade-out from 1.6 s and `loudnorm` to −16 LUFS. If it is missing, the death moment uses the built-in synthesized impact.
+
+Still made in code: the swipe tick at the decision line, the rising breath, the trap creak, TV static, news and call alerts, the low battery beep, the vision hits, eyelids and breaths, the stamp, the death and rewind sounds, and the ear ringing.

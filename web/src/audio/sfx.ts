@@ -1,21 +1,56 @@
-import { noise, tone } from "./synth";
+import { playNow } from "./samples";
+import { engine, noise, tone } from "./synth";
+
+// Recorded sounds in public/audio/sfx. Each one replaces a sound made in code; until a file has
+// loaded, or if it is missing, the sound made in code plays instead, so the game is never silent.
+export const RECORDED = [
+  "swipe",
+  "tick",
+  "thud",
+  "heartbeat",
+  "message",
+  "bell",
+  "win",
+  "clock-tick",
+  "clock-tock",
+] as const;
+export const recordedUrl = (name: (typeof RECORDED)[number]) => `/audio/sfx/${name}.mp3`;
+
+// Starts loading every recording once the sound engine is on.
+let warmed = false;
+function warm() {
+  if (warmed || !engine()) return;
+  warmed = true;
+  RECORDED.forEach((name) => playNow(recordedUrl(name), 0));
+}
+
+// A recording played the way a person would: never twice exactly the same. Each time it is a
+// little faster or slower and a little louder or softer.
+function real(name: (typeof RECORDED)[number], volume: number, made: () => void, spread = 0.06) {
+  warm();
+  const rate = 1 + (Math.random() * 2 - 1) * spread;
+  const loudness = volume * (0.88 + Math.random() * 0.24);
+  if (!playNow(recordedUrl(name), loudness, rate)) made();
+}
 
 // One-shot sounds in the game.
 export const sfx = {
-  // A swish as the card flies.
-  swipe: () => noise(0.18, 0.22, 2400, "bandpass"),
+  // Paper flicked away as the card flies.
+  swipe: () => real("swipe", 0.4, () => noise(0.18, 0.22, 2400, "bandpass"), 0.1),
   // A small tick when the swipe crosses the decision line.
   snap: () => tone(1100, 700, 0.03, 0.05, "square"),
   // The clock moving on.
-  tick: () => {
-    tone(1800, 1200, 0.025, 0.06, "square");
-    tone(1400, 900, 0.025, 0.05, "square", 0.14);
-  },
+  tick: () =>
+    real("tick", 0.35, () => {
+      tone(1800, 1200, 0.025, 0.06, "square");
+      tone(1400, 900, 0.025, 0.05, "square", 0.14);
+    }),
   // A low hit when a meter drops.
-  thud: () => {
-    tone(90, 40, 0.22, 0.4);
-    noise(0.08, 0.1, 500);
-  },
+  thud: () =>
+    real("thud", 0.6, () => {
+      tone(90, 40, 0.22, 0.4);
+      noise(0.08, 0.1, 500);
+    }),
   // A soft breath when a meter rises.
   relief: () => tone(330, 440, 0.25, 0.05, "triangle"),
   // A hidden trap was set: a distant creak you cannot place.
@@ -25,12 +60,18 @@ export const sfx = {
   },
   // TV static.
   static: () => noise(0.22, 0.09, 4200, "highpass"),
-  // The last hour: one distant bell.
-  bell: () => {
-    tone(220, 218, 3, 0.16);
-    tone(441, 438, 2.2, 0.06);
-    tone(663, 660, 1.4, 0.035, "triangle");
-  },
+  // The last hour: a distant bell.
+  bell: () =>
+    real(
+      "bell",
+      0.45,
+      () => {
+        tone(220, 218, 3, 0.16);
+        tone(441, 438, 2.2, 0.06);
+        tone(663, 660, 1.4, 0.035, "triangle");
+      },
+      0.02,
+    ),
   // Each image in the vision: a hit and a crackle.
   flash: () => {
     tone(70, 30, 0.5, 0.5);
@@ -87,11 +128,18 @@ export const sfx = {
     tone(4300, 4280, 2.2, 0.022);
   },
   // A wall clock in a quiet room: tick and tock. hurry: louder and sharper, the last seconds.
-  clockTick: (tick: boolean, hurry: boolean) => {
-    const pitch = tick ? 1650 : 1250;
-    tone(pitch, pitch * 0.6, 0.035, hurry ? 0.16 : 0.09, "triangle");
-    noise(0.03, hurry ? 0.12 : 0.06, tick ? 3200 : 2400, "bandpass");
-  },
+  clockTick: (tick: boolean, hurry: boolean) =>
+    real(
+      tick ? "clock-tick" : "clock-tock",
+      hurry ? 0.9 : 0.55,
+      () => {
+        const pitch = tick ? 1650 : 1250;
+        tone(pitch, pitch * 0.6, 0.035, hurry ? 0.16 : 0.09, "triangle");
+        noise(0.03, hurry ? 0.12 : 0.06, tick ? 3200 : 2400, "bandpass");
+      },
+      0.02,
+    ),
+
   // Time is up: a short, dull drop.
   timeUp: () => {
     tone(180, 45, 0.35, 0.5, "sawtooth");
@@ -107,11 +155,17 @@ export const sfx = {
     tone(90, 34, 0.45, 0.55);
     noise(0.2, 0.25, 260);
   },
-  // A text message arrives: two short, bright notes.
-  message: () => {
-    tone(1318, 1318, 0.12, 0.09, "sine");
-    tone(1760, 1760, 0.18, 0.08, "sine", 0.11);
-  },
+  // A text message arrives.
+  message: () =>
+    real(
+      "message",
+      0.45,
+      () => {
+        tone(1318, 1318, 0.12, 0.09, "sine");
+        tone(1760, 1760, 0.18, 0.08, "sine", 0.11);
+      },
+      0,
+    ),
   // A news alert: one soft chime.
   news: () => {
     tone(880, 880, 0.5, 0.07, "triangle");
@@ -130,7 +184,13 @@ export const sfx = {
 
   // Survival: a soft, late chord.
   win: () =>
-    [196, 293.66, 392, 493.88].forEach((frequency, i) =>
-      tone(frequency, frequency, 2.4, 0.13, "triangle", i * 0.18),
+    real(
+      "win",
+      0.55,
+      () =>
+        [196, 293.66, 392, 493.88].forEach((frequency, i) =>
+          tone(frequency, frequency, 2.4, 0.13, "triangle", i * 0.18),
+        ),
+      0,
     ),
 };
