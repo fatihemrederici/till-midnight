@@ -1,5 +1,5 @@
 import { loadSample, playNow } from "./samples";
-import type { ShotRole } from "../game/visionShots";
+import { hasVideo, isFilmed, type ShotRole } from "../game/visionShots";
 import { engine, noise, tone } from "./synth";
 
 // Recorded sounds in public/audio/sfx. Each one replaces a sound made in code; until a file has
@@ -109,6 +109,11 @@ export const sfx = {
   // asks. Without one, only the disaster and the end make a sound; the rest is silence.
   visionShot: (storyId: string, shot: number, role: ShotRole) => {
     const url = visionCutUrl(storyId, shot);
+    // A filmed vision plays only the films' own sound, in step with the picture.
+    if (isFilmed(storyId)) {
+      if (url && hasVideo(storyId, shot)) playNow(url, 1);
+      return;
+    }
     const how = {
       calm: { volume: 0.7, fadeIn: 1.0 },
       tension: { volume: 0.8, fadeIn: 0.4 },

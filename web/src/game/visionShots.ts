@@ -40,6 +40,11 @@ export const VIDEO_SHOTS: Record<string, number[]> = {
 export function hasVideo(storyId: string, shot: number): boolean {
   return VIDEO_SHOTS[storyId]?.includes(shot) ?? false;
 }
+// A chapter whose vision is filmed is heard only through its films: their own recorded sound,
+// in public/audio/sfx/vision-<code>-<shot>.mp3. No hits, no boom, no drone.
+export function isFilmed(storyId: string): boolean {
+  return storyId in VIDEO_SHOTS;
+}
 
 // The roles of a chapter's vision. A chapter without a plan gets calm shots and a red end.
 export function shotsOf(storyId: string, count: number): ShotRole[] {

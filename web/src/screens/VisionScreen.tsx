@@ -10,6 +10,7 @@ import { cardPhoto, visionPhoto, visionVideo } from "../data/images";
 import type { Language, Story } from "../game/types";
 import {
   hasVideo,
+  isFilmed,
   PRELAP_MS,
   SHOT_MS,
   SILENCE_MS,
@@ -55,10 +56,16 @@ export function VisionScreen({
   const awake = step >= beats.length;
   const beat = awake ? null : beats[step];
   const clues = CLUES[story.id] ?? [];
+  // A filmed vision keeps its films' sound in step with the picture: nothing starts early.
+  const filmed = isFilmed(story.id);
+  const prelapOf = (role: ShotRole) => (filmed ? 0 : PRELAP_MS[role]);
+  // A film that cannot play shows its shot's photo instead.
+  const [failed, setFailed] = useState<number | null>(null);
 
   // A low drone under the film; every frame is loaded before it is needed.
   useEffect(() => {
-    setDrone(0.1);
+    // A filmed vision is heard only through its films.
+    setDrone(isFilmed(story.id) ? 0 : 0.1);
     setHeartbeat(0);
     story.vision.forEach((_, i) => {
       new Image().src = visionPhoto(story.id, i);
@@ -67,8 +74,11 @@ export function VisionScreen({
     });
     new Image().src = cardPhoto(story.id, story.cards[0]);
     let open = true;
+    // The sounds to wait for: in a filmed vision, only those of its films.
     const cuts = story.vision
-      .map((_, i) => visionCutUrl(story.id, i))
+      .map((_, i) =>
+        isFilmed(story.id) && !hasVideo(story.id, i) ? null : visionCutUrl(story.id, i),
+      )
       .filter((url) => url !== null);
     void soundsReady(["vision-hit", "vision-end"], cuts).then(() => open && setReady(true));
     return () => {
@@ -92,17 +102,17 @@ export function VisionScreen({
     } else {
       // A shot's sound starts here unless it already started under the shot before.
       const previous = beats[step - 1];
-      const prelapped = previous && previous.shot !== null && PRELAP_MS[beat.role] > 0;
+      const prelapped = previous && previous.shot !== null && prelapOf(beat.role) > 0;
       if (!prelapped) sfx.visionShot(story.id, beat.shot, beat.role);
       if (beat.role === "chaos") vibrate([60, 40, 200]);
       if (beat.role === "end") vibrate([80, 50, 260]);
-      if (beat.role === "after") setDrone(0.04);
+      if (beat.role === "after" && !filmed) setDrone(0.04);
     }
     // The next shot's sound, early, so it pulls the ear forward.
     const next = beats[step + 1];
-    if (next && next.shot !== null && PRELAP_MS[next.role] > 0 && beat.shot !== null) {
+    if (next && next.shot !== null && prelapOf(next.role) > 0 && beat.shot !== null) {
       const { shot, role } = next;
-      later(beat.ms - PRELAP_MS[role], () => sfx.visionShot(story.id, shot, role));
+      later(beat.ms - prelapOf(role), () => sfx.visionShot(story.id, shot, role));
     }
     later(beat.ms, () => setStep((current) => current + 1));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
@@ -156,16 +166,16 @@ export function VisionScreen({
   return (
     <div className="vision cinema" data-role={beat.role} data-last={beat.role === "end"}>
       {/* The shot, a short film or a photo, arriving the way its role asks, then slowly pushing in. */}
-      {hasVideo(story.id, beat.shot) ? (
+      {hasVideo(story.id, beat.shot) && failed !== step ? (
         <video
           className="vision-frame"
           key={`frame-${step}`}
           src={visionVideo(story.id, beat.shot)}
-          poster={visionPhoto(story.id, beat.shot)}
           autoPlay
           muted
           playsInline
           preload="auto"
+          onError={() => setFailed(step)}
           style={{ animationDuration: `var(--enter), ${beat.ms + 600}ms` }}
         />
       ) : (
