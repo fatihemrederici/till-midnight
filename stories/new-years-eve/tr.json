@@ -52,7 +52,7 @@
       "right": {
         "label": "Kuru spor ayakkabılarını giy",
         "past": "Karlı havada spor ayakkabıyla dışarı çıktın",
-        "after": "Ayakların sıcacık. Zaten iş yeri sadece beş dakika uzaklıkta."
+        "after": "Ayakların sıcacık. Market zaten köşede, ne olacak ki?"
       }
     },
     "salt": {
@@ -116,7 +116,7 @@
     },
     "break": {
       "who": "Mola odası",
-      "text": "On beş dakikalık molan başladı. Masada Bay Grant’in bıraktığı çikolatalar var. Ayakların hala soğuk.",
+      "text": "On beş dakikalık molan başladı. Masada Bay Grant’in bıraktığı çikolatalar var. Sabahki soğuk hala kemiklerinde.",
       "left": {
         "label": "Oturup sıcak bir kahve iç",
         "past": "Molada oturup kahve içtin",
@@ -198,7 +198,7 @@
     },
     "tram": {
       "who": "Tramvay durağı",
-      "text": "Tramvay gecikmiş ve gelen araç ağzına kadar dolu. Eve yürümek yaklaşık otuz dakika sürer. Üstelik yollar buz tutmuş.",
+      "text": "Tramvay gecikmiş ve gelen araç ağzına kadar dolu. Şehir merkezine yürümek yarım saat sürer; pazar da meydan da yolunun üstünde. Üstelik yollar buz tutmuş.",
       "left": {
         "label": "Yürüyerek git",
         "past": "Buz tutmuş yollarda yürüdün",
@@ -282,7 +282,7 @@
     },
     "maya": {
       "who": "Maya",
-      "text": "Maya hastaneden arıyor. “Bu akşamki plan hala geçerli, değil mi? Saat onda hemşirelerle birlikte çıkacağım. Meydanda buluşuruz!”",
+      "text": "Maya hastaneden arıyor. “Bu akşamki plan hala geçerli, değil mi? Nöbetten sonra hemşirelerle buluşup saat onda meydana geçeceğim. Orada görüşürüz!”",
       "left": {
         "label": "Gördüğün şeyi anlat",
         "past": "Maya’ya kehaneti anlattın ama sana inanmadı",
@@ -313,7 +313,7 @@
     },
     "dinner": {
       "who": "Leo",
-      "text": "Bütün gün doğru düzgün bir şey yemedin. Leo mutfakta sosis kızartıyor. Ev ise birazdan misafir gelecekmiş gibi görünmüyor.",
+      "text": "Bütün gün doğru düzgün bir şey yemedin. Leo mutfakta sosis kızartıyor. Ev ise bir yılbaşı gecesine hiç hazır görünmüyor.",
       "left": {
         "label": "Leo’yla oturup yemek ye",
         "past": "Leo’yla birlikte sosis yedin",
@@ -355,7 +355,7 @@
     },
     "tacos": {
       "who": "Maya",
-      "text": "Maya elinde büyük elektrikli ızgarasıyla geliyor. Taco yapmak için hazırlıklara başlıyorsunuz. Ama mutfakta boşta olan tek priz, kanepenin arkasındaki eski uzatma kablosuna bağlı. Leo’nun bodrumdan bulduğu kablo.",
+      "text": "Maya elinde büyük elektrikli ızgarasıyla geliyor. Taco için hazırlıklara başlıyorsunuz. Boşta olan tek priz, kanepenin arkasındaki eski uzatma kablosunda. Leo’nun bodrumdan bulduğu kablo.",
       "left": {
         "label": "Izgarayı o prize tak",
         "past": "Maya’nın taco ızgarasını kanepenin arkasındaki eski kabloya taktın",
@@ -412,7 +412,10 @@
       "right": {
         "label": "Evde kal",
         "past": "Meydana gitmeyip evde kaldın",
-        "after": "Kapıyı kilitliyorsun. Telefonunun ekranında Maya’nın meydandan gönderdiği fotoğraf açık. Gülümseyerek sana bakıyor."
+        "after": "Kapıyı kilitliyorsun. Telefonunun ekranında Maya’nın meydandan gönderdiği fotoğraf açık. Gülümseyerek sana bakıyor.",
+        "variants": [
+          "Kapıyı kilitliyorsun. Leo homurdanıyor ama Maya montunu çıkarıp kanepeye oturuyor: “Evde de yeni yıl olur.”"
+        ]
       },
       "variants": [
         "Leo montunu giyiyor. “Hadi, hepimiz meydana gidelim! Maya, sen de gel!” Maya çoktan botlarını bağlamaya başlamış."
@@ -432,7 +435,8 @@
         "after": "Manzara gerçekten harika. Maya sana sıcak şarap uzatıyor. Gözleriniz gökyüzüne çevriliyor."
       },
       "variants": [
-        "Meydan yine kalabalık. Maya rampanın hemen yanında, en önde duruyor. Rampanın ayaklarından birinin altında ise hala o kum torbası var."
+        "Meydan yine kalabalık. Maya rampanın hemen yanında, en önde duruyor. Rampanın ayaklarından birinin altında ise hala o kum torbası var.",
+        "Meydan insanlarla dolup taşmış. Maya elini bırakıp en öne, havai fişek rampasının yanına koşuyor. Rampa buzun üzerine kurulmuş. Tıpkı rüyanda gördüğün gibi."
       ]
     },
     "biscuit": {
@@ -644,6 +648,11 @@
       "title": "Kalabalığın Kenarı",
       "text": "00:00. Arkanızda rampa devriliyor. Meydan bir anda çığlıklarla doluyor. Maya koluna sımsıkı sarılıyor. Birbirinize bakıyorsunuz. O da ne olduğunu gördü. Bu gece ikiniz de kurtuldunuz.",
       "hint": "Bu kez ikiniz birden."
+    },
+    "quiet-square": {
+      "title": "Sessiz Meydan",
+      "text": "00:00. Maya yanında, ağzı üzümlerle dolu. Televizyonda meydan: rampa bir kum torbasının üzerinde sallanıyor, sonra duruyor. Kimse ne olduğunu anlamıyor. Sen anlıyorsun.",
+      "hint": "Ölüm bu gece iki kez yanıldı."
     },
     "together": {
       "title": "On İki Dilek",

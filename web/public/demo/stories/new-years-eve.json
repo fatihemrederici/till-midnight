@@ -1,7 +1,7 @@
 {
   "formatVersion": 2,
   "id": "new-years-eve",
-  "version": "d061471c7d0f",
+  "version": "7868e4daa8fd",
   "title": {
     "en": "The Countdown",
     "tr": "Geri Sayım",
@@ -284,9 +284,9 @@
         },
         "deaths": null,
         "after": {
-          "en": "Warm and dry. Work is only five minutes away.",
-          "tr": "Ayakların sıcacık. Zaten iş yeri sadece beş dakika uzaklıkta.",
-          "pl": "Ciepło i sucho. Do pracy jest tylko pięć minut."
+          "en": "Warm and dry. The shop is just round the corner anyway.",
+          "tr": "Ayakların sıcacık. Market zaten köşede, ne olacak ki?",
+          "pl": "Ciepło i sucho. Sklep i tak jest tuż za rogiem."
         },
         "variants": null,
         "past": {
@@ -596,9 +596,9 @@
         "pl": "Pokój socjalny"
       },
       "text": {
-        "en": "Your fifteen-minute break. There are chocolates from the manager on the table. Your feet are still cold.",
-        "tr": "On beş dakikalık molan başladı. Masada Bay Grant’in bıraktığı çikolatalar var. Ayakların hala soğuk.",
-        "pl": "Piętnaście minut przerwy. Na stole czekoladki od kierownika. Nogi wciąż masz zimne."
+        "en": "Your fifteen-minute break. There are chocolates from the manager on the table. The morning cold is still in your bones.",
+        "tr": "On beş dakikalık molan başladı. Masada Bay Grant’in bıraktığı çikolatalar var. Sabahki soğuk hala kemiklerinde.",
+        "pl": "Piętnaście minut przerwy. Na stole czekoladki od kierownika. Poranny chłód wciąż siedzi ci w kościach."
       },
       "variants": null,
       "when": null,
@@ -994,9 +994,9 @@
         "pl": "Przystanek tramwajowy"
       },
       "text": {
-        "en": "The tram is late and full. Walking takes thirty minutes, and the roads are icy.",
-        "tr": "Tramvay gecikmiş ve gelen araç ağzına kadar dolu. Eve yürümek yaklaşık otuz dakika sürer. Üstelik yollar buz tutmuş.",
-        "pl": "Tramwaj się spóźnia i jest pełny. Pieszo to trzydzieści minut, a drogi są oblodzone."
+        "en": "The tram is late and full. Walking into town takes half an hour, past the market and the square. And the roads are icy.",
+        "tr": "Tramvay gecikmiş ve gelen araç ağzına kadar dolu. Şehir merkezine yürümek yarım saat sürer; pazar da meydan da yolunun üstünde. Üstelik yollar buz tutmuş.",
+        "pl": "Tramwaj się spóźnia i jest pełny. Pieszo do centrum to pół godziny, obok targu i rynku. A drogi są oblodzone."
       },
       "variants": null,
       "when": null,
@@ -1402,9 +1402,9 @@
         "pl": "Maya"
       },
       "text": {
-        "en": "Maya calls from the hospital. “Still on for the square? I’m going with the nurses at ten. Meet us there!”",
-        "tr": "Maya hastaneden arıyor. “Bu akşamki plan hala geçerli, değil mi? Saat onda hemşirelerle birlikte çıkacağım. Meydanda buluşuruz!”",
-        "pl": "Maya dzwoni ze szpitala. „Rynek aktualny? Idę z pielęgniarkami o dziesiątej. Spotkamy się tam!”"
+        "en": "Maya calls from the hospital. “Still on for the square? After my shift I’m meeting the nurses, and we’ll be there at ten. See you there!”",
+        "tr": "Maya hastaneden arıyor. “Bu akşamki plan hala geçerli, değil mi? Nöbetten sonra hemşirelerle buluşup saat onda meydana geçeceğim. Orada görüşürüz!”",
+        "pl": "Maya dzwoni ze szpitala. „Rynek aktualny? Po dyżurze spotykam się z pielęgniarkami i o dziesiątej będziemy na miejscu. Do zobaczenia!”"
       },
       "variants": null,
       "when": null,
@@ -1549,9 +1549,9 @@
         "pl": "Leo"
       },
       "text": {
-        "en": "You haven’t eaten all day. Leo is frying sausages. And the flat doesn’t look ready for guests.",
-        "tr": "Bütün gün doğru düzgün bir şey yemedin. Leo mutfakta sosis kızartıyor. Ev ise birazdan misafir gelecekmiş gibi görünmüyor.",
-        "pl": "Cały dzień nic nie jadłeś. Leo smaży kiełbaski. A mieszkanie nie wygląda na gotowe na gości."
+        "en": "You haven’t eaten all day. Leo is frying sausages. And the flat doesn’t look ready for New Year’s Eve at all.",
+        "tr": "Bütün gün doğru düzgün bir şey yemedin. Leo mutfakta sosis kızartıyor. Ev ise bir yılbaşı gecesine hiç hazır görünmüyor.",
+        "pl": "Cały dzień nic nie jadłeś. Leo smaży kiełbaski. A mieszkanie wcale nie wygląda na sylwestra."
       },
       "variants": null,
       "when": null,
@@ -1756,7 +1756,7 @@
       },
       "text": {
         "en": "Maya brings her big electric grill for the tortillas. The only free socket is behind the sofa, on Leo’s old, thin cord from the basement.",
-        "tr": "Maya elinde büyük elektrikli ızgarasıyla geliyor. Taco yapmak için hazırlıklara başlıyorsunuz. Ama mutfakta boşta olan tek priz, kanepenin arkasındaki eski uzatma kablosuna bağlı. Leo’nun bodrumdan bulduğu kablo.",
+        "tr": "Maya elinde büyük elektrikli ızgarasıyla geliyor. Taco için hazırlıklara başlıyorsunuz. Boşta olan tek priz, kanepenin arkasındaki eski uzatma kablosunda. Leo’nun bodrumdan bulduğu kablo.",
         "pl": "Maya przynosi duży elektryczny grill do tortilli. Jedyne wolne gniazdko jest za kanapą, na starym, cienkim przedłużaczu Leo z piwnicy."
       },
       "variants": [
@@ -2048,7 +2048,18 @@
           "tr": "Kapıyı kilitliyorsun. Telefonunun ekranında Maya’nın meydandan gönderdiği fotoğraf açık. Gülümseyerek sana bakıyor.",
           "pl": "Zamykasz drzwi na klucz. Na ekranie telefonu Maya się śmieje."
         },
-        "variants": null,
+        "variants": [
+          {
+            "when": {
+              "mayaHome": true
+            },
+            "text": {
+              "en": "You lock the door. Leo grumbles, but Maya takes off her coat and sits on the sofa: “New Year happens at home too.”",
+              "tr": "Kapıyı kilitliyorsun. Leo homurdanıyor ama Maya montunu çıkarıp kanepeye oturuyor: “Evde de yeni yıl olur.”",
+              "pl": "Zamykasz drzwi na klucz. Leo marudzi, ale Maya zdejmuje kurtkę i siada na kanapie: „Nowy Rok jest też w domu.”"
+            }
+          }
+        ],
         "past": {
           "en": "You stayed home",
           "tr": "Meydana gitmeyip evde kaldın",
@@ -2082,6 +2093,16 @@
             "en": "The square is packed. Maya is at the front, right by the rack. Under one leg, the bag of sand is still there.",
             "tr": "Meydan yine kalabalık. Maya rampanın hemen yanında, en önde duruyor. Rampanın ayaklarından birinin altında ise hala o kum torbası var.",
             "pl": "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą wciąż leży worek piasku."
+          }
+        },
+        {
+          "when": {
+            "mayaHome": true
+          },
+          "text": {
+            "en": "The square is packed. Maya lets go of your hand and runs to the front, right by the rack. The rack stands on the ice, exactly as you saw it.",
+            "tr": "Meydan insanlarla dolup taşmış. Maya elini bırakıp en öne, havai fişek rampasının yanına koşuyor. Rampa buzun üzerine kurulmuş. Tıpkı rüyanda gördüğün gibi.",
+            "pl": "Rynek pęka w szwach. Maya puszcza twoją rękę i biegnie do przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie jak w wizji."
           }
         }
       ],
@@ -3117,6 +3138,30 @@
         "en": "This time, both of you.",
         "tr": "Bu kez ikiniz birden.",
         "pl": "Tym razem oboje."
+      },
+      "omen": null
+    },
+    {
+      "id": "quiet-square",
+      "won": true,
+      "when": {
+        "mayaHome": true,
+        "warnedCrew": true
+      },
+      "title": {
+        "en": "A Quiet Square",
+        "tr": "Sessiz Meydan",
+        "pl": "Cichy rynek"
+      },
+      "text": {
+        "en": "00:00. Maya is next to you, her mouth full of grapes. On the TV, the rack on the square shakes on a bag of sand, then stops. Nobody understands what happened. You do.",
+        "tr": "00:00. Maya yanında, ağzı üzümlerle dolu. Televizyonda meydan: rampa bir kum torbasının üzerinde sallanıyor, sonra duruyor. Kimse ne olduğunu anlamıyor. Sen anlıyorsun.",
+        "pl": "00:00. Maya siedzi obok z ustami pełnymi winogron. W telewizji rampa na rynku chwieje się na worku z piaskiem i staje. Nikt nie rozumie, co się stało. Ty rozumiesz."
+      },
+      "hint": {
+        "en": "Death got it wrong twice tonight.",
+        "tr": "Ölüm bu gece iki kez yanıldı.",
+        "pl": "Śmierć pomyliła się dziś dwa razy."
       },
       "omen": null
     },

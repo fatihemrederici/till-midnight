@@ -52,7 +52,7 @@
       "right": {
         "label": "Dry trainers",
         "past": "You went out in the snow in trainers",
-        "after": "Warm and dry. Work is only five minutes away."
+        "after": "Warm and dry. The shop is just round the corner anyway."
       }
     },
     "salt": {
@@ -116,7 +116,7 @@
     },
     "break": {
       "who": "The break room",
-      "text": "Your fifteen-minute break. There are chocolates from the manager on the table. Your feet are still cold.",
+      "text": "Your fifteen-minute break. There are chocolates from the manager on the table. The morning cold is still in your bones.",
       "left": {
         "label": "Sit down with a hot coffee",
         "past": "You sat down with a coffee on your break",
@@ -198,7 +198,7 @@
     },
     "tram": {
       "who": "The tram stop",
-      "text": "The tram is late and full. Walking takes thirty minutes, and the roads are icy.",
+      "text": "The tram is late and full. Walking into town takes half an hour, past the market and the square. And the roads are icy.",
       "left": {
         "label": "Walk",
         "past": "You walked on the icy roads",
@@ -282,7 +282,7 @@
     },
     "maya": {
       "who": "Maya",
-      "text": "Maya calls from the hospital. “Still on for the square? I’m going with the nurses at ten. Meet us there!”",
+      "text": "Maya calls from the hospital. “Still on for the square? After my shift I’m meeting the nurses, and we’ll be there at ten. See you there!”",
       "left": {
         "label": "Tell her about the vision",
         "past": "You told Maya about the vision and she didn’t believe you",
@@ -313,7 +313,7 @@
     },
     "dinner": {
       "who": "Leo",
-      "text": "You haven’t eaten all day. Leo is frying sausages. And the flat doesn’t look ready for guests.",
+      "text": "You haven’t eaten all day. Leo is frying sausages. And the flat doesn’t look ready for New Year’s Eve at all.",
       "left": {
         "label": "Eat with Leo",
         "past": "You ate sausages with Leo",
@@ -412,7 +412,10 @@
       "right": {
         "label": "Stay home",
         "past": "You stayed home",
-        "after": "You lock the door. On your phone screen, Maya is laughing."
+        "after": "You lock the door. On your phone screen, Maya is laughing.",
+        "variants": [
+          "You lock the door. Leo grumbles, but Maya takes off her coat and sits on the sofa: “New Year happens at home too.”"
+        ]
       },
       "variants": [
         "Leo is putting his coat on. “Let’s all go to the square! Maya, come on!” Maya is already tying her boots."
@@ -432,7 +435,8 @@
         "after": "The view is perfect. Maya hands you a hot wine."
       },
       "variants": [
-        "The square is packed. Maya is at the front, right by the rack. Under one leg, the bag of sand is still there."
+        "The square is packed. Maya is at the front, right by the rack. Under one leg, the bag of sand is still there.",
+        "The square is packed. Maya lets go of your hand and runs to the front, right by the rack. The rack stands on the ice, exactly as you saw it."
       ]
     },
     "biscuit": {
@@ -644,6 +648,11 @@
       "title": "The Edge of the Crowd",
       "text": "00:00. Behind you, the rack falls and the square screams. Maya is holding your arm. She saw it too.",
       "hint": "This time, both of you."
+    },
+    "quiet-square": {
+      "title": "A Quiet Square",
+      "text": "00:00. Maya is next to you, her mouth full of grapes. On the TV, the rack on the square shakes on a bag of sand, then stops. Nobody understands what happened. You do.",
+      "hint": "Death got it wrong twice tonight."
     },
     "together": {
       "title": "Twelve Wishes",

@@ -52,7 +52,7 @@
       "right": {
         "label": "Suche adidasy",
         "past": "Wyszedłeś na śnieg w adidasach",
-        "after": "Ciepło i sucho. Do pracy jest tylko pięć minut."
+        "after": "Ciepło i sucho. Sklep i tak jest tuż za rogiem."
       }
     },
     "salt": {
@@ -116,7 +116,7 @@
     },
     "break": {
       "who": "Pokój socjalny",
-      "text": "Piętnaście minut przerwy. Na stole czekoladki od kierownika. Nogi wciąż masz zimne.",
+      "text": "Piętnaście minut przerwy. Na stole czekoladki od kierownika. Poranny chłód wciąż siedzi ci w kościach.",
       "left": {
         "label": "Usiądź z gorącą kawą",
         "past": "Na przerwie usiadłeś z kawą",
@@ -198,7 +198,7 @@
     },
     "tram": {
       "who": "Przystanek tramwajowy",
-      "text": "Tramwaj się spóźnia i jest pełny. Pieszo to trzydzieści minut, a drogi są oblodzone.",
+      "text": "Tramwaj się spóźnia i jest pełny. Pieszo do centrum to pół godziny, obok targu i rynku. A drogi są oblodzone.",
       "left": {
         "label": "Idź pieszo",
         "past": "Szedłeś pieszo po oblodzonych drogach",
@@ -282,7 +282,7 @@
     },
     "maya": {
       "who": "Maya",
-      "text": "Maya dzwoni ze szpitala. „Rynek aktualny? Idę z pielęgniarkami o dziesiątej. Spotkamy się tam!”",
+      "text": "Maya dzwoni ze szpitala. „Rynek aktualny? Po dyżurze spotykam się z pielęgniarkami i o dziesiątej będziemy na miejscu. Do zobaczenia!”",
       "left": {
         "label": "Opowiedz jej o wizji",
         "past": "Opowiedziałeś Mai o wizji, ale ci nie uwierzyła",
@@ -313,7 +313,7 @@
     },
     "dinner": {
       "who": "Leo",
-      "text": "Cały dzień nic nie jadłeś. Leo smaży kiełbaski. A mieszkanie nie wygląda na gotowe na gości.",
+      "text": "Cały dzień nic nie jadłeś. Leo smaży kiełbaski. A mieszkanie wcale nie wygląda na sylwestra.",
       "left": {
         "label": "Zjedz z Leo",
         "past": "Zjadłeś kiełbaski z Leo",
@@ -412,7 +412,10 @@
       "right": {
         "label": "Zostań w domu",
         "past": "Zostałeś w domu",
-        "after": "Zamykasz drzwi na klucz. Na ekranie telefonu Maya się śmieje."
+        "after": "Zamykasz drzwi na klucz. Na ekranie telefonu Maya się śmieje.",
+        "variants": [
+          "Zamykasz drzwi na klucz. Leo marudzi, ale Maya zdejmuje kurtkę i siada na kanapie: „Nowy Rok jest też w domu.”"
+        ]
       },
       "variants": [
         "Leo wkłada kurtkę. „Chodźmy wszyscy na rynek! Maya, dawaj!” Maya już wiąże buty."
@@ -432,7 +435,8 @@
         "after": "Widok jest idealny. Maya podaje ci grzane wino."
       },
       "variants": [
-        "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą wciąż leży worek piasku."
+        "Rynek pęka w szwach. Maya stoi z przodu, tuż przy rampie. Pod jedną nogą wciąż leży worek piasku.",
+        "Rynek pęka w szwach. Maya puszcza twoją rękę i biegnie do przodu, tuż przy rampie. Rampa stoi na lodzie, dokładnie jak w wizji."
       ]
     },
     "biscuit": {
@@ -644,6 +648,11 @@
       "title": "Skraj tłumu",
       "text": "00:00. Za wami rampa się przewraca, a rynek krzyczy. Maya trzyma cię za ramię. Ona też to widziała.",
       "hint": "Tym razem oboje."
+    },
+    "quiet-square": {
+      "title": "Cichy rynek",
+      "text": "00:00. Maya siedzi obok z ustami pełnymi winogron. W telewizji rampa na rynku chwieje się na worku z piaskiem i staje. Nikt nie rozumie, co się stało. Ty rozumiesz.",
+      "hint": "Śmierć pomyliła się dziś dwa razy."
     },
     "together": {
       "title": "Dwanaście życzeń",

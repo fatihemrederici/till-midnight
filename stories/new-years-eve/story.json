@@ -669,7 +669,14 @@
       "right": {
         "set": {
           "stayed": true
-        }
+        },
+        "variants": [
+          {
+            "when": {
+              "mayaHome": true
+            }
+          }
+        ]
       },
       "image": "square-call.jpg"
     },
@@ -685,6 +692,11 @@
         {
           "when": {
             "warnedCrew": true
+          }
+        },
+        {
+          "when": {
+            "mayaHome": true
           }
         }
       ],
@@ -1011,6 +1023,14 @@
       "won": true,
       "when": {
         "mayaSaved": true
+      }
+    },
+    {
+      "id": "quiet-square",
+      "won": true,
+      "when": {
+        "mayaHome": true,
+        "warnedCrew": true
       }
     },
     {
