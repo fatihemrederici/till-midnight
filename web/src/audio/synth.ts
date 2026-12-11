@@ -7,8 +7,8 @@ import { readValue, writeValue } from "../data/storage";
 let context: AudioContext | null = null;
 // The main volume every sound passes through.
 let master: GainNode | null = null;
-// Muted?
-let muted = readValue("muted") === "1";
+// The player's volume, 0 to 100. An old "muted" setting from before the slider counts as 0.
+let volume = readVolume();
 // Jobs to run when the engine is ready (like the ambience).
 let onReady: ((context: AudioContext, output: GainNode) => void) | null = null;
 
@@ -23,17 +23,30 @@ export function whenReady(action: (context: AudioContext, output: GainNode) => v
   onReady = action;
 }
 
-export function isMuted(): boolean {
-  return muted;
+function readVolume(): number {
+  const saved = Number(readValue("volume"));
+  if (readValue("volume") !== null && Number.isFinite(saved)) return clampVolume(saved);
+  return readValue("muted") === "1" ? 0 : 100;
 }
 
-// Turns sound on or off.
-export function setMuted(value: boolean): void {
-  muted = value;
-  // Remember the choice.
-  writeValue("muted", value ? "1" : "0");
-  // Affect the sound playing now.
-  if (master && context) master.gain.setTargetAtTime(value ? 0 : 1, context.currentTime, 0.02);
+function clampVolume(value: number): number {
+  return Math.min(100, Math.max(0, Math.round(value)));
+}
+
+// Ears hear loudness on a curve, so the slider's middle should sound like the middle.
+function gainOf(value: number): number {
+  return (value / 100) ** 2;
+}
+
+export function getVolume(): number {
+  return volume;
+}
+
+// Sets the volume, 0 (silent) to 100, remembers it and applies it to the sound playing now.
+export function setVolume(value: number): void {
+  volume = clampVolume(value);
+  writeValue("volume", String(volume));
+  if (master && context) master.gain.setTargetAtTime(gainOf(volume), context.currentTime, 0.03);
 }
 
 // Called on the first tap: starts the audio engine.
@@ -46,7 +59,7 @@ export function unlockAudio(): void {
     context = new Engine();
     // Main volume.
     master = context.createGain();
-    master.gain.value = muted ? 0 : 1;
+    master.gain.value = gainOf(volume);
     master.connect(context.destination);
     // Run the waiting jobs.
     onReady?.(context, master);

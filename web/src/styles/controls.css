@@ -42,3 +42,41 @@
     padding: 0 2px;
   }
 }
+
+/* Volume: a small panel with a slider under the speaker. */
+.volume {
+  position: relative;
+}
+.volume-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #16100e;
+  border: 1px solid rgb(236 223 198 / 0.18);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+.volume-panel input {
+  width: 150px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--paper);
+  cursor: pointer;
+}
+.volume-value {
+  min-width: 2.2em;
+  color: var(--paper);
+  font-family: var(--type);
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* While the panel is open, the row it lives in rises above the meters beside it. */
+#root .play .top:has(.volume-panel) {
+  z-index: 40;
+}

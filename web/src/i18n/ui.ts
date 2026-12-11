@@ -47,8 +47,7 @@ export const UI = {
   again: { en: "Play again", tr: "Yeniden oyna", pl: "Zagraj ponownie" },
   effectsFull: { en: "Effects: full", tr: "Efektler: tam", pl: "Efekty: pełne" },
   effectsLow: { en: "Effects: reduced", tr: "Efektler: az", pl: "Efekty: ograniczone" },
-  soundOn: { en: "Sound on", tr: "Ses açık", pl: "Dźwięk włączony" },
-  soundOff: { en: "Sound off", tr: "Ses kapalı", pl: "Dźwięk wyłączony" },
+  volume: { en: "Volume", tr: "Ses düzeyi", pl: "Głośność" },
   language: { en: "Language", tr: "Dil", pl: "Język" },
   loading: { en: "Loading", tr: "Yükleniyor", pl: "Ładowanie" },
   error: {
