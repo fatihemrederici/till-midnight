@@ -1,0 +1,40 @@
+// How each chapter's opening vision is cut, like a short film. Every line of the vision is a shot
+// with a role, and the role decides its length, how it arrives, and how its sound comes in:
+//   calm      an ordinary moment. Fades in from black; its sound grows in slowly.
+//   tension   something is wrong. A short dip to black; its sound arrives before the picture.
+//   chaos     the disaster. A hard cut, a white flash, the screen shakes; the loudest moment.
+//   after     what is left. A hard cut into a slow, drained picture; everything sounds muffled.
+//   end       the last line. One second of black silence first, then the red frame and the boom.
+export type ShotRole = "calm" | "tension" | "chaos" | "after" | "end";
+
+export const SHOTS: Record<string, ShotRole[]> = {
+  "first-day": ["calm", "tension", "chaos", "after", "end"],
+  "last-flight": ["calm", "tension", "tension", "chaos", "end"],
+  "new-years-eve": ["calm", "calm", "tension", "chaos", "end"],
+};
+
+// How long each role stays on screen, at least (ms). Long lines stay longer, to be read.
+export const SHOT_MS: Record<ShotRole, number> = {
+  calm: 4500,
+  tension: 4000,
+  chaos: 4000,
+  after: 4500,
+  end: 4500,
+};
+// The black silence before the last line.
+export const SILENCE_MS = 1100;
+// How early a shot's sound starts before its picture, so the ear is pulled into the next shot.
+export const PRELAP_MS: Record<ShotRole, number> = {
+  calm: 0,
+  tension: 700,
+  chaos: 0,
+  after: 0,
+  end: 0,
+};
+
+// The roles of a chapter's vision. A chapter without a plan gets calm shots and a red end.
+export function shotsOf(storyId: string, count: number): ShotRole[] {
+  const plan = SHOTS[storyId];
+  if (plan && plan.length === count) return plan;
+  return Array.from({ length: count }, (_, i) => (i === count - 1 ? "end" : "calm"));
+}

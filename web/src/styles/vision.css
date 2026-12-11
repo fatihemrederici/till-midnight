@@ -244,3 +244,97 @@
     display: none;
   }
 }
+
+/* ---------- The vision as a short film ---------- */
+
+/* Cinema bars: the picture sits in a wide frame, like a film. */
+.vision-bars {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    inset 0 11vh 0 #000,
+    inset 0 -11vh 0 #000;
+}
+/* The words sit just above the lower bar. */
+.cinema .vision-line {
+  bottom: calc(11vh + 18px);
+}
+.cinema .skip {
+  z-index: 5;
+}
+
+/* Every shot pushes in slowly; how it arrives depends on its role. */
+.cinema .vision-frame {
+  --enter: 1s;
+  animation-name: shot-fade, frame-push;
+  animation-timing-function: ease-out, linear;
+  animation-fill-mode: both;
+}
+@keyframes shot-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* An ordinary moment comes up slowly out of the dark. */
+.cinema[data-role="calm"] .vision-frame {
+  --enter: 1.3s;
+}
+/* Something is wrong: a short dip to black. */
+.cinema[data-role="tension"] .vision-frame {
+  --enter: 0.45s;
+}
+/* The disaster: a hard cut that lands with a jolt, and the whole screen shakes. */
+.cinema[data-role="chaos"] .vision-frame,
+.cinema[data-role="end"] .vision-frame {
+  --enter: 0.5s;
+  animation-name: frame-in, frame-push;
+}
+.cinema[data-role="chaos"] {
+  animation: chaos-shake 0.7s ease-out both;
+}
+@keyframes chaos-shake {
+  0% {
+    translate: -14px 8px;
+  }
+  15% {
+    translate: 12px -9px;
+  }
+  30% {
+    translate: -8px 5px;
+  }
+  50% {
+    translate: 5px -3px;
+  }
+  75% {
+    translate: -2px 1px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+/* What is left: drained, blurred and cold, as if under water. */
+.cinema[data-role="after"] .vision-frame {
+  --enter: 0.2s;
+  filter: blur(1.5px) saturate(0.25) brightness(0.7);
+}
+.cinema[data-role="after"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(30 60 90 / 0.4);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* The words of the end are the loudest. */
+.cinema[data-role="end"] .vision-line {
+  font-size: clamp(25px, 6.4vw, 40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema[data-role="chaos"] {
+    animation: none;
+  }
+}

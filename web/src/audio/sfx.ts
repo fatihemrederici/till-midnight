@@ -1,4 +1,5 @@
 import { loadSample, playNow } from "./samples";
+import type { ShotRole } from "../game/visionShots";
 import { engine, noise, tone } from "./synth";
 
 // Recorded sounds in public/audio/sfx. Each one replaces a sound made in code; until a file has
@@ -104,13 +105,20 @@ export const sfx = {
       },
       0.02,
     ),
-  // A cut of the opening vision: its own sound, if the chapter has one, over a softer hit.
-  // The last cut ends on the deep boom.
-  visionCut: (storyId: string, cut: number, last: boolean) => {
-    const url = visionCutUrl(storyId, cut);
-    const own = url !== null && playNow(url, 0.85, 1 + (Math.random() * 2 - 1) * 0.02);
-    if (last) sfx.crash(own ? 0.75 : 1);
-    else real("vision-hit", own ? 0.4 : 0.8, () => sfx.flash());
+  // A shot of the opening vision: its own sound, if the chapter has one, played the way its role
+  // asks. Without one, only the disaster and the end make a sound; the rest is silence.
+  visionShot: (storyId: string, shot: number, role: ShotRole) => {
+    const url = visionCutUrl(storyId, shot);
+    const how = {
+      calm: { volume: 0.7, fadeIn: 1.0 },
+      tension: { volume: 0.8, fadeIn: 0.4 },
+      chaos: { volume: 1, fadeIn: 0 },
+      after: { volume: 0.75, fadeIn: 0.15 },
+      end: { volume: 0.55, fadeIn: 0 },
+    }[role];
+    const own = url !== null && playNow(url, how.volume, 1, undefined, how.fadeIn);
+    if (role === "end") sfx.crash();
+    else if (role === "chaos" && !own) real("vision-hit", 0.9, () => sfx.flash());
   },
   // Each image in the vision: a hit and a crackle.
   flash: () =>

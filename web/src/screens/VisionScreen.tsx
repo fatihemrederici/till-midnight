@@ -1,19 +1,34 @@
-// The vision: the disaster in quick cuts of photos, each one landing with a flash and a hit,
-// its words underneath like film subtitles. The last cut burns red. Then you wake up:
-// the morning comes into focus as your eyes open.
-import { useEffect, useState } from "react";
+// The vision, cut like a short film. Each line is a shot with a role (see game/visionShots.ts):
+// ordinary moments fade in, tension arrives with its sound first, the disaster hits hard, what is
+// left is drained and muffled, and after a second of black silence the last line burns red.
+// One sound at a time. Then you wake up: the morning comes into focus as your eyes open.
+import { useEffect, useMemo, useState } from "react";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx, soundsReady, visionCutUrl } from "../audio/sfx";
 import { cardPhoto, visionPhoto } from "../data/images";
 import type { Language, Story } from "../game/types";
+import { PRELAP_MS, SHOT_MS, SILENCE_MS, shotsOf, type ShotRole } from "../game/visionShots";
 import { say } from "../i18n/languages";
 import { CLUES } from "../i18n/clues";
 import { UI } from "../i18n/ui";
 
-// How long a line stays: long enough to read, never long enough to feel safe.
-function lineDuration(line: string): number {
-  return Math.max(1700, 1000 + line.length * 42);
+// The words come in a moment after the picture: first you see and hear, then you read.
+const LINE_DELAY_MS = 900;
+
+// A piece of the film: a shot of one line, or the black silence before the last one.
+type Beat = { shot: number; role: ShotRole; ms: number } | { shot: null; ms: number };
+
+// The film's beats, each long enough for its words to be read after they appear.
+function beatsOf(story: Story, language: Language): Beat[] {
+  const roles = shotsOf(story.id, story.vision.length);
+  const beats: Beat[] = [];
+  roles.forEach((role, shot) => {
+    if (role === "end") beats.push({ shot: null, ms: SILENCE_MS });
+    const reading = LINE_DELAY_MS + 1200 + say(story.vision[shot], language).length * 40;
+    beats.push({ shot, role, ms: Math.max(SHOT_MS[role], reading) });
+  });
+  return beats;
 }
 
 export function VisionScreen({
@@ -25,18 +40,18 @@ export function VisionScreen({
   language: Language;
   onDone: () => void;
 }) {
+  const beats = useMemo(() => beatsOf(story, language), [story, language]);
+  // The beat on screen; past the last beat, you are awake.
   const [step, setStep] = useState(0);
-  // The vision starts once its sounds have loaded, so the first cut is not the sound made in code.
+  // The vision starts once its sounds have loaded, so the first shot is not the sound made in code.
   const [ready, setReady] = useState(false);
-  const awake = step >= story.vision.length;
-  const last = step === story.vision.length - 1;
-  const line = awake ? "" : say(story.vision[step], language);
+  const awake = step >= beats.length;
+  const beat = awake ? null : beats[step];
   const clues = CLUES[story.id] ?? [];
-  const duration = lineDuration(line);
 
-  // A loud drone; every frame of the vision is loaded before it is needed.
+  // A low drone under the film; every frame is loaded before it is needed.
   useEffect(() => {
-    setDrone(0.28);
+    setDrone(0.1);
     setHeartbeat(0);
     story.vision.forEach((_, i) => (new Image().src = visionPhoto(story.id, i)));
     new Image().src = cardPhoto(story.id, story.cards[0]);
@@ -53,17 +68,36 @@ export function VisionScreen({
 
   useEffect(() => {
     if (!ready) return;
-    if (awake) {
+    if (!beat) {
       // The disaster is over: near silence.
       setDrone(0.05);
-      setHeartbeat(0);
       return;
     }
-    sfx.visionCut(story.id, step, last);
-    vibrate(last ? [60, 40, 220] : 40);
-    const timer = window.setTimeout(() => setStep((current) => current + 1), duration);
-    return () => window.clearTimeout(timer);
-  }, [ready, step, awake, last, duration, story.id]);
+    const timers: number[] = [];
+    const later = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
+    if (beat.shot === null) {
+      // Black silence: even the drone stops.
+      setDrone(0);
+    } else {
+      // A shot's sound starts here unless it already started under the shot before.
+      const previous = beats[step - 1];
+      const prelapped = previous && previous.shot !== null && PRELAP_MS[beat.role] > 0;
+      if (!prelapped) sfx.visionShot(story.id, beat.shot, beat.role);
+      if (beat.role === "chaos") vibrate([60, 40, 200]);
+      if (beat.role === "end") vibrate([80, 50, 260]);
+      if (beat.role === "after") setDrone(0.04);
+    }
+    // The next shot's sound, early, so it pulls the ear forward.
+    const next = beats[step + 1];
+    if (next && next.shot !== null && PRELAP_MS[next.role] > 0 && beat.shot !== null) {
+      const { shot, role } = next;
+      later(beat.ms - PRELAP_MS[role], () => sfx.visionShot(story.id, shot, role));
+    }
+    later(beat.ms, () => setStep((current) => current + 1));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    // Each beat plays once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, step]);
 
   if (awake) {
     return (
@@ -94,26 +128,37 @@ export function VisionScreen({
     );
   }
 
-  // Darkness for the moment it takes the sounds to load.
-  if (!ready) return <div className="vision" />;
+  // Darkness for the moment it takes the sounds to load, and for the silence before the end.
+  if (!ready || !beat || beat.shot === null) {
+    return (
+      <div className="vision cinema">
+        <div className="vision-bars" aria-hidden="true" />
+        {ready && (
+          <button className="skip" onClick={() => setStep(beats.length)}>
+            {UI.skip[language]}
+          </button>
+        )}
+      </div>
+    );
+  }
 
   return (
-    <div className="vision" data-last={last}>
-      {/* The photo of this line: it lands, then slowly pushes in. */}
+    <div className="vision cinema" data-role={beat.role} data-last={beat.role === "end"}>
+      {/* The photo of this shot, arriving the way its role asks, then slowly pushing in. */}
       <img
         className="vision-frame"
         key={`frame-${step}`}
-        src={visionPhoto(story.id, step)}
+        src={visionPhoto(story.id, beat.shot)}
         alt=""
-        style={{ animationDuration: `0.5s, ${duration}ms` }}
+        style={{ animationDuration: `var(--enter), ${beat.ms + 600}ms` }}
         onError={(event) => (event.currentTarget.style.visibility = "hidden")}
       />
-      {/* The flash, at the very moment of the sound. */}
-      <div className="vision-flash" key={`flash-${step}`} data-last={last} />
-      <p className="vision-line" key={step} data-last={last}>
-        {line}
+      {beat.role === "chaos" && <div className="vision-flash" key={`flash-${step}`} />}
+      <div className="vision-bars" aria-hidden="true" />
+      <p className="vision-line" key={step} style={{ animationDelay: `${LINE_DELAY_MS}ms` }}>
+        {say(story.vision[beat.shot], language)}
       </p>
-      <button className="skip" onClick={() => setStep(story.vision.length)}>
+      <button className="skip" onClick={() => setStep(beats.length)}>
         {UI.skip[language]}
       </button>
     </div>

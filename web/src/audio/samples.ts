@@ -41,6 +41,7 @@ function start(
   volume: number,
   rate: number,
   length?: number,
+  fadeIn = 0,
 ): AudioBufferSourceNode | null {
   const audio = engine();
   if (!audio) return null;
@@ -49,6 +50,10 @@ function start(
   source.playbackRate.value = rate;
   const gain = audio.context.createGain();
   gain.gain.value = volume;
+  if (fadeIn > 0) {
+    gain.gain.setValueAtTime(0, audio.context.currentTime);
+    gain.gain.linearRampToValueAtTime(volume, audio.context.currentTime + fadeIn);
+  }
   source.connect(gain);
   gain.connect(audio.master);
   if (length !== undefined) {
@@ -69,13 +74,13 @@ export async function playSample(url: string, volume = 1): Promise<void> {
 
 // Plays a sound only if it is already decoded, and says whether it did.
 // If it is not ready yet, it starts loading for next time.
-export function playNow(url: string, volume = 1, rate = 1, length?: number): boolean {
+export function playNow(url: string, volume = 1, rate = 1, length?: number, fadeIn = 0): boolean {
   const buffer = ready.get(url);
   if (!buffer) {
     void loadSample(url);
     return false;
   }
-  return start(buffer, volume, rate, length) !== null;
+  return start(buffer, volume, rate, length, fadeIn) !== null;
 }
 
 // Plays a decoded sound in a loop into the given node, for drones and beds.
