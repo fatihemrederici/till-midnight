@@ -13,7 +13,7 @@ The game plays these files in a loop and fades between them. A missing file stay
 
 `street` and `work` are real recordings from Pixabay (Pixabay Content License), cut into seamless loops and levelled with ffmpeg `loudnorm`: street −22 and work −26 LUFS. `home` is still synthesized by `scripts/make-ambience.py` (filtered noise and a fridge hum, −30 LUFS) until a recording replaces it under the same name.
 
-A chapter can have its own ambience in `ambience/<chapter>/`, chosen per place and per card in `src/audio/chapterAmbience.ts`. A missing file falls back to the chapter's place, then to the shared one above. The Last Flight has `airport`, `cabin`, `sirens`, `rain`, `bar`, `rooftop`, `fire` and `outside` (Pixabay, seamless loops, −21 to −26 LUFS); `hotel`, `taxi` and `boiler` are planned and fall back until they exist.
+A chapter can have its own ambience in `ambience/<chapter>/`, chosen per place and per card in `src/audio/chapterAmbience.ts`. A missing file falls back to the chapter's place, then to the shared one above. The Last Flight has `airport`, `cabin`, `sirens`, `rain`, `bar`, `rooftop`, `fire` and `outside` (Pixabay, seamless loops, −21 to −26 LUFS), and `room-planes` for the open window of the high room (the room tone with a recorded take-off rising through it, −24 LUFS); `hotel`, `taxi` and `boiler` are planned and fall back until they exist.
 
 Use MP3 files without vocals. Before adding a track, level it and make its end blend into its start so the loop has no seam (the tracks here were made with ffmpeg `loudnorm` and a 3 second `acrossfade` from the end into the start).
 

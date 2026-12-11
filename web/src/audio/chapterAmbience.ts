@@ -17,6 +17,8 @@ const CHAPTERS: Record<string, ChapterAmbience> = {
       cabin: "cabin",
       escalator: "sirens",
       ride: "taxi",
+      // The open window of the high room: the hotel quiet, and a plane taking off over it.
+      "window-high": "room-planes",
       smell: "boiler",
       dinner: "bar",
       bar: "bar",
