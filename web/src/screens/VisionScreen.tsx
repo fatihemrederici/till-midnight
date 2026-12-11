@@ -22,7 +22,7 @@ import { CLUES } from "../i18n/clues";
 import { UI } from "../i18n/ui";
 
 // The words come in a moment after the picture: first you see and hear, then you read.
-const LINE_DELAY_MS = 900;
+const LINE_DELAY_MS = 600;
 
 // A piece of the film: a shot of one line, or the black silence before the last one.
 type Beat = { shot: number; role: ShotRole; ms: number } | { shot: null; ms: number };
@@ -33,7 +33,7 @@ function beatsOf(story: Story, language: Language): Beat[] {
   const beats: Beat[] = [];
   roles.forEach((role, shot) => {
     if (role === "end") beats.push({ shot: null, ms: SILENCE_MS });
-    const reading = LINE_DELAY_MS + 1200 + say(story.vision[shot], language).length * 40;
+    const reading = LINE_DELAY_MS + 900 + say(story.vision[shot], language).length * 35;
     beats.push({ shot, role, ms: Math.max(SHOT_MS[role], reading) });
   });
   return beats;

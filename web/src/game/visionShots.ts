@@ -14,19 +14,20 @@ export const SHOTS: Record<string, ShotRole[]> = {
 };
 
 // How long each role stays on screen, at least (ms). Long lines stay longer, to be read.
+// A whole vision lasts about 15 seconds.
 export const SHOT_MS: Record<ShotRole, number> = {
-  calm: 4500,
-  tension: 4000,
-  chaos: 4000,
-  after: 4500,
-  end: 4500,
+  calm: 3000,
+  tension: 2700,
+  chaos: 2800,
+  after: 2800,
+  end: 3000,
 };
 // The black silence before the last line.
-export const SILENCE_MS = 1100;
+export const SILENCE_MS = 800;
 // How early a shot's sound starts before its picture, so the ear is pulled into the next shot.
 export const PRELAP_MS: Record<ShotRole, number> = {
   calm: 0,
-  tension: 700,
+  tension: 500,
   chaos: 0,
   after: 0,
   end: 0,
@@ -34,9 +35,8 @@ export const PRELAP_MS: Record<ShotRole, number> = {
 
 // Shots that are short films instead of photos (vision-1.mp4 and so on), counted from 0.
 // Each one is cut to its shot's length; the photo of the same shot shows until it plays.
-export const VIDEO_SHOTS: Record<string, number[]> = {
-  "first-day": [0, 1, 2],
-};
+// None yet: the moving shots tried for The First Day were taken out in favour of the photos.
+export const VIDEO_SHOTS: Record<string, number[]> = {};
 export function hasVideo(storyId: string, shot: number): boolean {
   return VIDEO_SHOTS[storyId]?.includes(shot) ?? false;
 }
