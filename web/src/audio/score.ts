@@ -2,7 +2,7 @@
 // Files live in web/public/audio. If one is missing, that layer stays silent and the game still works.
 
 import { engine } from "./synth";
-import { dayPhase, toMinutes } from "../game/clock";
+import { toMinutes } from "../game/clock";
 import type { Place } from "../game/types";
 
 // Two layers: music and ambience.
@@ -30,10 +30,8 @@ export function musicFor(time: string, place: Place): string {
   return place === "home" ? "evening" : "day";
 }
 
-// Ambience by place and time: the storm starts in the evening, rain is heard at home.
-export function ambienceFor(place: Place, time: string): string {
-  const phase = dayPhase(time);
-  if (place === "home" && (phase === "night" || phase === "late")) return "home-rain";
+// Ambience by place: the street, the workplace, or the quiet of home.
+export function ambienceFor(place: Place): string {
   return place;
 }
 
@@ -93,7 +91,7 @@ async function play(layer: LayerName, name: string): Promise<void> {
 // Called when the card changes: plays the music and ambience that fit the time and place.
 export function setScore(time: string, place: Place): void {
   void play("music", musicFor(time, place));
-  void play("ambience", ambienceFor(place, time));
+  void play("ambience", ambienceFor(place));
 }
 
 // Called when leaving the game. On death the music cuts off, so the fade is short.

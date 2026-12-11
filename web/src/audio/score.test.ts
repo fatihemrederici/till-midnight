@@ -12,11 +12,10 @@ describe("background score", () => {
     expect(musicFor("23:55", "home")).toBe("night");
   });
 
-  // Ambience must change with the place, and rain must start at home in the evening.
-  it("picks ambience by place and evening rain", () => {
-    expect(ambienceFor("street", "08:40")).toBe("street");
-    expect(ambienceFor("work", "14:00")).toBe("work");
-    expect(ambienceFor("home", "16:00")).toBe("home");
-    expect(ambienceFor("home", "19:30")).toBe("home-rain");
+  // Ambience must change with the place, day and night.
+  it("picks ambience by place", () => {
+    expect(ambienceFor("street")).toBe("street");
+    expect(ambienceFor("work")).toBe("work");
+    expect(ambienceFor("home")).toBe("home");
   });
 });

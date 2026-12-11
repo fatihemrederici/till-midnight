@@ -2,6 +2,8 @@
 import { engine } from "./synth";
 
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
+// Files the server does not have. They are not asked for again.
+const missing = new Set<string>();
 // Sounds already decoded, so they can start at once, in step with what happens on screen.
 const ready = new Map<string, AudioBuffer>();
 
@@ -11,10 +13,13 @@ export function loadSample(url: string): Promise<AudioBuffer | null> {
   if (!buffer) {
     buffer = (async () => {
       const audio = engine();
-      if (!audio) return null;
+      if (!audio || missing.has(url)) return null;
       try {
         const response = await fetch(url);
-        if (!response.ok) return null;
+        if (!response.ok) {
+          missing.add(url);
+          return null;
+        }
         return await audio.context.decodeAudioData(await response.arrayBuffer());
       } catch {
         return null;

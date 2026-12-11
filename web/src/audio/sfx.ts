@@ -26,11 +26,27 @@ function warm() {
   RECORDED.forEach((name) => playNow(recordedUrl(name), 0));
 }
 
+// Each chapter's vision can have its own sound for every cut: vision-fd-1.mp3 and so on.
+const CHAPTER_CODES: Record<string, string> = {
+  "first-day": "fd",
+  "last-flight": "lf",
+  "new-years-eve": "nye",
+};
+export function visionCutUrl(storyId: string, cut: number): string | null {
+  const code = CHAPTER_CODES[storyId];
+  return code ? `/audio/sfx/vision-${code}-${cut + 1}.mp3` : null;
+}
+
 // Loads the given recordings, for a scene that must not start with the sound made in code.
 // Gives up after `wait` milliseconds, so a slow network never holds the game back for long.
-export function soundsReady(names: (typeof RECORDED)[number][], wait = 800): Promise<void> {
+export function soundsReady(
+  names: (typeof RECORDED)[number][],
+  urls: string[] = [],
+  wait = 800,
+): Promise<void> {
   warm();
-  const loads = Promise.all(names.map((name) => loadSample(recordedUrl(name)))).then(() => {});
+  const all = [...names.map(recordedUrl), ...urls];
+  const loads = Promise.all(all.map((url) => loadSample(url))).then(() => {});
   return Promise.race([loads, new Promise<void>((done) => window.setTimeout(done, wait))]);
 }
 
@@ -88,6 +104,14 @@ export const sfx = {
       },
       0.02,
     ),
+  // A cut of the opening vision: its own sound, if the chapter has one, over a softer hit.
+  // The last cut ends on the deep boom.
+  visionCut: (storyId: string, cut: number, last: boolean) => {
+    const url = visionCutUrl(storyId, cut);
+    const own = url !== null && playNow(url, 0.85, 1 + (Math.random() * 2 - 1) * 0.02);
+    if (last) sfx.crash(own ? 0.75 : 1);
+    else real("vision-hit", own ? 0.4 : 0.8, () => sfx.flash());
+  },
   // Each image in the vision: a hit and a crackle.
   flash: () =>
     real("vision-hit", 0.8, () => {
@@ -104,10 +128,10 @@ export const sfx = {
   // As the eyes grow heavy: a slow breath out.
   exhale: () => noise(1.1, 0.045, 600, "bandpass"),
   // The end of the vision: glass and water.
-  crash: () =>
+  crash: (volume = 1) =>
     real(
       "vision-end",
-      1,
+      volume,
       () => {
         noise(1.2, 0.5, 1800, "highpass");
         noise(1.6, 0.5, 300);

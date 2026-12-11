@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
-import { sfx, soundsReady } from "../audio/sfx";
+import { sfx, soundsReady, visionCutUrl } from "../audio/sfx";
 import { cardPhoto, visionPhoto } from "../data/images";
 import type { Language, Story } from "../game/types";
 import { say } from "../i18n/languages";
@@ -41,7 +41,10 @@ export function VisionScreen({
     story.vision.forEach((_, i) => (new Image().src = visionPhoto(story.id, i)));
     new Image().src = cardPhoto(story.id, story.cards[0]);
     let open = true;
-    void soundsReady(["vision-hit", "vision-end"]).then(() => open && setReady(true));
+    const cuts = story.vision
+      .map((_, i) => visionCutUrl(story.id, i))
+      .filter((url) => url !== null);
+    void soundsReady(["vision-hit", "vision-end"], cuts).then(() => open && setReady(true));
     return () => {
       open = false;
       setHeartbeat(0);
@@ -56,16 +59,11 @@ export function VisionScreen({
       setHeartbeat(0);
       return;
     }
-    if (last) {
-      sfx.crash();
-      vibrate([60, 40, 220]);
-    } else {
-      sfx.flash();
-      vibrate(40);
-    }
+    sfx.visionCut(story.id, step, last);
+    vibrate(last ? [60, 40, 220] : 40);
     const timer = window.setTimeout(() => setStep((current) => current + 1), duration);
     return () => window.clearTimeout(timer);
-  }, [ready, step, awake, last, duration]);
+  }, [ready, step, awake, last, duration, story.id]);
 
   if (awake) {
     return (
