@@ -1,4 +1,4 @@
-import { playNow } from "./samples";
+import { loadSample, playNow } from "./samples";
 import { engine, noise, tone } from "./synth";
 
 // Recorded sounds in public/audio/sfx. Each one replaces a sound made in code; until a file has
@@ -13,6 +13,8 @@ export const RECORDED = [
   "win",
   "clock-tick",
   "clock-tock",
+  "vision-hit",
+  "vision-end",
 ] as const;
 export const recordedUrl = (name: (typeof RECORDED)[number]) => `/audio/sfx/${name}.mp3`;
 
@@ -22,6 +24,14 @@ function warm() {
   if (warmed || !engine()) return;
   warmed = true;
   RECORDED.forEach((name) => playNow(recordedUrl(name), 0));
+}
+
+// Loads the given recordings, for a scene that must not start with the sound made in code.
+// Gives up after `wait` milliseconds, so a slow network never holds the game back for long.
+export function soundsReady(names: (typeof RECORDED)[number][], wait = 800): Promise<void> {
+  warm();
+  const loads = Promise.all(names.map((name) => loadSample(recordedUrl(name)))).then(() => {});
+  return Promise.race([loads, new Promise<void>((done) => window.setTimeout(done, wait))]);
 }
 
 // A recording played the way a person would: never twice exactly the same. Each time it is a
@@ -79,10 +89,11 @@ export const sfx = {
       0.02,
     ),
   // Each image in the vision: a hit and a crackle.
-  flash: () => {
-    tone(70, 30, 0.5, 0.5);
-    noise(0.35, 0.22, 3000, "highpass");
-  },
+  flash: () =>
+    real("vision-hit", 0.8, () => {
+      tone(70, 30, 0.5, 0.5);
+      noise(0.35, 0.22, 3000, "highpass");
+    }),
   // When the eyes close: a muffled, soft close.
   lidClose: () => {
     tone(120, 60, 0.18, 0.14);
@@ -93,11 +104,17 @@ export const sfx = {
   // As the eyes grow heavy: a slow breath out.
   exhale: () => noise(1.1, 0.045, 600, "bandpass"),
   // The end of the vision: glass and water.
-  crash: () => {
-    noise(1.2, 0.5, 1800, "highpass");
-    noise(1.6, 0.5, 300);
-    tone(120, 25, 1.4, 0.6, "sawtooth");
-  },
+  crash: () =>
+    real(
+      "vision-end",
+      1,
+      () => {
+        noise(1.2, 0.5, 1800, "highpass");
+        noise(1.6, 0.5, 300);
+        tone(120, 25, 1.4, 0.6, "sawtooth");
+      },
+      0,
+    ),
   // Death: clashing sounds and a low fall.
   death: () => {
     [233, 247, 311, 370].forEach((frequency) =>
@@ -126,13 +143,19 @@ export const sfx = {
     tone(160, 1300, 1.3, 0.05, "sawtooth");
     tone(55, 40, 1.3, 0.3);
   },
-  // A narrow escape: the floor drops away, then a thin ringing, like after a near crash.
-  nearMiss: () => {
-    tone(70, 26, 1.1, 0.75);
-    noise(0.5, 0.32, 700);
-    noise(0.9, 0.12, 2600, "bandpass", true);
-    tone(4300, 4280, 2.2, 0.022);
-  },
+  // A narrow escape: the same deep boom as the last frame of the opening vision.
+  nearMiss: () =>
+    real(
+      "vision-end",
+      0.85,
+      () => {
+        tone(70, 26, 1.1, 0.75);
+        noise(0.5, 0.32, 700);
+        noise(0.9, 0.12, 2600, "bandpass", true);
+      },
+      0.03,
+    ),
+
   // A wall clock in a quiet room: tick and tock. hurry: louder and sharper, the last seconds.
   clockTick: (tick: boolean, hurry: boolean) =>
     real(

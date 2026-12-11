@@ -31,9 +31,11 @@ Most short sounds are real recordings from Pixabay (Pixabay Content License). Ea
 | `sfx/clock-tick.mp3` | A countdown: the tick                                        |
 | `sfx/clock-tock.mp3` | A countdown: the tock                                        |
 | `sfx/bell.mp3`       | The last hour starting at 23:00                              |
+| `sfx/vision-hit.mp3` | Every cut of the visions                                     |
+| `sfx/vision-end.mp3` | The last frame of the opening vision, and of a near miss     |
 | `sfx/win.mp3`        | The survival screen                                          |
 | `sfx/glass.mp3`      | The screen breaking at the moment of death (3D glass)        |
 
 `glass.mp3` was cut to its first 2.3 seconds, with a 110 Hz high-pass, a fade-out from 1.6 s and `loudnorm` to −16 LUFS. If it is missing, the death moment uses the built-in synthesized impact.
 
-Still made in code: the swipe tick at the decision line, the rising breath, the trap creak, TV static, news and call alerts, the low battery beep, the vision hits, eyelids and breaths, the stamp, the death and rewind sounds, and the ear ringing.
+Still made in code: the swipe tick at the decision line, the rising breath, the trap creak, TV static, news and call alerts, the low battery beep, eyelids and breaths, the stamp, the death and rewind sounds, and the ear ringing.

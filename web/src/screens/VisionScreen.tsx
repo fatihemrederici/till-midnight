@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
-import { sfx } from "../audio/sfx";
+import { sfx, soundsReady } from "../audio/sfx";
 import { cardPhoto, visionPhoto } from "../data/images";
 import type { Language, Story } from "../game/types";
 import { say } from "../i18n/languages";
@@ -26,6 +26,8 @@ export function VisionScreen({
   onDone: () => void;
 }) {
   const [step, setStep] = useState(0);
+  // The vision starts once its sounds have loaded, so the first cut is not the sound made in code.
+  const [ready, setReady] = useState(false);
   const awake = step >= story.vision.length;
   const last = step === story.vision.length - 1;
   const line = awake ? "" : say(story.vision[step], language);
@@ -38,10 +40,16 @@ export function VisionScreen({
     setHeartbeat(0);
     story.vision.forEach((_, i) => (new Image().src = visionPhoto(story.id, i)));
     new Image().src = cardPhoto(story.id, story.cards[0]);
-    return () => setHeartbeat(0);
+    let open = true;
+    void soundsReady(["vision-hit", "vision-end"]).then(() => open && setReady(true));
+    return () => {
+      open = false;
+      setHeartbeat(0);
+    };
   }, [story]);
 
   useEffect(() => {
+    if (!ready) return;
     if (awake) {
       // The disaster is over: near silence.
       setDrone(0.05);
@@ -57,7 +65,7 @@ export function VisionScreen({
     }
     const timer = window.setTimeout(() => setStep((current) => current + 1), duration);
     return () => window.clearTimeout(timer);
-  }, [step, awake, last, duration]);
+  }, [ready, step, awake, last, duration]);
 
   if (awake) {
     return (
@@ -87,6 +95,9 @@ export function VisionScreen({
       </div>
     );
   }
+
+  // Darkness for the moment it takes the sounds to load.
+  if (!ready) return <div className="vision" />;
 
   return (
     <div className="vision" data-last={last}>
