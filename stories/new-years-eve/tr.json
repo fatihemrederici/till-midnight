@@ -460,7 +460,10 @@
       "right": {
         "label": "Balkondan biraz kar al",
         "past": "İçecekleri soğutmak için balkondan kar aldın",
-        "after": "Balkondan bir avuç kar getiriyorsun. Biraz is kokusu geliyor ama içecekler en azından soğuk olacak."
+        "after": "Balkondan bir avuç kar getiriyorsun. Biraz is kokusu geliyor ama içecekler en azından soğuk olacak.",
+        "variants": [
+          "Balkon kapısını açınca perde mumlara doğru savruluyor. Son anda yakalayıp mumları üflüyorsun. Kalbin yerinden çıkacak gibi."
+        ]
       },
       "variants": [
         "Leo yine mutfaktan sesleniyor: “İçecekler için buz lazım!” Bir süredir susamış, buz bulmak için etrafa bakınıyor."
@@ -474,6 +477,7 @@
         "past": "Gece yarısı üzümlerini aceleyle yedin",
         "after": "On iki üzüm, on iki dilek. Leo’nun ilk roketi gökyüzüne yükseliyor.",
         "variants": [
+          "Üzüm boğazına takılıyor. Tam o sırada avluda bir roket patlıyor, camlar titriyor. İrkilip öksürüyorsun ve üzüm ağzından fırlıyor.",
           "Üzüm boğazına takılıyor. Maya hemen arkandan vuruyor. Üzüm odanın öbür ucuna fırlıyor. “Mutlu yıllar!” diye bağırıyor."
         ]
       },
@@ -500,7 +504,10 @@
       "right": {
         "label": "Maya’yı alıp yan sokağa koş",
         "past": "Gece yarısı Maya’yı meydandan uzaklaştırdın",
-        "after": "Maya sana ne olduğunu anlamaya çalışarak bağırıyor. Botların buzda kaymadan ilerliyor. Arkanızdaki kalabalık hep bir ağızdan “Bir!” diye bağırıyor."
+        "after": "Maya sana ne olduğunu anlamaya çalışarak bağırıyor. Botların buzda kaymadan ilerliyor. Arkanızdaki kalabalık hep bir ağızdan “Bir!” diye bağırıyor.",
+        "variants": [
+          "Spor ayakkabın buzda kayıyor, yere düşüyorsun. Maya kolundan yakalayıp seni ayağa kaldırıyor. Arkanızdaki kalabalık hep bir ağızdan “Bir!” diye bağırıyor."
+        ]
       },
       "variants": [
         "“On! Dokuz!” Meydanın kenarında herkes kendi roketini yakmaya hazırlanıyor. Leo, minibüsten aldığınız roket kolisini bir bankın üzerine koyuyor ve çakmağını çıkarıyor."

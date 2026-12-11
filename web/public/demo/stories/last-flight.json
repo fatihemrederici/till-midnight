@@ -1,7 +1,7 @@
 {
   "formatVersion": 2,
   "id": "last-flight",
-  "version": "f7e83387fb63",
+  "version": "a31d5d32733c",
   "title": {
     "en": "The Last Flight",
     "tr": "Son Uçuş",
@@ -2126,6 +2126,7 @@
           {
             "when": {
               "openWindow": true,
+              "knowExit": true,
               "novakIn": false
             },
             "ending": "draft"

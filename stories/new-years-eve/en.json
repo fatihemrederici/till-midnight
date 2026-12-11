@@ -460,7 +460,10 @@
       "right": {
         "label": "Snow from the balcony will do",
         "past": "You took snow from the balcony for the drinks",
-        "after": "The snow tastes a little of the city. But the drinks are cold."
+        "after": "The snow tastes a little of the city. But the drinks are cold.",
+        "variants": [
+          "When you open the balcony door, the curtain swings into the candles. You catch it just in time and blow them out. Your heart is pounding."
+        ]
       },
       "variants": [
         "Leo: “We need ice for the drinks! It’s in the freezer.” Leo has been very thirsty all night."
@@ -474,6 +477,7 @@
         "past": "You ate the grapes fast at midnight",
         "after": "Twelve grapes, twelve wishes. Leo’s first rocket goes up.",
         "variants": [
+          "A grape lodges in your throat. Then a rocket bursts in the courtyard and the windows shake. You jolt, cough, and the grape flies out.",
           "A grape goes down the wrong way. Maya slams you between the shoulders. It flies across the room. “Happy New Year.”"
         ]
       },
@@ -500,7 +504,10 @@
       "right": {
         "label": "Grab Maya, run to a side street",
         "past": "You pulled Maya out of the square at midnight",
-        "after": "Maya shouts at you. Your boots grip the ice. Behind you, the crowd shouts “One!”"
+        "after": "Maya shouts at you. Your boots grip the ice. Behind you, the crowd shouts “One!”",
+        "variants": [
+          "Your trainers slip on the ice and you go down. Maya grabs your arm and hauls you up. Behind you, the crowd roars “One!”"
+        ]
       },
       "variants": [
         "“Ten! Nine!” At the edge, people light their own rockets. Leo puts the box from the van on a bench and takes out his lighter."

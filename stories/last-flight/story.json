@@ -771,6 +771,7 @@
             "ending": "draft",
             "when": {
               "openWindow": true,
+              "knowExit": true,
               "novakIn": false
             }
           }

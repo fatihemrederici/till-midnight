@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ambienceFor, musicFor } from "./score";
-import { ambienceChoices } from "./chapterAmbience";
+import { ambienceChoices, startsFromBeginning } from "./chapterAmbience";
 
 describe("background score", () => {
   // Music must be day until home, evening at home, and night after 22:00.
@@ -33,5 +33,12 @@ describe("chapter ambience", () => {
       "home",
     ]);
     expect(ambienceChoices("first-day", "bus", "street")).toEqual(["street"]);
+  });
+});
+
+describe("moment ambience", () => {
+  it("starts the plane outside the high room's window from the beginning", () => {
+    expect(startsFromBeginning("last-flight/room-planes")).toBe(true);
+    expect(startsFromBeginning("last-flight/hotel")).toBe(false);
   });
 });

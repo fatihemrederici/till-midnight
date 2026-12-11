@@ -43,8 +43,8 @@ The death screen then shows the case file: the time of death, what happened and 
 | Chapter | Setting | Endings | Random player survives |
 | --- | --- | ---: | ---: |
 | **The First Day** | A new job, a bridge, a broken lift | 24 | 8.5% |
-| **The Last Flight** | A plane that burns on the runway, a night in an airport hotel | 24 | 10.3% |
-| **The Countdown** | New Year's Eve, a supermarket shift and a fireworks rack on the ice | 25 | 13.3% |
+| **The Last Flight** | A plane that burns on the runway, a night in an airport hotel | 24 | 10.8% |
+| **The Countdown** | New Year's Eve, a supermarket shift and a fireworks rack on the ice | 25 | 17.5% |
 
 Every card is a full-screen photo of the moment, like a still from a film, on a computer and on a phone. What your last choice did appears right above the next card. The phone in the story rings too: messages, calls and news alerts slide in from the top, and some of them quietly warn you about a trap. Low meters change the screen (double vision, a red haze), and at the moment of death the glass cracks and the clock stops.
 

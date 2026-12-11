@@ -32,6 +32,13 @@ const CHAPTERS: Record<string, ChapterAmbience> = {
   },
 };
 
+// Recordings that tell a moment rather than fill the room: they start from the beginning, not
+// from a random point, so what the card says is heard at once.
+const FROM_START = new Set(["last-flight/room-planes"]);
+export function startsFromBeginning(name: string): boolean {
+  return FROM_START.has(name);
+}
+
 // The ambience to try for a card, best first: the card's own, the chapter's place, the shared place.
 export function ambienceChoices(storyId: string, cardId: string, place: Place): string[] {
   const chapter = CHAPTERS[storyId];

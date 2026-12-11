@@ -4,7 +4,7 @@
 import { engine } from "./synth";
 import { toMinutes } from "../game/clock";
 import type { Place } from "../game/types";
-import { ambienceChoices } from "./chapterAmbience";
+import { ambienceChoices, startsFromBeginning } from "./chapterAmbience";
 
 // Two layers: music and ambience.
 type LayerName = "music" | "ambience";
@@ -99,7 +99,14 @@ async function play(layer: LayerName, choices: string | string[]): Promise<void>
   source.connect(gain);
   gain.connect(audio.master);
   // Start at a random point, not always the beginning, so each game does not hear the same moment.
-  source.start(now, Math.random() * buffer.duration);
+  // A recording that tells a moment starts from its beginning, and comes in faster.
+  const fromStart = startsFromBeginning(name);
+  if (fromStart) {
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(VOLUME[layer], now + 0.6);
+  }
+  source.start(now, fromStart ? 0 : Math.random() * buffer.duration);
   playing[layer] = { name, key, source, gain };
 }
 

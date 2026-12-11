@@ -460,7 +460,10 @@
       "right": {
         "label": "Wystarczy śnieg z balkonu",
         "past": "Wziąłeś śnieg z balkonu do drinków",
-        "after": "Śnieg smakuje trochę miastem. Ale drinki są zimne."
+        "after": "Śnieg smakuje trochę miastem. Ale drinki są zimne.",
+        "variants": [
+          "Gdy otwierasz drzwi balkonowe, firanka leci prosto na świece. Łapiesz ją w ostatniej chwili i zdmuchujesz płomienie. Serce wali ci jak młotem."
+        ]
       },
       "variants": [
         "Leo: „Potrzebujemy lodu do drinków! Jest w zamrażarce.” Leo przez cały wieczór jest bardzo spragniony."
@@ -474,6 +477,7 @@
         "past": "O północy szybko jadłeś winogrona",
         "after": "Dwanaście winogron, dwanaście życzeń. Pierwsza rakieta Leo leci w górę.",
         "variants": [
+          "Winogrono staje ci w gardle. Wtedy na podwórzu wybucha rakieta i szyby drżą. Wzdrygasz się, kaszlesz i winogrono wylatuje.",
           "Winogrono wpada nie tam, gdzie trzeba. Maya wali cię między łopatki. Leci przez cały pokój. „Szczęśliwego Nowego Roku.”"
         ]
       },
@@ -500,7 +504,10 @@
       "right": {
         "label": "Złap Maję, biegnij w boczną ulicę",
         "past": "O północy wyciągnąłeś Maję z rynku",
-        "after": "Maya na ciebie krzyczy. Buty trzymają się lodu. Za wami tłum krzyczy „Jeden!”"
+        "after": "Maya na ciebie krzyczy. Buty trzymają się lodu. Za wami tłum krzyczy „Jeden!”",
+        "variants": [
+          "Adidasy ślizgają się na lodzie i upadasz. Maya łapie cię za rękę i podnosi. Za wami tłum krzyczy „Jeden!”"
+        ]
       },
       "variants": [
         "„Dziesięć! Dziewięć!” Na skraju ludzie odpalają własne rakiety. Leo stawia pudło z busa na ławce i wyjmuje zapalniczkę."

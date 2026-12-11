@@ -765,6 +765,14 @@
           {
             "ending": "draught",
             "when": {
+              "candles": true,
+              "freezer": false
+            }
+          }
+        ],
+        "variants": [
+          {
+            "when": {
               "candles": true
             }
           }
@@ -793,11 +801,18 @@
             "ending": "grapes",
             "when": {
               "bigGrapes": true,
-              "mayaHome": false
+              "mayaHome": false,
+              "vanRockets": false
             }
           }
         ],
         "variants": [
+          {
+            "when": {
+              "bigGrapes": true,
+              "mayaHome": false
+            }
+          },
           {
             "when": {
               "bigGrapes": true
@@ -868,6 +883,31 @@
         "deaths": [
           {
             "ending": "crush",
+            "when": {
+              "trainers": true,
+              "front": false,
+              "mayaSaved": false
+            }
+          },
+          {
+            "ending": "crush",
+            "when": {
+              "trainers": true,
+              "front": true,
+              "warnedCrew": true
+            }
+          },
+          {
+            "ending": "crush",
+            "when": {
+              "trainers": true,
+              "mayaSaved": true,
+              "vanRockets": false
+            }
+          }
+        ],
+        "variants": [
+          {
             "when": {
               "trainers": true
             }
