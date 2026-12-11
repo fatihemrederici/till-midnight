@@ -2,7 +2,9 @@
 // ordinary moments fade in, tension arrives with its sound first, the disaster hits hard, what is
 // left is drained and muffled, and after a second of black silence the last line burns red.
 // One sound at a time. Then you wake up: the morning comes into focus as your eyes open.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "../analytics/track";
+import { CHAPTER_INTROS } from "../i18n/chapters";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx, soundsReady, visionCutUrl } from "../audio/sfx";
@@ -23,6 +25,8 @@ import { UI } from "../i18n/ui";
 
 // The words come in a moment after the picture: first you see and hear, then you read.
 const LINE_DELAY_MS = 600;
+// How long the intro on black stays, unless it is tapped away sooner.
+const INTRO_MS = 6500;
 
 // A piece of the film: a shot of one line, or the black silence before the last one.
 type Beat = { shot: number; role: ShotRole; ms: number } | { shot: null; ms: number };
@@ -54,6 +58,13 @@ export function VisionScreen({
   // The vision starts once its sounds have loaded, so the first shot is not the sound made in code.
   const [ready, setReady] = useState(false);
   const awake = step >= beats.length;
+  // Who you are and how the vision comes: on black, before the first shot.
+  const intro = CHAPTER_INTROS[story.id] ?? [];
+  const [introDone, setIntroDone] = useState(intro.length === 0);
+  // For the statistics: how long the vision ran, whether it was skipped, how long the wake was read.
+  const started = useRef(Date.now());
+  const skipped = useRef(false);
+  const wokeAt = useRef(0);
   const beat = awake ? null : beats[step];
   const clues = CLUES[story.id] ?? [];
   // A filmed vision keeps its films' sound in step with the picture: nothing starts early.
@@ -87,8 +98,32 @@ export function VisionScreen({
     };
   }, [story]);
 
+  // The intro leaves by itself after a while.
   useEffect(() => {
-    if (!ready) return;
+    if (introDone) return;
+    const timer = window.setTimeout(() => setIntroDone(true), INTRO_MS);
+    return () => window.clearTimeout(timer);
+  }, [introDone]);
+  useEffect(() => {
+    if (awake && wokeAt.current === 0) wokeAt.current = Date.now();
+  }, [awake]);
+  const skip = () => {
+    skipped.current = true;
+    setIntroDone(true);
+    setStep(beats.length);
+  };
+  const wakeUp = () => {
+    track("vision", {
+      chapter: story.id,
+      x: skipped.current ? "skipped" : "watched",
+      ms: wokeAt.current - started.current,
+      n: Date.now() - wokeAt.current,
+    });
+    onDone();
+  };
+
+  useEffect(() => {
+    if (!ready || !introDone) return;
     if (!beat) {
       // The disaster is over: near silence.
       setDrone(0.05);
@@ -118,7 +153,7 @@ export function VisionScreen({
     return () => timers.forEach((timer) => window.clearTimeout(timer));
     // Each beat plays once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, step]);
+  }, [ready, introDone, step]);
 
   if (awake) {
     return (
@@ -129,6 +164,7 @@ export function VisionScreen({
         <div className="vision-lid bottom" aria-hidden="true" />
         <div className="vision-wake">
           <p className="lede wake">{say(story.wake, language)}</p>
+          <p className="wake-goal">{UI.wakeGoal[language]}</p>
           {clues.length > 0 && (
             <div className="vision-clues">
               <p className="vision-clues-title">{UI.clues[language]}</p>
@@ -141,10 +177,35 @@ export function VisionScreen({
               </ul>
             </div>
           )}
-          <button className="go" onClick={onDone}>
+          <button className="go" onClick={wakeUp}>
             {UI.continue[language]}
           </button>
         </div>
+      </div>
+    );
+  }
+
+  // Before the vision: who you are and how it comes, one line at a time. A tap moves on.
+  if (!introDone) {
+    return (
+      <div className="vision cinema vision-intro" onClick={() => setIntroDone(true)}>
+        <div className="vision-bars" aria-hidden="true" />
+        <div className="intro-lines">
+          {intro.map((line, i) => (
+            <p key={i} className={i === intro.length - 1 ? "intro-line last" : "intro-line"}>
+              {say(line, language)}
+            </p>
+          ))}
+        </div>
+        <button
+          className="skip"
+          onClick={(event) => {
+            event.stopPropagation();
+            skip();
+          }}
+        >
+          {UI.skip[language]}
+        </button>
       </div>
     );
   }
@@ -155,7 +216,7 @@ export function VisionScreen({
       <div className="vision cinema">
         <div className="vision-bars" aria-hidden="true" />
         {ready && (
-          <button className="skip" onClick={() => setStep(beats.length)}>
+          <button className="skip" onClick={skip}>
             {UI.skip[language]}
           </button>
         )}
@@ -193,7 +254,7 @@ export function VisionScreen({
       <p className="vision-line" key={step} style={{ animationDelay: `${LINE_DELAY_MS}ms` }}>
         {say(story.vision[beat.shot], language)}
       </p>
-      <button className="skip" onClick={() => setStep(beats.length)}>
+      <button className="skip" onClick={skip}>
         {UI.skip[language]}
       </button>
     </div>

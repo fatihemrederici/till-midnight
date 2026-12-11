@@ -2,6 +2,7 @@
 // chain of choices that led here, with the photos of the moments the traps were set and the
 // warnings you got on your phone.
 import { useEffect, useState } from "react";
+import { track } from "../analytics/track";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
@@ -93,6 +94,7 @@ export function DeathScreen({
   const trapDeath = !story.meters.some((meter) => Object.values(meter.endings).includes(ending.id));
 
   const onShare = async () => {
+    track("share", { chapter: story.id, ending: ending.id, x: "death" });
     const result = await shareDeath({
       photo,
       time: `${time}:${seconds}`,

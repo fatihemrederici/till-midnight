@@ -166,6 +166,16 @@ cd web && npm run export:demo
 
 A test fails if the exported chapters are out of date, so the demo can't fall behind the real game. CI builds the demo on every push.
 
+### Play analytics
+
+The online demo counts what players do, anonymously, to see where the game loses them: how far visits get, how long each card stays on screen, which endings are reached, where runs are left halfway, whether the vision is skipped. There are no names, no cookies and no IP addresses; a random id in the browser tells visits apart, only the country code is kept, and a browser that sends Do Not Track sends nothing.
+
+- `web/src/analytics/track.ts` batches events and sends them to `/api/track`. Only the demo build on a real host sends anything.
+- `web/functions/api/track.js` (a Cloudflare Pages Function) checks each event and stores it in a D1 (SQLite) database, `web/analytics/schema.sql`.
+- `web/functions/api/stats.js` answers the owner's `/stats.html` page with every figure in one request, behind a secret key.
+
+Setup on Cloudflare: create a D1 database, run `schema.sql` in its console, bind it to the Pages project as `DB`, and add a secret `STATS_KEY`.
+
 ### API
 
 | Request | Purpose |
@@ -207,6 +217,7 @@ api/         Spring Boot server
   web/         HTTP controllers and request/response types
 web/         React client
   game/        Rules and clock, no React
+  analytics/   Anonymous play events (client); functions/ holds the Cloudflare side
   screens/     One file per screen
   audio/       Sound effects, music and ambience
   styles/      One file per area, plus one look per chapter

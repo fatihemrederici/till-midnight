@@ -33,6 +33,12 @@ export const UI = {
   },
   notToday: { en: "Not today", tr: "Bugün değil", pl: "Nie dziś" },
   clues: { en: "What you remember", tr: "Aklında kalanlar", pl: "Co zapamiętałeś" },
+  // On waking: what just happened and what to do now, for players who were lost after the vision.
+  wakeGoal: {
+    en: "You just saw what is coming. Stay alive until midnight. Every small choice today matters.",
+    tr: "Az önce olacakları gördün. Gece yarısına kadar hayatta kal. Bugün yaptığın her küçük seçim önemli.",
+    pl: "Właśnie zobaczyłeś, co nadchodzi. Przeżyj do północy. Dziś liczy się każdy drobny wybór.",
+  },
   skip: { en: "Skip", tr: "Geç", pl: "Pomiń" },
   deaths: { en: "Your deaths", tr: "Ölümlerin", pl: "Twoje śmierci" },
   found: { en: "Found", tr: "Bulunan", pl: "Znalezione" },

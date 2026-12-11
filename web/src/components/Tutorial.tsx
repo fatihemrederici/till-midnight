@@ -1,5 +1,6 @@
 // First-game tutorial: the screen darkens and one part of the game lights up at a time.
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { track } from "../analytics/track";
 import type { Language } from "../game/types";
 import { TUTORIAL } from "../i18n/tutorial";
 
@@ -47,7 +48,15 @@ export function Tutorial({
   const step = steps[index];
   const last = index === steps.length - 1;
 
-  const next = useCallback(() => (last ? onDone() : setIndex((i) => i + 1)), [last, onDone]);
+  // Finished or skipped, and at which step: tells whether the tutorial is too long.
+  const finish = useCallback(
+    (skipped: boolean) => {
+      track("tutorial", { x: skipped ? "skipped" : "done", n: index + 1 });
+      onDone();
+    },
+    [index, onDone],
+  );
+  const next = useCallback(() => (last ? finish(false) : setIndex((i) => i + 1)), [last, finish]);
 
   // Follow the lit part when the step changes or the window is resized.
   useLayoutEffect(() => {
@@ -61,11 +70,11 @@ export function Tutorial({
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Enter" || event.key === "ArrowRight") next();
-      if (event.key === "Escape") onDone();
+      if (event.key === "Escape") finish(true);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, onDone]);
+  }, [next, finish]);
 
   // The tip goes under the lit part if there is room, otherwise above it. When the lit part
   // fills most of the screen (the full-screen card), there is room for neither, so the tip sits
@@ -116,7 +125,7 @@ export function Tutorial({
             ))}
           </span>
           {!last && (
-            <button className="tour-skip" onClick={onDone}>
+            <button className="tour-skip" onClick={() => finish(true)}>
               {TUTORIAL.skip[language]}
             </button>
           )}

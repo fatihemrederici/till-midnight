@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { enterScreen, newRun, startSession, track } from "./analytics/track";
 import { fetchChapters, fetchStory, submitRun } from "./data/api";
 import { choose, currentCard, newGame, replay } from "./game/engine";
 import type { GameState, Language, RunStats, Side, Story, StorySummary } from "./game/types";
@@ -55,10 +56,22 @@ export function App() {
     document.documentElement.lang = language;
   }, [language]);
 
+  // Anonymous analytics: the visit starts once, and every screen change is timed.
+  useEffect(() => startSession(), []);
+  useEffect(() => enterScreen(screen), [screen]);
+  // When the card on screen appeared, to time each choice.
+  const cardShown = useRef(0);
+  // When the run started, to time a whole run.
+  const runStarted = useRef(0);
+  useEffect(() => {
+    cardShown.current = Date.now();
+  }, [state?.index]);
+
   // Changes the language: every text reads this value, so it changes at once.
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);
     saveLanguage(next);
+    track("language", { x: next });
   }, []);
 
   // Load the chapter list once.
@@ -73,6 +86,7 @@ export function App() {
 
   // Loads the chosen chapter and starts the vision.
   const pickChapter = useCallback((id: string) => {
+    track("chapter", { chapter: id });
     setScreen("loading");
     fetchStory(id)
       .then((loaded) => {
@@ -90,17 +104,27 @@ export function App() {
     if (!story) return;
     const kept = keep !== null && state ? state.choices.slice(0, keep) : null;
     lastKept.current = kept ? kept.length : null;
+    newRun();
+    runStarted.current = Date.now();
+    track("run", { chapter: story.id, n: tries + 1, x: kept ? "rewind" : "fresh" });
     setState(kept ? replay(story, kept) : newGame(story));
     setStats(null);
     setTries((count) => count + 1);
     setScreen("play");
-  }, [story, keep, state]);
+  }, [story, keep, state, tries]);
 
   // Applies a choice.
   const onChoose = useCallback(
     (side: Side) => {
       if (!story || !state || dying) return;
       const next = choose(story, state, side);
+      track("choice", {
+        chapter: story.id,
+        card: currentCard(story, state).id,
+        side: side === "left" ? "L" : "R",
+        n: state.choices.length,
+        ms: Date.now() - cardShown.current,
+      });
       // If the game goes on, continue.
       if (!next.endingId) {
         setState(next);
@@ -120,6 +144,12 @@ export function App() {
       setKeep(Math.max(0, back));
       setMoment(newMoment());
       const ending = story.endings.find((item) => item.id === next.endingId);
+      track(ending?.won ? "win" : "death", {
+        chapter: story.id,
+        ending: next.endingId,
+        n: next.choices.length,
+        ms: Date.now() - runStarted.current,
+      });
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (ending?.won || calm) {
         setState(next);
@@ -157,6 +187,7 @@ export function App() {
   const foundDeaths = story.deaths.filter((id) => found.includes(id)).length;
   // Opens the death list.
   const openDeaths = () => {
+    track("deaths-list", { chapter: story.id });
     returnTo.current = "end";
     setScreen("deaths");
   };
@@ -168,9 +199,13 @@ export function App() {
       ? currentCard(story, replay(story, state.choices.slice(0, keep))).time
       : null;
   // Rewinds to that card.
-  const rewindToCard = () => setScreen("rewind");
+  const rewindToCard = () => {
+    track("rewind", { chapter: story.id });
+    setScreen("rewind");
+  };
   // Starts the whole day over.
   const startOver = () => {
+    track("restart", { chapter: story.id });
     setKeep(null);
     lastKept.current = null;
     setScreen("rewind");
@@ -189,7 +224,10 @@ export function App() {
           onChoose={onChoose}
           dying={dying}
           moment={moment}
-          onMenu={openChapters}
+          onMenu={() => {
+            track("quit", { chapter: story.id, card: currentCard(story, state!).id });
+            openChapters();
+          }}
         />
       );
     case "rewind":

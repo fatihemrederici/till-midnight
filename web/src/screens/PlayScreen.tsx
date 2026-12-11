@@ -1,5 +1,6 @@
 import { Controls } from "../components/Controls";
 import { Meters } from "../components/Meters";
+import { track } from "../analytics/track";
 import { SwipeCard } from "../components/SwipeCard";
 // The photo of the place behind the cards.
 import { PlaceBackdrop } from "../components/PlaceBackdrop";
@@ -80,7 +81,10 @@ export function PlayScreen({
   // Every choice first checks whether it was a narrow escape.
   const chooseSide = (side: Side) => {
     const found = escapeOf(story, state, side);
-    if (found && !choose(story, state, side).endingId) setEscape(found);
+    if (found && !choose(story, state, side).endingId) {
+      setEscape(found);
+      track("near-miss", { chapter: story.id, card: card.id });
+    }
     onChoose(side);
   };
   // Finger, buttons and keyboard.
@@ -257,7 +261,10 @@ export function PlayScreen({
           key={card.id}
           timer={timer}
           language={language}
-          onTimeout={() => swipe.fling(timer.side)}
+          onTimeout={() => {
+            track("timeout", { chapter: story.id, card: card.id });
+            swipe.fling(timer.side);
+          }}
         />
       )}
       {escape && (

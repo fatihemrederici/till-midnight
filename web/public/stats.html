@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Till Midnight stats</title>
+    <style>
+      /* The owner's view of the play events: plain tables, numbers that line up, one bar where a
+         share says more than a number. */
+      :root {
+        --ink: #ecdfc6;
+        --dim: #a89c86;
+        --line: #3a332a;
+        --paper: #17130f;
+        --card: #201b16;
+        --red: #d9533f;
+        --gold: #d8a74a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px 64px;
+        background: var(--paper);
+        color: var(--ink);
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 26px;
+      }
+      h2 {
+        margin: 36px 0 10px;
+        font-size: 18px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      h3 {
+        margin: 18px 0 6px;
+        font-size: 15px;
+        color: var(--gold);
+      }
+      p.note {
+        margin: 4px 0 0;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 10px;
+      }
+      button {
+        cursor: pointer;
+        border-color: var(--gold);
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .tile {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .tile b {
+        display: block;
+        font-size: 24px;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile span {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 5px 8px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th {
+        color: var(--dim);
+        font-weight: 500;
+        font-size: 13px;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+      }
+      .bar {
+        position: relative;
+        min-width: 140px;
+      }
+      .bar i {
+        position: absolute;
+        inset: 3px auto 3px 0;
+        background: rgb(217 83 63 / 0.35);
+        border-radius: 3px;
+      }
+      .bar span {
+        position: relative;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      #error {
+        color: var(--red);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Till Midnight stats</h1>
+      <p class="note">Anonymous play events of the published demo. Times are real time on screen.</p>
+      <form id="form">
+        <input id="key" type="password" placeholder="Stats key" autocomplete="current-password" />
+        <select id="days">
+          <option value="1">Today</option>
+          <option value="7">7 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="90">90 days</option>
+          <option value="365">365 days</option>
+        </select>
+        <button type="submit">Show</button>
+      </form>
+      <p id="error"></p>
+      <div id="out"></div>
+    </main>
+    <script>
+      // Reads the statistics with the owner's key and lays them out. The key stays in this browser.
+      const out = document.getElementById("out");
+      const keyInput = document.getElementById("key");
+      try {
+        keyInput.value = localStorage.getItem("till-midnight.stats-key") || "";
+      } catch {}
+
+      const esc = (value) =>
+        String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const int = (value) => (value == null ? "–" : Math.round(value).toLocaleString("en-GB"));
+      const secs = (ms) => (ms == null ? "–" : ms >= 60000 ? `${(ms / 60000).toFixed(1)} min` : `${(ms / 1000).toFixed(1)} s`);
+      const pct = (part, whole) => (whole ? `${Math.round((100 * part) / whole)}%` : "–");
+      const bar = (value, max, label) =>
+        `<td class="bar"><i style="width:${max ? Math.max(2, (100 * value) / max) : 0}%"></i><span>${label}</span></td>`;
+
+      // A table from rows and column definitions: [title, value of a row, is it a number].
+      function table(rows, cols) {
+        if (!rows || rows.length === 0) return `<p class="note">Nothing yet.</p>`;
+        const head = cols.map(([title, , num]) => `<th class="${num ? "num" : ""}">${esc(title)}</th>`).join("");
+        const body = rows
+          .map((row) => `<tr>${cols.map(([, get, num]) => (num === "bar" ? get(row) : `<td class="${num ? "num" : ""}">${get(row)}</td>`)).join("")}</tr>`)
+          .join("");
+        return `<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+      }
+      const tile = (value, label) => `<div class="tile"><b>${value}</b><span>${esc(label)}</span></div>`;
+      // Rows grouped by chapter.
+      function byChapter(rows) {
+        const groups = {};
+        (rows || []).forEach((row) => (groups[row.chapter] ||= []).push(row));
+        return groups;
+      }
+
+      function render(s) {
+        const o = s.overview[0] || {};
+        const t = s.time[0] || {};
+        const ended = (o.deaths || 0) + (o.wins || 0);
+        let html = `<p class="note">From ${esc(s.since)}, ${s.days} day(s).</p>`;
+        html += `<div class="tiles">
+          ${tile(int(o.visitors), "visitors")}
+          ${tile(int(o.newVisitors), "first visits")}
+          ${tile(int(s.returning[0]?.visitors), "came back another day")}
+          ${tile(int(o.sessions), "visits")}
+          ${tile(secs(t.avgMs), "average time per visit")}
+          ${tile(int(o.runs), "runs started")}
+          ${tile(int(ended), "runs finished")}
+          ${tile(pct(o.wins || 0, ended), "of finished runs survived")}
+        </div>`;
+
+        // Funnel.
+        const f = s.funnel[0] || {};
+        const steps = [
+          ["Opened the site", f.opened],
+          ["Picked a chapter", f.pickedChapter],
+          ["Got through the vision", f.finishedVision],
+          ["Made a choice", f.madeAChoice],
+          ["Reached an ending", f.reachedAnEnd],
+          ["Played again", f.playedAgain],
+          ["Survived until midnight", f.survived],
+        ].map(([name, value]) => ({ name, value: value || 0 }));
+        html += `<h2>How far visits get</h2>` +
+          table(steps, [["Step", (r) => esc(r.name)], ["Visits", (r) => bar(r.value, f.opened, `${int(r.value)} · ${pct(r.value, f.opened)}`), "bar"]]);
+
+        // Chapters.
+        const abandoned = Object.fromEntries((s.abandoned || []).map((r) => [r.chapter, r.runs]));
+        html += `<h2>Chapters</h2>` +
+          table(s.chapters, [
+            ["Chapter", (r) => esc(r.chapter)],
+            ["Opened", (r) => int(r.opens), 1],
+            ["Runs", (r) => int(r.runs), 1],
+            ["Deaths", (r) => int(r.deaths), 1],
+            ["Survived", (r) => int(r.wins), 1],
+            ["Survival", (r) => pct(r.wins, r.deaths + r.wins), 1],
+            ["Cards per run", (r) => (r.avgCards == null ? "–" : r.avgCards.toFixed(1)), 1],
+            ["Time per run", (r) => secs(r.avgRunMs), 1],
+            ["Left halfway", (r) => int(abandoned[r.chapter] || 0), 1],
+            ["Quit to menu", (r) => int(r.quits), 1],
+            ["Rewinds", (r) => int(r.rewinds), 1],
+            ["Restarts", (r) => int(r.restarts), 1],
+            ["Near misses", (r) => int(r.nearMisses), 1],
+            ["Timers ran out", (r) => int(r.timeouts), 1],
+            ["Shares", (r) => int(r.shares), 1],
+          ]);
+        html += `<h3>Where runs were left without an ending (last card answered)</h3>` +
+          table(s.leftAt, [["Chapter", (r) => esc(r.chapter)], ["Card", (r) => esc(r.card)], ["Runs", (r) => int(r.runs), 1]]);
+
+        // Endings.
+        html += `<h2>Endings</h2><div class="cols">`;
+        for (const [chapter, rows] of Object.entries(byChapter(s.endings))) {
+          const max = Math.max(...rows.map((r) => r.times));
+          html += `<div><h3>${esc(chapter)}</h3>` +
+            table(rows, [[" ", (r) => (r.type === "win" ? "✓" : "✕")], ["Ending", (r) => esc(r.ending)], ["Times", (r) => bar(r.times, max, int(r.times)), "bar"]]) +
+            `</div>`;
+        }
+        html += `</div>`;
+
+        // Cards.
+        html += `<h2>Cards</h2><p class="note">In story order. Time is how long the card stayed on screen before the choice.</p>`;
+        for (const [chapter, rows] of Object.entries(byChapter(s.cards))) {
+          const max = Math.max(...rows.map((r) => r.avgMs || 0));
+          html += `<h3>${esc(chapter)}</h3>` +
+            table(rows, [
+              ["Card", (r) => esc(r.card)],
+              ["Answers", (r) => int(r.answers), 1],
+              ["Time", (r) => bar(r.avgMs || 0, max, secs(r.avgMs)), "bar"],
+              ["Left", (r) => pct(r.lefts, r.answers), 1],
+              ["Right", (r) => pct(r.answers - r.lefts, r.answers), 1],
+            ]);
+        }
+
+        // Screens, vision, tutorial.
+        const maxScreen = Math.max(0, ...(s.screens || []).map((r) => r.totalMs));
+        html += `<h2>Time on each screen</h2>` +
+          table(s.screens, [
+            ["Screen", (r) => esc(r.screen)],
+            ["Views", (r) => int(r.views), 1],
+            ["Total", (r) => bar(r.totalMs, maxScreen, secs(r.totalMs)), "bar"],
+            ["Average", (r) => secs(r.avgMs), 1],
+          ]);
+        html += `<div class="cols"><div><h2>Opening vision</h2>` +
+          table(s.vision, [
+            ["Chapter", (r) => esc(r.chapter)],
+            ["", (r) => esc(r.how)],
+            ["Times", (r) => int(r.times), 1],
+            ["Watched for", (r) => secs(r.avgMs), 1],
+            ["Read the waking for", (r) => secs(r.wakeMs), 1],
+          ]) +
+          `</div><div><h2>Tutorial</h2>` +
+          table(s.tutorial, [["", (r) => esc(r.how)], ["Times", (r) => int(r.times), 1], ["At step", (r) => (r.step == null ? "–" : r.step.toFixed(1)), 1]]) +
+          `</div></div>`;
+
+        // Who plays.
+        const list = (title, rows, unit = "visits") => {
+          const max = Math.max(0, ...(rows || []).map((r) => r[unit]));
+          return `<div><h3>${title}</h3>` + table(rows, [["", (r) => esc(r.name ?? "(unknown)")], [unit, (r) => bar(r[unit], max, int(r[unit])), "bar"]]) + `</div>`;
+        };
+        html += `<h2>Who plays</h2><div class="cols">${list("Languages", s.languages)}${list("Devices", s.devices)}${list("Countries", s.countries)}${list("Came from", s.referrers)}${list("Switched language to", s.switches, "times")}</div>`;
+
+        // Day by day.
+        const maxDay = Math.max(0, ...(s.daily || []).map((r) => r.visitors));
+        html += `<h2>Day by day</h2>` +
+          table([...(s.daily || [])].reverse(), [
+            ["Day", (r) => esc(r.day)],
+            ["Visitors", (r) => bar(r.visitors, maxDay, int(r.visitors)), "bar"],
+            ["Visits", (r) => int(r.sessions), 1],
+            ["Runs", (r) => int(r.runs), 1],
+            ["Deaths", (r) => int(r.deaths), 1],
+            ["Survived", (r) => int(r.wins), 1],
+            ["Time per visit", (r) => secs(r.sessions ? r.activeMs / r.sessions : null), 1],
+          ]);
+        out.innerHTML = html;
+      }
+
+      async function load(event) {
+        event?.preventDefault();
+        const key = keyInput.value.trim();
+        const error = document.getElementById("error");
+        error.textContent = "";
+        if (!key) return;
+        try {
+          localStorage.setItem("till-midnight.stats-key", key);
+        } catch {}
+        const days = document.getElementById("days").value;
+        const response = await fetch(`/api/stats?days=${days}`, { headers: { "x-stats-key": key } });
+        if (!response.ok) {
+          error.textContent = response.status === 401 ? "Wrong key." : "No statistics yet: is the database connected?";
+          out.innerHTML = "";
+          return;
+        }
+        render(await response.json());
+      }
+      document.getElementById("form").addEventListener("submit", load);
+      if (keyInput.value) load();
+    </script>
+  </body>
+</html>

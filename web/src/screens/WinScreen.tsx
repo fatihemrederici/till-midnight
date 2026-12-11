@@ -2,6 +2,7 @@
 // first light comes up over the last moment of the day, and the deaths you slipped past are
 // listed one by one, each crossed out.
 import { useEffect, useState } from "react";
+import { track } from "../analytics/track";
 import { setDrone, setHeartbeat } from "../audio/ambience";
 import { vibrate } from "../audio/haptics";
 import { sfx } from "../audio/sfx";
@@ -70,6 +71,7 @@ export function WinScreen({
   const titleOf = (id: string) => story.endings.find((item) => item.id === id)?.title;
 
   const onShare = async () => {
+    track("share", { chapter: story.id, ending: ending.id, x: "win" });
     const result = await shareDeath({
       photo,
       time: "00:00:00",
