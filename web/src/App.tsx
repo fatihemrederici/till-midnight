@@ -189,6 +189,7 @@ export function App() {
           onChoose={onChoose}
           dying={dying}
           moment={moment}
+          onMenu={openChapters}
         />
       );
     case "rewind":

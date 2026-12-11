@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { getVolume, setVolume, unlockAudio } from "../audio/synth";
 import { sfx } from "../audio/sfx";
 import { isLowEffects, setLowEffects } from "../data/effects";
@@ -14,22 +14,9 @@ function speaker(volume: number): string {
   return "🔊";
 }
 
-// Language, effects and volume buttons. In the same place on every screen.
-export function Controls({
-  language,
-  onLanguage,
-}: {
-  language: Language;
-  onLanguage: (language: Language) => void;
-}) {
-  const [volume, setVolumeState] = useState(getVolume());
-  // Is the volume slider open?
+// A small panel under a button. A tap anywhere else, or Escape, closes it.
+function usePanel(box: RefObject<HTMLDivElement | null>) {
   const [open, setOpen] = useState(false);
-  // Are effects reduced?
-  const [low, setLow] = useState(isLowEffects());
-  const box = useRef<HTMLDivElement>(null);
-
-  // A tap anywhere else, or Escape, closes the slider.
   useEffect(() => {
     if (!open) return;
     const close = (event: Event) => {
@@ -46,7 +33,34 @@ export function Controls({
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", close);
     };
-  }, [open]);
+  }, [open, box]);
+  return [open, setOpen] as const;
+}
+
+// Language, effects and volume buttons. In the same place on every screen.
+// During a run there is also a way back to the main menu, asked once so a slip does not end the day.
+export function Controls({
+  language,
+  onLanguage,
+  onMenu,
+  onMenuOpen,
+}: {
+  language: Language;
+  onLanguage: (language: Language) => void;
+  // Leaves the run for the main menu. Only on the play screen.
+  onMenu?: () => void;
+  // Tells the play screen the question is open, so the game waits.
+  onMenuOpen?: (open: boolean) => void;
+}) {
+  const [volume, setVolumeState] = useState(getVolume());
+  // Are effects reduced?
+  const [low, setLow] = useState(isLowEffects());
+  const box = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = usePanel(box);
+  const menuBox = useRef<HTMLDivElement>(null);
+  const [asking, setAsking] = usePanel(menuBox);
+
+  useEffect(() => onMenuOpen?.(asking), [asking, onMenuOpen]);
 
   const changeVolume = (value: number) => {
     unlockAudio();
@@ -57,6 +71,32 @@ export function Controls({
   // Draw the buttons.
   return (
     <div className="controls">
+      {onMenu && (
+        <div className="menu" ref={menuBox}>
+          <button
+            className="sound"
+            onClick={() => setAsking(!asking)}
+            aria-expanded={asking}
+            aria-label={UI.menu[language]}
+            title={UI.menu[language]}
+          >
+            ☰
+          </button>
+          {asking && (
+            <div className="volume-panel menu-panel" role="dialog" aria-label={UI.menu[language]}>
+              <p>{UI.leaveRun[language]}</p>
+              <div className="menu-actions">
+                <button className="menu-leave" onClick={onMenu}>
+                  {UI.menu[language]}
+                </button>
+                <button className="link" onClick={() => setAsking(false)}>
+                  {UI.keepPlaying[language]}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
       {/* Language picker: tapping it changes every text at once. */}
       <div className="languages" role="group" aria-label={UI.language[language]}>
         {LANGUAGES.map((item) => (

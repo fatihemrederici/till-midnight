@@ -48,6 +48,13 @@ export const UI = {
   effectsFull: { en: "Effects: full", tr: "Efektler: tam", pl: "Efekty: pełne" },
   effectsLow: { en: "Effects: reduced", tr: "Efektler: az", pl: "Efekty: ograniczone" },
   volume: { en: "Volume", tr: "Ses düzeyi", pl: "Głośność" },
+  menu: { en: "Main menu", tr: "Ana menü", pl: "Menu główne" },
+  leaveRun: {
+    en: "Leave this day? You go back to the main menu and this run is lost.",
+    tr: "Bu günden çıkılsın mı? Ana menüye dönersin, bu oyun kaybolur.",
+    pl: "Opuścić ten dzień? Wrócisz do menu, a ta rozgrywka przepadnie.",
+  },
+  keepPlaying: { en: "Keep playing", tr: "Oynamaya devam", pl: "Graj dalej" },
   language: { en: "Language", tr: "Dil", pl: "Język" },
   loading: { en: "Loading", tr: "Yükleniyor", pl: "Ładowanie" },
   error: {

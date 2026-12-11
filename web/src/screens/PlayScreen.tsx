@@ -52,6 +52,7 @@ export function PlayScreen({
   onChoose,
   dying = false,
   moment = null,
+  onMenu,
 }: ScreenProps & {
   state: GameState;
   tries: number;
@@ -60,6 +61,8 @@ export function PlayScreen({
   dying?: boolean;
   // The second the clock stopped at.
   moment?: DeathMoment | null;
+  // Leaves the run for the main menu.
+  onMenu: () => void;
 }) {
   // The current card.
   const card = currentCard(story, state);
@@ -68,6 +71,8 @@ export function PlayScreen({
   const shown = card.shownTime ?? time;
   // The tutorial shows in the player's first game, until they finish or skip it.
   const [touring, setTouring] = useState(() => !tutorialSeen());
+  // The "back to the main menu?" question is open: the game waits.
+  const [asking, setAsking] = useState(false);
   // The low meter hint, shown once ever.
   const [hint, setHint] = useState<string | null>(null);
   // A death just escaped, shown before the game goes on.
@@ -79,12 +84,14 @@ export function PlayScreen({
     onChoose(side);
   };
   // Finger, buttons and keyboard.
-  const swipe = useSwipe(chooseSide, touring || dying || escape !== null);
+  const swipe = useSwipe(chooseSide, touring || dying || asking || escape !== null);
   // The countdown of a critical card. None while something else holds the screen or the card
   // is already flying, and none for players who turned the effects down.
   const lowEffects = document.documentElement.dataset.effects === "low";
   const timer =
-    touring || dying || escape || lowEffects || swipe.leaving ? null : timerOf(story.id, card.id);
+    touring || dying || asking || escape || lowEffects || swipe.leaving
+      ? null
+      : timerOf(story.id, card.id);
   // The last hour: after 23:00.
   const late = toMinutes(time) >= LAST_HOUR;
   // Heartbeat, hum and hits.
@@ -174,7 +181,13 @@ export function PlayScreen({
         <div className="top">
           {/* When Mind runs out, the clock briefly shows midnight. */}
           <Clock value={effects.clockLie ? "00:00" : shown} lie={effects.clockLie} />
-          <Controls language={language} onLanguage={onLanguage} />
+          <Controls
+            language={language}
+            onLanguage={onLanguage}
+            // Not once the death has begun: the death screen is already on its way.
+            onMenu={dying ? undefined : onMenu}
+            onMenuOpen={setAsking}
+          />
         </div>
 
         {/* Progress of the day: the goal is midnight. */}
@@ -237,7 +250,7 @@ export function PlayScreen({
         cardId={card.id}
         flags={state.flags}
         language={language}
-        paused={touring || dying || escape !== null}
+        paused={touring || dying || asking || escape !== null}
       />
       {timer && (
         <Countdown
